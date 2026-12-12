@@ -20,10 +20,32 @@ comments: true
     {% endif %}
   {% endfor %}
   {% if display_cates.size > 0 %}
-    | <span class="post-category">分类于</span>
+    <span class="post-meta-sep" aria-hidden="true">|</span> <span class="post-category">分类于</span>
     {% for cate in display_cates %}
       <a href="{{ site.baseurl }}/blog/#{{ cate }}">{{ cate }}</a>
     {% endfor %}
+  {% endif %}
+  {% assign post_char_count = content | strip_html | normalize_whitespace | remove: ' ' | size %}
+  {% assign post_img_parts = content | split: '<img ' %}
+  {% assign post_img_count = post_img_parts.size | minus: 1 %}
+  {% if post_char_count > 0 or post_img_count > 0 %}
+    {% assign text_seconds = post_char_count | times: 60 | divided_by: 400 %}
+    {% assign img_seconds = post_img_count | times: 30 %}
+    {% assign read_minutes = text_seconds | plus: img_seconds | plus: 30 | divided_by: 60 %}
+    {% if read_minutes < 1 %}{% assign read_minutes = 1 %}{% endif %}
+    {% assign pchars_str = post_char_count | append: '' %}
+    {% assign pchars_len = pchars_str | size %}
+    {% assign pchars_formatted = '' %}
+    {% for i in (1..pchars_len) %}
+      {% assign idx = pchars_len | minus: i %}
+      {% assign digit = pchars_str | slice: idx, 1 %}
+      {% assign pchars_formatted = digit | append: pchars_formatted %}
+      {% assign mod3 = i | modulo: 3 %}
+      {% if mod3 == 0 and i < pchars_len %}
+        {% assign pchars_formatted = ',' | append: pchars_formatted %}
+      {% endif %}
+    {% endfor %}
+    <span class="post-reading-meta"><span class="post-meta-sep" aria-hidden="true">|</span> 共 <span class="post-meta-num">{{ pchars_formatted }}</span> 字 · 阅读约 <span class="post-meta-num">{{ read_minutes }}</span> 分钟</span>
   {% endif %}
   {% if page.description %}
   <div class="post-desc">

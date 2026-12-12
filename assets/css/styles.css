@@ -1277,6 +1277,30 @@ h3:focus-within > .heading-anchor,
   margin-left: 5px;
 }
 
+.post-meta-sep {
+  margin: 0 4px;
+  opacity: 0.65;
+}
+
+.post-reading-meta {
+  white-space: nowrap;
+}
+
+.post-meta-num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media only screen and (max-width: 560px) {
+  .post-reading-meta {
+    display: block;
+    margin-top: 2px;
+  }
+
+  .post-reading-meta .post-meta-sep {
+    display: none;
+  }
+}
+
 .post-desc {
   font-size: 0.875em;
   margin-top: 2px;
