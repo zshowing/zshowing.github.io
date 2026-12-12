@@ -1,94 +1,126 @@
-let firsttime = true;
-let changeTimeout;
+(function() {
+  'use strict';
 
-function positionLoader() {
-  const $postcard = $('#postcard-photo');
-  const $loader = $('.loader');
+  let firstTime = true;
+  let changeTimeout = null;
+  let fadeTimeout = null;
+  let lastIndex = -1;
+  let currentNaturalW = CONFIG.IMAGE_RATIO_W;
+  let currentNaturalH = CONFIG.IMAGE_RATIO_H;
 
-  if ($postcard.length === 0 || $loader.length === 0) return;
-
-  const parentWidth = $postcard.width();
-  const parentHeight = $postcard.height();
-  const childWidth = $loader.width();
-  const childHeight = $loader.height();
-
-  // 只有当 loader 有实际尺寸时才进行定位
-  if (childWidth > 0 && childHeight > 0) {
-    const left = (parentWidth - childWidth) / 2;
-    const top = (parentHeight - childHeight) / 2;
-    $loader.css({
-      position: 'absolute',
-      left: left + 'px',
-      top: top + 'px'
-    });
+  function hideLoader() {
+    const loader = document.querySelector('#postcard-photo .loader');
+    if (loader) {
+      loader.style.display = 'none';
+    }
   }
-}
 
-function change() {
-  // 清除之前的超时
-  if (changeTimeout) {
+  function updatePhotoHeight(photoEl) {
+    const container = document.getElementById('postcard-photo');
+    const width = photoEl.clientWidth || (container ? container.clientWidth : 0);
+    if (!width || !currentNaturalW) return;
+    const height = calculateImageHeight(width, currentNaturalW, currentNaturalH);
+    photoEl.style.height = Math.ceil(height) + 'px';
+  }
+
+  function pickNextIndex(length) {
+    if (length <= 1) return 0;
+    let idx = Math.floor(Math.random() * length);
+    if (idx === lastIndex) {
+      idx = (idx + 1 + Math.floor(Math.random() * (length - 1))) % length;
+    }
+    lastIndex = idx;
+    return idx;
+  }
+
+  function scheduleNext() {
     clearTimeout(changeTimeout);
-  }
-
-  const data = window.HOME_PHOTOS || { images: [], metas: {} };
-  const images = data.images || [];
-  const metas = data.metas || {};
-  if (images.length === 0) return;
-
-  const randomIndex = Math.floor(Math.random() * images.length);
-  const imageName = images[randomIndex];
-  const src = "/assets/pics/" + imageName;
-  const [location, meta] = metas[imageName] || ['', ''];
-
-  function updateInfo() {
-    $("#location").text(location);
-    $("#metas").text(meta);
-  }
-
-  if (firsttime) {
-    $("#photo").attr("src", src);
-    updateInfo();
-    const containerWidth = $("#postcard-photo").width();
-    const height = containerWidth / CONFIG.IMAGE_RATIO_W * CONFIG.IMAGE_RATIO_H;
-    $("#photo").height(Math.ceil(height) + 'px');
-
-    // 延迟定位 loader，确保其尺寸已确定
-    setTimeout(() => {
-      positionLoader();
-    }, 0);
-  }
-
-  const obj = new Image();
-  obj.src = src;
-  obj.onerror = function() {
-    console.error('Failed to load image:', src);
-    $('#loading').hide();
+    if (document.hidden) return;
     changeTimeout = setTimeout(change, CONFIG.CHANGE_INTERVAL);
-  };
+  }
 
-  const fadeTo = firsttime ? 1 : 0;
-  obj.onload = function() {
-    $("#photo").fadeTo(CONFIG.FADE_DURATION, fadeTo, function() {
-      const height = calculateImageHeight($("#photo").width(), obj.width, obj.height);
+  function change() {
+    clearTimeout(changeTimeout);
+    clearTimeout(fadeTimeout);
 
-      if (!firsttime) {
-        $("#photo").attr("src", src);
+    const photoEl = document.getElementById('photo');
+    if (!photoEl) return;
+
+    const data = window.HOME_PHOTOS || { images: [], metas: {} };
+    const images = data.images || [];
+    const metas = data.metas || {};
+    if (images.length === 0) return;
+
+    const nextIndex = pickNextIndex(images.length);
+    const imageName = images[nextIndex];
+    const src = '/assets/pics/' + imageName;
+    const [location, meta] = metas[imageName] || ['', ''];
+
+    const locationEl = document.getElementById('location');
+    const metasEl = document.getElementById('metas');
+
+    function updateInfo() {
+      if (locationEl) locationEl.textContent = location;
+      if (metasEl) metasEl.textContent = meta;
+    }
+
+    if (firstTime) {
+      updatePhotoHeight(photoEl);
+      photoEl.style.opacity = '0';
+    }
+
+    const preloader = new Image();
+    preloader.onload = function() {
+      currentNaturalW = preloader.naturalWidth || CONFIG.IMAGE_RATIO_W;
+      currentNaturalH = preloader.naturalHeight || CONFIG.IMAGE_RATIO_H;
+
+      const applySwap = () => {
+        photoEl.src = src;
+        updateInfo();
+        updatePhotoHeight(photoEl);
+        hideLoader();
+        requestAnimationFrame(() => {
+          photoEl.style.opacity = '1';
+        });
+        firstTime = false;
+        scheduleNext();
+      };
+
+      if (firstTime || prefersReducedMotion()) {
+        applySwap();
+      } else {
+        photoEl.style.opacity = '0';
+        fadeTimeout = setTimeout(applySwap, CONFIG.FADE_DURATION);
       }
-      updateInfo();
+    };
 
-      if (firsttime) {
-        $("#photo").height(Math.ceil(height) + 'px');
+    preloader.onerror = function() {
+      console.error('Failed to load image:', src);
+      hideLoader();
+      scheduleNext();
+    };
+
+    preloader.src = src;
+  }
+
+  function initHomePostcard() {
+    const photoEl = document.getElementById('photo');
+    if (!photoEl) return;
+
+    change();
+
+    window.addEventListener('resize', throttle(() => {
+      updatePhotoHeight(photoEl);
+    }, 150), { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearTimeout(changeTimeout);
+      } else {
+        scheduleNext();
       }
-      $("#photo").animate({ height: Math.ceil(height) + 'px' }, CONFIG.ANIMATE_DURATION);
-      firsttime = false;
-
-      // 只绑定一次 load 事件，先移除之前的
-      $("#photo").off('load').on('load', function() {
-        $('#loading').hide();
-        $("#photo").fadeTo(CONFIG.FADE_DURATION, 1);
-      });
-
-      changeTimeout = setTimeout(change, CONFIG.CHANGE_INTERVAL);
     });
-  };
-}
+  }
+
+  window.initHomePostcard = initHomePostcard;
+})();

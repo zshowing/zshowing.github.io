@@ -1,36 +1,44 @@
 function registerPostHeaders() {
-  const headers = $('.post-group-title');
-  const $currentSection = $('#current-section');
-  const $postSortCategory = $('#post-sort-category');
-  const $allPosts = $('#all-posts');
-  const $sortByCategory = $('#sort-by-category');
+  const headers = Array.from(document.querySelectorAll('.post-group-title'));
+  const currentSection = document.getElementById('current-section');
+  const postSortCategory = document.getElementById('post-sort-category');
+  const allPosts = document.getElementById('all-posts');
+  const sortByCategory = document.getElementById('sort-by-category');
+
+  if (!headers.length || !currentSection || !postSortCategory || !allPosts || !sortByCategory) {
+    return;
+  }
+
+  function getOffsetTop(el) {
+    return el.getBoundingClientRect().top + window.scrollY;
+  }
 
   const handleScroll = throttle(() => {
-    const scrollPos = $(window).scrollTop();
+    const scrollPos = window.scrollY;
 
-    if ($allPosts.offset().top >= scrollPos) {
-      $currentSection.text("按时间显示");
+    if (getOffsetTop(allPosts) >= scrollPos) {
+      currentSection.textContent = '按时间显示';
     }
 
-    if ($sortByCategory.offset().top <= scrollPos + 5) {
-      $postSortCategory.text("切换按时间显示");
-      $postSortCategory.attr('href', '#sort-by-date');
+    if (getOffsetTop(sortByCategory) <= scrollPos + 5) {
+      postSortCategory.textContent = '切换按时间显示';
+      postSortCategory.setAttribute('href', '#sort-by-date');
     } else {
-      $postSortCategory.text("切换按分类显示");
-      $postSortCategory.attr('href', '#sort-by-category');
+      postSortCategory.textContent = '切换按分类显示';
+      postSortCategory.setAttribute('href', '#sort-by-category');
     }
 
-    headers.each(function(i) {
-      const thisHeader = $(this);
-      const nextHeader = headers.eq(i + 1);
+    for (let i = 0; i < headers.length; i++) {
+      const thisHeader = headers[i];
+      const nextHeader = headers[i + 1];
 
-      if (thisHeader.offset().top <= scrollPos + 5) {
-        if (nextHeader.length === 0 || nextHeader.offset().top >= scrollPos) {
-          $currentSection.text(thisHeader.text());
+      if (getOffsetTop(thisHeader) <= scrollPos + 5) {
+        if (!nextHeader || getOffsetTop(nextHeader) >= scrollPos) {
+          currentSection.textContent = thisHeader.textContent;
         }
       }
-    });
+    }
   }, CONFIG.SCROLL_THROTTLE);
 
-  $(window).on('scroll', handleScroll);
+  window.addEventListener('scroll', handleScroll, { passive: true });
 }

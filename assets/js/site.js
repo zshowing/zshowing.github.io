@@ -1,56 +1,62 @@
 function registerScrollPercent() {
   const readingProgressBar = document.querySelector('.reading-progress-bar');
-  if (!readingProgressBar) return;
-
   const contentWrapper = document.querySelector('.content-wrapper');
-  if (!contentWrapper) return;
+  if (!readingProgressBar || !contentWrapper) return;
 
   const handleScroll = throttle(() => {
     const docHeight = contentWrapper.offsetHeight;
     const winHeight = window.innerHeight;
-    const contentVisibilityHeight = docHeight > winHeight ? docHeight - winHeight : document.body.scrollHeight - winHeight;
-    const scrollPercent = Math.min(100 * window.scrollY / contentVisibilityHeight, 100);
+    const contentVisibilityHeight = docHeight > winHeight
+      ? docHeight - winHeight
+      : document.documentElement.scrollHeight - winHeight;
+
+    if (contentVisibilityHeight <= 0) {
+      readingProgressBar.style.width = '0%';
+      return;
+    }
+
+    const scrollPercent = Math.max(0, Math.min((100 * window.scrollY) / contentVisibilityHeight, 100));
     readingProgressBar.style.width = scrollPercent.toFixed(2) + '%';
   }, CONFIG.SCROLL_THROTTLE);
 
-  window.addEventListener('scroll', handleScroll);
+  window.addEventListener('scroll', handleScroll, { passive: true });
 }
 
-window.addEventListener('DOMContentLoaded', function() {
-  if ($("#photo").length) {
-    change();
+function initSite() {
+  if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
+    window.initHomePostcard();
   }
+
   registerScrollPercent();
 
-  // $('.photo-grid').each(function (i, v) {
-  //  registerImageHover(v);
-  // });
-  if ($('.post-group-title').length) {
+  if (typeof registerPostHeaders === 'function' && document.getElementById('all-posts')) {
     registerPostHeaders();
   }
 
-  if ($('.post').length) {
-    fullScreenImages('.post');
-  }
-  if ($('.project-content').length) {
-    fullScreenImages('.project-content');
-  }
-  if ($('.thought-content').length) {
-    fullScreenImages('.thought-content');
-  }
-
-  $("#menu-button").click(function() {
-    toggle();
-  });
-
-  if ($('.movie-list').length) {
-    expandMovie();
-    expandAllMovies();
+  if (typeof fullScreenImages === 'function') {
+    if (document.querySelector('.post')) {
+      fullScreenImages('.post');
+    }
+    if (document.querySelector('.project-content')) {
+      fullScreenImages('.project-content');
+    }
+    if (document.querySelector('.thought-content')) {
+      fullScreenImages('.thought-content');
+    }
   }
 
-  $('.movie-type a, .movie-year a, .movie-rate a').on('click', function() {
-    $(this).siblings().removeClass('selected').end().addClass('selected');
-    $('.movie-single').addClass('hide');
-    filterMovies();
-  });
-});
+  const menuBtn = document.getElementById('menu-button');
+  if (menuBtn && typeof window.toggleMenu === 'function') {
+    menuBtn.addEventListener('click', window.toggleMenu);
+  }
+
+  if (typeof window.initMoviesPage === 'function') {
+    window.initMoviesPage();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSite);
+} else {
+  initSite();
+}

@@ -227,6 +227,10 @@ body {
   outline: none !important;
 }
 
+#photo {
+  transition: opacity 1s ease, height 0.5s ease;
+}
+
 #greeting {
   position: absolute;
   bottom: 0;
@@ -303,6 +307,10 @@ body {
   box-sizing: border-box;
   animation: rotation 1s linear infinite;
   position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -24px;
+  margin-left: -24px;
 }
 
 @keyframes rotation {
@@ -819,7 +827,8 @@ blockquote li {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image-slider-track {
+  .image-slider-track,
+  #photo {
     scroll-behavior: auto;
     transition: none;
   }
@@ -2156,6 +2165,7 @@ ul.tag-cloud a::after {
 
 .expand-button {
   opacity: 0;
+  cursor: pointer;
   transition: .3s all ease-in;
 }
 

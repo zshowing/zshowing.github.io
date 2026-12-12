@@ -1,17 +1,24 @@
-let active = false;
+(function() {
+  'use strict';
 
-function toggle() {
-  active = !active;
-  const $icon = $('#menu-button i');
-  const $navlist = $('.nav-list');
+  let active = false;
 
-  $icon.removeClass();
+  function toggleMenu() {
+    active = !active;
+    const menuBtn = document.getElementById('menu-button');
+    const icon = menuBtn ? menuBtn.querySelector('i') : null;
+    const navlist = document.querySelector('.nav-list');
 
-  if (active) {
-    $icon.addClass('fa-solid fa-xmark');
-    $navlist.addClass('active');
-  } else {
-    $icon.addClass('fa-solid fa-bars');
-    $navlist.removeClass('active');
+    if (icon) {
+      icon.className = active ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    }
+    if (navlist) {
+      navlist.classList.toggle('active', active);
+    }
+    if (menuBtn) {
+      menuBtn.setAttribute('aria-expanded', String(active));
+    }
   }
-}
+
+  window.toggleMenu = toggleMenu;
+})();
