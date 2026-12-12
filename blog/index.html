@@ -16,7 +16,7 @@ category: bloglist
       <h2 class="post-group-title" id="{{ year.name }}">{{ year.name }}</h2>
       <ul>
         {% for post in year.items %}
-          <li id="index-post-{% increment i %}" class="single-post">
+          <li id="index-post-{% increment i %}" class="single-post" data-post-url="{{ site.baseurl }}{{ post.url }}">
             <div class="date">{{ post.date | date: "%m-%d" }}</div>
             <div class="title">
               <a href="{{ site.baseurl }}{{ post.url }}">

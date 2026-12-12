@@ -1,6 +1,37 @@
 (function() {
   'use strict';
 
+  // 求解单峰连续三次贝塞尔进度 p(t)，保证起飞柔和加速、中段无顿挫、落地丝滑减速
+  function makeCubicBezier(x1, y1, x2, y2) {
+    const cx = 3 * x1;
+    const bx = 3 * (x2 - x1) - cx;
+    const ax = 1 - cx - bx;
+    const cy = 3 * y1;
+    const by = 3 * (y2 - y1) - cy;
+    const ay = 1 - cy - by;
+
+    function sampleX(u) { return ((ax * u + bx) * u + cx) * u; }
+    function sampleY(u) { return ((ay * u + by) * u + cy) * u; }
+    function sampleDerivX(u) { return (3 * ax * u + 2 * bx) * u + cx; }
+
+    return function(t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const err = sampleX(u) - t;
+        const d = sampleDerivX(u);
+        if (Math.abs(err) < 1e-5 || Math.abs(d) < 1e-6) break;
+        u -= err / d;
+      }
+      u = Math.max(0, Math.min(1, u));
+      return sampleY(u);
+    };
+  }
+
+  const flightEase = makeCubicBezier(0.36, 0.0, 0.26, 1.0);
+  const FLIGHT_STEPS = 24;
+
   function registerPostHeaders() {
     const dateBtn = document.getElementById('sort-btn-date');
     const categoryBtn = document.getElementById('sort-btn-category');
@@ -13,10 +44,24 @@
     const baseUrl = allPosts.dataset.baseurl || '';
     let currentView = 'date';
     let postsCache = null;
+    let fetchPromise = null;
+    let switchToken = 0;
+    let activeAnimations = [];
     let headers = Array.from(allPosts.querySelectorAll('.post-group-title'));
 
     function getOffsetTop(el) {
       return el.getBoundingClientRect().top + window.scrollY;
+    }
+
+    function cancelActiveAnimations() {
+      activeAnimations.forEach((anim) => {
+        try {
+          anim.cancel();
+        } catch (e) {
+          // ignore
+        }
+      });
+      activeAnimations = [];
     }
 
     function updateTabStates() {
@@ -57,20 +102,41 @@
       activeBtn.textContent = matched || defaultLabel;
     }
 
-    async function fetchPosts() {
-      if (postsCache) return postsCache;
-      const res = await fetch(`${baseUrl}/blog/posts.json`);
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
+    function fetchPosts() {
+      if (postsCache) return Promise.resolve(postsCache);
+      if (fetchPromise) return fetchPromise;
+      fetchPromise = fetch(`${baseUrl}/blog/posts.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          postsCache = data;
+          return data;
+        })
+        .catch((err) => {
+          fetchPromise = null;
+          throw err;
+        });
+      return fetchPromise;
+    }
+
+    function prefetchPostsOnIdle() {
+      const run = () => {
+        fetchPosts().catch(() => {});
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 1500 });
+      } else {
+        setTimeout(run, 300);
       }
-      postsCache = await res.json();
-      return postsCache;
     }
 
     function createPostItem(post, index, isCategoryView) {
       const li = document.createElement('li');
       li.id = `index-post-${index}`;
       li.className = 'single-post';
+      li.dataset.postUrl = post.url || '';
 
       const dateEl = document.createElement('div');
       dateEl.className = 'date';
@@ -167,6 +233,250 @@
       return container;
     }
 
+    function captureFirstRects() {
+      const map = new Map();
+      const vh = window.innerHeight;
+      const items = allPosts.querySelectorAll('.single-post[data-post-url]');
+      for (let i = 0; i < items.length; i++) {
+        const el = items[i];
+        const url = el.dataset.postUrl;
+        if (!url) continue;
+        const rect = el.getBoundingClientRect();
+        map.set(url, {
+          left: rect.left,
+          top: rect.top,
+          visible: rect.bottom > -120 && rect.top < vh + 120
+        });
+      }
+      return map;
+    }
+
+    // 用同一条连续单峰曲线 p(t) 和高度包络 lift = sin(π·p) 采样出卡片、纸底、投影三套严丝合缝的关键帧
+    function sampleContinuousFlight(params) {
+      const {
+        startX, startY, endX, endY,
+        arcX, maxBankZ, maxPitchX, maxRollY,
+        maxScaleBoost, mode
+      } = params;
+
+      const cardFrames = [];
+      const paperFrames = [];
+      const shadowFrames = [];
+
+      for (let step = 0; step <= FLIGHT_STEPS; step++) {
+        const t = step / FLIGHT_STEPS;
+        const p = flightEase(t);
+        // 空间高度基于真实时间 t 对称包络，避免后半段减速期卡片和投影过早消失
+        const lift = Math.sin(Math.PI * t);
+
+        const x = startX + (endX - startX) * p + arcX * lift;
+        const y = startY + (endY - startY) * p;
+        const z = 36 * lift;
+        const scale = 1 + maxScaleBoost * lift;
+        const rotZ = maxBankZ * lift;
+        const rotX = maxPitchX * lift;
+        const rotY = maxRollY * lift;
+
+        let cardOpacity = 1;
+        if (mode === 'enter') {
+          cardOpacity = Math.min(1, t / 0.25);
+        } else if (mode === 'exit') {
+          cardOpacity = t >= 0.96 ? 0 : Math.max(0, 1 - Math.max(0, (t - 0.35) / 0.58));
+        }
+
+        const isFinalExitSnap = mode === 'exit' && step === FLIGHT_STEPS;
+        if (isFinalExitSnap) {
+          cardFrames.push({
+            transform: 'perspective(1100px) translate3d(0, 0, 0) scale(1)',
+            opacity: 1,
+            offset: 1
+          });
+          paperFrames.push({ opacity: 0, offset: 1 });
+          shadowFrames.push({
+            opacity: 0,
+            transform: 'translate3d(0, 0, 0) scale(0.96)',
+            offset: 1
+          });
+          continue;
+        }
+
+        cardFrames.push({
+          transform: `perspective(1100px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`,
+          opacity: Number(cardOpacity.toFixed(3)),
+          offset: t
+        });
+
+        // 纸面底衬和投影全程保持饱满可见，在最后 10% 贴地瞬间迅速收紧归零
+        const paperAlpha = Math.pow(lift, 0.45) * cardOpacity;
+        const shadowAlpha = Math.pow(lift, 0.7) * 0.9 * cardOpacity;
+        const shadowShiftY = 16 * lift;
+        const shadowShiftX = -arcX * 0.04 * lift;
+        const shadowScale = 0.97 + 0.05 * lift;
+
+        paperFrames.push({
+          opacity: Number(paperAlpha.toFixed(3)),
+          offset: t
+        });
+
+        shadowFrames.push({
+          opacity: Number(shadowAlpha.toFixed(3)),
+          transform: `translate3d(${shadowShiftX.toFixed(1)}px, ${shadowShiftY.toFixed(1)}px, 0) scale(${shadowScale.toFixed(3)})`,
+          offset: t
+        });
+      }
+
+      return { cardFrames, paperFrames, shadowFrames };
+    }
+
+    function playFlipAnimation(firstRects, token) {
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      const isNarrow = vw < 768;
+      const maxArcX = isNarrow ? 42 : Math.min(130, Math.max(68, (vw - 700) * 0.3 + 55));
+
+      const newItems = Array.from(allPosts.querySelectorAll('.single-post[data-post-url]'));
+      const newHeaders = Array.from(allPosts.querySelectorAll('.post-group-title'));
+
+      // Phase 1: 纯批量读取布局（零 DOM 写入，杜绝首帧重排卡顿）
+      const flightJobs = [];
+      for (let i = 0; i < newItems.length; i++) {
+        const el = newItems[i];
+        const first = firstRects.get(el.dataset.postUrl);
+        if (!first) continue;
+
+        const last = el.getBoundingClientRect();
+        const isNowVisible = last.bottom > -120 && last.top < vh + 120;
+        const wasVisible = first.visible;
+        if (!wasVisible && !isNowVisible) continue;
+
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+
+        flightJobs.push({ el, dx, dy, wasVisible, isNowVisible });
+      }
+
+      const headerJobs = [];
+      for (let i = 0; i < newHeaders.length; i++) {
+        const h2 = newHeaders[i];
+        const rect = h2.getBoundingClientRect();
+        if (rect.bottom >= -80 && rect.top <= vh + 80) {
+          headerJobs.push(h2);
+        }
+      }
+
+      // Phase 2: 纯批量写入与启动连续单峰 3D 飞行动画
+      let maxEndTime = 0;
+      flightJobs.forEach((job, order) => {
+        const { el, dx, dy, wasVisible, isNowVisible } = job;
+        const side = order % 2 === 0 ? 1 : -1;
+        const stagger = Math.min(order * 18, 200);
+        let duration;
+        let sampled;
+
+        if (wasVisible && isNowVisible) {
+          const dist = Math.hypot(dx, dy);
+          const ratio = Math.min(1, 0.4 + dist / 900);
+          duration = Math.round(Math.min(900, Math.max(680, 620 + dist * 0.34)));
+          sampled = sampleContinuousFlight({
+            startX: dx,
+            startY: dy,
+            endX: 0,
+            endY: 0,
+            arcX: side * maxArcX * ratio,
+            maxBankZ: side * (3 + ratio * 2.5),
+            maxPitchX: 6 + ratio * 5,
+            maxRollY: -side * (6 + ratio * 5),
+            maxScaleBoost: 0.038,
+            mode: 'stay'
+          });
+        } else if (!wasVisible && isNowVisible) {
+          const sign = Math.sign(dy) || 1;
+          duration = 800;
+          sampled = sampleContinuousFlight({
+            startX: side * (isNarrow ? 36 : 95),
+            startY: sign * Math.min(Math.abs(dy), vh * 0.78),
+            endX: 0,
+            endY: 0,
+            arcX: side * (isNarrow ? 18 : 48),
+            maxBankZ: side * 4.5,
+            maxPitchX: sign * 8,
+            maxRollY: -side * 8,
+            maxScaleBoost: 0.025,
+            mode: 'enter'
+          });
+        } else {
+          const sign = Math.sign(dy) || 1;
+          duration = 720;
+          sampled = sampleContinuousFlight({
+            startX: dx,
+            startY: dy,
+            endX: dx + side * (isNarrow ? 45 : 115),
+            endY: dy - sign * Math.min(Math.abs(dy), 480),
+            arcX: side * (isNarrow ? 16 : 40),
+            maxBankZ: -side * 5,
+            maxPitchX: 7,
+            maxRollY: side * 9,
+            maxScaleBoost: 0.02,
+            mode: 'exit'
+          });
+        }
+
+        el.classList.add('is-flying');
+
+        const timing = {
+          duration,
+          delay: stagger,
+          easing: 'linear',
+          fill: 'backwards'
+        };
+
+        const cardAnim = el.animate(sampled.cardFrames, timing);
+        activeAnimations.push(cardAnim);
+
+        try {
+          const paperAnim = el.animate(sampled.paperFrames, { ...timing, pseudoElement: '::before' });
+          const shadowAnim = el.animate(sampled.shadowFrames, { ...timing, pseudoElement: '::after' });
+          activeAnimations.push(paperAnim, shadowAnim);
+        } catch (e) {
+          // 极少数不支持 WAAPI pseudoElement 的旧浏览器静默降级为纯卡片飞行
+        }
+
+        maxEndTime = Math.max(maxEndTime, duration + stagger);
+
+        const cleanup = () => {
+          el.classList.remove('is-flying');
+        };
+        cardAnim.onfinish = cleanup;
+        cardAnim.oncancel = cleanup;
+      });
+
+      // 分组标题在卡片接近落位时从左侧轻柔浮现
+      headerJobs.forEach((h2, idx) => {
+        const delay = 180 + Math.min(idx * 45, 220);
+        const anim = h2.animate(
+          [
+            { opacity: 0, transform: 'translate3d(-18px, 0, 0)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+          ],
+          {
+            duration: 420,
+            delay,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards'
+          }
+        );
+        maxEndTime = Math.max(maxEndTime, delay + 420);
+        activeAnimations.push(anim);
+      });
+
+      setTimeout(() => {
+        if (token === switchToken) {
+          allPosts.style.minHeight = '';
+        }
+      }, maxEndTime + 60);
+    }
+
     function updateUrl(view, keepHash) {
       if (!window.history || typeof window.history.replaceState !== 'function') return;
       const url = new URL(window.location.href);
@@ -183,7 +493,7 @@
 
     function scrollToListTop() {
       const topOfPosts = getOffsetTop(allPosts) - 60;
-      if (window.scrollY > topOfPosts) {
+      if (window.scrollY > topOfPosts + 120) {
         window.scrollTo({
           top: Math.max(0, topOfPosts),
           behavior: prefersReducedMotion() ? 'auto' : 'smooth'
@@ -202,11 +512,24 @@
         return;
       }
 
-      dateBtn.disabled = true;
-      categoryBtn.disabled = true;
+      const token = ++switchToken;
+      const canFlip = !opts.skipAnimation
+        && !prefersReducedMotion()
+        && typeof Element.prototype.animate === 'function';
 
       try {
         const posts = await fetchPosts();
+        if (token !== switchToken) return;
+
+        const firstRects = canFlip ? captureFirstRects() : null;
+        const prevHeight = allPosts.offsetHeight;
+
+        cancelActiveAnimations();
+
+        if (canFlip) {
+          allPosts.style.minHeight = prevHeight + 'px';
+        }
+
         const nextContent = targetView === 'category'
           ? buildCategoryView(posts)
           : buildDateView(posts);
@@ -216,24 +539,38 @@
         currentView = targetView;
         headers = Array.from(allPosts.querySelectorAll('.post-group-title'));
         updateTabStates();
-        updateSectionLabel();
 
         if (!opts.skipUrlUpdate) {
           updateUrl(targetView, Boolean(opts.scrollToId));
         }
 
         if (opts.scrollToId) {
+          allPosts.style.minHeight = '';
           scrollToAnchor(opts.scrollToId);
-        } else if (opts.scrollToTop !== false) {
-          scrollToListTop();
+          updateSectionLabel();
+          return;
+        }
+
+        if (opts.scrollToTop !== false) {
+          const topOfPosts = Math.max(0, getOffsetTop(allPosts) - 60);
+          if (window.scrollY > topOfPosts + 120) {
+            window.scrollTo({ top: topOfPosts, behavior: 'auto' });
+          }
+        }
+
+        updateSectionLabel();
+
+        if (canFlip && firstRects && firstRects.size > 0) {
+          playFlipAnimation(firstRects, token);
+        } else {
+          allPosts.style.minHeight = '';
         }
       } catch (err) {
         console.error('Failed to switch blog view:', err);
+        cancelActiveAnimations();
+        allPosts.style.minHeight = '';
         updateTabStates();
         updateSectionLabel();
-      } finally {
-        dateBtn.disabled = false;
-        categoryBtn.disabled = false;
       }
     }
 
@@ -259,17 +596,17 @@
       const hash = decodeHash();
 
       if (hash === 'sort-by-category') {
-        switchView('category', { scrollToTop: false });
+        switchView('category', { scrollToTop: false, skipAnimation: true });
         return;
       }
 
       if (hash && !document.getElementById(hash)) {
-        switchView('category', { scrollToId: hash, skipUrlUpdate: true });
+        switchView('category', { scrollToId: hash, skipUrlUpdate: true, skipAnimation: true });
         return;
       }
 
       if (params.get('view') === 'category') {
-        switchView('category', { scrollToId: hash || '', skipUrlUpdate: true, scrollToTop: false });
+        switchView('category', { scrollToId: hash || '', skipUrlUpdate: true, scrollToTop: false, skipAnimation: true });
       }
     }
 
@@ -293,6 +630,7 @@
 
     updateTabStates();
     handleInitialRoute();
+    prefetchPostsOnIdle();
   }
 
   window.registerPostHeaders = registerPostHeaders;
