@@ -10,7 +10,7 @@ layout: null
     {% endif %}
     {% assign ext = page.url | split: '.' | last %}
     {% assign is_utility = false %}
-    {% if ext == 'xml' or ext == 'txt' or ext == 'json' or ext == 'css' or ext == 'js' %}
+    {% if ext == 'xml' or ext == 'xsl' or ext == 'txt' or ext == 'json' or ext == 'css' or ext == 'js' %}
       {% assign is_utility = true %}
     {% endif %}
     {% if page.sitemap != false and is_noindex == false and is_utility == false and page.url and page.url != '/404.html' %}
