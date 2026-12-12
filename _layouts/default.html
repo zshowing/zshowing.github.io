@@ -106,7 +106,9 @@
 	</script>
 </head>
 <body>
-<div class="reading-progress-bar"></div>
+{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' %}
+<div class="reading-progress-bar" aria-hidden="true"></div>
+{% endif %}
 <div class="content-wrapper">
 	<header class="nav-container">
 		<div class="logo"><a href="/"><img src="/assets/logo.png" alt="{{ site_title | escape }}"></a></div>

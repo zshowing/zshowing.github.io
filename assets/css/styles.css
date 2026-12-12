@@ -1265,14 +1265,30 @@ blockquote li:last-child {
 }
 
 .reading-progress-bar {
-  background: #37c6c0;
+  background: var(--color-red);
   display: block;
-  height: 3px;
+  height: 2px;
   left: 0;
   position: fixed;
   width: 0;
   z-index: 1500;
   top: 0;
+  opacity: 0.88;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-bar {
+    transition: none;
+  }
+}
+
+html[data-theme="dark"] .reading-progress-bar {
+  height: 3px;
+  opacity: 1;
+  background: linear-gradient(90deg, #e06452 0%, #f27c68 100%);
+  box-shadow: 0 1px 8px rgba(242, 124, 104, 0.48);
 }
 
 /* 长文自动目录（TOC） */
