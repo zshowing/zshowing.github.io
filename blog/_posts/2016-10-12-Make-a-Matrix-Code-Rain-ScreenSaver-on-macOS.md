@@ -21,7 +21,7 @@ description: 把上一篇里面的Code Rain移植到了macOS，做了个屏保�
 
 但是我实验的结果是似乎目前存在兼容性问题，编译出的屏保总是莫名其妙crash。有人也遇到了同样的问题：
 
-![5613ec79jw1f8prz5wucij21cc11w7jv.png](https://s2.loli.net/2023/02/28/CxV2J9XfpUboLS6.jpg)
+![5613ec79jw1f8prz5wucij21cc11w7jv.png](https://img.jon.observer/archive/f74d0e991e7e1b37.jpg)
 
 无奈，我还是及时止损，老老实实用Objective-C重写了遍主要的逻辑。
 
@@ -63,10 +63,10 @@ attrString = [[NSMutableAttributedString alloc] initWithString:trackString
                                                     attributes: [JSMatrixDataSource getStringAttrs]];
 self.string = attrString;
 ```
-![5613ec79jw1f8pt5xzfm8j21kw162npd.jpeg](https://s2.loli.net/2023/02/28/Lsx4KrHuA5UMGqC.jpg)
+![5613ec79jw1f8pt5xzfm8j21kw162npd.jpeg](https://img.jon.observer/archive/f2c61539de40681f.jpg)
 
 ### 产生遮罩(CAGradientLayer)
-![5613ec79jw1f8pt72dip5j21kw162kjl.jpeg](https://s2.loli.net/2023/02/28/DWe9U2pAYBzvSEy.jpg)
+![5613ec79jw1f8pt72dip5j21kw162kjl.jpeg](https://img.jon.observer/archive/64d4bd22d8e5bdb5.jpg)
 ```objc
 self.gradientLayer = [CAGradientLayer layer];
 self.gradientLayer.colors = @[(__bridge id)[NSColor whiteColor].CGColor, (__bridge id)[[NSColor whiteColor] colorWithAlphaComponent:0].CGColor];
@@ -84,7 +84,7 @@ self.gradientLayer.actions = newActions;
 中间给actions设置的一段是为了禁用CALayer的隐式动画，因为我们此处需要的就是一跳一跳的效果。
 
 ### 设置蒙版（mask）
-![5613ec79jw1f8pt8rjb9yj21kw162qdn.jpeg](https://s2.loli.net/2023/02/28/uhXPdoRnMKVsHyF.jpg)
+![5613ec79jw1f8pt8rjb9yj21kw162qdn.jpeg](https://img.jon.observer/archive/7348e1539b5f11a4.jpg)
 ```objc
 self.mask = self.gradientLayer;
 ```
@@ -105,7 +105,7 @@ self.string = ...           // Set the new content
 
 然后我用Instrument进行了一下测试，惊讶地发现在一个简单的取屏幕最大行数的方法上居然耗费了主线程10%的时间：
 
-![5613ec79jw1f8ptg868ejj21080bu0z6.png](https://s2.loli.net/2023/02/28/8gpRVOTYMliaekn.jpg)
+![5613ec79jw1f8ptg868ejj21080bu0z6.png](https://img.jon.observer/archive/7479eb67efb044c6.jpg)
 
 为了解决这个问题，我把计算结果缓存了下来，这样以后每次取用时只需读取之前的计算结果：
 ```objc
@@ -130,8 +130,8 @@ static let maxNum: Int = Int(ceilf(Float(UIScreen.main.bounds.height / JSMatrixC
 
 大概是酱紫：
 
-![5613ec79jw1f8pvcic6h7j21kw16owmx.png](https://s2.loli.net/2023/02/28/NYmrQL9Ksp2gDRl.jpg)
-![5613ec79jw1f8puwcp8rcg20b4069qv6.png](https://s2.loli.net/2023/02/28/9hea5N8XvH3JDTO.gif)
+![5613ec79jw1f8pvcic6h7j21kw16owmx.png](https://img.jon.observer/archive/61f51757fde58eb3.jpg)
+![5613ec79jw1f8puwcp8rcg20b4069qv6.png](https://img.jon.observer/archive/81bd1a6ab1925b0e.gif)
 
 其实在运行时还是会注意到有些不自然，但更加出色的表现还是得祭出OpenGL或者Metal来做。这就留给以后了。包括还可以设置`zPosition`实现一些纵深感的变换效果，由于这些先天不足也懒得做了。
 

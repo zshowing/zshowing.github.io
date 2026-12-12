@@ -33,47 +33,47 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 可能也正因此，我才迟迟地不想动身离开东京。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4v8s.jpg">
+<img src="https://img.jon.observer/archive/87973150bc6b809f.jpg">
 <figcaption>8.3 / 东京·银座</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4K1g.jpg">
+<img src="https://img.jon.observer/archive/8dbc557b66f520a8.jpg">
 <figcaption>7.29 / 东京·两国</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4ZHB.jpg">
+<img src="https://img.jon.observer/archive/4c4fde713ae3235e.jpg">
 <figcaption>认真记录女优握手会时间的大爷 7.31 / 东京·秋叶原</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4rwl.jpg">
+<img src="https://img.jon.observer/archive/812775b2177fb2a9.jpg">
 <figcaption>星巴克工厂店 8.2 / 东京·目黑川</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4pfS.jpg">
+<img src="https://img.jon.observer/archive/abcf3cf6baee060e.jpg">
 <figcaption>8.3 / 东京·银座附近</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4t0L.jpg">
+<img src="https://img.jon.observer/archive/530cf84c7e1ae284.jpg">
 <figcaption>8.3 / 东京·银座附近</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4PBN.jpg">
+<img src="https://img.jon.observer/archive/479a56f8ed36187a.jpg">
 <figcaption>来旅游的第三天紧急在优衣库买了一顶渔夫帽，事实证明非常管用。除了遮阳之外，更可以立刻马上直接提升自身的着装搭配水平，与其他游客拉开差距。 8.3 / 银座</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4RKC.jpg">
+<img src="https://img.jon.observer/archive/34f0d70802a663d7.jpg">
 <figcaption>《三体》很火。 7.29 / 东京·神保町</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/18/d0wDC.jpg">
+<img src="https://img.jon.observer/archive/9f6fc3e0da6ca9d6.jpg">
 <figcaption>从楼群中漏过的一缕阳光。 8.3 / 东京·涉谷十字路口</figcaption>
 </figure>
 
@@ -87,12 +87,12 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 
 这条书店街上的书店很多家都有自己专营或擅长的领域，比如高端艺术类摄影集和画册，电影相关的一切（里面甚至有小影院当年上映电影用过的海报、电影的宣传物料、点映场邀请观众时寄出的明信片……），旧体育杂志，二手写真集专卖，二手时尚杂志专卖，历史题材书籍专卖……
 
-![d4LHt.jpg](https://i.imgtg.com/2023/02/17/d4LHt.jpg)
+![d4LHt.jpg](https://img.jon.observer/archive/4ef265be9469db29.jpg)
 
 
 上面这张照片右边的文华堂书店就是专卖战争相关各种读物的，里面甚至收了许多大正年间日本陆军、海军、炮兵之类的训练手册……把我惊讶得不行，但因为标价太贵了还是没有收，只是挑了本便宜的没什么料的「群马县青年手牒」留作纪念。
 
-![d4H1X.jpg](https://i.imgtg.com/2023/02/17/d4H1X.jpg)
+![d4H1X.jpg](https://img.jon.observer/archive/855438618795dd9f.jpg)
 
 ### 旅馆：相似城市间的异数
 
@@ -104,19 +104,19 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 不同于标准化的连锁酒店，每一间青旅都带有自己的一点气质。
 有些会把一楼用作咖啡厅或者酒吧对外营业，有些会放上Wii供房客打游戏，有些会提供超大的公共休息区……
 
-![dDouB.jpg](https://i.imgtg.com/2023/02/17/dDouB.jpg)
+![dDouB.jpg](https://img.jon.observer/archive/c47dda3ceddfba3d.jpg)
 东京浅草的一家青旅的一楼。我没住在这里，只是进去吃了个早餐。
 7.29 / 东京浅草藏前
 
-![d4Qxj.jpg](https://i.imgtg.com/2023/02/17/d4Qxj.jpg)
+![d4Qxj.jpg](https://img.jon.observer/archive/d4db25bbebd82aa3.jpg)
 东京浅草MyCUBE by MyStays，超级舒服的公共休息区。
 7.31 / 东京，MyStays胶囊酒店
 
-![dDaLg.jpg](https://i.imgtg.com/2023/02/17/dDaLg.jpg)
+![dDaLg.jpg](https://img.jon.observer/archive/dd04493e9c2c1057.jpg)
 东京两国Anne Hostel，一群在玩Wii的欧美住客。
 8.2 / 东京，两国
 
-![dD5zs.jpg](https://i.imgtg.com/2023/02/17/dD5zs.jpg)
+![dD5zs.jpg](https://img.jon.observer/archive/1df507daefee5ee2.jpg)
 高松WeBase，11点熄大灯后的公共休息区一角。
 8.21 / 高松WeBase酒店
 
@@ -131,7 +131,7 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 当时我从高松一路转车，没来得及吃晚饭，最后来到阴雨中的广岛，一身疲惫。
 但当我跟着地图走到这个十字路口，抬头看到面前的这家店时，我一眼就爱上了：
 
-![dDBPK.jpg](https://i.imgtg.com/2023/02/17/dDBPK.jpg)
+![dDBPK.jpg](https://img.jon.observer/archive/6f11755df8d8f88a.jpg)
 
 这种「疲惫旅人的港湾」感营造得太精妙了。
 
@@ -149,7 +149,7 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 
 其中有一句话是：
 
-![dDT9a.jpg](https://i.imgtg.com/2023/02/17/dDT9a.jpg)
+![dDT9a.jpg](https://img.jon.observer/archive/04ff1ef156d6ce43.jpg)
 
 > It's not about getting to China.
 > It's about <span class='emline'>everything in between</span>.
@@ -159,7 +159,7 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 
 在仓敷时我住的另一家青旅的门口有类似的一句话：
 
-![dDWTS.jpg](https://i.imgtg.com/2023/02/17/dDWTS.jpg)
+![dDWTS.jpg](https://img.jon.observer/archive/163b5d96e6f4879d.jpg)
 
 > A good traveller has **NO FIXED** plans,
 > AND IS <span class='emline'>NOT INTENT ON ARRIVING</span>.
@@ -168,54 +168,54 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 
 以下的图片就是"In Between"的一些见闻。
 
-![dDkcC.jpg](https://i.imgtg.com/2023/02/17/dDkcC.jpg)
+![dDkcC.jpg](https://img.jon.observer/archive/8c1d3157474bb745.jpg)
 镰仓的日落（海对面能看到富士山）
 8.5 / 镰仓，江之岛
 
-![dHFVF.jpg](https://i.imgtg.com/2023/02/17/dHFVF.jpg)
+![dHFVF.jpg](https://img.jon.observer/archive/58c318836c89e4ed.jpg)
 在盂兰盆节限定的小吃摊点买完食物后在河畔享用的人们
 8.12 / 冈山，冈山城天守附近
 
 在旁边还有来进行live演唱的艺术家，还挺好听的，尤其在夏天的蝉鸣之下，很有感觉：
 <iframe frameborder="0" src="https://v.qq.com/txp/iframe/player.html?vid=c3503wawspz" allowFullScreen="true"></iframe>
 
-![dH1Qb.jpg](https://i.imgtg.com/2023/02/17/dH1Qb.jpg)
+![dH1Qb.jpg](https://img.jon.observer/archive/d6fb20045a3e1938.jpg)
 特别《降临》。
 8.9 / 名古屋
 
-![dHeig.jpg](https://i.imgtg.com/2023/02/17/dHeig.jpg)
+![dHeig.jpg](https://img.jon.observer/archive/8069969427d1d7e2.jpg)
 8.6 / MOA美术馆
 
-![dHr4B.jpg](https://i.imgtg.com/2023/02/17/dHr4B.jpg)
+![dHr4B.jpg](https://img.jon.observer/archive/2abbaf5f832a693a.jpg)
 8.10 / Miho美术馆
 
 （这俩美术馆有种莫名的CP感）
 
-![dHr4B.jpg](https://i.imgtg.com/2023/02/18/dY1hF.jpg)
+![dHr4B.jpg](https://img.jon.observer/archive/3312d4f324e71d81.jpg)
 （藤子·F·不二雄）先生の右手 vs 我の右手
 7.30 / 川崎市 藤子·F·不二雄纪念馆
 
-![dHZbK.jpg](https://i.imgtg.com/2023/02/17/dHZbK.jpg)
+![dHZbK.jpg](https://img.jon.observer/archive/c844fd89973379c7.jpg)
 Clouds, framed.
 8.8 / 彦根
 
-![dHyVS.jpg](https://i.imgtg.com/2023/02/17/dHyVS.jpg)
+![dHyVS.jpg](https://img.jon.observer/archive/2325fbc903612d14.jpg)
 天天从这往下看确实容易造成「天下布武」的错觉。
 （织田信长在岐阜城提出「天下布武」）
 8.8 / 岐阜城
 
-![dHyVS.jpg](https://i.imgtg.com/2023/02/18/dVNZt.jpg)
+![dHyVS.jpg](https://img.jon.observer/archive/8fd0631843406c6a.jpg)
 其实此处的「中国」指日本的中国地区
 8.23 / 广岛
 
-![dLPBD.jpg](https://i.imgtg.com/2023/02/17/dLPBD.jpg)
+![dLPBD.jpg](https://img.jon.observer/archive/f46fa46405c5f70c.jpg)
 8.5 / 小田原
 
-![dEDyp.jpg](https://i.imgtg.com/2023/02/17/dEDyp.jpg)
+![dEDyp.jpg](https://img.jon.observer/archive/ef5633023c225806.jpg)
 回送 = Dead Head
 8.11 / 大阪
 
-![dEDyp.jpg](https://i.imgtg.com/2023/02/18/dVZLU.jpg)
+![dEDyp.jpg](https://img.jon.observer/archive/e3984a9dcaf62ed1.jpg)
 有关这张，我后来写道：
 > 不是很出彩的一张，甚至在相册里一不留神就会忽视掉，但当时一回头看到这个场景时感受到的难以言说的柔和与静谧感一直印在记忆中。
 > 有时会可惜每次类似的场景中都只有我自己，以我的记忆力指不定哪天就忘了（有很多事情绝对已经忘了）。不过……也许要不是只有我一个人，我对环境的感受力也不会全程开到最大，也就观察不到很多对别人来说无关紧要的瞬间。
@@ -224,60 +224,60 @@ Clouds, framed.
 
 在途中临时下车也要去滨松市找一家鳗鱼饭吃：
 <div class="image-slider">
-	<img src="https://i.imgtg.com/2023/02/18/dYFe1.jpg" alt="dYFe1.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dYhEI.jpg" alt="dYhEI.jpg" border="0">
+	<img src="https://img.jon.observer/archive/5922c742eba0cf65.jpg" alt="dYFe1.jpg" border="0">
+	<img src="https://img.jon.observer/archive/6d4ef28921d879d6.jpg" alt="dYhEI.jpg" border="0">
 </div>
 8.7 / 滨松
 
 以下是素质三连：
 
 <div class="image-slider">
-	<img src="https://i.imgtg.com/2023/02/17/dSFNY.jpg">
-	<img src="https://i.imgtg.com/2023/02/17/dSzaU.jpg">
-	<img src="https://i.imgtg.com/2023/02/17/dSkdp.jpg">
+	<img src="https://img.jon.observer/archive/b36811c9b462d00a.jpg">
+	<img src="https://img.jon.observer/archive/8f1015ca5da5918d.jpg">
+	<img src="https://img.jon.observer/archive/7665e174c3b66fd6.jpg">
 </div>
 
 以下是此行中的雕塑合集（织田信长瞩目）：
 <div class="image-slider">
-	<img src="https://i.imgtg.com/2023/02/18/dYNjP.jpg" alt="dYNjP.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dY7R6.jpg" alt="dY7R6.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dYKsg.jpg" alt="dYKsg.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dYAyl.jpg" alt="dYAyl.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dYrWb.jpg" alt="dYrWb.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dYvoB.jpg" alt="dYvoB.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dYyes.jpg" alt="dYyes.jpg" border="0">
+	<img src="https://img.jon.observer/archive/611f28dd84e11c24.jpg" alt="dYNjP.jpg" border="0">
+	<img src="https://img.jon.observer/archive/979b6f2722cd7c53.jpg" alt="dY7R6.jpg" border="0">
+	<img src="https://img.jon.observer/archive/5b3d62301e3c5938.jpg" alt="dYKsg.jpg" border="0">
+	<img src="https://img.jon.observer/archive/ee84f5812b42f7a5.jpg" alt="dYAyl.jpg" border="0">
+	<img src="https://img.jon.observer/archive/f372a0674f8cf69c.jpg" alt="dYrWb.jpg" border="0">
+	<img src="https://img.jon.observer/archive/192c3f5a23199bc2.jpg" alt="dYvoB.jpg" border="0">
+	<img src="https://img.jon.observer/archive/78513323b2cd2c1f.jpg" alt="dYyes.jpg" border="0">
 </div>
 
 以下是此行中的拉面合集：
 
 <div class="image-slider">
-	<img src="https://i.imgtg.com/2023/02/18/dcM8L.jpg" alt="dcM8L.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcBBx.jpg" alt="dcBBx.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcaxi.jpg" alt="dcaxi.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcopX.jpg" alt="dcopX.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcqft.jpg" alt="dcqft.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcTKj.jpg" alt="dcTKj.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcU0p.jpg" alt="dcU0p.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcbMU.jpg" alt="dcbMU.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dck1Y.jpg" alt="dck1Y.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcxHv.jpg" alt="dcxHv.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dchxc.jpg" alt="dchxc.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dczXq.jpg" alt="dczXq.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dciJr.jpg" alt="dciJr.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcnlM.jpg" alt="dcnlM.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dc7BG.jpg" alt="dc7BG.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dcNZ1.jpg" alt="dcNZ1.jpg" border="0">
+	<img src="https://img.jon.observer/archive/cf0cce06134d5abd.jpg" alt="dcM8L.jpg" border="0">
+	<img src="https://img.jon.observer/archive/956d1c4b33e54afa.jpg" alt="dcBBx.jpg" border="0">
+	<img src="https://img.jon.observer/archive/acf722ef89fd5cf4.jpg" alt="dcaxi.jpg" border="0">
+	<img src="https://img.jon.observer/archive/e6e48c2989a0ef85.jpg" alt="dcopX.jpg" border="0">
+	<img src="https://img.jon.observer/archive/997ba95772605688.jpg" alt="dcqft.jpg" border="0">
+	<img src="https://img.jon.observer/archive/65365a1c4a615211.jpg" alt="dcTKj.jpg" border="0">
+	<img src="https://img.jon.observer/archive/28e806ef23bf7287.jpg" alt="dcU0p.jpg" border="0">
+	<img src="https://img.jon.observer/archive/9d3719a2580567fb.jpg" alt="dcbMU.jpg" border="0">
+	<img src="https://img.jon.observer/archive/76e88ef2a816a8b8.jpg" alt="dck1Y.jpg" border="0">
+	<img src="https://img.jon.observer/archive/3643dcb7cb42d790.jpg" alt="dcxHv.jpg" border="0">
+	<img src="https://img.jon.observer/archive/0034948d5ad82f06.jpg" alt="dchxc.jpg" border="0">
+	<img src="https://img.jon.observer/archive/b61214171ec821bd.jpg" alt="dczXq.jpg" border="0">
+	<img src="https://img.jon.observer/archive/d360d1c3e1163c99.jpg" alt="dciJr.jpg" border="0">
+	<img src="https://img.jon.observer/archive/d9c0754f45308166.jpg" alt="dcnlM.jpg" border="0">
+	<img src="https://img.jon.observer/archive/c03ec9a6072e38b0.jpg" alt="dc7BG.jpg" border="0">
+	<img src="https://img.jon.observer/archive/2c5f567621a28761.jpg" alt="dcNZ1.jpg" border="0">
 </div>
 
 以下是此行中的咖啡合集：
 <div class="image-slider">
-	<img src="https://i.imgtg.com/2023/02/18/dVecx.jpg" alt="dVecx.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dVAMj.jpg" alt="dVAMj.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dVK7p.jpg" alt="dVK7p.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dV7BX.jpg" alt="dV7BX.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dVvXY.jpg" alt="dVvXY.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dVgzv.jpg" alt="dVgzv.jpg" border="0">
-	<img src="https://i.imgtg.com/2023/02/18/dVmPq.jpg" alt="dVmPq.jpg" border="0">
+	<img src="https://img.jon.observer/archive/85c46673bad64219.jpg" alt="dVecx.jpg" border="0">
+	<img src="https://img.jon.observer/archive/0bbb759343962f52.jpg" alt="dVAMj.jpg" border="0">
+	<img src="https://img.jon.observer/archive/b817ba4eb1f5cc16.jpg" alt="dVK7p.jpg" border="0">
+	<img src="https://img.jon.observer/archive/260056e62821a759.jpg" alt="dV7BX.jpg" border="0">
+	<img src="https://img.jon.observer/archive/090edee08a7fb366.jpg" alt="dVvXY.jpg" border="0">
+	<img src="https://img.jon.observer/archive/58521c5d27dc6b61.jpg" alt="dVgzv.jpg" border="0">
+	<img src="https://img.jon.observer/archive/2b6276fa8523f705.jpg" alt="dVmPq.jpg" border="0">
 </div>
 
 就是这样，希望下次旅行的"In Between"内容会精彩一些。

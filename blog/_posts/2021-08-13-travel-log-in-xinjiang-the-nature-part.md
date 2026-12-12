@@ -45,7 +45,7 @@ description: 新疆游记。
 最终的行程类似一个8字型，是这样的：
 （因为要等独库公路开放，索性临时决定 6.12 - 6.18 绕了趟南疆）
 
-![](https://i.imgtg.com/2023/02/20/s5jPP.png)
+![](https://img.jon.observer/archive/f020a9ba9a26f50d.png)
 
 详细的行程表格会放在最后。
 （一仔细算里程才发现，这趟的总里程数应该是超过了5000公里的，而不是之前以为的，并写到视频中的4000km……）
@@ -55,20 +55,20 @@ description: 新疆游记。
 ## 照片
 
 ### 乌云背后的幸福线
-![sBUdt.jpg](https://i.imgtg.com/2023/02/20/sBUdt.jpg)
+![sBUdt.jpg](https://img.jon.observer/archive/6ef624a13e3b01df.jpg)
 6.8 20:36 / S241省道
 
 ### 火焰山
-![IMG_6303.jpeg](https://s2.loli.net/2023/02/20/wWCOzNBDU9ZXylo.jpg)
+![IMG_6303.jpeg](https://img.jon.observer/archive/fe720799383e4d9b.jpg)
 6.9 17:22 / 火焰山
 
 ### 绝命毒师取景地
-![DSC00238.jpeg](https://s2.loli.net/2023/02/20/FB3YaIlRHsv49tc.jpg)
+![DSC00238.jpeg](https://img.jon.observer/archive/263db9f4efc6df05.jpg)
 6.10 12:45 / 交河故城
 吐鲁番地区的风景特别像《绝命毒师》中的新墨西哥州
 
 ### 输电塔
-![DC5DFF2C-271C-4B22-B895-97D2259FAB9D.jpeg](https://s2.loli.net/2023/02/20/gyJSnBYMPIu53qQ.jpg)
+![DC5DFF2C-271C-4B22-B895-97D2259FAB9D.jpeg](https://img.jon.observer/archive/ac704f90056215cb.jpg)
 6.10 16:49 / 吐和高速
 这些矗立在无比巨大的大石头山上的输电塔，简直像是《指环王》电影里最感人的烽火传递场景的再现
 
@@ -79,105 +79,105 @@ description: 新疆游记。
 （此段中是《贤者时间》）
 
 ### 苏巴什佛寺遗址
-![81C33B08-B4C3-421D-A98D-DF000413090C.jpeg](https://s2.loli.net/2023/02/20/lVUtNm6jOsK3FMP.jpg)
+![81C33B08-B4C3-421D-A98D-DF000413090C.jpeg](https://img.jon.observer/archive/2b5842b71af2b4f0.jpg)
 6.12 11:14 / 苏巴什佛寺遗址
 可见“一片孤城万仞山”为什么量词用的是“片”
 
-![FCBF9BC0-17E4-401D-A5F6-2A6E5751CEC6.jpeg](https://s2.loli.net/2023/02/20/4YszIONtXPST3kZ.jpg)
+![FCBF9BC0-17E4-401D-A5F6-2A6E5751CEC6.jpeg](https://img.jon.observer/archive/92f8690b3eba2ed5.jpg)
 6.12 11:27 / 苏巴什佛寺遗址
 
 ### 独库公路
-![B361042E-9362-48F0-9F3A-0A8BBDF2DD31.jpeg](https://s2.loli.net/2023/02/20/fmwPxr7hoiRTA6E.jpg)
-![AFB70DC5-363D-4D7B-BA34-11563A89B614.jpeg](https://s2.loli.net/2023/02/20/jnlm1h4s3GXeOUI.jpg)
-![669CE281-5C4D-4E66-96A2-682198929E80.jpeg](https://s2.loli.net/2023/02/20/xt3vOLYX1gujRb9.jpg)
+![B361042E-9362-48F0-9F3A-0A8BBDF2DD31.jpeg](https://img.jon.observer/archive/c0b3bc0cb9063b03.jpg)
+![AFB70DC5-363D-4D7B-BA34-11563A89B614.jpeg](https://img.jon.observer/archive/0b4b689b9044cf47.jpg)
+![669CE281-5C4D-4E66-96A2-682198929E80.jpeg](https://img.jon.observer/archive/10d8af88d86f2cd5.jpg)
 6.12 19:00 - 20:09 / 独库公路
 
 ### 库车大峡谷
-![DSC00378.jpeg](https://s2.loli.net/2023/02/20/hHbr2IdeRl1SViX.jpg)
+![DSC00378.jpeg](https://img.jon.observer/archive/bd442ce8b817ca60.jpg)
 6.13 11:13 / 库车大峡谷 国家地质公园
 
 ### 拜城克孜尔千佛洞
-![IMG_6682.jpeg](https://s2.loli.net/2023/02/20/grO416faFS3Bhwp.jpg)
+![IMG_6682.jpeg](https://img.jon.observer/archive/c36d12e3f3e4be8a.jpg)
 6.13 14:32 拜城克孜尔千佛洞
 世界文化遗产
 中国开凿最早的大型石窟群，却罕见地允许拍照
 
 ### 初の无人机
-![RemoteMediaFile_6553623_0_2021_06_13_19_39_54.jpeg](https://s2.loli.net/2023/02/20/K7cRplaiJ5GXWkr.jpg)
-![RemoteMediaFile_6553624_0_2021_06_13_19_41_30.jpeg](https://s2.loli.net/2023/02/20/AGK2kT5qEB9aL6c.jpg)
+![RemoteMediaFile_6553623_0_2021_06_13_19_39_54.jpeg](https://img.jon.observer/archive/cb96fe6e1acd4dc6.jpg)
+![RemoteMediaFile_6553624_0_2021_06_13_19_41_30.jpeg](https://img.jon.observer/archive/7ad2953037e4b350.jpg)
 6.13 19:40 / 579国道
 这两张其实没什么内容，不过是我第一次用无人机正经拍下点东西
 （另外还拍了视频，收入了[《戏说大硕》](https://www.bilibili.com/video/BV1564y1d7zw)）
 
 ### 最后一抹夕阳の丁达尔效应
-![sBRyl.jpg](https://i.imgtg.com/2023/02/20/sBRyl.jpg)
+![sBRyl.jpg](https://img.jon.observer/archive/5fea2f13071dcebf.jpg)
 6.13 21:57 / 温宿
 
 ### 此行最佳照片
-![sBpjP.jpg](https://i.imgtg.com/2023/02/20/sBpjP.jpg)
+![sBpjP.jpg](https://img.jon.observer/archive/6be5052099c565e3.jpg)
 6.14 20:07 / 吐和高速
 
-![sBPWb.jpg](https://i.imgtg.com/2023/02/20/sBPWb.jpg)
+![sBPWb.jpg](https://img.jon.observer/archive/0e3b5c215f710c68.jpg)
 6.14 20:36 / 吐和高速
 
 ### 🐫
-![sBmR6.jpg](https://i.imgtg.com/2023/02/20/sBmR6.jpg)
+![sBmR6.jpg](https://img.jon.observer/archive/f5ad8a58e8bf92a4.jpg)
 6.18 12:52 / 塔克拉玛干大沙漠
 
 <iframe frameborder="0" src="https://v.qq.com/txp/iframe/player.html?vid=m3503h11dg1" allowFullScreen="true"></iframe>
 
 ### 我（右一）
-![sBghF.jpg](https://i.imgtg.com/2023/02/20/sBghF.jpg)
+![sBghF.jpg](https://img.jon.observer/archive/73e4102c7b6644b8.jpg)
 6.18 14:35 / 塔克拉玛干大沙漠
 （此处拍的视频同样收入了[《戏说大硕》](https://www.bilibili.com/video/BV1564y1d7zw)）
 
 ### 地质多样性博物馆
-![sBvID.jpg](https://i.imgtg.com/2023/02/20/sBvID.jpg)
-![sBesM.jpg](https://i.imgtg.com/2023/02/20/sBesM.jpg)
-![sBAaG.jpg](https://i.imgtg.com/2023/02/20/sBAaG.jpg)
-![sBKe1.jpg](https://i.imgtg.com/2023/02/20/sBKe1.jpg)
-![sBZEI.jpg](https://i.imgtg.com/2023/02/20/sBZEI.jpg)
+![sBvID.jpg](https://img.jon.observer/archive/743c059eeb3b9a0a.jpg)
+![sBesM.jpg](https://img.jon.observer/archive/65e23d2b41f504f9.jpg)
+![sBAaG.jpg](https://img.jon.observer/archive/ecf8c51227075513.jpg)
+![sBKe1.jpg](https://img.jon.observer/archive/26d4b27a9fcbe1de.jpg)
+![sBZEI.jpg](https://img.jon.observer/archive/6bd62836d7521cb4.jpg)
 6.19 15:08 - 16:01 / 独库公路
 
 ### 小溪，公路和汽车
-![sBNyr.jpg](https://i.imgtg.com/2023/02/20/sBNyr.jpg)
-<!-- ![B6DD7CF9-B6B3-40F8-997C-6105E923F855.jpeg](https://s2.loli.net/2023/02/20/EzXLS5Z7ltBGeuV.jpg) -->
+![sBNyr.jpg](https://img.jon.observer/archive/667f554d1ba11d8b.jpg)
+<!-- ![B6DD7CF9-B6B3-40F8-997C-6105E923F855.jpeg](https://img.jon.observer/archive/058b04fb5da7659f.jpg) -->
 6.19 17:46 / 独库公路
 
 ### 盘山路
-![sBiRv.jpg](https://i.imgtg.com/2023/02/20/sBiRv.jpg)
-![sB7Uc.jpg](https://i.imgtg.com/2023/02/20/sB7Uc.jpg)
-![sBnjq.jpg](https://i.imgtg.com/2023/02/20/sBnjq.jpg)
-![1A564069-E593-46C4-BDBA-1014E43F4950.jpeg](https://s2.loli.net/2023/02/20/JGQoxMqCWLg2td9.jpg)
-<!-- ![45333541-51D4-48EE-B4C3-CE775CCB61A4.jpeg](https://s2.loli.net/2023/02/20/roYq9ikVjdfsZK2.jpg) -->
+![sBiRv.jpg](https://img.jon.observer/archive/f07b5d53a3ab81ff.jpg)
+![sB7Uc.jpg](https://img.jon.observer/archive/41761a6168f1ff6d.jpg)
+![sBnjq.jpg](https://img.jon.observer/archive/12bb83bd85f3982c.jpg)
+![1A564069-E593-46C4-BDBA-1014E43F4950.jpeg](https://img.jon.observer/archive/0e88c9a1eb7f4ddb.jpg)
+<!-- ![45333541-51D4-48EE-B4C3-CE775CCB61A4.jpeg](https://img.jon.observer/archive/53f2fa80ba1fd3b0.jpg) -->
 6.19 19:06 / 独库公路 小龙池前
 
 ### 小龙池
-![sBzIU.jpg](https://i.imgtg.com/2023/02/20/sBzIU.jpg)
+![sBzIU.jpg](https://img.jon.observer/archive/0160f990ab2dfb7e.jpg)
 6.19 19:17 / 小龙池
 
 ### 魔戒中土景象
-![sBhFY.jpg](https://i.imgtg.com/2023/02/20/sBhFY.jpg)
-![sBkNj.jpg](https://i.imgtg.com/2023/02/20/sBkNj.jpg)
+![sBhFY.jpg](https://img.jon.observer/archive/62cafbbd5ec68040.jpg)
+![sBkNj.jpg](https://img.jon.observer/archive/f9e9cb6ae90f25e8.jpg)
 6.19 19:20 / 小龙池
 
 ### 带你飞
-![sBbax.jpg](https://i.imgtg.com/2023/02/20/sBbax.jpg)
+![sBbax.jpg](https://img.jon.observer/archive/20ddeaf205f41604.jpg)
 6.19 19:27 / 小龙池
 
 ### 工人
-![sBxEp.jpg](https://i.imgtg.com/2023/02/20/sBxEp.jpg)
+![sBxEp.jpg](https://img.jon.observer/archive/e19dc012b2696713.jpg)
 6.19 19:53 / 大龙池
 
 ### 铁力买提达坂
-![3605DE3F-8ADA-4786-A060-E49776EEDCB8.jpeg](https://s2.loli.net/2023/02/20/ly85dXfjDMt3FvV.jpg)
+![3605DE3F-8ADA-4786-A060-E49776EEDCB8.jpeg](https://img.jon.observer/archive/9d77601cc42169bc.jpg)
 6.19 21:09 / 铁力买提达坂前的盘山路
 
-![5A4BB1CF-E789-4121-BB18-483CDE9A86B3.jpeg](https://s2.loli.net/2023/02/20/ucYF3HhnBgd7M1W.jpg)
+![5A4BB1CF-E789-4121-BB18-483CDE9A86B3.jpeg](https://img.jon.observer/archive/4de619aa815399d9.jpg)
 6.19 21:35 / 铁力买提达坂隧道口
 海拔3192米处回头照下了当天最后的夕阳。
 
-![EB97755D-7E9E-4FA2-B5F0-4EFAB6699EF5.jpeg](https://s2.loli.net/2023/02/20/4dUukJwYRFqfKOL.jpg)
+![EB97755D-7E9E-4FA2-B5F0-4EFAB6699EF5.jpeg](https://img.jon.observer/archive/fc62fa5bb3ccdaf8.jpg)
 6.19 22:06 / 翻过铁力买提达坂后
 
 ### 巴音郭楞乡
@@ -186,61 +186,61 @@ description: 新疆游记。
 草原の晨（滤镜無）
 
 ### 巴音布鲁克大草原
-![sMXjX.jpg](https://i.imgtg.com/2023/02/19/sMXjX.jpg)
+![sMXjX.jpg](https://img.jon.observer/archive/a5e0bd29fa0b90e1.jpg)
 机械化牧牛
 6.20 9:48 / 巴音布鲁克大草原
 
-![457216DB-9789-46C5-B7B5-E0F4CA6A3172.jpeg](https://s2.loli.net/2023/02/20/dEcwa4nDpRSTjfJ.jpg)
+![457216DB-9789-46C5-B7B5-E0F4CA6A3172.jpeg](https://img.jon.observer/archive/d05cdff3fa76c352.jpg)
 6.20 12:27 / 巴音布鲁克大草原
 
-![507B4EC4-89EE-498E-8D8B-D9EEFCC7CD39.jpeg](https://s2.loli.net/2023/02/20/x2apnXj4Z69oEAc.jpg)
+![507B4EC4-89EE-498E-8D8B-D9EEFCC7CD39.jpeg](https://img.jon.observer/archive/99c43cb5100cab9a.jpg)
 6.20 18:28 / 独库公路巴音布鲁克
 
-![F9422012-9048-4FD1-839A-C78AC1E717BB.jpeg](https://s2.loli.net/2023/02/20/ym5Xe37QZ4BwWTo.jpg)
-![D7E36180-3875-4A53-B8FF-BDCA7C9758B8.jpeg](https://s2.loli.net/2023/02/20/4e892ui1TtJIsg7.jpg)
-![07909EE7-BD1C-41CE-921D-E317ABE5E490.jpeg](https://s2.loli.net/2023/02/20/kpG2mrgu4A7zJ8w.jpg)
-![259DA8E9-D522-407E-8D35-872D89A8DA65.jpeg](https://s2.loli.net/2023/02/20/myUMX7O6jEKLVl9.jpg)
-![4005B16B-3D3A-4FF4-970E-79EDDF6D78DE.jpeg](https://s2.loli.net/2023/02/20/pTkt45sjy1RUK6L.jpg)
+![F9422012-9048-4FD1-839A-C78AC1E717BB.jpeg](https://img.jon.observer/archive/65efd1a1039db16c.jpg)
+![D7E36180-3875-4A53-B8FF-BDCA7C9758B8.jpeg](https://img.jon.observer/archive/62e631d397fd93a0.jpg)
+![07909EE7-BD1C-41CE-921D-E317ABE5E490.jpeg](https://img.jon.observer/archive/d170137888c49738.jpg)
+![259DA8E9-D522-407E-8D35-872D89A8DA65.jpeg](https://img.jon.observer/archive/4bffe01745fffa79.jpg)
+![4005B16B-3D3A-4FF4-970E-79EDDF6D78DE.jpeg](https://img.jon.observer/archive/164fcbffd710e587.jpg)
 6.20 19:40 - 20:27 / 独库公路巴音布鲁克
 
 ### 那拉提草原
 
-![F805021A-C7D9-49BE-A88F-FF5AFE3669A7.jpeg](https://s2.loli.net/2023/02/20/wSTI3LPhBM7vgWE.jpg)
-![BDC8C6EA-B366-4A9F-AF61-30106A1529E4.jpeg](https://s2.loli.net/2023/02/20/rLYnjQ5cqkSKBld.jpg)
-![5AA216A4-14AB-4BD8-8474-DDD3EBE5A535.jpeg](https://s2.loli.net/2023/02/20/MKsxUauHm51DTWZ.jpg)
-![DFD9ACD2-0B06-4DCB-B082-F7F405591A89.jpeg](https://s2.loli.net/2023/02/20/7Wuahi1TnQUID6A.jpg)
-![9CC2137F-75C0-4566-A806-A05E5615F199.jpeg](https://s2.loli.net/2023/02/20/t5aHpqJsxvZnMGB.jpg)
-![6916924E-0C85-4A8F-B3B3-5CA610741096.jpeg](https://s2.loli.net/2023/02/20/GzxMQFqLVHuoNb4.jpg)
+![F805021A-C7D9-49BE-A88F-FF5AFE3669A7.jpeg](https://img.jon.observer/archive/9484df9fed3f816b.jpg)
+![BDC8C6EA-B366-4A9F-AF61-30106A1529E4.jpeg](https://img.jon.observer/archive/115e72991a6856dc.jpg)
+![5AA216A4-14AB-4BD8-8474-DDD3EBE5A535.jpeg](https://img.jon.observer/archive/3332739ba49f51a0.jpg)
+![DFD9ACD2-0B06-4DCB-B082-F7F405591A89.jpeg](https://img.jon.observer/archive/cf3f861900ef50a3.jpg)
+![9CC2137F-75C0-4566-A806-A05E5615F199.jpeg](https://img.jon.observer/archive/e32cea400cda97b4.jpg)
+![6916924E-0C85-4A8F-B3B3-5CA610741096.jpeg](https://img.jon.observer/archive/ff1c4cecafb40bea.jpg)
 6.21 / 那拉提草原 空中草原景区
 
 ### 开向琼库什台
-![2469966A-3038-468C-8932-C49B6394F70D.jpeg](https://s2.loli.net/2023/02/20/2J8nezAEpRFShPv.jpg)
-![1CA7B692-1F8D-4A98-9878-CA3AA517C623.jpeg](https://s2.loli.net/2023/02/20/EaKrpDiycHXhdRb.jpg)
-![19AFBA0E-5F1F-4972-82DD-C3901CDDFD2F.jpeg](https://s2.loli.net/2023/02/20/GzUYRLN6H9Cduh5.jpg)
-![AE59FFB6-0C56-4D90-8EB1-FC36F0AB346C.jpeg](https://s2.loli.net/2023/02/20/KDRInlkOrgsmCJE.jpg)
+![2469966A-3038-468C-8932-C49B6394F70D.jpeg](https://img.jon.observer/archive/0cf251e36da78d3d.jpg)
+![1CA7B692-1F8D-4A98-9878-CA3AA517C623.jpeg](https://img.jon.observer/archive/9a6f534a5be9c478.jpg)
+![19AFBA0E-5F1F-4972-82DD-C3901CDDFD2F.jpeg](https://img.jon.observer/archive/a990783efeea3f86.jpg)
+![AE59FFB6-0C56-4D90-8EB1-FC36F0AB346C.jpeg](https://img.jon.observer/archive/53ac01aa61d8a294.jpg)
 6.22 16:49 - 18:44 / 去琼库什台的路上
 
 ### 琼库什台
-![sTN6N.jpg](https://i.imgtg.com/2023/02/20/sTN6N.jpg)
-![sT74S.jpg](https://i.imgtg.com/2023/02/20/sT74S.jpg)
-![sTiCK.jpg](https://i.imgtg.com/2023/02/20/sTiCK.jpg)
-![B6A788F9-97B6-4FBA-A4D3-6F1012F48FA3.jpeg](https://s2.loli.net/2023/02/20/d7HFjacrJASg4y1.jpg)
-![632C7B6D-D98E-41E7-9F67-9C95E0F6EAAF.jpeg](https://s2.loli.net/2023/02/20/na8mxWq6rCPJi3K.jpg)
-![6589EB6E-D5EF-4460-BD9D-9CF5A4F91AC3.jpeg](https://s2.loli.net/2023/02/20/h2rXBYP4jN8S5og.jpg)
-![8308D1B0-81E3-4CC1-A204-7C4240786B27.jpeg](https://s2.loli.net/2023/02/20/cuWAFYnBDzTr296.jpg)
-![EB67E5FB-52E1-45DA-93A1-FAB5483587CF.jpeg](https://s2.loli.net/2023/02/20/fhFAUNPHQJT2OBb.jpg)
-![RemoteMediaFile_6553917_0_2021_06_23_11_27_32.jpeg](https://s2.loli.net/2023/02/20/19RKOQd8zgxZ7Uc.jpg)
-![sT1na.jpg](https://i.imgtg.com/2023/02/20/sT1na.jpg)
+![sTN6N.jpg](https://img.jon.observer/archive/ce74ad8ac4f56ab3.jpg)
+![sT74S.jpg](https://img.jon.observer/archive/eeafc717af45d7a2.jpg)
+![sTiCK.jpg](https://img.jon.observer/archive/16a2c4235b9fc401.jpg)
+![B6A788F9-97B6-4FBA-A4D3-6F1012F48FA3.jpeg](https://img.jon.observer/archive/e703cc3ccf7957b1.jpg)
+![632C7B6D-D98E-41E7-9F67-9C95E0F6EAAF.jpeg](https://img.jon.observer/archive/09eb71535a04abe4.jpg)
+![6589EB6E-D5EF-4460-BD9D-9CF5A4F91AC3.jpeg](https://img.jon.observer/archive/70936c80f16b9acc.jpg)
+![8308D1B0-81E3-4CC1-A204-7C4240786B27.jpeg](https://img.jon.observer/archive/233d625ee8e4a07d.jpg)
+![EB67E5FB-52E1-45DA-93A1-FAB5483587CF.jpeg](https://img.jon.observer/archive/4eaf68b7af8bcab5.jpg)
+![RemoteMediaFile_6553917_0_2021_06_23_11_27_32.jpeg](https://img.jon.observer/archive/47f52e0d23ddbc7c.jpg)
+![sT1na.jpg](https://img.jon.observer/archive/60465c6cff76e4fd.jpg)
 6.23 / 琼库什台村
 
 ### 从高山驶向平原
-![sTrbC.jpg](https://i.imgtg.com/2023/02/20/sTrbC.jpg)
+![sTrbC.jpg](https://img.jon.observer/archive/724794de30f5102e.jpg)
 6.25 17:21 / 连霍高速赛里木湖段东北
 
 ### 独山子大峡谷
 6.26 / 独山子大峡谷
 
-![RemoteMediaFile_6553981_0_2021_06_26_12_30_12.jpeg](https://s2.loli.net/2023/02/20/lvZtVYeJF5hwG72.jpg)
+![RemoteMediaFile_6553981_0_2021_06_26_12_30_12.jpeg](https://img.jon.observer/archive/d8967767e3c0b9eb.jpg)
 
 ## 拍摄设备
 （按使用频率多少排序）

@@ -10,7 +10,7 @@ description: 播客「Jon's Story」第一期，介绍游戏《寻找天堂》�
 is_series: true
 series_title: Podcast
 ---
-![IMG_6359.jpeg](https://s2.loli.net/2023/02/22/Km61FWpzAHMNRqZ.jpg)
+![IMG_6359.jpeg](https://img.jon.observer/archive/332385297d257013.jpg)
 
 难以想象，我居然录了一期播客。
 
@@ -22,7 +22,7 @@ series_title: Podcast
 
 之前虽然对自己的说话能力之差有心理准备（这也是这档播客录制的初衷），但到真正录制的时候，还是被吓了一跳。之前我认为自己最大的问题是没法连续说出很长的话（比如3分钟以上），以及对和人分享事情这件事缺乏练习，直到我听到了自己说出的话：
 
-![WX20190505-120121@2x.jpeg](https://s2.loli.net/2023/02/22/4FlsyKt5TSYHxjf.jpg)
+![WX20190505-120121@2x.jpeg](https://img.jon.observer/archive/19047103353d4791.jpg)
 
 （Anderson同学说这是「聊天障碍可视化」……）
 基本是在一个个地往外蹦语素，说话这个模块20年没升级真的是不行。
@@ -31,7 +31,7 @@ series_title: Podcast
 
 最终完成的场景（2019.5.7，凌晨1:21）：
 
-![IMG_6387.jpeg](https://s2.loli.net/2023/02/22/eAbmuMQyFJHc6jf.jpg)
+![IMG_6387.jpeg](https://img.jon.observer/archive/79868afc03f2c974.jpg)
 
 一共加起来有40分钟左右，花的时间相比之下完全不成比例。
 但是，这也算是一个还算可以的起步了。

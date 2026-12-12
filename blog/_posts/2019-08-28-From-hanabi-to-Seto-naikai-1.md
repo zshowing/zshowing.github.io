@@ -33,7 +33,7 @@ description: 2019年夏从东京到广岛的旅行记录第一篇：花火大会
 7月27日下午，我来到了东京。
 当时的东京还不热。
 
-![](https://i.imgtg.com/2023/02/16/dyHdB.png)
+![](https://img.jon.observer/archive/de1eb57a9e7791eb.png)
 （事实证明我结论下得有点早）
 
 作为一个虽然有着超悠久的历史但毕竟举办于东京这种城市的花火大会，我来到会场附近，看到周围错综复杂的高楼，立刻意识到：今天的主题大概更多的是「感受气氛」了。
@@ -55,7 +55,7 @@ PS. 想了一下，是不是自从那年外滩踩踏事件之后，我朝就不�
 
 ### 第二场 琵琶湖花火大会
 
-![](https://i.imgtg.com/2023/02/17/dmabC.jpg)
+![](https://img.jon.observer/archive/a8f41fc35ed21612.jpg)
 
 在之前看到的介绍中，琵琶湖这场是规模相当大的一场花火，再加上我觉得湖边的视角无论如何也不会太差，所以还是颇带了一番期待的。
 期待破灭得相当惨。
@@ -63,7 +63,7 @@ PS. 想了一下，是不是自从那年外滩踩踏事件之后，我朝就不�
 资本主义的价格歧视体系搞得实在是完美，所有没有遮挡物的区域全部圈了起来卖票，剩下的地方当免费区。
 后面两天我在微博上看到一个博主转了一条“静冈花火大会上有位摄影师找到一个神奇的角度：
 
-![](https://i.imgtg.com/2023/02/17/dgEgc.jpg)
+![](https://img.jon.observer/archive/0e27ad7b26e2b990.jpg)
 
 我猜想一定是所有直视花火的角度都被挡上了，导致摄影师只能往这个方向踅摸。
 一定是的。
@@ -75,7 +75,7 @@ PS. 想了一下，是不是自从那年外滩踩踏事件之后，我朝就不�
 
 另外值得一记的是JR在这种疏散几十万人时的应急预案还挺有趣的。
 
-![](https://i.imgtg.com/2023/02/17/dgICK.jpg)
+![](https://img.jon.observer/archive/760f8e1804d5758f.jpg)
 
 （幸亏我是回名古屋……京阪方向的队伍长到令人绝望）
 
@@ -90,7 +90,7 @@ PS. 想了一下，是不是自从那年外滩踩踏事件之后，我朝就不�
 
 ### 插曲 雨天决行
 
-![](https://i.imgtg.com/2023/02/17/dguQs.jpg)
+![](https://img.jon.observer/archive/372a5cd1dc517f1f.jpg)
 
 这次发现在花火大会的告示上经常会出现这个词，觉得特别有感觉。后来偶然在一个叫「西海之声」的播客看到了一期同样题目的节目，才知道原来不止自己这么想。（更令人惊讶的是，他们还把这四个字印成了tee！）
 
@@ -98,14 +98,14 @@ PS. 想了一下，是不是自从那年外滩踩踏事件之后，我朝就不�
 这个词的意思是「下小雨活动照常进行」，一般都跟着「荒天中止」（台风、暴雨等天气活动取消），在日语里应该是非常普通且无趣的通知用语，但在带有疏离感的中文读者看来却感觉完全不同。
 一种略带中二感的决绝跃然纸上。
 
-![](https://i.imgtg.com/2023/02/17/dgXAB.jpg)
+![](https://img.jon.observer/archive/2d26054e2f0082b8.jpg)
 
 ### 最终场 淀川花火大会
 
 8月10号，我来到了大阪，赶往这次行程中最后的一场花火大会。
 没想到，这也是最棒的一场。
 
-![](https://i.imgtg.com/2023/02/17/dgCna.jpg)
+![](https://img.jon.observer/archive/1d6b65cdd8277c25.jpg)
 
 <iframe src="//player.bilibili.com/player.html?aid=762018561&bvid=BV1D64y1x7WM&cid=381409867&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 
@@ -114,7 +114,7 @@ That's almost all you could ask for.
 And, for free!
 或者，用大阪当地的方言说：flee。
 
-![](https://i.imgtg.com/2023/02/17/dmM6N.png)
+![](https://img.jon.observer/archive/29924413eb2a4239.png)
 
 总的来说，跳出影视剧，实际的花火大会闷热、嘈杂、拥挤、吃不好东西，并且要花惊人的努力才能与其他上百万人一起散场回到各自所住的酒店。
 但是，如果你运气足够好，或者事先做好足够的准备，再或者——和心爱的人一起，这一道一小时的光影大餐还是足以满足你的。

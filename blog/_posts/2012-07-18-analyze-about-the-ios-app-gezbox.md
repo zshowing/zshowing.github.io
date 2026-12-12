@@ -14,7 +14,7 @@ description: 从产品的角度，剖析了这款app在设计和运营上一些�
 
 最开始发现这款app，神奇地与任何app推广形式都没关系，而是起始于我搜索相机信息时，搜到了一篇对微单和单反的对比文章[《单反还是微单？他们选择了……》](https://www.douban.com/note/202625985/)__（2016年注：原链接已挂，只能搜到该团队在豆瓣运营的帐号发表的同名日志）__：
 
-![5613ec79jw1f7y3bnmlsij20hs0eiq44.png](https://s2.loli.net/2023/02/28/WTgCkNZYFIxUhrc.jpg)
+![5613ec79jw1f7y3bnmlsij20hs0eiq44.png](https://img.jon.observer/archive/7cbcd6bd442246a3.jpg)
 
 仅就这篇文章来讲，初看之下其成文角度非常新颖，在众多疑似枪文的评测之中，这篇文章在少量讲解之后配以大量的实例，而“在格子箱内，所有使用微单相机的用户，有40%的人选择购买了索尼Nex-5系列”这样的数据流风格，也完全符合我数据控的口味。
 于是我开始翻看这个博主的其他文章。
@@ -27,11 +27,11 @@ description: 从产品的角度，剖析了这款app在设计和运营上一些�
 ### 第一印象
 格子箱app（v2.0以前）打开之后如图所示：
 
-![5613ec79jw1f7vuxgsj1ej21kw0sstna.png](https://s2.loli.net/2023/02/28/FzJX9gsvel7LWBd.jpg)
+![5613ec79jw1f7vuxgsj1ej21kw0sstna.png](https://img.jon.observer/archive/75bf6162bd60368c.jpg)
 
 最上面的大图就是前面提到的专题。如果说网上的文章是导火索，在程序中对应的专题则起到了巩固作用。这些专题让我觉得真的得到了一些新鲜的（而且在不断更新的）消息，是一个蛮特别且颇专业的RSS feed。(下图：往期专题内容）
 
-![5613ec79jw1f7y3d96i1jj20hs0qo77i.png](https://s2.loli.net/2023/02/28/62CU9SPcEvkHFsp.jpg)
+![5613ec79jw1f7y3d96i1jj20hs0qo77i.png](https://img.jon.observer/archive/0222d32fc0da6796.jpg)
 
 而下面的列表则采取了非常灵活的组织方式，在我试用的十几天里变换了若干次，有些section是突然出现的（当然这也是运营人员在不断地摸索，最近一两周内已经趋于稳定），而所有的section都在不定时更新。其更新策略我不太确定，但推测也是人工干预主推内容的。
 
@@ -42,55 +42,55 @@ description: 从产品的角度，剖析了这款app在设计和运营上一些�
 内容吸引人，展现得有趣，这些只是吸引用户驻足的一面，而让用户真正扎下根来，靠的还是互动。
 程序中有许多网友自己建立的小组，在安装程序当天我就加入了一个：
 
-![5613ec79jw1f7y3du7aifj20hs0qo75j.png](https://s2.loli.net/2023/02/28/3zg1KFNo4dyQLkU.jpg)
+![5613ec79jw1f7y3du7aifj20hs0qo75j.png](https://img.jon.observer/archive/b7aee6a708b49584.jpg)
 
 不过小组只是作为内容聚合的另一种纬度存在的，也相当于在程序内增加了一个自己感兴趣的RSS feed。
 在潜水了多天之后，7月2号，我上传了自己的第一批东西，没想到迅速收到了几条回复，这促使我发了一条微博：
 
 >这个格子箱做得很好啊，最开始是觉得各种编辑专题很不错（包括相机显示器等东西的选购，最近甚至有剃须刀和Lamy笔），后来发现社区也颇活跃，刚试着传了几个东西就一堆回复……之前完全没有听说过，哪儿来的这么多用户= =
 
-![5613ec79jw1f7y3ezv8c4j20b60hswfe.png](https://s2.loli.net/2023/02/28/SzM7bAHTdZmhEeg.jpg)
+![5613ec79jw1f7y3ezv8c4j20b60hswfe.png](https://img.jon.observer/archive/320d36d8043919ca.jpg)
 
 这与上次产品会中讨论的，用户在得到来自别人的认同感时会产生继续分享的愿望，是一致的。
 
 所以再往后就是一个良性循环。
 7月2日上传物品3件，7月4日13件，7月5日发状态一条，物品2件，7月7日发物品6件，7月8日12件，7月9日8件，7月11日3件，7月12日3件，7月13日1件，7月14日13件……
 
-![5613ec79jw1f7vttdwg6cj21kw10jafk.png](https://s2.loli.net/2023/02/28/Aus6LZDeaUqQ7yw.jpg)
+![5613ec79jw1f7vttdwg6cj21kw10jafk.png](https://img.jon.observer/archive/12766527c43147b9.jpg)
 
 你分享的东西越多，收到的回复就越多，于是你就越有动力继续发。甚至，你会发现与自己兴趣类似的人，当他们更新了某些东西时，你会想到自己也有相关的东西，于是也会找出来分享：
 
-![5613ec79jw1f7y3g63x9zj20hs0qo428.png](https://s2.loli.net/2023/02/28/i8BFhma16dz9rAj.jpg)
+![5613ec79jw1f7y3g63x9zj20hs0qo428.png](https://img.jon.observer/archive/decdcea10e36eeca.jpg)
 
 在此图中，因为我在前几天刚刚传了一大堆收藏的科幻小说上去，并且与几个人聊了不少，所以这位“思思”看到又有人传科幻时便想起了我，而我在看到这张时则又去找了几本前几天懒得拍照上传的科幻书分享。这就是良性循环的开始。
 而这里面最关键的第一推动力，就是最开始的那几条回复。（我后来很怀疑其中有该公司内部人士）
 互动还包括一种形式，就是与App运营人员的互动。在对这款app的试用中，我多次感到（虽然是隐式的）在受到运维人员的影响。如图：
 
-![5613ec79jw1f7y3ip4jmkj20hs0qo40o.png](https://s2.loli.net/2023/02/28/QaeluqYhUFz4wsB.jpg)
+![5613ec79jw1f7y3ip4jmkj20hs0qo40o.png](https://img.jon.observer/archive/067e3281baadeded.jpg)
 
 截图日期是7月10日，即运营人员发现我在几天之内上传了若干物品，比较活跃后，立即将我加入了“人物”这个section。毋庸置疑，这对一个新人的正面影响还是比较大的。
 7月11日，我则发现自己又进入了“热门人物”：
 
-![5613ec79jw1f7vu4d8l5dj216o1kwdmj.png](https://s2.loli.net/2023/02/28/FLcWkDr36hIO7Bj.jpg)
+![5613ec79jw1f7vu4d8l5dj216o1kwdmj.png](https://img.jon.observer/archive/f1ee53cd5c35c81e.jpg)
 
 还有件好玩的，在我最近一周趋于沉寂时，今晚突然发现自己又被app放到了首页“箱子推荐”里面（下图），想必是想用可能带来的加关注和新回复提醒来让我继续回来。（当然，我的箱子也确实有点货值得推荐）。
 
-![5613ec79jw1f7vu6gwde8j20hs0qoaca.png](https://s2.loli.net/2023/02/28/ogdi9HJApfk83rF.jpg)
+![5613ec79jw1f7vu6gwde8j20hs0qoaca.png](https://img.jon.observer/archive/4e557853f55b53b0.jpg)
 
 ### 改版
 
 在试用过程中，此程序除了上面说过的变化分栏形式外，还有一次大的升级，下图是某次打开后的升级提示：
 
-![5613ec79jw1f7vu8chsyzj216o1kwjz0.png](https://s2.loli.net/2023/02/28/P32nGejviyf8xhQ.jpg)
+![5613ec79jw1f7vu8chsyzj216o1kwjz0.png](https://img.jon.observer/archive/353f89870c7a13f9.jpg)
 
 自我下载后的几版升级都截了图，按时间顺序从左到右列于下方。
 
-![5613ec79jw1f7vu9pn8b6j21kw0whtjw.png](https://s2.loli.net/2023/02/28/jwLErYMo8bKx6eS.jpg)
+![5613ec79jw1f7vu9pn8b6j21kw0whtjw.png](https://img.jon.observer/archive/72a6588ef9837ad2.jpg)
 
 可以看到运营人员的尝试，到最新一版时，把最上面的面积大幅缩小，同时不再限于专题，而是把精选的用户物品也展现出来，更加发挥了此app的精髓和竞争力所在。
 由于有社区的存在，此app每次改版的特点是，会有大量用户参与讨论，并且会很快得到答复。这是7月19号2.2版上线后我对此版本的评价，以及就在当天得到的回复。
 
-![5613ec79jw1f7vuqka3ucj21kw137dsy.png](https://s2.loli.net/2023/02/28/lWrwF7hOuxSKdTV.jpg)
+![5613ec79jw1f7vuqka3ucj21kw137dsy.png](https://img.jon.observer/archive/1c4df144ea30dd38.jpg)
 
 让每个人都有参与感，让人人都成为某个圈子的一份子，让每个ID和头像后面都成为独一无二的人，邀请活跃用户加入到整个程序构架的讨论（并且得到回复），这就是这个app给人的体验。
 
@@ -101,7 +101,7 @@ description: 从产品的角度，剖析了这款app在设计和运营上一些�
 仅说我个人的体会，我认为每个人都会有自己的爱好，有自己的倾向性，正是这些让你成了你自己而不是其他人。在不同的人到当下或长或短的人生中，或多或少会有些自己的收藏，像手办这样正式的也好，过生日时别人送的随便什么东西也好，家中的每一个藏品实际上都是一个故事。
 那么问题就来了，收藏一直以来就是个颇个人化的体验，只对自己有纪念意义的不说，就算是大众能理解的物品，真正至于邀请别人到家中欣赏的也毕竟是少数。结果就是，我收集了许多东西，却只能孤芳自赏。
 
-![5613ec79gw1f7y3lis99dj216o1kw7jf.png](https://s2.loli.net/2023/02/28/MnTwadCqHbm9y4u.jpg)
+![5613ec79gw1f7y3lis99dj216o1kw7jf.png](https://img.jon.observer/archive/de5dd4a27d78a91e.jpg)
 
 SNS带来了一些改变，但他们无法解决的问题是，SNS唯一的纬度是时间即Timeline，3天之前的新鲜事是无人问津的。从组织形式上讲，这就与物品和故事的分享相悖。当然还有个问题，过分在SNS上晒物品有装逼嫌疑。
 

@@ -21,18 +21,18 @@ O, the good old days.
 
 ### 3-3
 bio确实没乱写（但是这种测试的提问都有点太粗暴了，有些其实很难给出明确回答）
-<img src="https://s2.loli.net/2023/02/22/YQmyBNPXpWUt7Gq.jpg" width="75%">
+<img src="https://img.jon.observer/archive/7216cc1c5a1747c0.webp" width="75%">
 
 ### 3-4
 试图听取各方意见并缓解过激言论的人通常会被两边一起攻击并拿到下面这个《极乐迪斯科》的成就：
-<img src="https://s2.loli.net/2023/02/22/aOf9cBE67HSluhC.png" width="50%">
+<img src="https://img.jon.observer/archive/20804ac90bb7ceef.webp" width="50%">
 
 ### 3-5
 迄今为止有太多次以为自己遇到了像电影主角那样在last minute传奇般地走向“正常的”普通生活的机会，不过最终每次都没有如愿。那个"Last Minute"也随之一步步往后：30岁，32岁，不出意外的话35岁……也许再往后一些就无论如何都不能叫last minute了，无论怎样都无法与大多数人的轨迹相同了 23333
 
 ### 3-5
 笑死，《视察国机二院》+《锁麟囊》，太偏门的笑点了，找不到谁能分享
-<img src="https://s2.loli.net/2023/02/22/Eog1ub5vCBXRYpz.jpg" width="60%">
+<img src="https://img.jon.observer/archive/72a95938d25abaf7.jpg" width="60%">
 
 ### 3-8
 有个军事up主发动态，说德国之声报道了金星被禁言的事，到底是谁告诉他们的？
@@ -71,7 +71,7 @@ GalGame打通了一个结局之后读取最新的分支选项存档选另一个�
 
 ### 3-17
 朋友拿到了助理教授的offer：
-<img src="https://s2.loli.net/2023/02/22/s8kAvFipOB1DSVt.jpg" width="60%">
+<img src="https://img.jon.observer/archive/0941f3da00b5eaa2.jpg" width="60%">
 
 ### 3-17
 搜了一下原来俄文里没有我们熟悉意义上的引号，而使用法文中使用的法式尖角括号«»。
@@ -108,8 +108,8 @@ PS. 读了新加坡这几年应对新冠政策变化的文章，觉得这种理�
 ### 3-27
 惊了，为什么会有说法语的刚果人关注我的公众号？还和我设置的自动回复激情互动？
 以往的公众号后台只保存三天的消息，我一定错过了很多乐子
-<img src="https://s2.loli.net/2023/02/22/3IdTVjcUZpFOxrs.webp" width="60%">
-<img src="https://s2.loli.net/2023/02/22/KweFrCSqlDahRd8.png" width="60%">
+<img src="https://img.jon.observer/archive/f540556581ee0153.webp" width="60%">
+<img src="https://img.jon.observer/archive/020476fec3d565f6.webp" width="60%">
 
 ### 3-28
 “浦东超市”这个热搜居然挂了这么久，里面是潮水般的抱怨，有点反常……怀疑是借机打压“（）”派，今后发现十几例就全市（）的行为可能会越来越多（比如今天的淮南市）
@@ -263,7 +263,7 @@ Physically & mentally.
 ### 4-15
 最近最让人开心的事情！
 四舍五入强行加戏的话就是和在豆瓣最最喜欢的两位友邻卡卡老师和猫伯爵老师都成为朋友了，接下来这个号可以随时炸了（喂
-<img src="https://s2.loli.net/2023/02/22/98aOBJnUFVhL6rz.jpg" width="60%">
+<img src="https://img.jon.observer/archive/982674affb5a5c82.webp" width="60%">
 
 ### 4-15
 前几天在B站看到一个视频，标题写“世界仅有的国名完全相同的国家”，点进去介绍说是刚果，为了区分只能叫刚果（布）和刚果（金）。
@@ -321,7 +321,7 @@ PS. 不知道半年后他们小区有没有又被封？以及，吉林长春被�
 ### 4-21
 《忽左忽右》179，每次高林老师主讲都听得酣畅淋漓。
 “别忘了进步的目的，我们向前迈进是为了生活的更好，更愉快，有更多的自由。”
-<img src="https://i.imgtg.com/2022/05/06/zgdAS.jpg" width="60%">
+<img src="https://img.jon.observer/archive/81051ed9e4f8bbe0.jpg" width="60%">
 
 ### 4-21
 看到对岸的隔离补偿，查了下是每人每天1000新台币（220人民币）。
@@ -335,7 +335,7 @@ PS. 不知道半年后他们小区有没有又被封？以及，吉林长春被�
 **他在直播45座城市约3.7亿人的生活。**
 
 ### 4-23
-![](https://i.imgtg.com/2022/05/06/zgc5a.png)
+![](https://img.jon.observer/archive/e52e2ff00ae1139a.png)
 
 ### 4-24
 在北京一片风声鹤唳中，我成功窜访电影资料馆完成了预定中的观影马拉松，甚是欣慰。

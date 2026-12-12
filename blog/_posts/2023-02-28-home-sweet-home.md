@@ -21,22 +21,22 @@ description: 赛博浪人流浪多年终有家。
 ## 折戟数次终不悔
 
 在本站之前，我曾经在Bluehost上面花了好几年的钱租服务器，但一直没时间和精力真正动手写，硬盘里只有一个半成品，和一些设计文稿（我戏称这些钱是「给自己留个念想」）。当时设计的首页是这样的：
-![画板 1 - v0510 - with bottom.jpg](https://s2.loli.net/2023/02/23/HtYdj7VpbZCLKWk.jpg)
+![画板 1 - v0510 - with bottom.jpg](https://img.jon.observer/archive/b92bc13fd66d87e1.jpg)
 
 后来扩展出了整个页面：
-<img src="https://s2.loli.net/2023/02/28/xkodhwDMBGEi6Z5.jpg" width="75%">
-![homepage.jpg](https://s2.loli.net/2023/02/23/P8WTqIR6U9SN1wM.jpg)
+<img src="https://img.jon.observer/archive/7e9e9019f61193d8.jpg" width="75%">
+![homepage.jpg](https://img.jon.observer/archive/aad5cb91c0b01901.jpg)
 
 2016年那次裸辞之后，我还真大致把这个页面写了出来，但它显然承载不了我完整的野望。后来由于手头没钱了必须全力看面试题，我就把它扔到那个Bluehost站点，随即不管它了。
 
 手机里还存有两张当时的效果照：
-![IMG_5997.jpeg](https://s2.loli.net/2023/02/26/oSM2uEYtLwaB6Kj.jpg)
-![IMG_5873.jpeg](https://s2.loli.net/2023/02/26/2Dn7dTkfOvq5bmo.jpg)
+![IMG_5997.jpeg](https://img.jon.observer/archive/5c9259c69081a3e2.jpg)
+![IMG_5873.jpeg](https://img.jon.observer/archive/5110ed929f42aca8.jpg)
 
 顺便，可以看到，这套设计里面的Logo和几个手写文字的素材一直沿用到了现在的这个站，也算是一种传承。
 
 最后，我还是在Github Pages基于Hexo+Next主题搭建了一个博客，运行了好几年：
-<img src="https://s2.loli.net/2023/02/23/OMujc6z9F5kEUNq.png" width="60%">
+<img src="https://img.jon.observer/archive/7bd4f782f4d3cee0.webp" width="60%">
 
 这个博客显然只有日志区，主题也只是加上了我自己的logo而已，不管从哪方面讲都很难称作我的作品。因此，我的那个愿望也继续被埋藏起来，等待复苏的时机。
 
@@ -47,7 +47,7 @@ description: 赛博浪人流浪多年终有家。
 在设计上，我参考了许多其他站点，但细节上还是自己把控，希望最终尽量在视觉上有统一性。值得一提的是，我有意在很多地方想向明信片的样式靠拢，因为**这些年联系越来越少的好朋友们给我寄过的实体明信片是给了我很多力量和抚慰的事物**，我想在自己的线上空间复刻这个感觉。
 
 最终形成了现在的首页：
-![截屏2023-02-28 22.25.41.jpg](https://s2.loli.net/2023/02/28/XTZKmk1d5R3QPvz.jpg)
+![截屏2023-02-28 22.25.41.jpg](https://img.jon.observer/archive/93619fedc2190d0f.jpg)
 
 这个页面的明信片每5秒钟会轮换展示我拍的照片也是我比较喜爱的设计，我建议您~~也像我一样~~打开之后一直放在那里当作屏保。
 

@@ -21,28 +21,28 @@ description: 对武汉的城市观察记录。
 同样是窄窄的街道，同样是法国梧桐作为行道树，同样是里弄结构的街区，甚至同样是租界式的洋楼建筑。
 以及上海标志性的伸出窗外的晾衣架。
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dZth6.jpg">
+<img src="https://img.jon.observer/archive/e18577f0e08c26d0.jpg">
 <figcaption>不过上海的街道上不会有这么斜的法桐（图 / Jon）</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dZmo1.jpg">
+<img src="https://img.jon.observer/archive/a2958d5a414983f3.jpg">
 <figcaption>谁说这种晾衣架只有上海有的（图 / Jon）</figcaption>
 </figure>
 
-![](https://i.imgtg.com/2023/02/16/dZpeI.jpg)
+![](https://img.jon.observer/archive/56ef2ef87805a647.jpg)
 
 在逐步适应之后，我们就可以看出一些不同来。比如武汉的建筑在同一块地方迭代得更加多样化，而如果我没记错的话上海老城区的老建筑和新建筑还是分得挺开的。所以，在这里我们可以轻易地在同一张照片里收入1930s的里弄式建筑、1980s的六层居民楼和2000+的高层居民楼。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dZLWl.jpg">
+<img src="https://img.jon.observer/archive/7970a5e43d9e559b.jpg">
 <figcaption>三代同堂（图 / Jon）</figcaption>
 </figure>
 
-![](https://i.imgtg.com/2023/02/16/dZ8qx.jpg)
+![](https://img.jon.observer/archive/b2853d80b2b9e327.jpg)
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dZP3F.png">
+<img src="https://img.jon.observer/archive/9ffe2809202fb77f.png">
 <figcaption>下方建筑为京汉火车站旧址（图 / Jon）</figcaption>
 </figure>
 
@@ -55,7 +55,7 @@ description: 对武汉的城市观察记录。
 在乱逛时我偶然路过了保成路，一条窄巷的两侧分别是五六层的居民楼，两栋楼隔窗相对，那场景我只在一个地方见过——香港。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dZXrj.jpg">
+<img src="https://img.jon.observer/archive/41cabe5d943aaa67.jpg">
 <figcaption>保成路下午六点的样子（图 / Jon）</figcaption>
 </figure>
 
@@ -64,12 +64,12 @@ description: 对武汉的城市观察记录。
 <iframe frameborder="0" src="https://v.qq.com/txp/iframe/player.html?vid=p3503ulge9p" allowFullScreen="true"></iframe>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dZuQp.jpg">
+<img src="https://img.jon.observer/archive/e58ea9ff5582cbf0.jpg">
 <figcaption>保成路晚上10点的样子（图 / Jon）</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dvomr.png">
+<img src="https://img.jon.observer/archive/7ebd3d64bce08c3f.png">
 <figcaption>2014年2月5日午夜摄于香港（应该是深水埗附近）（图 / Jon）</figcaption>
 </figure>
 
@@ -78,7 +78,7 @@ description: 对武汉的城市观察记录。
 在卖服装的摊位上见到一些图案非常有意思的T恤，让我想起我对实体书店“不经意间发现从没想过会遇到的书”的评价，这点逛北京那些fancy牌子的大商场很难体会到。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dvWCD.jpg">
+<img src="https://img.jon.observer/archive/85a75b208b51bde3.jpg">
 <figcaption>还真从没见过这种摊位（图 / Jon）</figcaption>
 </figure>
 
@@ -91,7 +91,7 @@ description: 对武汉的城市观察记录。
 最有名的肯定是热干面，武汉的第一名片。我尝了下，非常喜欢。我没想到它是一种麻酱面，北京人在夏天的时候也爱吃麻酱拌面，但完全不是一种麻酱。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dviml.jpg">
+<img src="https://img.jon.observer/archive/08b61607f5c51a0d.jpg">
 <figcaption>人生第一碗热干面竟然是外卖 PS. 第一次见到如此深色的麻酱（图 / Jon）
 </figcaption>
 </figure>
@@ -107,12 +107,12 @@ description: 对武汉的城市观察记录。
 不过可能正是这种天气赋予了武汉的植物异常旺盛的生命力，不止一次在各种神奇的地方看到植物在生长。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dvnYg.jpg">
+<img src="https://img.jon.observer/archive/9a8e771a005e354e.jpg">
 <figcaption>神奇植物在哪里。（图 / Jon）</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dZpeI.jpg">
+<img src="https://img.jon.observer/archive/56ef2ef87805a647.jpg">
 <figcaption>神奇植物在这里。（图 / Jon）</figcaption>
 </figure>
 
@@ -129,18 +129,18 @@ description: 对武汉的城市观察记录。
 
 曾侯乙编钟自然是镇馆之宝，这次亲眼看的时候才发现，之前在教科书上没注意过的边角，原来是由几个怪人儿托举着的：
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dvdBM.jpg">
+<img src="https://img.jon.observer/archive/44378f5e441d7eb9.jpg">
 <figcaption>托举曾侯乙编钟的怪人儿（图 / Jon）</figcaption>
 </figure>
 
 除了曾侯乙编钟之外的惊喜是下面的这个曾侯乙青铜尊盘，运用失蜡法铸造，其精细程度令人惊叹，你很难想象这是一件春秋战国时代的青铜器。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dv0fr.jpg">
+<img src="https://img.jon.observer/archive/f5c89a82be105b3a.jpg">
 <figcaption>他们一定可以铸造出一块方便面的。（图 / Jon）</figcaption>
 </figure>
 
-![](https://i.imgtg.com/2023/02/16/dvsKG.jpg)
+![](https://img.jon.observer/archive/ab3cc68e59279a39.jpg)
 
 其他的不剧透了，建议您自己去看。
 

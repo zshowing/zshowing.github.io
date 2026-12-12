@@ -34,7 +34,7 @@ series_title: 习近平治下的新冠疫情乱象
 ——这太酷了吧，你要问我我有什么想说的我可不困了.jpg
 随后在第二天午后我们就通过电话完成了不到10分钟的采访。（然后我花了大概半小时平复紧张的心情（
 
-![给境外势力递刀子](https://i.imgtg.com/2023/02/15/dk3Al.jpg)
+![给境外势力递刀子](https://img.jon.observer/archive/cc26eacbc7593ecd.jpg)
 
 这篇采访在4月14号放了出来，名为<[Chinese writers borrow from Western classics to illustrate life in the age of COVID](https://www.npr.org/2022/04/13/1092522341/chinese-writers-borrow-from-western-classics-to-illustrate-life-in-the-age-of-co)>，是一段7分钟的短播客。这时候和接受采访时的3月29日比起来，许多更加不可思议的事情发生了，绝对比一万个志愿者抓做测试更离谱。
 

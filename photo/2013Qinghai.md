@@ -9,6 +9,6 @@ photos:
   size: 6
 ---
 当年做的攻略非常详细，与大家分享：
-![2013-08-15 22.41.41.jpg](https://s2.loli.net/2023/02/26/5LAaPj1ZO72J9Sn.jpg)
+![2013-08-15 22.41.41.jpg](https://img.jon.observer/archive/d0817835aca4f580.jpg)
 
 ---

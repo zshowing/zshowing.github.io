@@ -29,7 +29,7 @@ series_title: Jonscar
 青春片天花板级别的存在，对青春期少女心思的刻画又真实又有趣，与她父母感情危机的双线对应也超赞。当然，还有无敌的苏菲·玛索。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dy5xC.jpg">
+<img src="https://img.jon.observer/archive/7837278f930334e1.jpg">
 <figcaption>平安夜的电影资料馆，打出了“祝您邂逅一个美好的冬夜”</figcaption>
 </figure>
 
@@ -45,7 +45,7 @@ series_title: Jonscar
 And the Jonscar goes to ——
 
 
-![](https://i.imgtg.com/2023/02/16/dyBJL.png)
+![](https://img.jon.observer/archive/288b171e0798f545.png)
 考虑良久，换了好几个选项，最终决定给它。如果不是北影节安排放映，可能铁定与这么一部看名字很怀疑是意识形态宣传实际却无比伟大的片子错过。再联想到今年的另一部与战争有关的大热电影与它的差距……我决定给它。
 
 ## 最佳图书
@@ -73,7 +73,7 @@ PS. 我在多抓鱼淘到的这本是2007版，现在能买到的是2015版，�
 
 And the Jonscar goes to ——
 
-![](https://i.imgtg.com/2023/02/16/dyzMj.png)
+![](https://img.jon.observer/archive/8f54549f97c3acd9.png)
 
 这本书强到读完它之后我下单了莱姆全集并挨个拜读完毕……今年还恰逢莱姆诞辰100周年，选这本书更有意义了。
 
@@ -89,7 +89,7 @@ And the Jonscar goes to ——
 
 And the Jonscar goes to ——
 
-![](https://i.imgtg.com/2023/02/16/dykcx.png)
+![](https://img.jon.observer/archive/05d85d895b656924.png)
 
 “奖杯我不要，请帮我兑换成100份醋昆布阿鲁。——什么？没有奖杯？”
 
@@ -105,7 +105,7 @@ And the Jonscar goes to ——
 
 And the Jonscar goes to ——
 
-![](https://i.imgtg.com/2023/02/16/dybZt.png)
+![](https://img.jon.observer/archive/d0acc7b1ca178c28.png)
 
 B站就有2小时全本！
 
@@ -123,7 +123,7 @@ B站就有2小时全本！
 
 And the Jonscar goes to ——
 
-![](https://i.imgtg.com/2023/02/16/dyWBX.png)
+![](https://img.jon.observer/archive/a4b460c1ec30a111.png)
 
 讲道理，因为这是我今年唯一打完的游戏。
 
@@ -131,7 +131,7 @@ And the Jonscar goes to ——
 
 今年的年度鬼畜奖，我要颁给：
 
-![](https://i.imgtg.com/2023/02/16/dy4Tl.png)
+![](https://img.jon.observer/archive/7286978da3333b18.png)
 
 不同版本的卖瓜光收藏就收藏了58个。
 
@@ -139,7 +139,7 @@ And the Jonscar goes to ——
 
 ——还属于金广发。
 
-![](https://i.imgtg.com/2023/02/16/dyJz6.png)
+![](https://img.jon.observer/archive/b086aa217b88f813.png)
 
 这次真的要再见了，让我们静静地期待明……哎，这位嘉宾，你干嘛啊你！！！
 

@@ -32,7 +32,7 @@ series_title: 我家的虚构历史
 “如果两个人都觉得是好年，或者两个人都觉得不是个好年，那么明信片上就会写个红色的‘好’或蓝色的‘坏’，然后在下面分别写上理由。如果两个人的意见不一样，就会用黑笔写上英文‘Mixed’。”
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dAv6c.jpg">
+<img src="https://img.jon.observer/archive/fd365729e7c8a2fc.jpg">
 <figcaption>雷大爷的Year Book，2021 - 2053（图 / Jon）</figcaption>
 </figure>
 

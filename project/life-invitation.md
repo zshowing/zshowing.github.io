@@ -19,12 +19,12 @@ It’s a「Life Invitation」, it’s **my** invitation.
 完成于2019.4.24
 
 ### 播客
-![Podcast.jpg](https://s2.loli.net/2023/02/23/lzEDUwrLj5ohd2Y.jpg)
+![Podcast.jpg](https://img.jon.observer/archive/a91a92f03bf68e03.jpg)
 
 完成于2019.5.13
 
 ### NS
-![NintendoSwitch.jpg](https://s2.loli.net/2023/02/23/ulYtRzWbO4MXNI6.jpg)
+![NintendoSwitch.jpg](https://img.jon.observer/archive/824c56bb20969c65.jpg)
 完成于2019.5.17
 
 待续...

@@ -9,7 +9,7 @@ description: 一个科幻小说提纲。
 ---
 这个提纲写于2007年，两年来一直在一个本子最后面没动过。
 
-![](http://ww4.sinaimg.cn/large/5613ec79jw1f85otpe53nj20a00dc75a.jpg)
+![](https://img.jon.observer/archive/5d9f13b258c7eac2.jpg)
 
 灵感来自于当时新闻里对可燃冰项目的报道，以及之前和季托聊天的谈话内容（部分情况可见[此处](https://zshowing.wordpress.com/2006/06/03/smses/)）。
 

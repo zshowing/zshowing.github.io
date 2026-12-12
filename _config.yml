@@ -16,6 +16,7 @@ exclude:
   - theme-jon.gemspec
   - update_csv.py
   - generateTags.py
+  - migrate_images_to_r2.py
   - .env
   - .DS_Store
 

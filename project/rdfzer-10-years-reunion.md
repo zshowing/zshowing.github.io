@@ -13,7 +13,7 @@ important: true
 2015年3月15号第一次在高中楼开会的时候，我对自己的定位还停留在海报设计师和摄影师的水平上，总想着应该还能找到更专业的人来干这事儿吧？
 我意识到没有什么救世主也不靠神仙皇帝是在五月中旬。实际上，四月底的时候我还用2004届的Logo改了一份交了上去：
 
-![人大附中聚会logo2015.png](https://s2.loli.net/2023/02/22/Yd2S6WsL8PeD4iO.png)
+![人大附中聚会logo2015.png](https://img.jon.observer/archive/7deb7192a459bd16.png)
 
 没错，你们所有的照片和纪念品上的logo，险些就是这个样子……
 
@@ -42,24 +42,24 @@ important: true
 
 像所有伟大的设计一样，这个设计的最初构思是描绘在~~餐巾纸~~日历上的。
 
-![FullSizeRender 3.jpg](https://s2.loli.net/2023/02/22/FZmN3gC1iqGSOkL.jpg)
+![FullSizeRender 3.jpg](https://img.jon.observer/archive/8880b695bda146f5.jpg)
 
 然后细化成了这样：
 
-![DSC09126.jpg](https://s2.loli.net/2023/02/22/X4B7xGlV2tIgFbn.jpg)
+![DSC09126.jpg](https://img.jon.observer/archive/3a0552fc5ca75a7a.jpg)
 
 如图，备选方案主要就是校门和校服。基本上，2004届的logo中已经把所有的标志性物体都堆进去了，而我要做的，是减法。
 
 可能有读者不知道这里面提到的校门是什么样子，就是下面这张照片的样子：
 
-![](https://mir-s3-cdn-cf.behance.net/project_modules/1400/f06f3029889607.560ebf094c023.jpg)
+![](https://img.jon.observer/archive/c360ce8227e18652.jpg)
 
 随后我下载了之前只用过几分钟的AI，进行了第一波尝试：
-![IMG_5898.PNG](https://s2.loli.net/2023/02/22/6m39ytsS2ZUdLYn.png)
+![IMG_5898.PNG](https://img.jon.observer/archive/380f4b0fc18c5753.png)
 
 以及：
 
-<img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/5d11e929889607.560ebf094d196.png" width="75%">
+<img src="https://img.jon.observer/archive/eb820a48c60880d5.png" width="75%">
 
 由于实在不认识什么设计界的人，我在微信上进行了无差别骚扰，因为聊天记录丢失，大部分的反馈已经记不清了，印象最深的是hww同学的反馈，她说字体实在是应该好好换一下，这和后面几天小英姐对请柬的评价如出一辙，包括第一版邀请函完成后发到微博，@洞悉帝 和zf同学也都有此反馈，让我一下子意识到自己对字体的敏感度有短板。
 
@@ -67,11 +67,11 @@ important: true
 
 我做出的第一版邀请函是这样的：
 
-![invitation-cover.jpg](https://s2.loli.net/2023/02/22/nekOvgKQwU2Ny7m.jpg)
+![invitation-cover.jpg](https://img.jon.observer/archive/46cfd796be23058d.jpg)
 
 可以看到已经很接近最终版本了。而这时小英姐给我看了她百忙之中帮忙做的版本：
 
-![人大邀请函529.jpg](https://s2.loli.net/2023/02/22/zgcQOUTGfy6X7SC.jpg)
+![人大邀请函529.jpg](https://img.jon.observer/archive/f9d2c6c6be6a1aa5.jpg)
 
 跟专业的一比，一下找到了差距有没有……
 
@@ -85,7 +85,7 @@ important: true
 幸好公司会议室的书架上有一本[《1000 Fonts》](https://book.douban.com/subject/4085474/)，我拿来从头翻到尾，以纵向宽横向细为目标，找到了两款：Sardonyx和Serpentine。
 经过对比和调整，最终使用的是Sardonyx的横向拉伸方案。最终完成体：
 
-![2015-06-24 104521.jpg](https://s2.loli.net/2023/02/22/CDjaOMm6XEeiV4W.jpg)
+![2015-06-24 104521.jpg](https://img.jon.observer/archive/7f1e32516530995c.jpg)
 
 > 中文字体: 造字工房 郎宋
 > 英文/数字字体: Sardonyx bold
@@ -98,9 +98,9 @@ Logo搞定以后，一套设计就有了设计的基本元素，下面的事情�
 
 我在6月12号的一次进度碰头会上第一次看到了邀请函的实体印制版本，当时很震惊在屏幕上看起来有些平淡的设计图一旦有了手感或者质感，居然会是完全另一种感觉：
 
-![IMG_5910.JPG](https://s2.loli.net/2023/02/22/1n9HvfmL6ENP2Fr.jpg)
+![IMG_5910.JPG](https://img.jon.observer/archive/4cc694dd4ba34b51.jpg)
 
-![2015-06-12 205639.jpg](https://s2.loli.net/2023/02/22/svbMhPpa3kroAS4.jpg)
+![2015-06-12 205639.jpg](https://img.jon.observer/archive/31462b371ea83ea0.jpg)
 
 这是继上次给徐经理印制送别明信片之后，又一次对“质感”这件事有所感悟。
 
@@ -117,17 +117,17 @@ Logo搞定以后，一套设计就有了设计的基本元素，下面的事情�
 
 冰箱贴是一波主打纪念品，非常重要。事实上在这个事情上我有个多年前的储备，就是在大学时拿高中楼道里的柜子作为原型练手做的一张图：
 
-<img src="https://s2.loli.net/2023/02/22/YkWX4lDMRQ61cFC.jpg" width="50%">
+<img src="https://img.jon.observer/archive/d3904ff9699873ee.jpg" width="50%">
 
 我十分想把它变成实物，也就是说，在家里的冰箱上复刻出高中楼道的感觉。
 我甚至做了效果图：
-<img src="https://s2.loli.net/2023/02/22/4iyLaGc9FtxoKer.png" width="50%">
-![冰箱贴效果图2.png](https://s2.loli.net/2023/02/22/eZAF6WGKNpoXJmV.png)
+<img src="https://img.jon.observer/archive/1f98149d5a366733.png" width="50%">
+![冰箱贴效果图2.png](https://img.jon.observer/archive/ca410339d5026c83.png)
 
 但是在和总舵主（本次返校活动的总协调人）进行沟通时，她反馈说作为纪念品应该多少喜庆一点，这个方案虽然创意很好却不太搭。
 我想了想，觉得还是很有道理的，于是改成了正统的冰箱贴设计：
 
-<img src="https://s2.loli.net/2023/02/22/5nrpTmAfRcBVE7W.png" width="40%">
+<img src="https://img.jon.observer/archive/c1901039644262af.webp" width="40%">
 
 后来事实证明，这个选择还是正确的。
 
@@ -146,28 +146,28 @@ Logo搞定以后，一套设计就有了设计的基本元素，下面的事情�
 #### 制作
 
 大致如此（工作照摆拍）：
-![2015-06-23 011849.jpg](https://s2.loli.net/2023/02/22/e1MGWh9Ovajcq32.jpg)
+![2015-06-23 011849.jpg](https://img.jon.observer/archive/97bd1bada279ef1d.jpg)
 
 #### 成果
 
-![postcard.png](https://s2.loli.net/2023/02/22/YOx5HefhlnMVb8X.png)
+![postcard.png](https://img.jon.observer/archive/07f69f71ffa20cb1.png)
 
 ### 背板及指路板
 
 活动当天的背板和引导用的指路板，当时后勤组要得很急，不过这个相对来说就好办很多，再次印证了有了Logo一切都顺其自然这一点。
 
-![背板.png](https://s2.loli.net/2023/02/22/Ca6Qosu3h2i8DNb.png)
+![背板.png](https://img.jon.observer/archive/8293599e2bc519e9.png)
 
 6月21日完成。
 
-<img src="https://s2.loli.net/2023/02/22/6KkTWIdyrwX3SDR.png" width="40%">
+<img src="https://img.jon.observer/archive/83d2783dd7dbfe05.png" width="40%">
 
 6月23日完成。
 
 ### 胸牌
 
 胸牌也是简单的基于现有元素的组合，不需太复杂就能很舒服：
-<img src="https://s2.loli.net/2023/02/22/5Lm2eGZyux1idYC.jpg" width="60%">
+<img src="https://img.jon.observer/archive/b7b600ee9e2f69d6.jpg" width="60%">
 
 6月24日凌晨完成。
 
@@ -179,7 +179,7 @@ Logo搞定以后，一套设计就有了设计的基本元素，下面的事情�
 第一步依然是收集素材，只不过这回是作为绘图的参照。
 草图：
 
-![](https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/48775729889607.5610dd307ae12.png)
+![](https://img.jon.observer/archive/7ed329bcf68c63bf.png)
 
 #### 6月24日
 6月24日，前两个印章完成：
@@ -189,9 +189,9 @@ Showing V1.2 说:
 印章系列(完成度2/7)。PS. 有还上豆瓣的高中校友吗？虽然不是什么好设计但是在返校活动前看到还是请保密啊……
 2015-06-24 01:37:51
 
-![高中楼stamp.png](https://s2.loli.net/2023/02/22/ozveAL5bCdVMRYa.png)
-<!-- <img src="https://s2.loli.net/2023/02/22/qOgSdzomn7Fexkj.png" width="70%"> -->
-<img src="https://s2.loli.net/2023/02/22/T3ujoziqgJVBvaY.png" width="30%">
+![高中楼stamp.png](https://img.jon.observer/archive/2a82c9c66f32f765.png)
+<!-- <img src="https://img.jon.observer/archive/fd843407554d40c7.png" width="70%"> -->
+<img src="https://img.jon.observer/archive/a556bf8c5f162c65.png" width="30%">
 
 高中楼，完全在AI里面照着照片描的；
 综合楼，上面的形状是餐盘，因为这楼下面两层都是食堂，最上面是阶梯礼堂。在描绘时使用了AI的透视模式。
@@ -199,46 +199,46 @@ Showing V1.2 说:
 
 #### 6月25日
 
-![](https://s2.loli.net/2023/02/22/rbgB8wPECSRqfdk.png)
-<img src="https://s2.loli.net/2023/02/22/snmdapwRVCYcHi3.png" width="30%">
+![](https://img.jon.observer/archive/41b0398ae6b0f75b.png)
+<img src="https://img.jon.observer/archive/fbaa08f574d2f17d.png" width="30%">
 
 以及：
 
-<img src="https://s2.loli.net/2023/02/22/lC9UStopdZ7uMxb.png" width="80%">
-<img src="https://s2.loli.net/2023/02/22/tWCOe45uGKlzaNH.png" width="60%">
+<img src="https://img.jon.observer/archive/dafc3dd447a1f769.png" width="80%">
+<img src="https://img.jon.observer/archive/c190632b2864f099.png" width="60%">
 
 #### 6月26日
-<img src="https://s2.loli.net/2023/02/22/8gxdqr9RHtQ7NMi.png" width="50%">
-<img src="https://s2.loli.net/2023/02/22/SejxKQZAkaucmrg.png" width="50%">
+<img src="https://img.jon.observer/archive/b35fd26807ddd663.png" width="50%">
+<img src="https://img.jon.observer/archive/2d434ba74a1ff22f.png" width="50%">
 
 以及：
-<img src="https://s2.loli.net/2023/02/22/k3fDTcA1gbEmHvN.png" width="50%">
+<img src="https://img.jon.observer/archive/99441411e09c9b3c.png" width="50%">
 
 而最后一个印章也在制作中：
-![游泳馆测量.png](https://s2.loli.net/2023/02/22/r8OnVaQhviAtbDk.png)
+![游泳馆测量.png](https://img.jon.observer/archive/001fea53aa147604.png)
 
 工作照：
 
-![2015-06-27 011800.jpg](https://s2.loli.net/2023/02/22/Kyt67Tu8GCL5szr.jpg)
+![2015-06-27 011800.jpg](https://img.jon.observer/archive/fe1e5c6112154753.jpg)
 
 继现学AI之后又开始现学SketchUp xD
 
 #### 6月27日
 
-<img src="https://s2.loli.net/2023/02/22/OMtAvb4UNjy3Dhs.png" width="50%">
+<img src="https://img.jon.observer/archive/50f602dca2a4376f.png" width="50%">
 
 至此，轰轰烈烈的巨型设计现场进行了一个多月终于告一段落，距离真正的活动也进入了最后一周倒计时。
 
 ## 活动当天
 
 一些图集：
-![IMG_8694.jpeg](https://s2.loli.net/2023/02/22/EYMfm23nwVWD6jJ.jpg)
-![IMG_8699.jpeg](https://s2.loli.net/2023/02/22/LjoUEqtRTFk23sC.jpg)
-![IMG_8548.jpeg](https://s2.loli.net/2023/02/22/tpdP3b6DqkI8zJ4.jpg)
-![IMG_8555.jpeg](https://s2.loli.net/2023/02/22/dHYoRDI6UvErnz4.jpg)
-![IMG_8535.jpeg](https://s2.loli.net/2023/02/22/2lAn5VF6OTeKIEa.jpg)
-![thumb_IMG_0385_1024.jpg](https://s2.loli.net/2023/02/22/QpA1fLlnGHr8jZR.jpg)
-![IMG_8802.jpeg](https://s2.loli.net/2023/02/22/76s3jolRX15KSAJ.jpg)
-![IMG_8799 copy.jpg](https://s2.loli.net/2023/02/22/3t5PkwzgxFBjOSY.jpg)
-![thumb_IMG_0378_1024.jpg](https://s2.loli.net/2023/02/22/1EDOrCz4HGiMPUf.jpg)
-![thumb_IMG_0413_1024.jpg](https://s2.loli.net/2023/02/22/vfeW97IGQ8PbDzq.jpg)
+![IMG_8694.jpeg](https://img.jon.observer/archive/20d8d41141daa5d1.jpg)
+![IMG_8699.jpeg](https://img.jon.observer/archive/3a44cd09699f22d0.jpg)
+![IMG_8548.jpeg](https://img.jon.observer/archive/51c453ff405e5c4a.jpg)
+![IMG_8555.jpeg](https://img.jon.observer/archive/e42b993cf9cf668a.jpg)
+![IMG_8535.jpeg](https://img.jon.observer/archive/d81575ea1ed44c64.jpg)
+![thumb_IMG_0385_1024.jpg](https://img.jon.observer/archive/94815358c0bb9057.jpg)
+![IMG_8802.jpeg](https://img.jon.observer/archive/9f20411b924cf60b.jpg)
+![IMG_8799 copy.jpg](https://img.jon.observer/archive/5739906002b6a633.jpg)
+![thumb_IMG_0378_1024.jpg](https://img.jon.observer/archive/ff6548e6ff8e48c1.jpg)
+![thumb_IMG_0413_1024.jpg](https://img.jon.observer/archive/6ac715f444ca5273.jpg)

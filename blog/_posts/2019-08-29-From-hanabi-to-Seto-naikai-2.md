@@ -11,7 +11,7 @@ series_title: 2019夏·日本本州横穿
 description: 2019年夏从东京到广岛的旅行记录第二篇：濑户内海艺术节
 ---
 
-![](https://i.imgtg.com/2023/02/17/dmUSx.jpg)
+![](https://img.jon.observer/archive/8a57225e0c713d69.jpg)
 
 ## Part 2. 濑户内国际艺术祭
 
@@ -19,7 +19,7 @@ description: 2019年夏从东京到广岛的旅行记录第二篇：濑户内海
 
 每个来到高松跳岛参观艺术祭的人，印象最深的一定是上图电脑屏幕中，以及下面这个logo中的航路图：
 
-![](https://i.imgtg.com/2023/02/17/dJehI.jpg)
+![](https://img.jon.observer/archive/338918c85d254a2f.jpg)
 
 这些航路，是你在来之前规划行程的时候确认100遍的；是你在来了之后每天要换着乘坐的；也是在你在各个小岛上穿梭时，仍然要时时惦记着的——千万不要错过回程的末班航班。
 
@@ -37,7 +37,7 @@ description: 2019年夏从东京到广岛的旅行记录第二篇：濑户内海
 
 首先，去上面地图中高松港旁边的官方导览中心，购买如下的一套装备。
 
-![](https://i.imgtg.com/2023/02/17/dJA2F.jpg)
+![](https://img.jon.observer/archive/317a83eab72772bd.jpg)
 
 从左到右：
 - 艺术祭官方手册（可选但建议购买），
@@ -63,18 +63,18 @@ description: 2019年夏从东京到广岛的旅行记录第二篇：濑户内海
 
 by 平尾成志 × 瀬ト内工芸ズ
 
-![](https://i.imgtg.com/2023/02/17/dRwWF.jpg)
+![](https://img.jon.observer/archive/f6246a9f3abd4033.jpg)
 
 这其实是一组盆景相关的艺术作品……但是让我真正感兴趣的是院子里的这堆小木牌。
 
-![](https://i.imgtg.com/2023/02/17/dtMy6.jpg)
-![](https://i.imgtg.com/2023/02/17/dtOsP.jpg)
+![](https://img.jon.observer/archive/4ef2c1693c1ac5d8.jpg)
+![](https://img.jon.observer/archive/aed6e126fbe1a998.jpg)
 
 在旁边盆栽同等级的微缩视角尺度下大概可以看作是石碑的意象。
 投币100日元可以拿一个牌子参与这个作品的创作。大家各怀鬼胎缤纷多彩的心愿特别有感染力。
 当然其实这也没什么……真正让我对这里念念不忘的还是我自己也亲手留下了创作。
 
-![](https://i.imgtg.com/2023/02/17/dR3jD.jpg)
+![](https://img.jon.observer/archive/cabcfc8375e86914.jpg)
 
 #### 4. 直岛 Na12 「家计划：護王神社」
 
@@ -85,7 +85,7 @@ by 杉本博司
 
 总之，以我现在的审美水平，我与大家一样不怎么能欣赏得来现代艺术，这次我发现自己最喜欢的几类作品中，其中之一是那些能给人带来"Aha Moment"的作品。
 
-![](https://i.imgtg.com/2023/02/17/dtoob.jpg)
+![](https://img.jon.observer/archive/cc9fafa05f703d44.jpg)
 
 
 这个地方位于一座小山上，在当时闷热的天气下我差点弃掉。
@@ -102,7 +102,7 @@ by Leandro Erlich
 
 又是一个"Aha Moment".
 
-![](https://i.imgtg.com/2023/02/17/dt5Gg.jpg)
+![](https://img.jon.observer/archive/988e6809b7d44ab6.jpg)
 
 （图片来自艺术祭官网）
 
@@ -112,7 +112,7 @@ by Leandro Erlich
 
 by James Turrell
 
-![](https://i.imgtg.com/2023/02/17/dtFsC.jpg)
+![](https://img.jon.observer/archive/25ad0a3433ce55b6.jpg)
 
 （来自地中美术馆官网）
 
@@ -132,7 +132,7 @@ by James Turrell
 
 by 李禹焕
 
-![](https://i.imgtg.com/2023/02/17/dt73t.jpg)
+![](https://img.jon.observer/archive/508b785479455abc.jpg)
 
 （图片来自网络）
 
@@ -162,42 +162,42 @@ by 内藤礼
 随手照的。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/dteix.jpg">
+<img src="https://img.jon.observer/archive/bd4b644ec880b930.jpg">
 <figcaption>上海绝了。（我当然填了个北京！）/ 8.18，男木岛</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/dtZbU.jpg">
+<img src="https://img.jon.observer/archive/7c8dea730fefaada.jpg">
 <figcaption>女木 & 男木专属的船 / 8.17，高松港</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/dtyVv.jpg">
+<img src="https://img.jon.observer/archive/2508019407d8ab0e.jpg">
 <figcaption>日本人对于和交通工具挥手再见这件事有一种执着 / 8.18，男木岛</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/dtvgY.jpg">
+<img src="https://img.jon.observer/archive/6b118bfef8d1f92b.jpg">
 <figcaption>林间的神社 / 8.19，丰岛</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/dtmqq.jpg">
+<img src="https://img.jon.observer/archive/791d5e3bf746c17e.jpg">
 <figcaption>溜进店需要4步 / 8.19，丰岛</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/dtPCM.jpg">
+<img src="https://img.jon.observer/archive/794f4b65bb6a7cd4.jpg">
 <figcaption>这个团的老姐姐们的着装亮瞎我的狗眼 / 8.20，直岛</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/18/dYzaG.jpg">
+<img src="https://img.jon.observer/archive/6de2179023325d21.jpg">
 <figcaption>自転车完了！ / 8.20，直岛</figcaption>
 </figure>
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/dtGV6.jpg">
+<img src="https://img.jon.observer/archive/a71482264c9bbf74.jpg">
 <figcaption>饿到不行同时热到不行的午后，在海边点的午饭和冰啤酒 / 8.18，男木岛</figcaption>
 </figure>
 
@@ -212,6 +212,6 @@ PS. 其实我觉得夏会期去实在有点太热了……春会期或者即将�
 濑户内海，有缘再会！
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/17/d4ipD.jpg">
+<img src="https://img.jon.observer/archive/366eddeebd28c904.jpg">
 <figcaption>8.18，高松港</figcaption>
 </figure>

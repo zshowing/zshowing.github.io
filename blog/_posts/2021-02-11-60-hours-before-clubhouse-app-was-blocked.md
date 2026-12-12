@@ -17,7 +17,7 @@ description: 把墙内为过审不得已为之的黑话翻译一下就是：Club
 谁能想到，这点儿味儿仅仅是个微不足道的引子而已。
 
 <figure>
-    <img src="https://i.imgtg.com/2023/02/16/dZBIN.jpg">
+    <img src="https://img.jon.observer/archive/0d9fefc930297cc6.jpg">
 <figcaption>有序的邀请场景</figcaption>
 </figure>
 
@@ -28,31 +28,31 @@ description: 把墙内为过审不得已为之的黑话翻译一下就是：Club
 在反复进退了几个房间之后，我进了一个在日本的外国人用英语聊天的房间，才体会到了一点意思。大家分享了在日本体会到的一些文化差异，自己遇到的奇特经历，还聊了半天自己和身边人感染新冠的故事。
 
 当天半夜，我写下了自己当时的看法：
-<img src="https://i.imgtg.com/2023/02/16/dZUFC.jpg" width="60%">
+<img src="https://img.jon.observer/archive/80a821328cc5ea8f.jpg" width="60%">
 
 这和我喜爱的猫助老师的看法是类似的：
-<img src="https://i.imgtg.com/2023/02/16/dZbji.jpg" width="60%">
+<img src="https://img.jon.observer/archive/2488e7b1470eeffc.jpg" width="60%">
 
 但是上面提到的“机核这场”却有所不同。可能是因为我不小心关注到了正确的人，当天晚上偶然收到了推送“和机核赵夏一起八卦机核十年，tap to listen in!”
 我点了进去，并且津津有味地听满了4个小时。
 期间想发言的听众一个个有序地提问，机核在场的老几位真诚地回答。由于几乎没有人care房间标题问八卦，几乎全在为机核的发展和创收献计献策，场面一度特别像“机核第一届线上临时股东大会”……
 股东大会后，我发了条谁也没有at的微博，意外地得到了夏总的转发……
-<img src="https://i.imgtg.com/2023/02/16/dZxUX.jpg" width="60%">
+<img src="https://img.jon.observer/archive/59071c6bed865637.jpg" width="60%">
 
 ## 第二天：同温层 兴趣相投者的讨论空间
 
 第二天的体验继续着机核这场讨论的调性。可能是此时follow的人数在不断增多，主页（有人形象地称之为楼道）里有趣的房间越来越多。有些我忘记了截图，当天大致是进了个膜长者的房间、进了个吐槽pinky的房间，晚上还去一个黑人房听了听（房间名特别的标题党，叫I'm a BLACK MAN who HATES BLACK WOMAN. Am I Wrong?），原来黑人母亲也和亚裔父母有点像，在小时候会说“都是为了你我才打三份工”之类的话对孩子造成心理创伤。
-<img src="https://i.imgtg.com/2023/02/16/dZzyt.jpg" width="60%">
+<img src="https://img.jon.observer/archive/d7ee90a808475f42.jpg" width="60%">
 
 ## 第三天：当终于出现一个自由的分享平台，会发生什么？
 
 第三天是以一个爆料八卦的房间开始的。
-<img src="https://i.imgtg.com/2023/02/16/dZFsx.jpg" width="60%">
+<img src="https://img.jon.observer/archive/66a09a83f504ba1c.jpg" width="60%">
 
 虽然我听了半天基本没听懂那些代号都代表什么（“xxxx（综艺名）上某个以xxx为人设的女星”），但还是饶有兴致地在半夜4点醒来之后一直听到了5点。
 
 而真正炸裂的是这个房间：
-<img src="https://i.imgtg.com/2023/02/16/dZiaj.jpg" width="60%">
+<img src="https://img.jon.observer/archive/e02304c4c61b6cb8.jpg" width="60%">
 
 主持人做了一件弥补我这么多年来一直感兴趣但一直缺失的那件事的另外一面的事情：作为普通的市民，作为时代洪流中的小人物，在当时的真实经历是什么，体会又是什么？
 而这个选题在正常情况下，完全不可能有人做。
@@ -62,7 +62,7 @@ description: 把墙内为过审不得已为之的黑话翻译一下就是：Club
 而这些听后即焚的话，在这里，我还是一个字都不敢写。
 
 在主持人作完最后的结束发言之后，整件事有个神来之笔的结尾：不知是哪个speaker终于有机会去上厕所了，但没有关麦，随着主持人话音的消失，紧接着的是一阵持久的、响亮的小便声——就像《白头神探》第一部里那样——特别像掌声。
-<img src="https://i.imgtg.com/2023/02/16/dZnep.png" width="60%">
+<img src="https://img.jon.observer/archive/d497e91161caa6b1.png" width="60%">
 
 简直是完美的魔幻现实主义收尾，完美照应了那个上午。
 
@@ -70,7 +70,7 @@ description: 把墙内为过审不得已为之的黑话翻译一下就是：Club
 这些原本不允许讨论的内容终于在公共领域得到了讨论，哪怕，只有短短的几个小时。
 
 ## 第三天：互联网古早年代精神的文艺复兴
-<img src="https://i.imgtg.com/2023/02/16/dZ7IY.jpg" width="60%">
+<img src="https://img.jon.observer/archive/176cb3596fbd258c.jpg" width="60%">
 
 当天下午，我进了这么一个房间，然后惊讶地听到了可能是最近几年内互联网上最友善、最有价值的相关话题的讨论。
 主持人按照大陆人、台湾人的顺序挨个叫上来提问并回答问题。按照经验这种话题必然会发展成吵架乃至谩骂，但这却完全没有出现：每个人可以都把自己的想法完完整整地表述出来，哪怕听着再刺耳或者再幼稚，也是在属于他的5分钟结束之后别人才纷纷申请发言反驳。
@@ -80,8 +80,8 @@ description: 把墙内为过审不得已为之的黑话翻译一下就是：Club
 2. 不可否认的门槛限制，客观上让不那么好奇，包容性没有那么强的人（这两者应该有一定的相关性）没有机会参加到社区之内，可能除非帝吧强制“出征”，才会有大批专门为了吵架的人涌入；
 3. 房间氛围良好，再有戾气的人对于自己大放厥词破坏氛围的后果也会心知肚明——被在场的所有人瞧不起，并被主持人禁言。
 
-<img src="https://i.imgtg.com/2023/02/16/dZrtq.jpg" width="60%">
-<img src="https://i.imgtg.com/2023/02/16/dZehv.jpg" width="60%">
+<img src="https://img.jon.observer/archive/ae3ef8b3d8f297c7.jpg" width="60%">
+<img src="https://img.jon.observer/archive/0ac1f38029d2f607.jpg" width="60%">
 
 ## 第三天：那一刻到来
 
@@ -91,7 +91,7 @@ description: 把墙内为过审不得已为之的黑话翻译一下就是：Club
 
 我给几个第一时间记录这件事的微博点了赞，他们现在是这样的：
 
-![](https://i.imgtg.com/2023/02/16/dZAjc.png)
+![](https://img.jon.observer/archive/08a572037adf8a71.png)
 
 曾经我也不会阴阳怪气，但现在，我学会了在社交网络上分享一首罗大佑的歌：<span class="emline">《亚细亚的孤儿》</span>。
 这也是最近几年时不时就会有的一种感觉。当世界其他地方的人都在做一件事的时候，只有墙内的人无法参与，甚至压根就不知道发生过什么好玩的事。

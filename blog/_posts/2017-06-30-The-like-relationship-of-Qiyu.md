@@ -15,14 +15,14 @@ description: 对公司周报下同事互相的点赞关系尝试进行了数据�
 前一阵，在和小段同学聊天时，我们拿每周要交的周报下面互相点赞的文化开玩笑，比如一个小团体间会互相吹捧，比如某些人会狂给别人点赞（点赞狂魔）等等。然后我突然想到前一阵看过一篇把唐朝诗人间互相提及的数据进行可视化的文章[《计算机告诉你，唐朝诗人之间的关系到底什么样？》](http://www.guokr.com/article/442052/)，跟这是完全类似的场景。于是我的好奇心起，如果对公司里的汇报进行一番分析，结果会是什么样呢？再加上我本就一直对数据可视化感兴趣，正好趁机练练手。
 
 
-![盛唐时期诗人关系图](http://ww1.sinaimg.cn/large/5613ec79ly1fh3ompk8cwj20qk0jy76e.jpg)
+![盛唐时期诗人关系图](https://img.jon.observer/archive/86ca156f9a28fa96.png)
 图：《计算机告诉你，唐朝诗人之间的关系到底什么样？》中盛唐时期的诗人关系图
 
 ## 数据准备和初步统计
 
 首先要做的自然是爬数据，借助瑞士军刀般好用的Python（和requests库），这个过程乏善可陈。首先我调用请求汇报列表的接口拿到了3000条汇报的id（时间跨度大约是从2016年11月初到2017年6月末），然后慢慢地一条一条拿这3000条汇报的详情，并建了个数据库保存在本地。
 
-![](http://ww1.sinaimg.cn/large/5613ec79ly1fh33a95p9bj21200n644f.jpg)
+![](https://img.jon.observer/archive/54384fc7da412f01.png)
 
 
 
@@ -76,7 +76,7 @@ description: 对公司周报下同事互相的点赞关系尝试进行了数据�
 
 在网上搜到的图形库中看上去最好看的就是[Plotly](https://plot.ly)，我研究了一下，发现三维可拖动的效果虽然看上去高大上，但实际并不直观，也没法灵活配置参数（比如每条线的粗细，每个圆的大小等等），我能达到的最好效果大概就是下面这样：
 
-![](http://ww1.sinaimg.cn/large/5613ec79ly1fh360g8lvfj20ob0jomyy.jpg)
+![](https://img.jon.observer/archive/be6ce6c74e53fcdd.png)
 
 其中最明显的就是最上面给产品老大点赞的一群销售/实施，下面产品设计部的关系并不明显。
 
@@ -90,7 +90,7 @@ description: 对公司周报下同事互相的点赞关系尝试进行了数据�
 
 结果大概是这样的：
 
-![](http://ww1.sinaimg.cn/large/5613ec79ly1fh367veohij21bw0tp7ez.jpg)
+![](https://img.jon.observer/archive/7019fdf525387485.png)
 
 这里对数据做了个预处理：首先是读取了上面提到的每个人给别人点赞的排序列表，且只取前三个的数据，这样可以有效降低互相间点赞关系过于混乱的情况，又能把握最主要的动向；第二是只取赞数大于5的数据，如果没到5说明两人间的关系不明显，可以忽略。
 
@@ -137,13 +137,13 @@ for pid in likeUniqueArray:
 
 代码写得仓促，看起来比较恶心，但效果很明显：
 
-![](http://ww1.sinaimg.cn/large/5613ec79ly1fh369lvvjuj20jm0dh0x6.jpg)
+![](https://img.jon.observer/archive/6afe9f05621a5a84.png)
 
 上图的填色就是基于这个分组的。
 
 把上图人工画一下分组，大概是：
 
-![](http://ww1.sinaimg.cn/large/5613ec79ly1fh36chfnrnj21hc0u0dtk.jpg)
+![](https://img.jon.observer/archive/dd0f0dda9af3e388.png)
 
 可以说，我们得到了和唐朝诗人关系图那篇文章中相同的结论，即使对这个公司没有任何了解，仅仅凭借对点赞关系的分析，就能大致还原组织架构图。
 

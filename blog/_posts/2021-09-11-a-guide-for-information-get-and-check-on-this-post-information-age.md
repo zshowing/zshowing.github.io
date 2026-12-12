@@ -25,7 +25,7 @@ series_title: 事实核查
 接下来，我们心里该有谱的是对信息源的合理分级。
 对此，ad fontes media做过一个知名的图表，[Media Bias Chart](https://adfontesmedia.com/static-mbc/)：
 
-![Media Bias Chart](https://tomdwyer.com/wp-content/uploads/2018/05/Media-Bias-Chart_Version-3.1_Watermark-min.jpg)
+![Media Bias Chart](https://img.jon.observer/archive/5a17bbb12b6dc4bf.jpg)
 
 这里面包含的都是西方媒体，最上方的——即最客观表述事件本身，不含左右意识形态的——是美联社（AP）和路透社。我前一阵还发现他们各自有自己专业的事实核查（Fact-Checking）团队，并且每天都在自己的网页上保持辟谣更新。（好想去这样的团队！）
 

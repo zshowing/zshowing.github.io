@@ -11,7 +11,7 @@ is_series: true
 series_title: How I Met Your Mother
 ---
 
-![p50272187.webp](https://s2.loli.net/2023/02/22/POvELDklxY8raiN.webp)
+![p50272187.webp](https://img.jon.observer/archive/95723349542264cb.webp)
 
 ## 01.Intro. 
 这几天我本来应该好好准备简历和面试题，但果然不写完这篇东西还是集中不起注意力去做别的事情。
@@ -88,4 +88,4 @@ zf同学的回复是，求仁得仁。
 《Basic Loveology》（2016年8月）：[https://www.douban.com/note/575515195/](https://www.douban.com/note/575515195/)
 《Learn from the Past》（2017年1月）：[https://weibo.com/ttarticle/p/show?id=2309404068907496430298&mod=zwenzhang](https://weibo.com/ttarticle/p/show?id=2309404068907496430298&mod=zwenzhang)
 
-![p50272210.webp](https://s2.loli.net/2023/02/22/KuGlORIfCaTFMBX.webp)
+![p50272210.webp](https://img.jon.observer/archive/7deab5c65a5ef177.webp)

@@ -28,7 +28,7 @@ description: 一首歌，一点人生感悟。
 我想说的是，今天好几个人通过各种方式发来滋瓷，问啥叫end of era？
 我的解答是，因为一个同事昨天离职，一共工作500多天，那位同事刚来公司的时候，恰好是我坠不吼的时候。现在回过头看，简直就是一个时代的终结。
 
-![](http://ww1.sinaimg.cn/large/5613ec79jw1f7y5syal9lj20t70ootau.jpg)
+![](https://img.jon.observer/archive/d975fc36380bcb75.jpg)
 
 500天前的自己大概很难想象现在的状态。
 

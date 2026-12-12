@@ -16,7 +16,7 @@ description: 对2005年至2010年间发布的日志进行了详尽的统计。
 <br>
 下面这张图表是日志数·Space vs 校内：
 
-![5613ec79jw1f85546tr63j20hs09mjsj.png](https://s2.loli.net/2023/02/28/qcmwZ2pRtHkVMD9.jpg)
+![5613ec79jw1f85546tr63j20hs09mjsj.png](https://img.jon.observer/archive/e0daed973a1d3de5.jpg)
 
 金色是Space，红色是校内。
 
@@ -36,13 +36,13 @@ description: 对2005年至2010年间发布的日志进行了详尽的统计。
 
 顺便一提，这些在下面这张Space每月字符数图表中也许表现得更加清晰：
 
-![5613ec79jw1f85546rh7wj20hn0b3wfq.png](https://s2.loli.net/2023/02/28/mcOpisrHAokBEJ5.jpg)
+![5613ec79jw1f85546rh7wj20hn0b3wfq.png](https://img.jon.observer/archive/43b13cbe4acb8655.jpg)
 
 基本上能看出08年以后，低于5000字的月份明显多了；而06年中的那连续几个月1万5千字更是难以复制。那时是属于“胸中积郁，不吐不快”，到后来就是“胸中积郁，懒得打字”了=.=
 
 最后则是Space评论/日志数曲线：
 
-![5613ec79jw1f85546tzi8j20hs09at9u.png](https://s2.loli.net/2023/02/28/AzY7eWbfywvom8U.jpg)
+![5613ec79jw1f85546tzi8j20hs09at9u.png](https://img.jon.observer/archive/bb7f48f9b9f3ce43.jpg)
 
 这个图红色是评论数，金色为日志数。两者还是保持了不错的相关性；不过还是可以看出，07年年中以后来Space的人明显减少了，Space最火爆的05/06年一去不复返。如果结合第一个图，我们就知道这正是校内网崛起的时间。在这个过程中我们丧失了好多Blog：yiming大哥的，小妖果果的，小薇的……
 

@@ -17,13 +17,13 @@ description: 在从TouchChina离职前，我决定完成一件一直想做却一
 我是从2013年起接手的这个应用，在那之前是一个在中国定居的法国同事[Kevin](https://www.linkedin.com/in/kevintingwingyuen)搭起的总体架构，在SVN显示的第一次提交是2012年6月14日。在这漫长的时间里，由于可以想象的项目进度和迭代压力，重写架构这种费力不讨好的事儿自然一直没法安排。
 
 事实上，小规模的重构（即，单个页面规模）一直在进行，在2014年8月的一个版本我由于花了很大力气重构得比较狠，还恶搞苹果的Jony Ive，用他的口吻做了几页宣传PPT：
-![5613ec79jw1f7wyleayk0j20z00iwjsq.png](https://s2.loli.net/2023/02/23/iufRQheXCBxIt1p.jpg)
-![5613ec79jw1f7wylci9t9j20z00iwdih.png](https://s2.loli.net/2023/02/23/9OcmF4Rg8PdBY6q.jpg)
-![5613ec79jw1f7wyldc3a8j20z00jatci.png](https://s2.loli.net/2023/02/23/KLMpsyJdbRnNUc6.jpg)
-![5613ec79jw1f7wylcmw7pj20z00j2juh.png](https://s2.loli.net/2023/02/23/HoIM3rLbQBG1YvU.jpg)
-![5613ec79jw1f7wylcuyzjj20z00jgq63.png](https://s2.loli.net/2023/02/23/pvCAscur5RiTUfm.jpg)
-![5613ec79jw1f7wylbywtgj20z00jg0t1.png](https://s2.loli.net/2023/02/23/SwQkcmoZNIK4q9b.jpg)
-![5613ec79jw1f7wylby2xej20z00iwt8s.png](https://s2.loli.net/2023/02/23/5s7fb1ji9wFoJPS.jpg)
+![5613ec79jw1f7wyleayk0j20z00iwjsq.png](https://img.jon.observer/archive/539df3332f6851b6.jpg)
+![5613ec79jw1f7wylci9t9j20z00iwdih.png](https://img.jon.observer/archive/d46774e163d5ce07.jpg)
+![5613ec79jw1f7wyldc3a8j20z00jatci.png](https://img.jon.observer/archive/b652360aef0dad60.jpg)
+![5613ec79jw1f7wylcmw7pj20z00j2juh.png](https://img.jon.observer/archive/bfc5d76369567d07.jpg)
+![5613ec79jw1f7wylcuyzjj20z00jgq63.png](https://img.jon.observer/archive/2f94de7af4902f2f.jpg)
+![5613ec79jw1f7wylbywtgj20z00jg0t1.png](https://img.jon.observer/archive/45316685cd2e82b7.jpg)
+![5613ec79jw1f7wylby2xej20z00iwt8s.png](https://img.jon.observer/archive/061dfa30a3da4859.jpg)
 
 （此处有掌声）  
   
@@ -41,11 +41,11 @@ description: 在从TouchChina离职前，我决定完成一件一直想做却一
 
 在深入讲解之前，我先整体介绍一下地铁通这款app的大致组成。
 
-<img src="https://s2.loli.net/2023/02/23/7sjSYyH31ok4UeF.jpg" width="50%"/>
+<img src="https://img.jon.observer/archive/32917b73b4351025.jpg" width="50%"/>
 
 如上面的主界面截图，地铁通的主要功能就是显示地铁图和查询两个站点间的最佳换乘路线，大概的模块划分如下：
 
-![5613ec79jw1f7xleabzvzj21h016eten.png](https://s2.loli.net/2023/02/23/niL4mGECxHTIbQg.jpg)
+![5613ec79jw1f7xleabzvzj21h016eten.png](https://img.jon.observer/archive/06a093a9975ad028.jpg)
 
 ## 现存问题
 
@@ -124,13 +124,13 @@ description: 在从TouchChina离职前，我决定完成一件一直想做却一
 
 下面是我当时在日记本上画的下载模块的层次结构示意图：
 
-![5613ec79gw1f7y17wt9lbj21kw0yoe0i.png](https://s2.loli.net/2023/02/23/K2MPzb6Cj9EIcNh.jpg)
+![5613ec79gw1f7y17wt9lbj21kw0yoe0i.png](https://img.jon.observer/archive/da957c3901547e37.jpg)
 
 每一层之间仅保留最基本的数据请求和数据反馈。
 
 新的结构图大概是这个样子：
 
-![5613ec79gw1f7y26hsd5tj21g412m44r.png](https://s2.loli.net/2023/02/23/GoiHa3z8tvOUyVh.jpg)
+![5613ec79gw1f7y26hsd5tj21g412m44r.png](https://img.jon.observer/archive/cc97c20220935716.jpg)
 
 最明显的区别就是把模块之间的紧耦合变成了虚线显示的Notification，并且去掉了所有跨级调用。
 
@@ -182,7 +182,7 @@ description: 在从TouchChina离职前，我决定完成一件一直想做却一
 ### 使用预处理标志
 
 直接看图：
-    ![5613ec79jw1f7yui16xaej20y3046q44.png](https://s2.loli.net/2023/02/23/MmFCd3KfhQxcOli.jpg)
+    ![5613ec79jw1f7yui16xaej20y3046q44.png](https://img.jon.observer/archive/d4f790898d078592.jpg)
 
 使用Preprocessor Symbol的好处是什么呢？还以刚才的常量定义为例：
 
@@ -207,11 +207,11 @@ description: 在从TouchChina离职前，我决定完成一件一直想做却一
 
 如此便可以一劳永逸地解决各种常量在开发版和正式版中的切换问题，你从此可以忘掉它，在切换scheme的时候一切都会自动调整，免去了可能的错误。
 
-![5613ec79jw1f7yyy6rullj20b606mdgl.png](https://s2.loli.net/2023/02/23/GZDlLAayWtEMCXO.jpg)
+![5613ec79jw1f7yyy6rullj20b606mdgl.png](https://img.jon.observer/archive/739e74a283e3885e.jpg)
 
 如果你有更多的scheme，希望更细粒度地进行控制，可以使用Swift Flag:
 
-![5613ec79jw1f7yxhrdxltj20tb04yq3v.png](https://s2.loli.net/2023/02/23/bgE8mXPyCVO51es.jpg)
+![5613ec79jw1f7yxhrdxltj20tb04yq3v.png](https://img.jon.observer/archive/6c81da304f7a2824.jpg)
 
 在此不再赘述。
 
@@ -358,7 +358,7 @@ CMDataSource.sharedInstance.removeCity(city)
 1. 如前所述，对于线路数据需要再进行加工才能使用。
 
     如图，光是确定各种情况下的末班车时间就有下面一大堆方法：
-    ![](https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/5613ec79jw1f7z9j3titcj20se09a0vl.jpg)
+    ![](https://img.jon.observer/archive/c49813fb3db675ac.jpg)
 
     在`tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath`里就更加惨不忍睹。
 
@@ -432,7 +432,7 @@ public func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: N
 而且，cell里面的地铁线路，是用`CoreGraphic`自己画的。
 甚至，线路上的文字是黑色还是白色，都是通过算法自动生成的（参考了[这里](http://stackoverflow.com/questions/3942878/how-to-decide-font-color-in-white-or-black-depending-on-background-color)的讨论）。
 
-<img src="https://s2.loli.net/2023/02/23/vcrZwxE3pKiVmQW.jpg" width="60%">
+<img src="https://img.jon.observer/archive/5f932dacdc41d650.jpg" width="60%">
 这样的灵活度基本上算是达标了:)
 
 PS. 在完成整个项目之后，我试着把新版app在iPad上跑了一下，惊讶地发现，在我没有改动任何地方的情况下，居然所有页面的UI都显示正常！这在引入约束条件生成UI之前简直是不可想象的。
@@ -542,7 +542,7 @@ UI约束与数据初始化一气呵成，而且清晰明了。（顺便感谢Swi
 
 用到搜索页的地方有两处，一个是首页点击最上方进入的页面，一个是首页点击下方右边按钮进入的页面。两者的不同是：前者有输入起点和终点的工具栏，后者只是单纯搜索定位车站。
 
-![5613ec79jw1f7ztpzxw31j21jk0xcn1y.png](https://s2.loli.net/2023/02/23/yb5M2LcIEAno8Vf.jpg)
+![5613ec79jw1f7ztpzxw31j21jk0xcn1y.png](https://img.jon.observer/archive/56cea6a72221ac6c.jpg)
 
 #### 问题
 
@@ -719,7 +719,7 @@ deinit{
 ### 致谢页面
 
 作为一个有点情怀的程序员，我一直对于程序中没有对开源库的致谢这一点耿耿于怀。以前对项目没有话语权，也腾不出手做，这次怎么也得补上：
-<img src="https://s2.loli.net/2023/02/23/ThS49zNxY6cOBmX.jpg" width="60%">
+<img src="https://img.jon.observer/archive/e10ca54329172e55.jpg" width="60%">
 注：由于当时在发布时CocoaPods和Swift还有些兼容性问题，所以没有用CocoaPods自动生成的，而是自己写了个HTML网页。
 
 ### 关于页
@@ -727,28 +727,28 @@ deinit{
 关于页也是夙愿之一。事实上更早的版本中有这个页面，但由于一些不可考的原因给砍掉了。
 我仿照之前的关于页用Photoshop作了个图，并且顺便把以前版本的关于页也加了进来，往右边滑动即可看到。虽然这么个深藏在n级页面之下的页面估计没多少人点进来，但总算还是为以前那些已经离职的曾经为地铁通出过力的同事在这个角落立了个碑。
 
-<img src="https://s2.loli.net/2023/02/23/SqCpQsx6ad5Z1og.jpg" width="60%">
+<img src="https://img.jon.observer/archive/6a7f253418266b81.jpg" width="60%">
 
 ### 历史版本
 
 这个点子我是在做好线路详情页的时候想到的：既然我做了一套可以在cell上画线路的代码，那么我可以把它复用到别的地方啊——比如整个地铁通的发展史！
 于是就有了下面的页面：
 
-<img src="https://s2.loli.net/2023/02/23/GJKOikCTs1F7LPt.jpg" width="60%">
+<img src="https://img.jon.observer/archive/c744b98355ae1291.jpg" width="60%">
 
 看起来很简单，其实做起来还是有点麻烦的。我在元旦跨年的时候去了趟日本休年假，途中带上了笔记本电脑，那真是一有时间就在做这个页面啊……
 
-![5613ec79jw1f7y52ic05dj21hc1z4x0s.png](https://s2.loli.net/2023/02/23/uDrE93QBvgadKCX.jpg)
+![5613ec79jw1f7y52ic05dj21hc1z4x0s.png](https://img.jon.observer/archive/ed5517d0ed57e5a0.jpg)
 
 ### 末班车提示
 
 这也是我私心特别想做的功能，也借着这次机会做了出来：
 
-<img src="https://s2.loli.net/2023/02/23/MExPOTJo6Kj4XUG.jpg" width="60%">
+<img src="https://img.jon.observer/archive/e85e45e6bb2117e0.jpg" width="60%">
 
 上个动图演示：
 
-![5613ec79gw1f80yq2elx9g20c80lrnpd.png](https://s2.loli.net/2023/02/23/eN1rVqMzhPkomws.gif)
+![5613ec79gw1f80yq2elx9g20c80lrnpd.png](https://img.jon.observer/archive/a19d9f1a8a287a92.gif)
 
 对于地铁线路而言，首班车很简单——只需从数据库中读取起点站的首班车信息即可。可末班车却复杂得多，它既不是简单的起点站末班车时间，也不是最后一个换乘站的末班车时间，而是有点类似于木桶原理，取决于短板——也就是说，取决于整条换乘路径中收班最早的换乘站。
 在之前的版本中，我们实现了这个算法，但不时有用户表示疑惑：这个末班车是怎么算出来的？为什么这么诡异？
@@ -756,7 +756,7 @@ deinit{
 只要赶上标红字的站点的末班车，整条末班车线路就能成立。
 
 事实上，之前的产品经理曾经做出过一版设计：
-<img src="https://s2.loli.net/2023/02/23/r58NUvdsSymeVpO.jpg" width="60%">
+<img src="https://img.jon.observer/archive/269583c36a2e9475.jpg" width="60%">
 
 我不喜欢这个设计，因为它割裂了上下文。弹窗是个十分影响交互体验的设计模式，除非你一定要显式地引起用户注意，否则引入弹窗就是错误的。电脑出栈入栈尚且有开销，何况人脑？（另外注意这个页面里的“首班车”和“末班车”按钮——没有比这俩按钮更突兀的设计了）
 后来这个功能在反对声中索性被砍掉了，但我还是觉得这个需求是有必要的，只是需要找到更合理的设计。
@@ -770,7 +770,7 @@ PS. 那些大公司的软件里彩蛋到底是怎么埋的？一Code Review不�
 ## 未竟事业
 
 事实上，我还抽空稍微规划了一下iPad版本的地铁通：
-![5613ec79jw1f87g7fusumj21kw11xk57.png](https://s2.loli.net/2023/02/23/mExW1lZiNCtI3gb.jpg)
+![5613ec79jw1f87g7fusumj21kw11xk57.png](https://img.jon.observer/archive/35c413345d137e13.jpg)
 
 但由于时间实在是不够用，最终作罢。
 
@@ -780,16 +780,16 @@ PS. 那些大公司的软件里彩蛋到底是怎么埋的？一Code Review不�
 当时赶工时每天唯一的娱乐是伴饭看一集《广告狂人》，所以到这个想广告词的环节觉得特别带感，感觉Don Draper（《广告狂人》男主角）上身。
 于是就有了我用Photoshop做的下面这一批AppStore宣传图：
 
-![5613ec79jw1f811hg8q9kj21kw0k7dnk.png](https://s2.loli.net/2023/02/23/gc6xaVe42CpjwTI.jpg)
+![5613ec79jw1f811hg8q9kj21kw0k7dnk.png](https://img.jon.observer/archive/1616502929fffaf8.jpg)
 
 扶上驴，送一程。至此，对于这个项目，我的任务差不多完成了。
 用户反馈差不多是这样：
 
-<img src="https://s2.loli.net/2023/02/23/XfZDGl1n7TsxCuI.jpg" width="60%">
+<img src="https://img.jon.observer/archive/54ccbd613dc48b6f.jpg" width="60%">
 
 就用项目刚开始时我在豆瓣发的一条广播来结束本文吧：
 
-<img src="https://s2.loli.net/2023/02/23/IPHQlh3BS78Ff1v.jpg" width="60%">
+<img src="https://img.jon.observer/archive/b95a93771793b565.jpg" width="60%">
 
 希望能给你带来一些启发，欢迎提出意见和批评。
 感谢观赏。

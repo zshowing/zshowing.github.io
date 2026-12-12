@@ -64,4 +64,4 @@ Project「Crossroads」。
 然后还是挺感慨的……不仅前几天正好刚刚走过一个人生的 crossroad（虽然是完全出乎意料的那个方向……），而且想来接下来也差不多到主动选择走人生的哪条路的时刻了。
 然后我~~念了两句诗~~做了个海报：
 
-![5613ec79ly1g2hjtv0zyej21mc2907db.png](https://s2.loli.net/2023/02/23/DIcroTCWxgOtlQ6.jpg)
+![5613ec79ly1g2hjtv0zyej21mc2907db.png](https://img.jon.observer/archive/c3fe169c10c9eba5.jpg)

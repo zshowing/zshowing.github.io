@@ -22,12 +22,12 @@ description: 总结了一些自己在用Photoshop进行设计时的习惯，算�
 
 例子：“豆瓣电台明信片计划”之“超级马里奥”，就是先在Wallpaper文件夹看到了一张Mario的壁纸，激发了灵感，然后在网上搜来另外的素材图完成的：
 
-![](http://ww3.sinaimg.cn/mw690/5613ec79gw1f7wh5zhcwtj21d80ygdm7.jpg)
+![](https://img.jon.observer/archive/fb66ace0dbdca179.jpg)
 
 
 例子：“Science板水源BBS进站”这个任务，就是想到了之前拍的这张照片，然后一口气完成的文案、构图和后期整合：
 
-![](http://ww1.sinaimg.cn/large/5613ec79gw1f7wh6l9m6gj20jg0b4dkk.jpg)
+![](https://img.jon.observer/archive/576a4d590d95218c.jpg)
 
 ### 素材的搬运工
 
@@ -35,7 +35,7 @@ description: 总结了一些自己在用Photoshop进行设计时的习惯，算�
 其实这个限于两点：我的出身——非设计专业出身，和我的设备——没有手绘设备。而且，我还很烦鼠绘……
 所以我一直觉得，我到现在为止唯一称得上是“设计”的作品是那幅人大附中柜门号码加工出的“RDFZ”，只有这个是我真正从无到有一点点做出来的，其他的都是加工。
 
-![](http://ww3.sinaimg.cn/large/5613ec79gw1f7wh7j8rrwj20iw07sab4.jpg)
+![](https://img.jon.observer/archive/6ff7c5708effc153.jpg)
 
 ### 模仿
 
@@ -43,13 +43,13 @@ description: 总结了一些自己在用Photoshop进行设计时的习惯，算�
 
 在Themex看到别人的签名档好看，就一口气做了三四个；看到有人给漫画原画上色，我就也抓了幅当时正在看的《I\`S》的原画来上色；看到Dreamxis设计的UI漂亮得令人发指，就模仿着弄了个“你丫是好人”的对话框……
 
-![](http://ww3.sinaimg.cn/large/5613ec79gw1f7wh8rdvnkj20i208c0u9.jpg)
+![](https://img.jon.observer/archive/cc607a0bb75a82f2.jpg)
 
 其实这有利于PS的进阶，因为一切技术都是在练习中才能进益的。自己的东西在某种程度上也建立在模仿的基础上。
 
 更多的心理因素暂不分析——困了- – 写完睡觉了……
 
-![](http://ww1.sinaimg.cn/mw690/5613ec79gw1f7wh9bo4tgj21560uttrb.jpg)
+![](https://img.jon.observer/archive/45cf3d3b68b13bc7.jpg)
 
 ### 蓝色控
 
@@ -60,17 +60,17 @@ description: 总结了一些自己在用Photoshop进行设计时的习惯，算�
 
 后来拿北京板进站做的签名档，四格代表的是北京的四季：
 
-![](http://ww3.sinaimg.cn/large/5613ec79gw1f7whac3gtkj20go046dh2.jpg)
+![](https://img.jon.observer/archive/daf9fdf7933b5026.jpg)
 
 
 给石导做的海报，上面那蓝色让我自己心醉至今- – 这也是这篇文章写作的动因之一：
 
-![](http://ww4.sinaimg.cn/large/5613ec79gw1f7whhk14fxj20ci0goq4w.jpg)
+![](https://img.jon.observer/archive/6aa4b144f06613a0.jpg)
 
 
 例子：应一个朋友的请求帮忙做的BBS进站，灵感来自于豆瓣友邻[@小哀](https://www.douban.com/people/hayibala/) 拍的[照片](https://www.douban.com/note/35071692/)：
 
-![](http://ww3.sinaimg.cn/large/5613ec79gw1f7whjkrpfbj20jg0b4n0p.jpg)
+![](https://img.jon.observer/archive/b6d799a749ab792c.jpg)
 
 ### 没事找事
 
@@ -81,7 +81,7 @@ description: 总结了一些自己在用Photoshop进行设计时的习惯，算�
 
 08年CS板板衫设计，典型的没事找事。当时我还根本不怎么会用PS呢，这个设计图现在看来和垃圾似的……
 
-![](http://ww3.sinaimg.cn/large/5613ec79gw1f7whm54zk7j20b209k3yp.jpg)
+![](https://img.jon.observer/archive/876e16f98966000d.jpg)
 
 说真的，不管是什么样的活儿，做完了都会有这样那样的收获，这种收获是你看教程的时候怎么也学不到的。
 
@@ -101,7 +101,7 @@ P.S 在这个过程中，有一件事情让我后来每次想起的时候都会�
 
 现在我的硬盘里还保存着这幅图的原件，其最后修改时间是——2008年11月21日，凌晨4点09分。
 
-![](http://ww3.sinaimg.cn/large/5613ec79gw1f7whn4p0qxj20jg0b4n04.jpg)
+![](https://img.jon.observer/archive/e83c251500d8f2dc.jpg)
 
 后来还发生了好多事情，好多好多，学校里的募捐，水源站庆晚会上来自化疗室的VCR……我们听到了很多好消息，听到李文昕学姐配型成功，移植成功，病情稳定，一系列的消息……
 

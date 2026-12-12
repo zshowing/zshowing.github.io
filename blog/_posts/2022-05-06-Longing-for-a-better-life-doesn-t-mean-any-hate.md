@@ -14,7 +14,7 @@ series_title: 习近平治下的新冠疫情乱象
 前几天，同济大学有位学生面对校领导开会时无视学生诉求闭了他的麦继续低头念稿的行为，终于忍无可忍，在投屏中亮出了这张PPT：
 
 
-![](https://i.imgtg.com/2022/05/06/zgsSN.jpg)
+![](https://img.jon.observer/archive/8321b92a2211240b.jpg)
 
 
 （整件事情有很多前情，完整可见这篇「[同济大学的学生不能忍了](http://mp.weixin.qq.com/s?__biz=MzI4MzYzMzUwMQ==&mid=2247505002&idx=1&sn=65d6504699d6c70cd3852f8da8cafbe5&chksm=eb852658dcf2af4ef1e554af574b13af5a8591f63b37a6ab1c3a1e839372de670d87168d84eb&scene=21#wechat_redirect)」）
@@ -26,7 +26,7 @@ series_title: 习近平治下的新冠疫情乱象
 
 只有极少数学校的学生有勇气站出来反抗不合理的行为。除了上面的同济大学，下图是南开大学：
 
-![](https://i.imgtg.com/2022/05/06/zgVCC.jpg)
+![](https://img.jon.observer/archive/b9b7d0788b72f702.jpg)
 
 
 （他们发声也被捂嘴了，只存一篇「[非常遗憾，非常抱歉](http://mp.weixin.qq.com/s?__biz=MzkyMTI2OTYyMA==&mid=2247483662&idx=1&sn=ed7579278406c799bd445244f550743c&chksm=c1876515f6f0ec03eb288021568b082990a95a25cc33975fee5569d93ba56b12949d328f4705&scene=21#wechat_redirect)」）

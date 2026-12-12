@@ -13,12 +13,12 @@ description: “经理”，又叫徐经理，是以前公司的产品经理，�
 
 5月12日，天高云淡，惠风和畅，正在我鱼块地和PM同学讨论问题的时候，突然看到了这么一行：
 
-![p26895813.webp](https://s2.loli.net/2023/02/22/vEBXMoatgKQfnl4.webp)
+![p26895813.webp](https://img.jon.observer/archive/f7d2a862aa70ea21.webp)
 
 图中名crystal者，徐经理也，加入公司一年有余。初来时是实习生，除从事产品工作外，还负责大大小小的从数据整理到新闻运营等各种琐碎的杂活儿。半年后经理读研毕业，便顺势正式进了公司。
 把聊天记录翻到头，经理加入的日期是2013年11月12日，我恰好处于一个心情的低谷期。记得这样的巧合当时还让我相当惊异了下，不过她给我的第一印象却是：
 
-![p26898602.webp](https://s2.loli.net/2023/02/22/dBX9AsgU2onfeZM.webp)
+![p26898602.webp](https://img.jon.observer/archive/16865e31090273ed.webp)
 
 嗯……一个自带呆萌加成的形象呼之欲出（好委婉）。
 
@@ -31,12 +31,12 @@ description: “经理”，又叫徐经理，是以前公司的产品经理，�
 
 我翻看了下手机里的照片，正巧发现了很早拍的一张午休时的抓拍：
 
-![p26900879.webp](https://s2.loli.net/2023/02/22/6RNWgehL9GjFCAB.webp)
+![p26900879.webp](https://img.jon.observer/archive/a30721a8d611bd5c.webp)
 
 于是，一个点子出现在脑海里：我可以做个卡片嘛！
 大概是这个样子：
 
-![p26901125.webp](https://s2.loli.net/2023/02/22/cjXUAQGDraNpvVZ.webp)
+![p26901125.webp](https://img.jon.observer/archive/bfaf07064045917e.webp)
 
 ### Days in TouchChina
 
@@ -46,19 +46,19 @@ description: “经理”，又叫徐经理，是以前公司的产品经理，�
 
 注：头像来自设计部同事自己的设计
 
-![p26901235.webp](https://s2.loli.net/2023/02/22/QIWEyH4K5rTLtbc.webp)
+![p26901235.webp](https://img.jon.observer/archive/d167262fea63bcc5.webp)
 
 ### Days in TC系列之桌面
 
-![p26901226.webp](https://s2.loli.net/2023/02/22/idQpDAUvLqPK4HJ.webp)
+![p26901226.webp](https://img.jon.observer/archive/686f3c6c5de4f041.webp)
 
 ### Days in TC系列之考勤卡
 
-![p26901215.webp](https://s2.loli.net/2023/02/22/ThgC3EbzUwerySl.webp)
+![p26901215.webp](https://img.jon.observer/archive/d8aee4368e20ab00.webp)
 
 ### 工作照摆拍
 
-![p26901368.webp](https://s2.loli.net/2023/02/22/mZB5OkV9TReLzE4.webp)
+![p26901368.webp](https://img.jon.observer/archive/1f6bf5aa7f2cecab.webp)
 
 ## 致经理
 

@@ -13,7 +13,7 @@ description: 可惜没过审。
 
 然后我想起多年前在网上闲逛时，曾经看到过[英国议会的网站](https://www.parliament.uk/)，当时令我惊讶的是每位议员的信息在这个网站上披露得极其详尽——详尽到他在历次议题投票时都投了哪些票，曾经提出过哪些提案，在议院辩论时的每一句发言……他在议员生涯中的一切，事无巨细，全部记录在案。
 
-![](https://i.imgtg.com/2023/02/16/dKld1.png)
+![](https://img.jon.observer/archive/4ef158baebc44ae2.png)
 
 我不服气的劲儿就上来了：凭什么我们没有类似的网站可以查询呢？
 
@@ -25,12 +25,12 @@ description: 可惜没过审。
 
 我国人大的官方网站是[「全国人大网」](http://www.npc.gov.cn/)，点击首页侧边栏的“全国人大代表信息”，可以看到分省显示的全国人大代表的……姓名列表（姓名不可点击）。
 
-![](https://i.imgtg.com/2023/02/16/dKjOI.png)
+![](https://img.jon.observer/archive/a67bb93796d4cef0.png)
 
 然后我又去找了北京人大的官方网站，情况也差不多。
 而做得最好的是我接下来去的[上海人大](http://odbapp.eastday.com/shrdweb/dbxx.aspx)的网站：
 
-![](https://i.imgtg.com/2023/02/16/dK8u6.png)
+![](https://img.jon.observer/archive/543ae1fb7d51fa5c.png)
 
 不仅分区列出了人大代表的姓名和照片，还能查询联系方式，更牛逼的是，你还能点击“给代表留言”，来一对一地反映问题！
 作为中国内地最先进和现代化的城市，上海又一次比落后的北京不知高到哪里去了。
@@ -41,14 +41,14 @@ description: 可惜没过审。
 
 搜索的结果让我不太满意，作为一个手艺人，我立刻想到的是，我能不能自己把这个事儿给干了？
 说干就干。我新注册了一个小程序帐号，现学小程序开发，写爬虫从中国人大网爬名单、从维基百科爬简介，鼓捣了几天，做出了一个大概：
-<img src="https://i.imgtg.com/2023/02/16/dKuFP.png" width="60%">
-<img src="https://i.imgtg.com/2023/02/16/dZMyB.png" width="60%">
+<img src="https://img.jon.observer/archive/e0d34b3ffcc93a7e.png" width="60%">
+<img src="https://img.jon.observer/archive/14ef6bd1b0b1242f.png" width="60%">
 
 当然，后面的几个tab由于没有公开的资料，只能留在那里占位。
 
 今天（6月10日），我提交了审核。当时我看到小程序后台提供了一次加急审核的机会，只是要提供加急理由。这种无中生有的理由不能不让我想到管制最宽松的那段时间里，一段著名的讽刺相声中的一句：
 
-![](https://i.imgtg.com/2023/02/16/dZOds.jpg)
+![](https://img.jon.observer/archive/eb738248139d72a6.jpg)
 
 然后我就被拒了。
 可能这注定是一次无果而终的尝试吧。
@@ -57,4 +57,4 @@ description: 可惜没过审。
 
 PS. 我还专门为这个小程序手绘了logo，现震撼附于最后——
 
-![](https://i.imgtg.com/2023/02/16/dZ5ES.png)
+![](https://img.jon.observer/archive/d1638face89c6cdd.png)

@@ -59,7 +59,7 @@ series_title: How I Met Your Mother
 
 去年年底我翻看了那年九月份从日本回来后第一次再见面那天的日记：
 
-![](https://i.imgtg.com/2023/02/16/dAj8L.jpg)
+![](https://img.jon.observer/archive/8d42d0fb35783e29.jpg)
 
 然后才想起，早在2020年8月的那篇文章之前一年时，我就已经在说“Common Grounds”的问题了。
 
@@ -74,12 +74,12 @@ series_title: How I Met Your Mother
 > 《Fin》
 
 所以，当我刚开始意识到这件事可能不work的时候，我随即意识到另一件事，就是如果它真的是无法被培养出来的话，那它就完全取决于遇见与否——这岂不就太难了么……按这个世界的结婚率来讲，它应该没有这么难才对啊。
-<img src="https://i.imgtg.com/2023/02/16/dA6xi.png" width="60%">
+<img src="https://img.jon.observer/archive/5e82be5bce4c12ad.png" width="60%">
 
 我在“自己的要求是不是过高”这件事上进行了长达数月的自我审视，到最后也没有个结果；还是最后下决心和朋友打了电话求助后才彻底停止。
 
 <figure>
-<img src="https://i.imgtg.com/2023/02/16/dAC0p.jpg" width="85%">
+<img src="https://img.jon.observer/archive/8663997fb6334ab3.jpg" width="85%">
 <figcaption>书名：《亲密关系》。“关系低于自己所期望的，但没有替代关系。”</figcaption>
 </figure>
 

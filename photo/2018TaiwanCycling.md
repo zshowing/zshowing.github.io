@@ -9,6 +9,6 @@ photos:
   size: 11
 ---
 一些相关经历可见状态合集「[2018年12月](/thought/201812/)」，每天的行程大概是：
-![](https://s2.loli.net/2023/02/20/R1yquDYZ6seS8mP.jpg)
+![](https://img.jon.observer/archive/363a6203349113cc.jpg)
 
 ---

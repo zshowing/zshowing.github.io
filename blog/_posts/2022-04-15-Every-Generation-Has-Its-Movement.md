@@ -49,7 +49,7 @@ series_title: 习近平治下的新冠疫情乱象
 我们是花了多大代价才总结出“**实事求是**”这四个字的？
 
 我喜爱的重轻老师的评价也类似：
-<img src="https://i.imgtg.com/2022/04/16/kwFXU.png" width="45%">
+<img src="https://img.jon.observer/archive/1b62435016062790.png" width="45%">
 
 没错，“人 is irrelevant”。
 接下来将会继续发生各种神奇的事情。“人 is irrelevant”，“经济 is irrelevant”，“物资 is irrelevant”，everything is irrelevant.
@@ -64,4 +64,4 @@ Except the **number**. The target is **ZERO**.
 
 **实事求是**。
 
-<img src="https://i.imgtg.com/2022/04/16/kwixY.jpg" width="50%">
+<img src="https://img.jon.observer/archive/9e6a9843a4b4dcff.jpg" width="50%">

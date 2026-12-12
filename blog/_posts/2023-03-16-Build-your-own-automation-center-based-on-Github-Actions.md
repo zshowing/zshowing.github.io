@@ -35,7 +35,7 @@ description: 后知后觉地发现Github Actions竟然如此良心。
 
 不过由于我没有小号，甚至没有可以用来申小号的手机号，因此所有的回复都是以**我自己回复自己**这种撒鼻息的形式进行的……
 
-![截屏2023-03-16 21.50.24.png](https://s2.loli.net/2023/03/16/zl5eQXSjfr17CBZ.png)
+![截屏2023-03-16 21.50.24.png](https://img.jon.observer/archive/f8c5f0336e675cc3.webp)
 
 ## 自动上访
 
@@ -66,7 +66,7 @@ message:|
 {% endraw %}
 
 最后的成果大概是：
-<img src="https://s2.loli.net/2023/03/16/uCtvsEy6qbZezIP.png" width = "60%">
+<img src="https://img.jon.observer/archive/4b83749493ba13c4.webp" width = "60%">
 
 > 请忽略这个bot的名字。
 三年前我似乎想写个服务来记录豆瓣上面电影的评分变化，结果马上发现早有人[造好了这个轮子](https://douyabot.com/)。~~然后bot的名字也没法改了~~
@@ -87,7 +87,7 @@ Github Actions的最短执行间隔是5分钟，这比不上我当初在电脑�
 
 我把上访的时间设在了凌晨，每天两次，不多不少。
 
-<img src="https://s2.loli.net/2023/03/16/DntBf4JTPhKNyua.png" width = "60%">
+<img src="https://img.jon.observer/archive/21b776e70367bfcd.webp" width = "60%">
 
 ## 新种子报喜器
 
@@ -112,7 +112,7 @@ export DISPLAY=:99
 
 > *更新于2023.3.19：*
 早上终于收到了这条通知！
-<a href="https://smms.app/image/9ZEoS1FAcU27Vte" target="_blank"><img src="https://s2.loli.net/2023/03/19/9ZEoS1FAcU27Vte.png" width="60%"></a>
+<a href="https://smms.app/image/9ZEoS1FAcU27Vte" target="_blank"><img src="https://img.jon.observer/archive/91ec33334633c98a.webp" width="60%"></a>
 
 ## 其他以及Todo
 

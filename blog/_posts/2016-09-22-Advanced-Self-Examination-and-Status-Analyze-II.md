@@ -51,7 +51,7 @@ description: 工作五年后的Gap quarter，和跳出舒适区后的思考。
 
 以上写于4月28日。
 
-![5613ec79gw1f82dri8yrlj21kw16ox4p.png](https://s2.loli.net/2023/02/28/uVYE4FDQAwih1KH.jpg)
+![5613ec79gw1f82dri8yrlj21kw16ox4p.png](https://img.jon.observer/archive/31fa6e555539b211.jpg)
 
 这阶段没太多好讲的，除了把心心念念的游戏打完，去英国当了次BM教徒之外，就算是彻底和之前的日子做了个了结吧——我的房间里从高中毕业后就一直堆在那里没心气儿整理的几个大箱子终于被一点点清空了，没有个整块的时间（花了两周多！）真是不敢启动这么大的工程。
 
@@ -59,12 +59,12 @@ description: 工作五年后的Gap quarter，和跳出舒适区后的思考。
 
 上面的工作列表中排在第一位的是设计图标，这是受到一个正在创业的朋友的委托——某种程度上讲是照顾，因为她知道我对这一方面有兴趣。另外，前面提到的设计公司Logo也是给她们做的方案（见[《Simptrue企业VI视觉设计策划案》](/blog/2016/02/24/visual-design-for-Simptrue/)），只不过最终在竞标中败给了专业设计师。
 
-![5613ec79jw1f82a9oqt7rj21kw11xatq.png](https://s2.loli.net/2023/02/28/DXyHzNnVvCdEmTL.jpg)
+![5613ec79jw1f82a9oqt7rj21kw11xatq.png](https://img.jon.observer/archive/f9305d4001580cc4.jpg)
 
 等这个设计告一段落之后，我的另一个夙愿又浮上心头，就是上面列表中的第三点。一直以来，我都有个自己设计一个属于自己的个人主页的想法，这次终于有整块的时间来搞一搞了。从搜集相关作品，到出设计图，到做资源，到写代码，差不多弄了一个月。（虽然，中间又夹杂了两局文明5和一部动漫 =.=）
 （设计过程详见另一篇https://www.douban.com/note/566496095/）
 
-![画板 1 - v0510 - with bottom.jpg](https://s2.loli.net/2023/02/23/HtYdj7VpbZCLKWk.jpg)
+![画板 1 - v0510 - with bottom.jpg](https://img.jon.observer/archive/b92bc13fd66d87e1.jpg)
 
 最后的结论是，在这方面要想真正做点东西，果然还是需要相当长的储备才行。至于成为理想中的自由职业者，更是差得太远。年初时曾经对离职后的生活充满憧憬（[《Bye, 2015》](/blog/2016/01/01/Summary-of-2015/)），到这时已经觉察出有点图森破乃衣服了。
 
@@ -73,7 +73,7 @@ description: 工作五年后的Gap quarter，和跳出舒适区后的思考。
 于是我想到了之前一直没认真考虑过的事情：留学——既然搞设计没有那么容易，我就去真刀真枪学一年。这也是上面的列表中紧随个人网站，排名倒数第三的议题。
 所以，一整个7月份，我都在一边看《废柴联盟》，一边背单词。
 
-![](http://ww3.sinaimg.cn/large/5613ec79jw1f82aqu1wbej21kw16mdva.jpg)
+![](https://img.jon.observer/archive/c19326a5bdca786f.jpg)
 
 差不多背了两三周之后，我开始跟进阅读。而这一阅读，发现了问题。
 正像我之前那篇文章所写：
@@ -124,4 +124,4 @@ May the force be with you.
 
 <br>
 
-![5613ec79gw1f82dg02wcvj20ff0p1qad.png](https://s2.loli.net/2023/02/28/46HgnFot2qIfL8v.jpg)
+![5613ec79gw1f82dg02wcvj20ff0p1qad.png](https://img.jon.observer/archive/32ccf439b68ab4a2.jpg)
