@@ -12,8 +12,7 @@ important: true
 
 ![](/assets/photos/Crossroads/Crossroads-4.jpg)
 ![](/assets/photos/Crossroads/Crossroads-11.jpg)
-![](/assets/photos/Crossroads/
-Crossroads-16.jpg)
+![](/assets/photos/Crossroads/Crossroads-16.jpg)
 西安这张据说因为站前过街天桥已经拆除，所以已经绝版了。
 ![](/assets/photos/Crossroads/Crossroads-13.jpg)
 ![](/assets/photos/Crossroads/Crossroads-12.jpg)

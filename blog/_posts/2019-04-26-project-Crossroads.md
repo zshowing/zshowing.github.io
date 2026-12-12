@@ -18,43 +18,43 @@ Project「Crossroads」。
 
 这个系列完全是无意中的发现，可能要到2014年香港的那张照拍完后，整理照片时我才猛然意识到：我怎么这么喜欢这个拍摄角度……然后才翻出了之前几年拍的那几张。并且在随后的几年里，才开始有意识地选取同样角度进行拍摄。
 
-![](/assets/photos/Crossroads/Crossroads-16.jpeg)
-![](/assets/photos/Crossroads/Crossroads-15.jpeg)
-![](/assets/photos/Crossroads/Crossroads-9.jpeg)
-![](/assets/photos/Crossroads/Crossroads-13.jpeg)
-![](/assets/photos/Crossroads/Crossroads-5.jpeg)
+![](/assets/photos/Crossroads/Crossroads-16.jpg)
+![](/assets/photos/Crossroads/Crossroads-15.jpg)
+![](/assets/photos/Crossroads/Crossroads-9.jpg)
+![](/assets/photos/Crossroads/Crossroads-13.jpg)
+![](/assets/photos/Crossroads/Crossroads-5.jpg)
 西安这张据说因为站前过街天桥已经拆除，所以已经绝版了。
-![](/assets/photos/Crossroads/Crossroads-18.jpeg)
-![](/assets/photos/Crossroads/Crossroads-20.jpeg)
-![](/assets/photos/Crossroads/Crossroads-2.jpeg)
-![](/assets/photos/Crossroads/Crossroads-19.jpeg)
-![](/assets/photos/Crossroads/Crossroads-14.jpeg)
-![](/assets/photos/Crossroads/Crossroads-11.jpeg)
-![](/assets/photos/Crossroads/Crossroads-12.jpeg)
+![](/assets/photos/Crossroads/Crossroads-18.jpg)
+![](/assets/photos/Crossroads/Crossroads-20.jpg)
+![](/assets/photos/Crossroads/Crossroads-2.jpg)
+![](/assets/photos/Crossroads/Crossroads-19.jpg)
+![](/assets/photos/Crossroads/Crossroads-14.jpg)
+![](/assets/photos/Crossroads/Crossroads-11.jpg)
+![](/assets/photos/Crossroads/Crossroads-12.jpg)
 
 松本的这两张是在同一个路口，拍摄时间相隔一天——第二天早上起来发现下雪了，把我高兴坏了，然后忙不迭回到了前一天拍摄的地点……
 
 之前做的图停留在了2015年松本的这两张，本来印象里后面就开始克制这个系列的创作了——因为不想太过刻意地重复自己，然而在编辑这篇文章的时候又把后面的照片稍微翻了翻（很可能不全），发现还是忍不住拍了不少……
 
-![](/assets/photos/Crossroads/Crossroads-7.jpeg)
+![](/assets/photos/Crossroads/Crossroads-7.jpg)
 
 <p align="center">（东京银座）</p>
 
-![](/assets/photos/Crossroads/Crossroads-8.jpeg)
+![](/assets/photos/Crossroads/Crossroads-8.jpg)
 
 <p align="center">(The Big Ben)</p>
 
-![](/assets/photos/Crossroads/Crossroads-1.jpeg)
+![](/assets/photos/Crossroads/Crossroads-1.jpg)
 
 <p align="center">（英国Cotswolds地区）</p>
 
-![](/assets/photos/Crossroads/Crossroads-10.jpeg)
+![](/assets/photos/Crossroads/Crossroads-10.jpg)
 
 <p align="center">（熊本城）</p>
 
-![](/assets/photos/Crossroads/Crossroads-6.jpeg)
-![](/assets/photos/Crossroads/Crossroads-4.jpeg)
-![](/assets/photos/Crossroads/Crossroads-3.jpeg)
+![](/assets/photos/Crossroads/Crossroads-6.jpg)
+![](/assets/photos/Crossroads/Crossroads-4.jpg)
+![](/assets/photos/Crossroads/Crossroads-3.jpg)
 
 ----
 
