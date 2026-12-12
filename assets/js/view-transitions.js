@@ -335,7 +335,14 @@
     else if (fromRoute === 'thought-list' && toRoute === 'thought-detail') {
       hasTitle = tracker.tag(findThoughtTitleByPath(toPath), 'vt-title');
     }
-    // 9. 日常想法详情 -> 日常想法列表（含 Safari 18.x 浏览器后退）
+    // 9. 日常想法详情 -> 另一篇日常想法（文末上一篇/下一篇导航）
+    else if (fromRoute === 'thought-detail' && toRoute === 'thought-detail') {
+      const navLink = findLinkByPath('.post-nav a[href]', toPath);
+      if (navLink) {
+        hasTitle = tracker.tag(navLink.querySelector('.post-nav-title') || navLink, 'vt-title');
+      }
+    }
+    // 10. 日常想法详情 -> 日常想法列表（含 Safari 18.x 浏览器后退）
     else if (fromRoute === 'thought-detail' && (toRoute === 'thought-list' || toRoute === 'unknown')) {
       hasTitle = tracker.tag(findDetailHeadingTarget(), 'vt-title');
     }
@@ -459,8 +466,8 @@
         if (handoff.hasDate) tracker.tag(card.querySelector('.project-date .vt-date-text'), 'vt-date');
       }
     }
-    // 日常想法列表 -> 日常想法详情
-    else if (fromRoute === 'thought-list' && toRoute === 'thought-detail' && handoff.hasTitle) {
+    // 日常想法列表 / 上下篇 -> 日常想法详情
+    else if ((fromRoute === 'thought-list' || fromRoute === 'thought-detail') && toRoute === 'thought-detail' && handoff.hasTitle) {
       tracker.tag(findDetailHeadingTarget(), 'vt-title');
     }
     // 日常想法详情 -> 日常想法列表

@@ -8,4 +8,41 @@ category: thought
 	<h1><span class="vt-heading-text">{{ page.title }}</span></h1>
 	{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
 </div>
+
+{% assign sorted_thoughts = site.pages | where: "layout", "thought" | sort: "date" %}
+{% assign prev_thought = nil %}
+{% assign next_thought = nil %}
+{% assign found_current = false %}
+{% for item in sorted_thoughts %}
+	{% if found_current %}
+		{% assign next_thought = item %}
+		{% break %}
+	{% endif %}
+	{% if item.url == page.url %}
+		{% assign found_current = true %}
+	{% else %}
+		{% assign prev_thought = item %}
+	{% endif %}
+{% endfor %}
+
+{% if prev_thought or next_thought %}
+<nav class="post-nav" aria-label="日常想法导航">
+	{% if prev_thought %}
+		<a class="post-nav-item post-nav-prev" href="{{ site.baseurl }}{{ prev_thought.url }}" rel="prev">
+			<span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇<span class="post-nav-date">{{ prev_thought.date | date: "%Y-%m" }}</span></span>
+			<span class="post-nav-title">{{ prev_thought.title | escape }}</span>
+		</a>
+	{% else %}
+		<span class="post-nav-placeholder" aria-hidden="true"></span>
+	{% endif %}
+	{% if next_thought %}
+		<a class="post-nav-item post-nav-next" href="{{ site.baseurl }}{{ next_thought.url }}" rel="next">
+			<span class="post-nav-label"><span class="post-nav-date">{{ next_thought.date | date: "%Y-%m" }}</span>下一篇 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
+			<span class="post-nav-title">{{ next_thought.title | escape }}</span>
+		</a>
+	{% else %}
+		<span class="post-nav-placeholder" aria-hidden="true"></span>
+	{% endif %}
+</nav>
+{% endif %}
 {% include comments-giscus.html %}
