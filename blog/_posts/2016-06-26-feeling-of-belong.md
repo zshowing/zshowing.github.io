@@ -3,7 +3,7 @@ title: 归属感
 date: 2016-06-26 00:14:23
 categories: Life
 tags:
-- Desgin
+- Design
 - 作品
 - Life
 description: 自己在网络上寻找归属感的历程。

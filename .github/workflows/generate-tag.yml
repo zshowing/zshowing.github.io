@@ -1,9 +1,16 @@
 name: Generate Tags
 
-on: push
+on:
+  push:
+    paths:
+      - 'blog/_posts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  update_csv:
+  generate_tags:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -19,6 +26,5 @@ jobs:
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
-          git add .
-          git commit -m "tags generated" || echo "No changes to commit"
-          git push origin || echo "No changes to commit"
+          git add tag/
+          git diff --cached --quiet || (git commit -m "tags generated" && git push origin)
