@@ -98,7 +98,7 @@
 	<script src="/assets/js/acgbm-stats.js" defer></script>
 	{% endif %}
 	<script src="/assets/js/site.js" defer></script>
-	<script src="/assets/js/site-stats.js" defer></script>
+	<script src="/assets/js/site-stats.js?v={{ site.time | date: '%s' }}" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-R6BJK9WV14"></script>
 	<script>
@@ -195,6 +195,7 @@
 			</div>
 			<div class="powered-by">Powered by <a href="https://jekyllrb.com/" class="theme-link" rel="noopener" target="_blank">Jekyll</a>, theme designed by Jon.
 			</div>
+			<div class="footer-updated">最近构建于 <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%Y-%m-%d %H:%M" }}</time></div>
 		</div>
 	</footer>
 </div>

@@ -3053,6 +3053,17 @@ a.footer-stat:hover .footer-stat-num {
   user-select: none;
 }
 
+.footer-updated {
+  margin-top: 6px;
+  font-size: 0.84em;
+  color: #b0aba3;
+}
+
+.footer-updated time {
+  font-family: 'American Typewriter', 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+}
+
 @media only screen and (max-width: 640px) {
   .footer-inner {
     padding: 24px 16px 28px;
@@ -5813,6 +5824,10 @@ html[data-theme="dark"] .footer-stat-sep {
 html[data-theme="dark"] a.footer-stat:hover,
 html[data-theme="dark"] a.footer-stat:hover .footer-stat-num {
   color: var(--color-red);
+}
+
+html[data-theme="dark"] .footer-updated {
+  color: #635f59;
 }
 
 @media (prefers-reduced-motion: reduce) {
