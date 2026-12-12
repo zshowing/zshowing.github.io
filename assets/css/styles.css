@@ -408,44 +408,57 @@ blockquote li:last-child {
   display: flex;
   justify-content: right;
   align-items: center;
+  gap: 8px;
   font-family: 'American Typewriter', serif;
   color: var(--text-color);
 }
 
-.post-sort #current-section {
-  line-height: 2;
-  font-size: 1.5em;
-  font-weight: 100;
-  color: var(--color-red);
-  padding-right: 5px;
-}
-
-.post-sort #current-section::before {
-  content: "/";
-  color: var(--color-red);
-  /*padding-right: 5px;*/
-}
-
-.post-sort #current-section::after {
-  content: "/";
-  color: var(--color-red);
-  /*padding-left: 5px;*/
-}
-
-.post-sort a {
+.post-sort a,
+.post-sort .post-sort-toggle {
   text-decoration: none;
   color: var(--link-color);
+  font: inherit;
+  font-size: 1em;
+  line-height: 2;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
 
   background-image: linear-gradient(var(--link-color), var(--link-color));
   background-position: 0 bottom;
   background-size: 0 5%;
   background-repeat: no-repeat;
-  transition: color 0.4s ease-in-out, background-size 300ms ease-out;
+  transition: font-size 0.25s ease, color 0.3s ease-in-out, background-size 300ms ease-out;
 }
 
-.post-sort a:hover {
+.post-sort a:hover,
+.post-sort .post-sort-toggle:hover {
   color: var(--link-hover-color);
   background-size: 100% 5%;
+}
+
+.post-sort .post-sort-toggle.is-active {
+  font-size: 1.5em;
+  font-weight: 100;
+  color: var(--color-red);
+  background-size: 0 0;
+}
+
+.post-sort .post-sort-toggle.is-active:hover {
+  color: var(--color-red);
+  background-size: 0 0;
+}
+
+.post-sort .post-sort-toggle.is-active::before,
+.post-sort .post-sort-toggle.is-active::after {
+  content: "/";
+  color: var(--color-red);
+}
+
+.post-sort .post-sort-toggle:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
 }
 
 #all-posts ul {
