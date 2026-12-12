@@ -22,6 +22,96 @@ function registerScrollPercent() {
   window.addEventListener('scroll', handleScroll, { passive: true });
 }
 
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      resolve();
+    } catch (err) {
+      reject(err);
+    } finally {
+      document.body.removeChild(ta);
+    }
+  });
+}
+
+function initHeadingAnchors() {
+  const headings = Array.from(
+    document.querySelectorAll('.post h2, .post h3, .thought-content h2, .thought-content h3, .project-content h2, .project-content h3')
+  );
+  if (!headings.length) return;
+
+  const usedIds = new Set();
+  document.querySelectorAll('[id]').forEach((el) => {
+    if (el.id) usedIds.add(el.id);
+  });
+
+  headings.forEach((heading, idx) => {
+    if (heading.querySelector('.heading-anchor')) return;
+    if (!heading.textContent || !heading.textContent.trim()) return;
+
+    let id = (heading.getAttribute('id') || '').trim();
+    if (!id) {
+      let candidate = `section-${idx + 1}`;
+      let suffix = 2;
+      while (usedIds.has(candidate)) {
+        candidate = `section-${idx + 1}-${suffix++}`;
+      }
+      id = candidate;
+      heading.id = id;
+      usedIds.add(id);
+    }
+
+    const encodedHash = `#${encodeURIComponent(id)}`;
+    const shareHash = /\s/.test(id) ? encodedHash : `#${id}`;
+
+    const anchor = document.createElement('a');
+    anchor.className = 'heading-anchor';
+    anchor.href = encodedHash;
+    anchor.setAttribute('aria-label', '复制该段落直达链接');
+    anchor.title = '复制该段落直达链接';
+    anchor.textContent = '#';
+
+    let resetTimer = null;
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (window.history && typeof window.history.replaceState === 'function') {
+        try {
+          window.history.replaceState(null, '', encodedHash);
+        } catch (err) {
+          // ignore history restrictions
+        }
+      }
+
+      const fullUrl = `${window.location.origin}${window.location.pathname}${shareHash}`;
+      copyTextToClipboard(fullUrl)
+        .then(() => {
+          clearTimeout(resetTimer);
+          anchor.classList.add('is-copied');
+          anchor.textContent = '已复制';
+          resetTimer = setTimeout(() => {
+            anchor.classList.remove('is-copied');
+            anchor.textContent = '#';
+          }, 1500);
+        })
+        .catch(() => {
+          window.location.hash = encodedHash;
+        });
+    });
+
+    heading.appendChild(anchor);
+  });
+}
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
@@ -36,6 +126,8 @@ function initSite() {
   if (typeof window.initPostToc === 'function' && document.querySelector('.post-layout .post')) {
     window.initPostToc();
   }
+
+  initHeadingAnchors();
 
   if (typeof fullScreenImages === 'function') {
     if (document.querySelector('.post')) {

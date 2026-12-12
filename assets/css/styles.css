@@ -19,6 +19,11 @@ html {
   scroll-behavior: smooth;
 }
 
+::selection {
+  background-color: rgba(210, 73, 54, 0.18);
+  color: #1f1d1a;
+}
+
 /* 原生跨页平滑转场与共享元素形变（Safari 18.2+ / Chrome 126+，旧浏览器无感降级） */
 @view-transition {
   navigation: auto;
@@ -931,8 +936,64 @@ blockquote li:last-child {
 }
 
 .post h2,
-.post h3 {
+.post h3,
+.thought-content h2,
+.thought-content h3,
+.project-content h2,
+.project-content h3 {
   scroll-margin-top: 28px;
+}
+
+.heading-anchor,
+.main-text .heading-anchor {
+  display: inline-block;
+  margin-left: 0.42em;
+  border-bottom: none;
+  font-family: 'American Typewriter', 'Lato', serif;
+  font-size: 0.78em;
+  font-weight: 400;
+  line-height: 1;
+  color: #a6a098;
+  text-decoration: none;
+  opacity: 0;
+  vertical-align: baseline;
+  transition: opacity 0.18s ease, color 0.18s ease;
+}
+
+.main-text .heading-anchor::before,
+.main-text .heading-anchor::after {
+  content: none;
+}
+
+h2:hover > .heading-anchor,
+h3:hover > .heading-anchor,
+h2:focus-within > .heading-anchor,
+h3:focus-within > .heading-anchor,
+.heading-anchor.is-copied {
+  opacity: 0.65;
+}
+
+.heading-anchor:hover,
+.main-text .heading-anchor:hover,
+.heading-anchor:focus-visible,
+.heading-anchor.is-copied,
+.main-text .heading-anchor.is-copied {
+  opacity: 1;
+  color: var(--color-red);
+  border-bottom: none;
+}
+
+.heading-anchor.is-copied {
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 0.65em;
+  letter-spacing: 0.02em;
+}
+
+@media (hover: none) {
+  .heading-anchor,
+  .main-text .heading-anchor {
+    opacity: 0.35;
+  }
 }
 
 .main-text h2::before {
@@ -5549,6 +5610,23 @@ html[data-theme="dark"] {
   background-color: #191817;
 }
 
+html[data-theme="dark"] ::selection {
+  background-color: rgba(224, 100, 82, 0.34);
+  color: #faf7f2;
+}
+
+html[data-theme="dark"] .heading-anchor,
+html[data-theme="dark"] .main-text .heading-anchor {
+  color: #77726a;
+}
+
+html[data-theme="dark"] .heading-anchor:hover,
+html[data-theme="dark"] .main-text .heading-anchor:hover,
+html[data-theme="dark"] .heading-anchor.is-copied,
+html[data-theme="dark"] .main-text .heading-anchor.is-copied {
+  color: var(--color-red);
+}
+
 html[data-theme="dark"] body,
 html[data-theme="dark"] .content-wrapper {
   background-color: #191817;
@@ -6461,10 +6539,181 @@ html[data-theme="dark"] .footer-updated {
   .notfound-action,
   .comic-bubble,
   .comic-sparks,
+  .heading-anchor,
   html.theme-transition,
   html.theme-transition body,
   html.theme-transition .content-wrapper {
     transition: none;
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   纸质打印与 PDF 导出样式（@media print）
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html,
+  body,
+  .content-wrapper,
+  html[data-theme="dark"],
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] .content-wrapper {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .content-wrapper {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .main-text,
+  .wrapper,
+  .photoset-wrapper,
+  .photolist-wrapper {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .nav-container,
+  .reading-progress-bar,
+  #image-container,
+  .post-toc-rail,
+  .post-toc-inline,
+  .post-toc-fab,
+  .post-toc-dialog,
+  .post-nav,
+  .post-sort,
+  .giscus,
+  #giscus-comments,
+  .comments,
+  .site-search-dialog,
+  .heading-anchor,
+  .notfound-guide,
+  .image-slider-btn,
+  .image-slider-dots,
+  .footer-stats,
+  .expand-all-button,
+  dialog {
+    display: none !important;
+  }
+
+  p,
+  blockquote,
+  .main-text li,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] .main-text li {
+    color: #1a1a1a !important;
+    font-size: 11pt !important;
+    line-height: 1.75 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .post-title,
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] .post-title {
+    color: #111 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .main-text a,
+  html[data-theme="dark"] .main-text a {
+    color: #111 !important;
+    border-bottom: 1px solid #999 !important;
+  }
+
+  blockquote,
+  pre,
+  figure,
+  table,
+  tr,
+  .post-series,
+  .colophon-specimen,
+  .colophon-palette-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  blockquote,
+  html[data-theme="dark"] blockquote {
+    border-left-color: #999 !important;
+    color: #444 !important;
+  }
+
+  pre,
+  html[data-theme="dark"] pre {
+    background: #f7f7f7 !important;
+    border-left-color: #bbb !important;
+    color: #111 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  .post img,
+  .thought-content img,
+  .main-text img,
+  .photo-list img,
+  .photolist-wrapper img,
+  html[data-theme="dark"] .post img,
+  html[data-theme="dark"] .thought-content img,
+  html[data-theme="dark"] .main-text img {
+    max-width: 100% !important;
+    max-height: 75vh !important;
+    width: auto !important;
+    height: auto !important;
+    box-shadow: none !important;
+    filter: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .image-slider-track {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .image-slider-slide {
+    width: 100% !important;
+    margin-bottom: 12pt;
+  }
+
+  .post-series,
+  html[data-theme="dark"] .post-series {
+    background: transparent !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    padding: 16pt 20pt !important;
+  }
+
+  .shady,
+  html[data-theme="dark"] .shady {
+    background: #eee !important;
+    background-image: none !important;
+    color: #222 !important;
+    box-shadow: none !important;
+  }
+
+  .footer-inner {
+    margin-top: 24pt;
+    padding: 12pt 0 0 !important;
+    border-top: 1px solid #ccc !important;
+    font-size: 9pt;
+    color: #666 !important;
   }
 }
