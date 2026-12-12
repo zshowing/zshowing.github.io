@@ -1,6 +1,6 @@
 ---
 layout: page
-title : 书影游
+title: 书影游
 category: acgbm
 ---
 {% assign movies = site.data.movies %}
@@ -20,16 +20,15 @@ category: acgbm
   <div>
     <h3>书</h3>
     <span class="expand-all-button">展开全部详情</span>
-      {% assign five_star_movies = books | where: "istop", "1.0" %}
-      {% assign five_star_movies_sorted = five_star_movies | sort: "date" | reverse %}
+    {% assign top_books = books | where: "istop", "1.0" | sort: "date" | reverse %}
     <ul class="movie-list">
-    {% for movie in five_star_movies_sorted %}
+    {% for movie in top_books %}
       <li>
         <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
         <div class="movie-detail">
           <div class="movie-description">{{ movie.description }}</div>
           <div></div>
-        {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
+          {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
         </div>
       </li>
     {% endfor %}
@@ -41,37 +40,37 @@ category: acgbm
     <h4>电影</h4>
     <div>
       <span class="expand-all-button">展开全部详情</span>
-        {% assign five_star_movies = movies | where: "istopmovie", "1.0" %}
-        {% assign five_star_movies_sorted = five_star_movies | sort: "date" | reverse %}
+      {% assign top_movies = movies | where: "istopmovie", "1.0" | sort: "date" | reverse %}
       <ul class="movie-list">
-      {% for movie in five_star_movies_sorted %}
+      {% for movie in top_movies %}
+        {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
         <li>
           <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
           <div class="movie-detail">
             <div class="movie-description">{{ movie.description }}</div>
-            <a href="{{ movie.link }}" style="border-bottom:none;"><img class="lazy" data-src="{{ site.baseurl }}/assets/acg-covers/movies/{{ movie.title }}.jpg" loading="lazy" referrer-policy="no-referrer" width="300" height="440"></a>
-          {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
+            <a href="{{ movie.link }}" style="border-bottom:none;"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
+            {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
           </div>
         </li>
       {% endfor %}
       </ul>
       <span class="expand-all-button at-bottom">展开全部详情</span>
     </div>
-    
+
     <div>
       <h4>剧集</h4>
       <div>
         <span class="expand-all-button">展开全部详情</span>
-          {% assign five_star_movies = movies | where: "istopseries", "1.0" %}
-          {% assign five_star_movies_sorted = five_star_movies | sort: "date" | reverse %}
+        {% assign top_series = movies | where: "istopseries", "1.0" | sort: "date" | reverse %}
         <ul class="movie-list">
-        {% for movie in five_star_movies_sorted %}
+        {% for movie in top_series %}
+          {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
           <li>
             <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
             <div class="movie-detail">
               <div class="movie-description">{{ movie.description }}</div>
-              <a href="{{ movie.link }}" style="border-bottom:none;"><img class="lazy" data-src="{{ site.baseurl }}/assets/acg-covers/movies/{{ movie.title }}.jpg" loading="lazy" referrer-policy="no-referrer" width="300" height="440"></a>
-            {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
+              <a href="{{ movie.link }}" style="border-bottom:none;"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
+              {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
             </div>
           </li>
         {% endfor %}
@@ -79,106 +78,73 @@ category: acgbm
         <span class="expand-all-button at-bottom">展开全部详情</span>
       </div>
     </div>
-    
+
     <h4>动画</h4>
     <div>
       <span class="expand-all-button">展开全部详情</span>
-        {% assign five_star_movies = movies | where: "istopanime", "1.0" %}
-        {% assign five_star_movies_sorted = five_star_movies | sort: "date" | reverse %}
+      {% assign top_anime = movies | where: "istopanime", "1.0" | sort: "date" | reverse %}
       <ul class="movie-list">
-      {% for movie in five_star_movies_sorted %}
+      {% for movie in top_anime %}
+        {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
         <li>
           <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
           <div class="movie-detail">
             <div class="movie-description">{{ movie.description }}</div>
-            <a href="{{ movie.link }}" style="border-bottom:none;"><img class="lazy" data-src="{{ site.baseurl }}/assets/acg-covers/movies/{{ movie.title }}.jpg" loading="lazy" referrer-policy="no-referrer" width="300" height="440"></a>
-          {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
+            <a href="{{ movie.link }}" style="border-bottom:none;"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
+            {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
           </div>
         </li>
       {% endfor %}
       </ul>
       <span class="expand-all-button at-bottom">展开全部详情</span>
     </div>
-    
+
   <h3>游</h3>
   <div>
     <span class="expand-all-button">展开全部详情</span>
-        {% assign five_star_movies = games | where: "istop", "1.0" %}
-        {% assign five_star_movies_sorted = five_star_movies | sort: "date" | reverse %}
-      <ul class="movie-list">
-      {% for movie in five_star_movies_sorted %}
-        <li>
-          <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
-          <div class="movie-detail">
-            <div class="movie-description">{{ movie.description }}</div>
-            <a href="{{ movie.link }}" style="border-bottom:none;"><img class="lazy" data-src="{{ site.baseurl }}/assets/acg-covers/games/{{ movie.title }}.jpg" loading="lazy" referrer-policy="no-referrer" width="300" height="440"></a>
+    {% assign top_games = games | where: "istop", "1.0" | sort: "date" | reverse %}
+    <ul class="movie-list">
+    {% for movie in top_games %}
+      {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
+      <li>
+        <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
+        <div class="movie-detail">
+          <div class="movie-description">{{ movie.description }}</div>
+          <a href="{{ movie.link }}" style="border-bottom:none;"><img src="{{ site.baseurl }}/assets/acg-covers/games/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
           {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
-          </div>
-        </li>
-      {% endfor %}
-      </ul>
-      <span class="expand-all-button at-bottom">展开全部详情</span>
+        </div>
+      </li>
+    {% endfor %}
+    </ul>
+    <span class="expand-all-button at-bottom">展开全部详情</span>
   </div>
 
-  <div class="movies-list">
+  <div class="movies-list" data-baseurl="{{ site.baseurl }}">
     <h2>FULL LIST</h2>
     <p>上面是精选，这里则是我所有在豆瓣标记过的书影游作品的详细列表，您可以点击相应的年份和评分来查看。</p>
     <div class="movie-type">
-      <a data-value="book" href="javascript:void 0" class="selected">书</a>
-      <a data-value="movie" href="javascript:void 0">影</a>
-      <a data-value="game" href="javascript:void 0">游</a>
+      <a data-value="book" href="#" class="selected">书</a>
+      <a data-value="movie" href="#">影</a>
+      <a data-value="game" href="#">游</a>
     </div>
-    
+
     <div class="movie-year">
-      <a data-value="" href="javascript:void 0">全部</a>
+      <a data-value="" href="#">全部</a>
       {% for year in all_years %}
-        <a data-value="{{ year }}" href="javascript:void 0">{{ year }}</a>
+        <a data-value="{{ year }}" href="#">{{ year }}</a>
       {% endfor %}
     </div>
 
     <div class="movie-rate">
-      <a data-value="" href="javascript:void 0">全部</a>
-      <a data-value="5" href="javascript:void 0">五星</a>
-      <a data-value="4" href="javascript:void 0">四星</a>
-      <a data-value="3" href="javascript:void 0">三星</a>
-      <a data-value="2" href="javascript:void 0">二星</a>
-      <a data-value="1" href="javascript:void 0">一星</a>
+      <a data-value="" href="#">全部</a>
+      <a data-value="5" href="#">五星</a>
+      <a data-value="4" href="#">四星</a>
+      <a data-value="3" href="#">三星</a>
+      <a data-value="2" href="#">二星</a>
+      <a data-value="1" href="#">一星</a>
     </div>
-    <div class="all-movies">
-      <meta name="referrer" content="no-referrer">
-      {% assign five_star_movies_sorted = movies | sort: "date" | reverse %}
-      {% for movie in five_star_movies_sorted %}
-      <div class="movie-single hide" data-value="{{ movie.date | date: '%Y' }}" data-rating="{{ movie.mine }}" data-type="movie">
-        <a href="{{ movie.link }}"><img class="lazy" data-src="{{ site.baseurl }}/assets/acg-covers/movies/{{ movie.title }}.jpg" loading="lazy" referrer-policy="no-referrer" width="200" height="270"><div class="movie-title">{{ movie.title }}</div></a>
-        <div class="movie-rating" data-rating="{{ movie.mine }}"></div>
-        <div class="movie-comment">{{ movie.comment }}</div>
-        <div class="movie-date">{{ movie.date | date: "%Y.%m.%d" }}标记</div>
-      </div>
-      {% endfor %}
-      {% assign five_star_movies_sorted = games | sort: "date" | reverse %}
-      {% for movie in five_star_movies_sorted %}
-      <div class="movie-single hide" data-value="{{ movie.date | date: '%Y' }}" data-rating="{{ movie.mine }}" data-type="game">
-        <a href="{{ movie.link }}"><img class="lazy" data-src="{{ site.baseurl }}/assets/acg-covers/games/{{ movie.title }}.jpg" loading="lazy" referrer-policy="no-referrer" width="200" height="270"><div class="movie-title">{{ movie.title }}</div></a>
-        <div class="movie-rating" data-rating="{{ movie.mine }}"></div>
-        <div class="movie-comment">{{ movie.comment }}</div>
-        <div class="movie-date">{{ movie.date | date: "%Y.%m.%d" }}标记</div>
-      </div>
-      {% endfor %}
-      {% assign five_star_movies_sorted = books | sort: "date" | reverse %}
-      {% for movie in five_star_movies_sorted %}
-      <div class="movie-single hide" data-value="{{ movie.date | date: '%Y' }}" data-rating="{{ movie.mine }}" data-type="book">
-        <a href="{{ movie.link }}"><img class="lazy" data-src="{{ site.baseurl }}/assets/acg-covers/books/{{ movie.title }}.jpg" loading="lazy" referrer-policy="no-referrer" width="200" height="270"><div class="movie-title">{{ movie.title }}</div></a>
-        <div class="movie-rating" data-rating="{{ movie.mine }}"></div>
-        <div class="movie-comment">{{ movie.comment }}</div>
-        <span class="movie-date">{{ movie.date | date: "%Y.%m.%d" }}标记</span>
-      </div>
-      {% endfor %}
-    </div>
+    <div class="movie-status" id="movie-status" aria-live="polite"></div>
+    <div class="all-movies" id="all-movies"></div>
     {% include csv-update-date.html %}
   </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js"></script>
-<script>
-  new LazyLoad({});
-</script>

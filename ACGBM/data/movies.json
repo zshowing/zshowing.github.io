@@ -1,0 +1,10 @@
+---
+layout: null
+---
+[
+{% assign items = site.data.movies | sort: "date" | reverse %}
+{% for item in items %}
+{% assign safe_title = item.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
+{"t":{{ item.title | default: '' | jsonify }},"f":{{ safe_title | append: '.jpg' | jsonify }},"l":{{ item.link | default: '' | jsonify }},"d":{{ item.date | date: '%Y.%m.%d' | jsonify }},"y":{{ item.date | date: '%Y' | jsonify }},"r":{{ item.mine | default: '' | jsonify }},"c":{{ item.comment | default: '' | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

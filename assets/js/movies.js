@@ -2,7 +2,17 @@
   'use strict';
 
   const SLIDE_DURATION = 300;
+  const BATCH_SIZE = 60;
   const slideTimers = new WeakMap();
+  const dataCache = {};
+  let activeRequestId = 0;
+  let activeObserver = null;
+
+  const TYPE_MAP = {
+    book: { label: '书籍', action: '阅读', folder: 'books', json: 'books.json' },
+    movie: { label: '影视剧', action: '看', folder: 'movies', json: 'movies.json' },
+    game: { label: '游戏', action: '玩', folder: 'games', json: 'games.json' }
+  };
 
   function clearSlideState(el) {
     const timer = slideTimers.get(el);
@@ -98,6 +108,28 @@
     });
   }
 
+  function createCoverFallback(title, isLarge) {
+    const box = document.createElement('div');
+    box.className = isLarge ? 'movie-cover-fallback is-large' : 'movie-cover-fallback';
+    box.textContent = title || '暂无封面';
+    return box;
+  }
+
+  function bindTopPickFallbacks() {
+    document.querySelectorAll('.movie-detail img').forEach((img) => {
+      const replaceBroken = () => {
+        if (!img.parentNode) return;
+        const fallback = createCoverFallback(img.alt, true);
+        img.parentNode.replaceChild(fallback, img);
+      };
+      if (img.complete && img.naturalWidth === 0) {
+        replaceBroken();
+      } else {
+        img.addEventListener('error', replaceBroken, { once: true });
+      }
+    });
+  }
+
   function expandMovie() {
     document.querySelectorAll('.movie-list').forEach((list) => {
       list.addEventListener('click', (e) => {
@@ -152,23 +184,17 @@
   }
 
   function updateMoviesListTitle(type, year, rate) {
-    const typeMap = {
-      book: { label: '书籍', action: '阅读' },
-      movie: { label: '影视剧', action: '看' },
-      game: { label: '游戏', action: '玩' }
-    };
-
-    const typeConfig = typeMap[type] || { label: '', action: '' };
+    const typeConfig = TYPE_MAP[type] || { label: '', action: '' };
     const typeString = typeConfig.label;
     const actionString = typeConfig.action;
 
     let title = year ? `${year}年${actionString}过的` : `全部${actionString}过的`;
 
     if (title.includes('全部')) {
-      if (!rate.includes('全部')) {
+      if (rate && !rate.includes('全部')) {
         title += rate;
       }
-    } else {
+    } else if (rate) {
       title += rate;
     }
 
@@ -179,44 +205,201 @@
     }
   }
 
-  function filterMovies() {
+  function getBaseUrl() {
+    const wrap = document.querySelector('.movies-list');
+    return (wrap && wrap.dataset.baseurl) ? wrap.dataset.baseurl : '';
+  }
+
+  async function fetchTypeData(type) {
+    if (dataCache[type]) return dataCache[type];
+    const config = TYPE_MAP[type];
+    if (!config) return [];
+
+    const url = `${getBaseUrl()}/ACGBM/data/${config.json}`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const items = await res.json();
+    dataCache[type] = items;
+    return items;
+  }
+
+  function buildCard(item, type, baseUrl) {
+    const config = TYPE_MAP[type];
+    const card = document.createElement('div');
+    card.className = 'movie-single';
+
+    const link = document.createElement('a');
+    if (item.l) {
+      link.href = item.l;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    } else {
+      link.href = '#';
+      link.addEventListener('click', (e) => e.preventDefault());
+    }
+
+    const img = document.createElement('img');
+    img.src = `${baseUrl}/assets/acg-covers/${config.folder}/${encodeURIComponent(item.f)}`;
+    img.alt = item.t || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = 200;
+    img.height = 270;
+    img.addEventListener('error', () => {
+      if (img.parentNode) {
+        img.parentNode.replaceChild(createCoverFallback(item.t, false), img);
+      }
+    }, { once: true });
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'movie-title';
+    titleEl.textContent = item.t || '';
+
+    link.appendChild(img);
+    link.appendChild(titleEl);
+    card.appendChild(link);
+
+    const ratingVal = Math.round(parseFloat(item.r)) || 0;
+    const ratingEl = document.createElement('div');
+    ratingEl.className = 'movie-rating';
+    if (ratingVal > 0) {
+      ratingEl.setAttribute('aria-label', `${ratingVal} 星`);
+      for (let i = 0; i < ratingVal; i++) {
+        const star = document.createElement('i');
+        star.className = 'fa-solid fa-star';
+        star.setAttribute('aria-hidden', 'true');
+        ratingEl.appendChild(star);
+      }
+    }
+    card.appendChild(ratingEl);
+
+    if (item.c) {
+      const commentEl = document.createElement('div');
+      commentEl.className = 'movie-comment';
+      commentEl.textContent = item.c;
+      card.appendChild(commentEl);
+    }
+
+    if (item.d) {
+      const dateEl = document.createElement('div');
+      dateEl.className = 'movie-date';
+      dateEl.textContent = `${item.d}标记`;
+      card.appendChild(dateEl);
+    }
+
+    return card;
+  }
+
+  function renderItems(container, statusEl, items, type) {
+    if (activeObserver) {
+      activeObserver.disconnect();
+      activeObserver = null;
+    }
+
+    container.textContent = '';
+
+    if (items.length === 0) {
+      if (statusEl) statusEl.textContent = '暂无符合条件的记录';
+      return;
+    }
+
+    if (statusEl) statusEl.textContent = `共 ${items.length} 条记录`;
+
+    const baseUrl = getBaseUrl();
+    let rendered = 0;
+
+    function appendNextBatch() {
+      const fragment = document.createDocumentFragment();
+      const end = Math.min(rendered + BATCH_SIZE, items.length);
+      for (let i = rendered; i < end; i++) {
+        fragment.appendChild(buildCard(items[i], type, baseUrl));
+      }
+      rendered = end;
+
+      const existingSentinel = container.querySelector('.movie-load-sentinel');
+      if (existingSentinel) {
+        container.insertBefore(fragment, existingSentinel);
+      } else {
+        container.appendChild(fragment);
+      }
+
+      if (rendered >= items.length) {
+        if (existingSentinel) existingSentinel.remove();
+        if (activeObserver) {
+          activeObserver.disconnect();
+          activeObserver = null;
+        }
+      }
+    }
+
+    appendNextBatch();
+
+    if (rendered < items.length) {
+      const sentinel = document.createElement('div');
+      sentinel.className = 'movie-load-sentinel';
+      const loadMoreBtn = document.createElement('button');
+      loadMoreBtn.type = 'button';
+      loadMoreBtn.className = 'movie-load-more';
+      loadMoreBtn.textContent = '加载更多';
+      loadMoreBtn.addEventListener('click', appendNextBatch);
+      sentinel.appendChild(loadMoreBtn);
+      container.appendChild(sentinel);
+
+      if (typeof IntersectionObserver === 'function') {
+        activeObserver = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            appendNextBatch();
+          }
+        }, { rootMargin: '400px 0px' });
+        activeObserver.observe(sentinel);
+      }
+    }
+  }
+
+  async function filterMovies() {
     const typeEl = document.querySelector('.movie-type .selected');
     const yearEl = document.querySelector('.movie-year .selected');
     const rateEl = document.querySelector('.movie-rate .selected');
+    const container = document.getElementById('all-movies');
+    const statusEl = document.getElementById('movie-status');
+    if (!container) return;
 
-    const type = typeEl ? typeEl.dataset.value : '';
+    const type = typeEl ? typeEl.dataset.value : 'book';
     const year = yearEl ? yearEl.dataset.value : '';
     const rate = rateEl ? rateEl.dataset.value : '';
     const rateText = rateEl ? rateEl.textContent : '';
 
-    const typeQuery = type ? `[data-type="${type}"]` : '';
-    const yearQuery = year ? `[data-value="${year}"]` : '';
-    const rateQuery = rate ? `[data-rating="${rate}.0"]` : '';
-
     updateMoviesListTitle(type, year, rateText);
 
-    const selector = '.movie-single' + typeQuery + yearQuery + rateQuery;
-    const matches = document.querySelectorAll(selector);
+    const requestId = ++activeRequestId;
+    if (statusEl) statusEl.textContent = '加载中...';
 
-    matches.forEach((card) => {
-      card.classList.remove('hide');
-      const ratingEl = card.querySelector('.movie-rating:not([data-loaded="true"])');
-      if (ratingEl) {
-        const ratingValue = parseFloat(ratingEl.dataset.rating) || 0;
-        let starHtml = '';
-        for (let i = 0; i < ratingValue; i++) {
-          starHtml += '<i class="fa-solid fa-star" style="color: #FFAC2D; font-size: .7em;"></i>';
-        }
-        ratingEl.insertAdjacentHTML('beforeend', starHtml);
-        ratingEl.dataset.loaded = 'true';
-      }
-    });
+    try {
+      const allItems = await fetchTypeData(type);
+      if (requestId !== activeRequestId) return;
+
+      const targetRate = rate ? Number(rate) : null;
+      const filtered = allItems.filter((item) => {
+        if (year && item.y !== year) return false;
+        if (targetRate !== null && Math.round(parseFloat(item.r)) !== targetRate) return false;
+        return true;
+      });
+
+      renderItems(container, statusEl, filtered, type);
+    } catch (err) {
+      if (requestId !== activeRequestId) return;
+      console.error('Failed to load ACGBM data:', err);
+      if (statusEl) statusEl.textContent = '数据加载失败，请稍后重试。';
+    }
   }
 
   function initMoviesPage() {
     if (document.querySelector('.movie-list')) {
       expandMovie();
       expandAllMovies();
+      bindTopPickFallbacks();
     }
 
     const filterLinks = document.querySelectorAll('.movie-type a, .movie-year a, .movie-rate a');
@@ -229,7 +412,6 @@
             group.querySelectorAll('a.selected').forEach((el) => el.classList.remove('selected'));
           }
           link.classList.add('selected');
-          document.querySelectorAll('.movie-single').forEach((card) => card.classList.add('hide'));
           filterMovies();
         });
       });

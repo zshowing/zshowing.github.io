@@ -2315,8 +2315,56 @@ ul.tag-cloud a::after {
 }
 
 .movie-rating .fa-solid.fa-star {
-  font-size: .5em;
+  font-size: .7em;
   color: #FFAC2D;
+}
+
+.movie-status {
+  font-size: 0.85em;
+  color: #666;
+  margin: 12px 0 18px 0;
+}
+
+.movie-cover-fallback {
+  width: 200px;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: #e9e7e3;
+  color: #555;
+  font-size: 0.95em;
+  line-height: 1.5;
+  margin: 25px auto;
+  box-shadow: 0px 8px 16px rgb(6 6 6 / 12%);
+}
+
+.movie-cover-fallback.is-large {
+  width: 300px;
+  height: 440px;
+}
+
+.movie-load-sentinel {
+  flex: 0 0 100%;
+  text-align: center;
+  padding: 16px 0;
+}
+
+.movie-load-more {
+  padding: 6px 18px;
+  border: 1px solid #bbb;
+  background: transparent;
+  color: var(--link-color);
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.movie-load-more:hover {
+  border-color: var(--color-red);
+  color: var(--color-red);
 }
 
 .movie-comment {
