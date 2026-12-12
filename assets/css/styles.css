@@ -1863,9 +1863,11 @@ td {
 
 .photo img {
   max-width: 100%;
+  height: auto;
   vertical-align: middle;
   object-fit: cover;
   border-radius: 5px;
+  background-color: #e6e4e0;
   box-shadow: 4px 4px 6px rgba(6, 6, 6, 0.3);
 }
 
@@ -1952,7 +1954,9 @@ td {
 
 .photo-list img {
   max-width: 100%;
+  height: auto;
   margin: 20px auto 60px auto;
+  background-color: #e6e4e0;
 }
 
 .photo-list img.is-lightbox-trigger {

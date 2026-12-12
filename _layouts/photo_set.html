@@ -14,9 +14,11 @@ layout: default
 <div class="photo-list">
   <div class="photo-item">
   {% for i in (1..num) %}
+    {% assign dim_key = page.photos.set | append: '/' | append: page.photos.set | append: '-' | append: i %}
+    {% assign dim = site.data.photo_dims[dim_key] %}
     <picture>
       <source srcset="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.webp" type="image/webp">
-      <img loading="lazy" decoding="async" src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" data-full-src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" alt="{{ page.title | escape }} - {{ i }}">
+      <img {% if i == 1 %}fetchpriority="high"{% elsif i > 2 %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" data-full-src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" alt="{{ page.title | escape }} - {{ i }}">
     </picture>
   {% endfor %}
   </div>

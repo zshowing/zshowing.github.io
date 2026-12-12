@@ -42,11 +42,14 @@
 
 	<!-- Structured data (JSON-LD) -->
 	{% include structured-data.html %}
+	{% unless page.category == 'photo' %}
 	<link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
-	<link rel="stylesheet" href="https://fontsapi.zeoseven.com/79/main/result.css">
+	<link rel="stylesheet" href="https://fontsapi.zeoseven.com/79/main/result.css" media="print" onload="this.media='all'">
+	<noscript><link rel="stylesheet" href="https://fontsapi.zeoseven.com/79/main/result.css"></noscript>
+	{% endunless %}
 	<link rel="stylesheet" href="/assets/css/styles.css">
 	<link rel="alternate" type="application/rss+xml" title="{{ site_title | escape }}" href="{{ site.url }}/feed.xml">
-	<script src="https://kit.fontawesome.com/135e018b83.js" crossorigin="anonymous"></script>
+	<script src="https://kit.fontawesome.com/135e018b83.js" crossorigin="anonymous" defer></script>
 	{% assign show_postcard = false %}
 	{% if page.url == '/' or page.category == 'bloglist' %}
 	  {% assign show_postcard = true %}

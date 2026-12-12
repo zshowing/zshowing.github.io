@@ -13,8 +13,10 @@ category: photo
     {% for photo_page in reordered_pages %}
       {% assign mod = forloop.index | modulo: 2 %}
       {% if mod == 1 %}
+      {% assign dim_key = photo_page.photos.set | append: '/' | append: photo_page.photos.set | append: '-1' %}
+      {% assign dim = site.data.photo_dims[dim_key] %}
     <div class="photo-grid" num="{{ photo_page.photos.size }}" name="{{ photo_page.photos.set }}">
-      <a href="{{ photo_page.url | prepend: site.baseurl }}"><picture><source srcset="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.webp" type="image/webp"><img loading="lazy" decoding="async" src="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.jpg" alt="{{ photo_page.title | escape }}"></picture></a>
+      <a href="{{ photo_page.url | prepend: site.baseurl }}"><picture><source srcset="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.webp" type="image/webp"><img {% if forloop.index <= 2 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.jpg" alt="{{ photo_page.title | escape }}"></picture></a>
       <div class="photo-meta">
         <div class="photo-title"><a href="{{ photo_page.url | prepend: site.baseurl }}">{{ photo_page.title }}</a>{% if photo_page.datedesc != nil %}<span class="photo-date">{{ photo_page.datedesc }}</span>{% endif %}
           <div class="photo-number">{{ photo_page.photos.size }}&thinsp;张照片</div>
@@ -29,8 +31,10 @@ category: photo
     {% for photo_page in reordered_pages %}
       {% assign mod = forloop.index | modulo: 2 %}
       {% if mod == 0 %}
+      {% assign dim_key = photo_page.photos.set | append: '/' | append: photo_page.photos.set | append: '-1' %}
+      {% assign dim = site.data.photo_dims[dim_key] %}
     <div class="photo-grid" num="{{ photo_page.photos.size }}" name="{{ photo_page.photos.set }}">
-      <a href="{{ photo_page.url | prepend: site.baseurl }}"><picture><source srcset="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.webp" type="image/webp"><img loading="lazy" decoding="async" src="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.jpg" alt="{{ photo_page.title | escape }}"></picture></a>
+      <a href="{{ photo_page.url | prepend: site.baseurl }}"><picture><source srcset="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.webp" type="image/webp"><img {% if forloop.index <= 2 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.jpg" alt="{{ photo_page.title | escape }}"></picture></a>
       <div class="photo-meta">
         <div class="photo-title"><a href="{{ photo_page.url | prepend: site.baseurl }}">{{ photo_page.title }}</a>{% if photo_page.datedesc != nil %}<span class="photo-date">{{ photo_page.datedesc }}</span>{% endif %}
           <div class="photo-number">{{ photo_page.photos.size }}&thinsp;张照片</div>
