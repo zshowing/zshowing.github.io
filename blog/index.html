@@ -7,7 +7,8 @@ category: bloglist
 <div class="post-sort">
   <button type="button" id="sort-btn-date" class="post-sort-toggle is-active" data-view="date" aria-pressed="true">按时间显示</button>
   <button type="button" id="sort-btn-category" class="post-sort-toggle" data-view="category" aria-pressed="false">按分类显示</button>
-  <a class="rss-link" href="/feed.xml" aria-label="RSS 订阅" title="RSS 订阅"><i class="fa-solid fa-square-rss" aria-hidden="true"></i></a>
+  <a class="post-sort-tag" href="{{ site.baseurl }}/tag/" title="查看全部标签">标签云</a>
+  <a class="rss-link" href="{{ site.baseurl }}/feed.xml" aria-label="RSS 订阅" title="RSS 订阅"><i class="fa-solid fa-square-rss" aria-hidden="true"></i></a>
 </div>
 <div id="all-posts" data-baseurl="{{ site.baseurl }}">
   <div id="sort-by-date">
