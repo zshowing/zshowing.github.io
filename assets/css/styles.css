@@ -9,16 +9,9 @@
 }
 
 @font-face {
-    font-family: "Lato";
-    src: url(/assets/font/Lato-Regular.ttf) format("truetype");
-}
-@font-face {
-    font-family: "Noto Serif";
-    src: url(/assets/font/NotoSerifSC-Regular.otf) format("truetype");
-}
-@font-face {
-    font-family: "Garamond";
-    src: url(/assets/font/EBGaramond-VariableFont_wght.ttf) format("truetype");
+  font-family: "Lato";
+  src: url(/assets/font/Lato-Regular.ttf) format("truetype");
+  font-display: swap;
 }
 
 html {
@@ -182,7 +175,7 @@ body {
   float: right;
   padding: 15px;
   font-size: 1.5em;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   font-weight: 100;
 }
 
@@ -279,7 +272,7 @@ body {
 .title-handwriting span {
   color: var(--color-red);
   font-size: 3em;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   font-weight: 100;
   padding: 0 5px;
   position: relative;
@@ -323,11 +316,14 @@ body {
 }
 
 p {
-  /*margin: 0 0 20px 0;*/
-  font-size: 1em;
-  line-height: 1.8em;
+  margin: 0 0 1.45em 0;
+  font-size: 17px;
+  line-height: 1.8;
   color: var(--text-color);
-  font-family: 'Noto Serif SC', /*'Garamond', */serif;
+  font-family: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  -webkit-font-smoothing: antialiased;
+  text-autospace: normal;
+  hanging-punctuation: allow-end;
 }
 
 hr {
@@ -353,22 +349,50 @@ code{
   font-size: 13px !important;
 }
 
-blockquote{
-  margin: 0px 0px 20px 0px !important;
-}
-
 blockquote {
   border-left: 4px solid #ddd;
-  margin: 0;
-  padding: 0 15px;
+  margin: 1.45em 0 1.45em 0.6em;
+  padding: 0.25em 0 0.25em 1.5em;
+  color: var(--blockquote-color);
+  font-family: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  font-size: 17px;
+  line-height: 1.8;
+  text-autospace: normal;
+  hanging-punctuation: allow-end;
+}
+
+blockquote p,
+blockquote li {
+  color: var(--blockquote-color) !important;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-autospace: inherit;
 }
 
 blockquote p {
-  color: var(--blockquote-color) !important;
+  margin: 0 0 1.45em 0;
 }
 
-blockquote li {
-  color: var(--blockquote-color) !important;
+blockquote p:has(+ ul),
+blockquote p:has(+ ol) {
+  margin-bottom: 0.45em;
+}
+
+blockquote ul,
+blockquote ol {
+  margin: 0 0 1.45em 0;
+  padding-left: 1.5em;
+}
+
+blockquote li,
+.main-text blockquote li {
+  margin-bottom: 0;
+}
+
+blockquote > :last-child,
+blockquote li:last-child {
+  margin-bottom: 0;
 }
 
 /* BLOG INDEX */
@@ -384,7 +408,7 @@ blockquote li {
   display: flex;
   justify-content: right;
   align-items: center;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   color: var(--text-color);
 }
 
@@ -513,7 +537,7 @@ blockquote li {
 .single-post .description::before{
   content: "→";
   opacity: 0;
-  font-family: "anonymousregular";
+  font-family: sans-serif;
   font-size: 0.7em;
   left: -22px;
   top: 3px;
@@ -570,7 +594,11 @@ blockquote li {
 }
 
 .post {
+  --text-color: #222;
+  --blockquote-color: #555;
+  color: var(--text-color);
   text-align: justify;
+  text-justify: inter-ideograph;
   word-wrap: break-word;
 }
 
@@ -632,14 +660,28 @@ blockquote li {
 
 .main-text li {
   color: var(--text-color);
-  font-family: 'Noto Serif SC', serif;
-  line-height: 1.8em;
+  font-family: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 0.45em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-autospace: normal;
+}
+
+.main-text .post p,
+.main-text .post li,
+.main-text .post blockquote,
+.main-text .post blockquote p,
+.main-text .post blockquote li {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 /*.main-text h2::after {
   content: " 𝄂";
   margin-left: 5px;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   font-weight: 100;
   font-size: 1.2em;
   color: var(--color-red);
@@ -826,7 +868,7 @@ blockquote li {
 .post figcaption {
   color: #555;
   font-size: .9em;
-  font-family: 'Noto Serif SC', serif;
+  font-family: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
   text-align: center;
   margin-top: 10px;
 }
@@ -874,7 +916,7 @@ blockquote li {
   font-size: 0.875em;
   margin-top: 2px;
   color: #666;
-  font-family: 'Noto Serif SC', serif;
+  font-family: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
   text-align: center;
   margin-bottom: 60px;
 }
@@ -1025,7 +1067,7 @@ tr:hover {
 }
 
 caption, th, td {
-  font-family: 'Noto Serif SC', serif;
+  font-family: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
   font-weight: normal;
   padding: 8px;
   vertical-align: middle;
@@ -1087,7 +1129,7 @@ td {
 .thought-title a::before{
   content: "→";
   opacity: 0;
-  font-family: "anonymousregular";
+  font-family: sans-serif;
   font-size: 0.7em;
   transition: all .4s ease-out;
   padding-right: 5px;
@@ -1102,7 +1144,7 @@ td {
 .thought-description {
   display: inline-block;
   color: #555;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   font-weight: 100;
   margin-left: 10px;
 }
@@ -1210,7 +1252,7 @@ td {
   font-size: 0.7em;
   padding-left: 10px;
   color: #555;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
 }
 
 .photo-date::before {
@@ -1247,7 +1289,7 @@ td {
 .photo .photo-description {
   font-size: 1em;
   color: #555;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
 }
 
 .photo-grid {
@@ -1277,7 +1319,7 @@ td {
 
 .photolist-wrapper .photo-date {
   color: #555;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   padding-bottom: 10px;
 }
 
@@ -1405,7 +1447,7 @@ td {
 
 .project-date {
   font-size: 0.7em;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   color: #555;
   padding-right: 10px;
 }
@@ -1441,7 +1483,7 @@ td {
 .project-important .project-title::after {
   content: "→";
   opacity: 0;
-  font-family: "anonymousregular";
+  font-family: sans-serif;
   font-size: 0.7em;
   transition: all .4s ease-out;
   padding-right: 5px;
@@ -1461,7 +1503,7 @@ td {
 
 .project-type {
   display: inline-block;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   font-size: .9em;
   margin-bottom: 3px;
 }
@@ -1483,7 +1525,7 @@ td {
 
 .project-description {
   font-size: 1em;
-  font-family: 'Noto Serif SC', 'American Typewriter', serif;
+  font-family: 'American Typewriter', serif;
   font-weight: 100;
   color: #555;
   line-height: 1.7;
@@ -1574,6 +1616,16 @@ td {
   }
   .main-text {
     margin: 30px 10px;
+  }
+  p,
+  blockquote,
+  .main-text li {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  blockquote {
+    margin-left: 0;
+    padding-left: 1.2em;
   }
   .thought-description {
     font-size: .9em;
@@ -2039,10 +2091,10 @@ strong {
   line-height: 1.5em;
 }
 .talktext p{
-  /* remove webkit p margins */
-  -webkit-margin-before: 0em;
-  -webkit-margin-after: 0em;
+  margin: 0;
+  font-size: 1em;
   line-height: 1.5em;
+  letter-spacing: normal;
   font-weight: 100;
 }
 
