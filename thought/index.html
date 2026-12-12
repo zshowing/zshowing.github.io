@@ -8,7 +8,7 @@ category: thought
 {% for thought in thought_pages %}
 <div id="index-thought-{% increment i %}" class="single-thought">
   <div class="thought-title">
-    <a href="{{ BASE_PATH }}{{ thought.url }}">
+    <a href="{{ site.baseurl }}{{ thought.url }}">
       {% if thought.titlehtml %}
         {{ thought.titlehtml }}
       {% else %}
