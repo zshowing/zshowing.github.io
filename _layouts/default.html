@@ -48,7 +48,9 @@
 	<link rel="alternate" type="application/rss+xml" title="{{ site_title | escape }}" href="{{ site.url }}/feed.xml">
 	<script src="https://kit.fontawesome.com/135e018b83.js" crossorigin="anonymous"></script>
 	{% assign show_postcard = false %}
-	{% if page.url == '/' or page.category == 'bloglist' or (page.category == 'thought' and page.layout != 'thought') %}
+	{% if page.url == '/' or page.category == 'bloglist' %}
+	  {% assign show_postcard = true %}
+	{% elsif page.category == 'thought' and page.layout != 'thought' %}
 	  {% assign show_postcard = true %}
 	{% endif %}
 	<script src="/assets/js/utils.js" defer></script>
@@ -113,11 +115,27 @@
 	{% if show_postcard %}
 	<div class="image-container" id="image-container">
 		<div id="postcard-photo">
-			<span class="loader"></span>
-			<img src="/assets/pics/default.jpg" style="width: 100%;" id="photo" alt="{{ page.image_alt | default: page.title | default: site_title | escape }}">
-			<div id="greeting"><img src="/assets/greeting.png" alt="greeting"></div>
-			<div id="location"></div>
-			<div id="metas"></div>
+			<div class="postcard-stage">
+				<span class="loader"></span>
+				<img src="/assets/pics/default.jpg" id="photo" alt="{{ page.image_alt | default: page.title | default: site_title | escape }}">
+				<div id="greeting"><img src="/assets/greeting.png" alt="你好，我是张硕。"></div>
+				<div class="postcard-controls" id="postcard-controls" role="group" aria-label="明信片屏保控制">
+					<button type="button" class="postcard-ctrl-btn" id="postcard-prev" aria-label="上一张" title="上一张">
+						<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+					</button>
+					<button type="button" class="postcard-ctrl-btn" id="postcard-toggle" aria-label="暂停自动切换" aria-pressed="false" title="暂停自动切换">
+						<svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M9 6.5v11M15 6.5v11"/></svg>
+						<svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.5 6.3c0-.8.87-1.28 1.55-.86l8.6 5.3a1 1 0 0 1 0 1.72l-8.6 5.3c-.68.42-1.55-.06-1.55-.86V6.3z"/></svg>
+					</button>
+					<button type="button" class="postcard-ctrl-btn" id="postcard-next" aria-label="下一张" title="下一张">
+						<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+					</button>
+				</div>
+			</div>
+			<div class="postcard-caption" id="postcard-caption">
+				<div id="location"></div>
+				<div id="metas"></div>
+			</div>
 		</div>
 	</div>
 	{% endif %}
