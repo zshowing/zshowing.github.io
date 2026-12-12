@@ -23,7 +23,7 @@ title: 主页
 除了本站，我主要还会在下面这些地方出没：
 <ul class="sns">
 	<li>
-		<i class="fa-brands fa-mastodon"></i><a href="https://m.cmx.im/@zshowing">长毛象</a>2022年1月注册，4月微博被炸号后成为主力SNS。
+		<i class="fa-brands fa-mastodon"></i><a rel="me" href="https://m.cmx.im/@zshowing">长毛象</a>2022年1月注册，4月微博被炸号后成为主力SNS。
 	</li>
 	<li>
 		<img class="douban" src="/assets/font/douban.svg" alt=""><a href="https://www.douban.com/people/zshowing">豆瓣</a>2011年注册，精神角落，活跃至今。
