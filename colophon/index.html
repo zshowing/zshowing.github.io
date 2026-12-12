@@ -1,0 +1,245 @@
+---
+layout: default
+title: 版记 · Colophon
+description: 关于 jon.observer 自 2016 年以来的完整设计思路：轻拟物与纸质隐喻、朱砂红标点文法、活字排版、渐进披露微交互与历年演进记录。
+---
+
+{% assign c_posts = site.posts.size %}
+{% assign c_thoughts = site.pages | where: "layout", "thought" | size %}
+{% assign c_projects = site.pages | where: "layout", "project" | size %}
+{% assign c_tags = site.tags.size %}
+{% assign c_photo_sets = site.pages | where: "layout", "photo_set" %}
+{% assign c_photos_total = 0 %}
+{% for pset in c_photo_sets %}
+  {% if pset.photos and pset.photos.size %}
+    {% assign c_photos_total = c_photos_total | plus: pset.photos.size %}
+  {% endif %}
+{% endfor %}
+{% assign c_books = site.data.books.size %}
+{% assign c_movies = site.data.movies.size %}
+{% assign c_games = site.data.games.size %}
+{% assign c_acgbm = c_books | plus: c_movies | plus: c_games %}
+
+<article class="colophon-page">
+  <aside class="colophon-ai-banner" aria-label="AI 生成内容声明">
+    <div class="colophon-ai-badge">
+      <svg class="colophon-gemini-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M12 1.8c.5 4.8 2.4 7.7 4.4 9.7 2 2 4.9 3.9 9.7 4.4-4.8.5-7.7 2.4-9.7 4.4-2 2-3.9 4.9-4.4 9.7-.5-4.8-2.4-7.7-4.4-9.7-2-2-4.9-3.9-9.7-4.4 4.8-.5 7.7-2.4 9.7-4.4 2-2 3.9-4.9 4.4-9.7z" transform="translate(-2.2 -2.2) scale(0.88)"/>
+      </svg>
+      <span class="colophon-ai-title">AI 生成内容声明</span>
+      <span class="colophon-ai-tag">AI-GENERATED DISCLOSURE</span>
+    </div>
+    <p class="colophon-ai-desc">本页面文本及 2026 年 12 月站点重构之主要代码实现，均由 <strong>Google Gemini</strong>（运行环境：Antigravity）依据仓库源码与协作记录生成及整理。行文风格系参照站点既有公开文本特征模拟输出；设计决策、视觉审校及最终发布控制权归属于站点所有者 Jon Showing。</p>
+  </aside>
+
+  <header class="colophon-header">
+    <div class="colophon-kicker">COLOPHON · 版记</div>
+    <h1 class="colophon-title">版记</h1>
+    <p class="colophon-epigraph">纸质书的最后一页常常会留一栏「版记」，交待用的什么纸、什么字、谁排的版。作为一个对古典互联网多少还有点执念的个人网站，<code>jon.observer</code> 大概也值得留这么一页——把自 2016 年起步至今藏在全站各处的设计思路、视觉文法、排版细节与演进轨迹完整收拢在一处。</p>
+  </header>
+
+  <section class="colophon-section" aria-labelledby="colophon-skeuo">
+    <h2 id="colophon-skeuo" class="colophon-sec-title"><span class="colophon-sec-num">01</span>拟物、纸质与手工感</h2>
+    <p>与常见的扁平界面或纯功能仪表盘不同，这个站一直保留着克制的<strong>轻拟物与实体纸媒隐喻</strong>——不堆砌厚重高光，而是借纸张、相纸、墨迹和投影，给纯静态网页留出一点实体物件的触感。</p>
+    <p>最核心的原型是<strong>实体明信片</strong>：过去那些年联系越来越少的好朋友们寄来的实体明信片，曾给过 Jon 不少力量和抚慰，因此首页、日志与日常想法顶部都放了一张带白边卡纸、实体投影、手写问候语与拍摄落款的轮播明信片（站长的建议是，打开一直挂着当屏保也无妨）。相近的相纸装裱思路延伸到了项目页缩略图框（配底部年份 <code>©</code> 落款）、摄影集照片的纸面投影，以及深夜模式下特意叠入 SVG 噪点与纤维杂质的<strong>暗棉纸底框</strong>。</p>
+    <p>这套手工纸感也散落在许多局部细节里：摄影与项目页顶部的<strong>亲笔手写中文题图</strong>（深夜模式反色为暖纸白墨）和自 2016 年沿用至今的印章式 Logo；系列文章卡片与文末上下篇导航静止时贴合纸面、悬停才带柔和投影微微浮起；日志页切换时间与分类时，条目会像桌上的一叠卡片离桌飞起再落地收影；正文里配有 <code>0.5px</code> 印刷发丝线、虚线分隔线、报刊记号笔式的<span class="shady" tabindex="0">黑幕涂黑</span>与<span class="emline">红笔划重点</span>；404 页面则做成了带弯弧尾巴与 Ben-Day 印刷网点的手绘漫画对话。</p>
+  </section>
+
+  <section class="colophon-section" aria-labelledby="colophon-color">
+    <h2 id="colophon-color" class="colophon-sec-title"><span class="colophon-sec-num">02</span>色彩文法：暖纸、暖炭与一抹朱砂</h2>
+    <p>全站色彩恪守「单强调色」原则：大面积中性纸面灰阶打底，将视觉焦点全部收束到一枚略带橘调的<strong>朱砂红</strong>（<code>#D24936</code>），宛如书刊里的朱批或印泥。唯一例外是两处有节制的破例——一是 ACGBM 信息图因需区分媒介，采用了同饱和度克制的「朱砂书 / 靛灰影 / 赭黄游」三色；二是首页社交链接平时全部收为低调素灰，唯独鼠标滑过某一条时，才单独亮出长毛象紫、豆瓣绿、Instagram 玫红或 Telegram / B 站天蓝等各平台本色。</p>
+    <p>顺着这枚朱砂红，全站还建立了一套高度统一的<strong>红色标点与层级符号系统</strong>：正文 <code>H2</code> 到 <code>H5</code> 依次挂着从粗到细递减的四级红色竖块 <code>▌ ▍ ▎ ▏</code>，不用细看字号也能一眼分辨标题深度；手写题图、项目类型与日常想法摘要两侧反复使用红色斜杠 <code>/ … /</code>；项目日期沿用竖块 <code>▍</code>，ACGBM 标记日期配小红三角 <code>▸</code>；日志、想法与重点项目在悬停时浮出红色微箭头 <code>→</code>；标签云则以同一红系按文章数量连续缩放字号与透明度，再辅以顶部阅读进度条与搜索高亮。</p>
+    <p>深夜模式刻意避开生硬纯黑，采用偏暖的炭灰画布与暖米文字，并将朱砂红微提亮为 <code>#E06452</code>（顶栏阅读进度条加厚至 3px 微光渐变），使红色在暗底上依然醒目而不刺眼。主题默认跟随 macOS 系统在日出日落间自动切换，仅在手动切至相反外观时临时记住，待系统下次追平后自动松手恢复跟随。</p>
+
+    <div class="colophon-red-grammar" aria-label="本站红色视觉符号示例">
+      <span class="colophon-rg-chip"><span class="colophon-rg-mark">▌▍▎▏</span> 四级标题竖块</span>
+      <span class="colophon-rg-chip"><span class="colophon-rg-mark">/</span> 题图与摘要斜杠 <span class="colophon-rg-mark">/</span></span>
+      <span class="colophon-rg-chip"><span class="colophon-rg-mark">▸</span> 书影游标记三角</span>
+      <span class="colophon-rg-chip"><span class="colophon-rg-mark">→</span> 悬停引导微箭头</span>
+      <span class="colophon-rg-chip"><span class="emline">朱砂底线强调</span></span>
+    </div>
+
+    <div class="colophon-palette-grid">
+      <div class="colophon-palette-group">
+        <div class="colophon-palette-label">日间 · 暖纸</div>
+        <div class="colophon-swatches">
+          <div class="colophon-swatch">
+            <span class="colophon-chip" style="background-color:#f3f3f3;" aria-hidden="true"></span>
+            <span class="colophon-swatch-meta"><strong>暖纸底色</strong><code>#F3F3F3</code></span>
+          </div>
+          <div class="colophon-swatch">
+            <span class="colophon-chip" style="background-color:#ffffff;" aria-hidden="true"></span>
+            <span class="colophon-swatch-meta"><strong>明信片相纸</strong><code>#FFFFFF</code></span>
+          </div>
+          <div class="colophon-swatch">
+            <span class="colophon-chip" style="background-color:#2b2b2b;" aria-hidden="true"></span>
+            <span class="colophon-swatch-meta"><strong>正文墨色</strong><code>#2B2B2B</code></span>
+          </div>
+          <div class="colophon-swatch">
+            <span class="colophon-chip" style="background-color:#d24936;" aria-hidden="true"></span>
+            <span class="colophon-swatch-meta"><strong>朱砂红</strong><code>#D24936</code></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="colophon-palette-group">
+        <div class="colophon-palette-label">深夜 · 暖炭</div>
+        <div class="colophon-swatches">
+          <div class="colophon-swatch">
+            <span class="colophon-chip is-dark-chip" style="background-color:#191817;" aria-hidden="true"></span>
+            <span class="colophon-swatch-meta"><strong>暖炭画布</strong><code>#191817</code></span>
+          </div>
+          <div class="colophon-swatch">
+            <span class="colophon-chip is-dark-chip is-cotton-paper" aria-hidden="true"></span>
+            <span class="colophon-swatch-meta"><strong>暗棉纸底框</strong><code>#292724</code></span>
+          </div>
+          <div class="colophon-swatch">
+            <span class="colophon-chip is-dark-chip" style="background-color:#dedad2;" aria-hidden="true"></span>
+            <span class="colophon-swatch-meta"><strong>暖米正文</strong><code>#DEDAD2</code></span>
+          </div>
+          <div class="colophon-swatch">
+            <span class="colophon-chip is-dark-chip" style="background-color:#e06452;" aria-hidden="true"></span>
+            <span class="colophon-swatch-meta"><strong>夜朱砂</strong><code>#E06452</code></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="colophon-section" aria-labelledby="colophon-typography">
+    <h2 id="colophon-typography" class="colophon-sec-title"><span class="colophon-sec-num">03</span>活字排版与交互克制</h2>
+    <p>正文阅读区锁定 <code>700px</code> 单栏版心，兼顾宽屏留白与中文单行阅读舒适度。中文正文选用端正且略带墨骨的<strong>屏显臻宋</strong>，严格限定只在正文与引用块中生效，不侵入顶部导航与控件；同时启用 <code>text-autospace: normal</code>（中西文与数字自动留白）、<code>hanging-punctuation: allow-end</code>（行尾标点悬挂）以及正文超链接两侧自动补入的极窄 <code>thin-space</code>（<code>\2009</code>）呼吸间隙。</p>
+
+    <div class="colophon-specimens">
+      <div class="colophon-specimen">
+        <div class="colophon-specimen-head">
+          <span class="colophon-specimen-name">屏显臻宋 · Clear Han Serif</span>
+          <span class="colophon-specimen-role">中文正文 · 17px / 1.8 行距</span>
+        </div>
+        <div class="colophon-sample is-serif">「总觉得在其他地方都只是自己向外发出广播的举动，只有个人网站算是在网络上的『家』。」</div>
+        <div class="colophon-specimen-note">仅用于正文与引用区，异步加载以免拖慢首屏；摄影索引页干脆跳过不加载，省得白占带宽。</div>
+      </div>
+
+      <div class="colophon-specimen">
+        <div class="colophon-specimen-head">
+          <span class="colophon-specimen-name">American Typewriter</span>
+          <span class="colophon-specimen-role">导航 · 日期 · 邮戳感数字</span>
+        </div>
+        <div class="colophon-sample is-typewriter">jon.observer · 2005 — {{ site.time | date: "%Y" }} · 35mm &amp; Notes</div>
+        <div class="colophon-specimen-note">排导航、日期、相册落款、404 漫画对白和统计数字时，刚好带出一点打字机和邮戳的味道。</div>
+      </div>
+
+      <div class="colophon-specimen">
+        <div class="colophon-specimen-head">
+          <span class="colophon-specimen-name">Lato / PingFang SC</span>
+          <span class="colophon-specimen-role">界面控件 · 目录 · 搜索弹窗</span>
+        </div>
+        <div class="colophon-sample is-ui">全站搜索 ⌘K · 按时间 / 按分类 · 深夜模式跟随系统</div>
+        <div class="colophon-specimen-note">负责按钮、目录和搜索结果这类界面文字，安分守己，不和正文宋体抢存在感。</div>
+      </div>
+    </div>
+
+    <p class="colophon-sub-p">交互上贯穿三条线索：首先是<strong>机械感与细节反馈</strong>——桌面顶栏未选中项以英文靠右排开，当前栏目自动左置贴近 Logo 并沿 X 轴 3D 翻牌为朱砂红中文（悬停其余项同样翻面、底线顺势翻至顶边）；各栏目列表标题统一采用从左向右一笔划出的渐变细底线；博文内多图以自适应高度的横向轮播贴合每张照片比例。其次是<strong>渐进披露、平时隐身</strong>——明信片控制条仅随鼠标靠近线性渐显；博客分类视图里的日期默认只示年月、悬停才露出具体日份，吸顶栏随滚动自动报出当前正浏览的年份或分类名；ACGBM 精选以首尾双向手风琴按需展开；长文目录宽屏安静退守右侧留白，搜索与灯箱全靠原生 <code>&lt;dialog&gt;</code> 按需唤起。最后是<strong>空间连续性</strong>——从 3D FLIP 日志重排到跨页原生 <code>View Transitions</code> 共享元素形变，让跳转保留物理世界里的来龙去脉。</p>
+  </section>
+
+  <section class="colophon-section" aria-labelledby="colophon-archive">
+    <h2 id="colophon-archive" class="colophon-sec-title"><span class="colophon-sec-num">04</span>栏目格局与站内统计</h2>
+    <p>全站把不同颗粒度的个人记录分门别类安放：<strong>About</strong> 充当名片与明信片屏保，<strong>Photo</strong> 以双栏画廊收纳旅途成组照片，<strong>Blog</strong> 承载长文、系列与标签云，<strong>Project</strong> 分重点大卡与常规网格陈列过往设计与程序实验，<strong>Thought</strong> 将曾散落各社交平台的碎片动态按时间收拢存档，<strong>ACGBM</strong> 则是跨越二十年的书影游全档案与「终身 Jonscar」精选。底层坚持纯静态 Markdown / CSV / JSON 与自有图床，所有技术克制归根结底都为了同一件事：十年之后，这堆文字和照片依然能稳稳打开。</p>
+
+    <div class="colophon-metrics">
+      <a class="colophon-metric" href="{{ site.baseurl }}/blog/">
+        <span class="colophon-metric-val">{{ c_posts }}</span>
+        <span class="colophon-metric-label">篇日志</span>
+        <span class="colophon-metric-sub">始于 2005 · {{ c_tags }} 个标签</span>
+      </a>
+      <a class="colophon-metric" href="{{ site.baseurl }}/thought/">
+        <span class="colophon-metric-val">{{ c_thoughts }}</span>
+        <span class="colophon-metric-label">期日常想法</span>
+        <span class="colophon-metric-sub">2018 — 2025 碎片存档</span>
+      </a>
+      <a class="colophon-metric" href="{{ site.baseurl }}/photo/">
+        <span class="colophon-metric-val">{{ c_photos_total }}</span>
+        <span class="colophon-metric-label">张精选照片</span>
+        <span class="colophon-metric-sub">收录于 {{ c_photo_sets.size }} 组摄影集</span>
+      </a>
+      <a class="colophon-metric" href="{{ site.baseurl }}/ACGBM/">
+        <span class="colophon-metric-val">{{ c_acgbm }}</span>
+        <span class="colophon-metric-label">部书影游</span>
+        <span class="colophon-metric-sub">{{ c_books }} 书 · {{ c_movies }} 影 · {{ c_games }} 游</span>
+      </a>
+    </div>
+
+    <div class="colophon-refactor-strip" aria-label="2026 翻修量化概览">
+      <div class="colophon-rf-item">
+        <span class="colophon-rf-val">780 / 781</span>
+        <span class="colophon-rf-label">历史外链图迁入 R2</span>
+        <span class="colophon-rf-sub">累计 930.1 MB，涉及 77 篇文档 929 处引用（剩 1 张 2010 年古早死链，实在救不回来了）</span>
+      </div>
+      <div class="colophon-rf-item">
+        <span class="colophon-rf-val">-65.4%</span>
+        <span class="colophon-rf-label">本地相册 WebP 压缩</span>
+        <span class="colophon-rf-sub">396 张原图 145.7 MB → 50.5 MB，原图全数保留，Display P3 色彩未丢</span>
+      </div>
+      <div class="colophon-rf-item">
+        <span class="colophon-rf-val">15 / 0</span>
+        <span class="colophon-rf-label">原生脚本 / 前端框架</span>
+        <span class="colophon-rf-sub">彻底清掉 jQuery 与 Slick，全站 193 页 0 处站内断链</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="colophon-section" aria-labelledby="colophon-log">
+    <h2 id="colophon-log" class="colophon-sec-title"><span class="colophon-sec-num">05</span>站点演进</h2>
+
+    <div class="colophon-log-group">
+      <div class="colophon-log-year">2026.12 · 与 Gemini 结对的一次集中翻修</div>
+      <ul class="colophon-timeline">
+        <li><span class="colophon-tl-date">版记与底栏</span><span class="colophon-tl-text">由 Gemini 整理生成这页版记并挂进页脚；底栏补上构建期自动统计（日志、想法、总字数、精选照片）与最近构建时间，省得手动维护。</span></li>
+        <li><span class="colophon-tl-date">跨页转场</span><span class="colophon-tl-text">接上原生 CSS <code>@view-transition</code> 与 <code>pageswap</code>/<code>pagereveal</code> 双向共享元素形变（兼容 Safari 18.2+ 与 Chrome 126+，旧浏览器无感退回普通跳转），从日志、标签、相册、项目和想法列表点进详情页时，标题、日期、简介乃至相册封面图都能直接平滑过渡、按后退再归位。</span></li>
+        <li><span class="colophon-tl-date">搜索与漫游</span><span class="colophon-tl-text">右上角紧邻深夜模式左侧加了 <code>⌘K</code> / <code>/</code> 全站搜索（原生 <code>&lt;dialog&gt;</code>），首次打开才懒加载全文索引，并可按需检索 2,259 条书影游记录；顺手做了个按当前分类生效的「随便逛逛」随机漫游入口。</span></li>
+        <li><span class="colophon-tl-date">404 与黑幕</span><span class="colophon-tl-text">把 404 页早年那两个略显呆板的 CSS 方框气泡重画成了带弯弧尾巴、Ben-Day 网点和朱砂强调线的漫画风，下方补上搜索与漫游引路；同时修掉全站 <code>.shady</code> 剧透黑幕在夜间模式下悬停不显字的 bug，手机端轻点也能揭开。</span></li>
+        <li><span class="colophon-tl-date">深夜模式</span><span class="colophon-tl-text">补齐首屏无闪屏的暖炭深夜模式，自动跟随 macOS 系统外观切换；明信片底框换上带微弱纤维杂质的暗棉纸纹理，代码高亮、SVG 信息图、手写体题图、阅读进度条与 Giscus 评论一并同步适配。</span></li>
+        <li><span class="colophon-tl-date">组图与想法</span><span class="colophon-tl-text">博文、项目与日常想法的配图统一升级为原生 <code>&lt;dialog&gt;</code> 组图灯箱（支持键盘和手势切图、自动识别题注）；日常想法页改为倒序排列，文末也补上了「上一篇 / 下一篇」。</span></li>
+        <li><span class="colophon-tl-date">图床抢救</span><span class="colophon-tl-text">一不做二不休，把域名 DNS 从 Porkbun 迁到 Cloudflare 并开通 R2（<code>img.jon.observer</code>），写了个零依赖 Python 脚本把 77 篇旧文里随时可能挂掉的 780 张微博及第三方外链图抢救进自家存储并配了一年不可变缓存；顺带修平 19 处 <code>.jpeg/.jpg</code> 断图、2 处日本游记日期错链以及项目页左图不等宽的问题。</span></li>
+        <li><span class="colophon-tl-date">边角细节</span><span class="colophon-tl-text">补上长毛象 <code>rel="me"</code> 域名认证、全站 JSON-LD 结构化数据、iOS Safari 暖纸顶栏色与 180×180 主屏图标；全站正文 979 张图片统一加上懒加载。</span></li>
+        <li><span class="colophon-tl-date">相册提速</span><span class="colophon-tl-text">查清 Safari 刷相册偏慢的原因（字体阻塞与缺少尺寸占位），把 396 张相册图压出适屏 WebP 预览，灯箱秒显 WebP 后再于后台切换原图。</span></li>
+        <li><span class="colophon-tl-date">书影游图表</span><span class="colophon-tl-text">ACGBM 改成构建期输出 3 份懒加载 JSON，顶部用纯原生 SVG 手画历年趋势堆叠柱图与评分分布，点某年或某个分类色块即可锁定筛选并联动下方明细。</span></li>
+        <li><span class="colophon-tl-date">长文与列表</span><span class="colophon-tl-text">日志页改为局部读 JSON 切换时间/分类，反复调了好几轮做成带起落阴影的 3D FLIP 卡片飞行重排；吸顶栏补齐一直缺入口的 <code>/tag/</code> 标签云并取消了 39 篇的硬编码上限；长文接入自动目录（覆盖 29 篇）和文末上下篇导航。</span></li>
+        <li><span class="colophon-tl-date">轻装与排版</span><span class="colophon-tl-text">在 Jekyll {{ jekyll.version }} + GitHub Pages 上彻底清掉 jQuery 与 Slick，拆为 15 个按页加载的原生 ES6 脚本（构建约 2 秒）；正文换用屏显臻宋并细调行距与引用留白；顶部明信片加上随鼠标距离渐显的屏保控制条，移动端则把拍摄地与器材挪到照片下方作为落款。</span></li>
+      </ul>
+    </div>
+
+    {% capture raw_site_log %}{% include site-log.md %}{% endcapture %}
+    {% assign log_lines = raw_site_log | strip | split: "
+" %}
+    <div class="colophon-log-group">
+      <div class="colophon-log-year">2023 · 首个自研版本上线之后</div>
+      <ul class="colophon-timeline">
+        {% for line in log_lines reversed %}
+          {% assign trimmed = line | strip %}
+          {% if trimmed != "" %}
+            {% assign cols = trimmed | split: "|" %}
+            {% if cols.size >= 3 %}
+              <li><span class="colophon-tl-date">{{ cols[1] | strip }}</span><span class="colophon-tl-text">{{ cols[2] | strip }}</span></li>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+        <li><span class="colophon-tl-date">2.28</span><span class="colophon-tl-text">首个基于 Jekyll 自己折腾的版本正式上线</span></li>
+        <li><span class="colophon-tl-date">1.15</span><span class="colophon-tl-text">参考 Marc 的开源 Jekyll 站点照猫画虎，开发正式加速，陆续搞定导航、日志、摄影、项目和标签</span></li>
+      </ul>
+    </div>
+
+    <div class="colophon-log-group">
+      <div class="colophon-log-year">2016 — 2022 · 缘起</div>
+      <ul class="colophon-timeline">
+        <li><span class="colophon-tl-date">2022.09</span><span class="colophon-tl-text">决定重起炉灶，挑出了明信片轮播的精选照片集，搭好顶部明信片雏形</span></li>
+        <li><span class="colophon-tl-date">2016</span><span class="colophon-tl-text">从 Bluehost 实验稿和 Hexo + Next 主题起步，画下了沿用至今的 Logo 和几个手写体题图</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="colophon-foot">
+    <p>更早期的建站心路、设计废稿、从 MSN Space 到个人网站的折腾史以及致谢名单，都留在<a href="{{ site.baseurl }}/project/jonshowing-website/">个人网站项目页</a>与<a href="{{ site.baseurl }}/blog/2016/06/26/feeling-of-belong/">《归属感》</a>里，不赘述。</p>
+    <p class="colophon-foot-ai">注：本页面由 Google Gemini 生成；统计指标与构建时间戳于每次 Jekyll 构建时自动更新。</p>
+  </footer>
+</article>

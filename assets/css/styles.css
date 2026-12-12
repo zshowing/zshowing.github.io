@@ -5010,6 +5010,519 @@ ul.tag-cloud a::after {
 }
 
 /* ==========================================================================
+   版记页（/colophon/）
+   ========================================================================== */
+
+.colophon-page {
+  padding: 6px 0 18px;
+}
+
+.colophon-header {
+  padding-bottom: 24px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid #dfdcd5;
+}
+
+.colophon-kicker {
+  font-family: 'American Typewriter', 'Lato', serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--color-red);
+  margin-bottom: 8px;
+}
+
+.colophon-title {
+  margin: 0 0 14px;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 2em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #252321;
+}
+
+.colophon-epigraph {
+  margin: 0;
+  color: #5b5751;
+}
+
+/* Gemini 生成与共创标识卡片 */
+.colophon-ai-banner {
+  margin: 0 0 26px;
+  padding: 15px 18px;
+  border: 1px solid #e2ddd5;
+  border-left: 3px solid var(--color-red);
+  border-radius: 0 9px 9px 0;
+  background-color: #f8f6f2;
+}
+
+.colophon-ai-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.colophon-gemini-icon {
+  color: var(--color-red);
+  flex-shrink: 0;
+}
+
+.colophon-ai-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2b2926;
+  letter-spacing: 0.02em;
+}
+
+.colophon-ai-tag {
+  margin-left: auto;
+  font-family: 'American Typewriter', 'Lato', serif;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: #8f8981;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #e2ddd5;
+  background-color: #f3f1ec;
+}
+
+.colophon-ai-desc {
+  margin: 0;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #5d5852;
+}
+
+.colophon-ai-desc strong {
+  font-weight: 600;
+  color: #2f2c29;
+}
+
+.colophon-section {
+  margin-bottom: 42px;
+}
+
+.colophon-sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e5e2db;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 1.08em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #2b2926;
+}
+
+.colophon-sec-num {
+  font-family: 'American Typewriter', serif;
+  font-size: 0.86em;
+  font-weight: 400;
+  color: var(--color-red);
+  letter-spacing: 0.04em;
+}
+
+/* 配色标本 */
+.colophon-red-grammar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 16px;
+}
+
+.colophon-rg-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 11px;
+  border: 1px solid #e3e0d9;
+  border-radius: 999px;
+  background-color: #f8f7f4;
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #55514b;
+}
+
+.colophon-rg-mark {
+  font-family: 'American Typewriter', serif;
+  font-size: 1.15em;
+  color: var(--color-red);
+}
+
+.colophon-sub-p {
+  margin-top: 18px;
+}
+
+.colophon-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.colophon-palette-group {
+  padding: 16px 16px 14px;
+  border: 1px solid #e3e0d9;
+  border-radius: 10px;
+  background-color: #f8f7f4;
+}
+
+.colophon-palette-label {
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #847e76;
+  margin-bottom: 12px;
+}
+
+.colophon-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+.colophon-swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.colophon-chip {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.colophon-chip.is-dark-chip {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.colophon-chip.is-cotton-paper {
+  background-color: #292724;
+  background-image:
+    linear-gradient(160deg, rgba(255, 248, 236, 0.05) 0%, transparent 55%, rgba(0, 0, 0, 0.12) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.11'/%3E%3C/svg%3E");
+}
+
+.colophon-swatch-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: 'Lato', "PingFang SC", sans-serif;
+}
+
+.colophon-swatch-meta strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #36332f;
+  line-height: 1.25;
+}
+
+.colophon-swatch-meta code {
+  font-family: 'American Typewriter', ui-monospace, monospace;
+  font-size: 11px;
+  color: #8c867e;
+  background: none;
+  padding: 0;
+  line-height: 1.2;
+}
+
+/* 活字标本 */
+.colophon-specimens {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colophon-specimen {
+  padding: 16px 18px;
+  border: 1px solid #e3e0d9;
+  border-radius: 10px;
+  background-color: #f8f7f4;
+}
+
+.colophon-specimen-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+  font-family: 'Lato', "PingFang SC", sans-serif;
+}
+
+.colophon-specimen-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #35322e;
+}
+
+.colophon-specimen-role {
+  font-size: 12px;
+  color: #8b857d;
+}
+
+.colophon-sample {
+  margin: 0 0 10px;
+  color: #22201d;
+}
+
+.colophon-sample.is-serif {
+  font-family: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.colophon-sample.is-typewriter {
+  font-family: 'American Typewriter', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.colophon-sample.is-ui {
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.colophon-specimen-note {
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #77726a;
+}
+
+.colophon-timeline code,
+.colophon-epigraph code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* 此刻馆藏四格 KPI */
+.colophon-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1.5px solid #2f2d2a;
+  border-bottom: 1px solid #dcd8d0;
+}
+
+.colophon-metric,
+.main-text .colophon-metric {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px 15px;
+  border-bottom: none;
+  border-right: 1px solid #e6e3dc;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.18s ease;
+}
+
+.main-text .colophon-metric::before,
+.main-text .colophon-metric::after {
+  content: none;
+}
+
+.colophon-metric:last-child {
+  border-right: none;
+}
+
+.colophon-metric:hover,
+.main-text .colophon-metric:hover {
+  background-color: #ece9e3;
+  border-bottom: none;
+}
+
+.colophon-metric-val {
+  font-family: 'American Typewriter', 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.65em;
+  line-height: 1.15;
+  color: #252321;
+  transition: color 0.18s ease;
+}
+
+.colophon-metric:hover .colophon-metric-val {
+  color: var(--color-red);
+}
+
+.colophon-metric-label {
+  margin-top: 5px;
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #55514b;
+}
+
+.colophon-metric-sub {
+  margin-top: 4px;
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #8f8981;
+}
+
+/* 2026 重构量化三格 */
+.colophon-refactor-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.colophon-rf-item {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 14px;
+  border: 1px solid #e3e0d9;
+  border-radius: 9px;
+  background-color: #f8f7f4;
+}
+
+.colophon-rf-val {
+  font-family: 'American Typewriter', 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25em;
+  color: var(--color-red);
+  line-height: 1.2;
+}
+
+.colophon-rf-label {
+  margin-top: 5px;
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3c3935;
+}
+
+.colophon-rf-sub {
+  margin-top: 3px;
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #8b857d;
+}
+
+/* 演进手记时间线 */
+.colophon-log-group {
+  margin-bottom: 24px;
+}
+
+.colophon-log-group:last-child {
+  margin-bottom: 0;
+}
+
+.colophon-log-year {
+  font-family: 'American Typewriter', 'Lato', "PingFang SC", serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--color-red);
+  margin-bottom: 10px;
+}
+
+.colophon-timeline,
+.main-text .colophon-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 1px solid #dfdcd4;
+}
+
+.colophon-timeline li,
+.main-text .colophon-timeline li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #3d3a36;
+}
+
+.colophon-timeline li:last-child,
+.main-text .colophon-timeline li:last-child {
+  margin-bottom: 0;
+}
+
+.colophon-tl-date {
+  font-family: 'American Typewriter', 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: #8d877f;
+}
+
+.colophon-foot {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid #e3e0d9;
+}
+
+.colophon-foot p {
+  margin: 0;
+  font-size: 15px;
+  color: #6e6962;
+}
+
+.colophon-foot .colophon-foot-ai {
+  margin-top: 10px;
+  font-family: 'Lato', "PingFang SC", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #938d84;
+}
+
+@media only screen and (max-width: 680px) {
+  .colophon-ai-tag {
+    margin-left: 0;
+  }
+
+  .colophon-palette-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .colophon-refactor-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .colophon-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colophon-metric:nth-child(2n) {
+    border-right: none;
+  }
+
+  .colophon-metric:nth-child(-n+2) {
+    border-bottom: 1px solid #e6e3dc;
+  }
+
+  .colophon-timeline li,
+  .main-text .colophon-timeline li {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14px;
+  }
+}
+
+/* ==========================================================================
    深夜模式（暖炭纸 Dark Mode）
    ========================================================================== */
 
@@ -5260,6 +5773,111 @@ html[data-theme="dark"] .notfound-kbd {
 html[data-theme="dark"] .notfound-action:hover .notfound-kbd {
   border-color: rgba(224, 100, 82, 0.45);
   color: var(--color-red);
+}
+
+/* 版记页（深夜模式） */
+html[data-theme="dark"] .colophon-header,
+html[data-theme="dark"] .colophon-sec-title,
+html[data-theme="dark"] .colophon-foot {
+  border-color: #322f2c;
+}
+
+html[data-theme="dark"] .colophon-title,
+html[data-theme="dark"] .colophon-sec-title,
+html[data-theme="dark"] .colophon-sample,
+html[data-theme="dark"] .colophon-metric-val {
+  color: #ece8e0;
+}
+
+html[data-theme="dark"] .colophon-epigraph,
+html[data-theme="dark"] .colophon-specimen-note,
+html[data-theme="dark"] .colophon-foot p {
+  color: #9b968e;
+}
+
+html[data-theme="dark"] .colophon-palette-group,
+html[data-theme="dark"] .colophon-specimen,
+html[data-theme="dark"] .colophon-rf-item,
+html[data-theme="dark"] .colophon-rg-chip {
+  border-color: #34312d;
+  background-color: #211f1d;
+}
+
+html[data-theme="dark"] .colophon-rg-chip {
+  color: #b8b3aa;
+}
+
+html[data-theme="dark"] .colophon-ai-banner {
+  border-color: #35322e;
+  border-left-color: var(--color-red);
+  background-color: #22201e;
+}
+
+html[data-theme="dark"] .colophon-ai-title,
+html[data-theme="dark"] .colophon-ai-desc strong,
+html[data-theme="dark"] .colophon-rf-label {
+  color: #e6e2da;
+}
+
+html[data-theme="dark"] .colophon-ai-tag {
+  border-color: #3b3834;
+  background-color: #292724;
+  color: #969188;
+}
+
+html[data-theme="dark"] .colophon-ai-desc {
+  color: #aaa59c;
+}
+
+html[data-theme="dark"] .colophon-rf-sub,
+html[data-theme="dark"] .colophon-foot .colophon-foot-ai {
+  color: #847f77;
+}
+
+html[data-theme="dark"] .colophon-palette-label,
+html[data-theme="dark"] .colophon-swatch-meta code,
+html[data-theme="dark"] .colophon-specimen-role,
+html[data-theme="dark"] .colophon-metric-sub,
+html[data-theme="dark"] .colophon-tl-date {
+  color: #8c877f;
+}
+
+html[data-theme="dark"] .colophon-swatch-meta strong,
+html[data-theme="dark"] .colophon-specimen-name,
+html[data-theme="dark"] .colophon-metric-label {
+  color: #dcd8d0;
+}
+
+html[data-theme="dark"] .colophon-timeline li,
+html[data-theme="dark"] .main-text .colophon-timeline li {
+  color: #d4d0c8;
+}
+
+html[data-theme="dark"] .colophon-timeline code,
+html[data-theme="dark"] .colophon-epigraph code {
+  background-color: #282623;
+  color: #e2c5a8;
+}
+
+html[data-theme="dark"] .colophon-metrics {
+  border-top-color: #54504a;
+  border-bottom-color: #322f2c;
+}
+
+html[data-theme="dark"] .colophon-metric,
+html[data-theme="dark"] .main-text .colophon-metric {
+  border-right-color: #322f2c;
+  border-bottom-color: #322f2c;
+}
+
+html[data-theme="dark"] .colophon-metric:hover,
+html[data-theme="dark"] .main-text .colophon-metric:hover {
+  background-color: #242220;
+}
+
+html[data-theme="dark"] .colophon-timeline,
+html[data-theme="dark"] .main-text .colophon-timeline {
+  border-left-color: #35322e;
 }
 
 /* 首页 / 日志 / 想法顶部明信片（暗暖棉纸底框 + 微纸质纤维杂质纹理） */
