@@ -41,9 +41,9 @@ function expandAllMovies() {
 
 function filterMovies() {
   const type = $('.movie-type .selected').data('value');
-  const typeQuery = type ? `[data-type=${type}]` : "";
+  const typeQuery = type ? `[data-type="${type}"]` : "";
   const year = $('.movie-year .selected').data('value');
-  const yearQuery = year ? `[data-value=${year}]` : '';
+  const yearQuery = year ? `[data-value="${year}"]` : '';
   const rate = $('.movie-rate .selected').data('value');
   const rateQuery = rate ? `[data-rating="${rate}.0"]` : '';
 

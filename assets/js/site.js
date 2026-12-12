@@ -43,12 +43,6 @@ window.addEventListener('DOMContentLoaded', function() {
     toggle();
   });
 
-  $('.image-slider').slick({
-    arrows: true,
-    adaptiveHeight: true,
-    dots: true
-  });
-
   if ($('.movie-list').length) {
     expandMovie();
     expandAllMovies();
