@@ -33,6 +33,10 @@ function initSite() {
     registerPostHeaders();
   }
 
+  if (typeof window.initPostToc === 'function' && document.querySelector('.post-layout .post')) {
+    window.initPostToc();
+  }
+
   if (typeof fullScreenImages === 'function') {
     if (document.querySelector('.post')) {
       fullScreenImages('.post');

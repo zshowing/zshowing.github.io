@@ -32,7 +32,7 @@ comments: true
   {% endif %}
 </div>
 <div id="fullpage" onclick="closingImage(this)"></div>
-<div id="container">
+<div id="container" class="post-layout"{% if page.toc == false %} data-toc="false"{% endif %}>
   <div id="content">
     <div class="post">
       {{ content }}
@@ -66,6 +66,28 @@ comments: true
       </div>
     </div>
   </div>
+{% endif %}
+
+<!-- Prev / Next post navigation -->
+{% if page.previous or page.next %}
+<nav class="post-nav" aria-label="文章导航">
+  {% if page.previous %}
+    <a class="post-nav-item post-nav-prev" href="{{ site.baseurl }}{{ page.previous.url }}" rel="prev">
+      <span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇<span class="post-nav-date">{{ page.previous.date | date: "%Y-%m-%d" }}</span></span>
+      <span class="post-nav-title">{{ page.previous.title | escape }}</span>
+    </a>
+  {% else %}
+    <span class="post-nav-placeholder" aria-hidden="true"></span>
+  {% endif %}
+  {% if page.next %}
+    <a class="post-nav-item post-nav-next" href="{{ site.baseurl }}{{ page.next.url }}" rel="next">
+      <span class="post-nav-label"><span class="post-nav-date">{{ page.next.date | date: "%Y-%m-%d" }}</span>下一篇 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
+      <span class="post-nav-title">{{ page.next.title | escape }}</span>
+    </a>
+  {% else %}
+    <span class="post-nav-placeholder" aria-hidden="true"></span>
+  {% endif %}
+</nav>
 {% endif %}
 
 {% include comments-giscus.html %}

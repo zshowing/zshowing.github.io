@@ -63,6 +63,9 @@
 	<script src="/assets/js/image-slider.js" defer></script>
 	<script src="/assets/js/content-media.js" defer></script>
 	{% endif %}
+	{% if page.layout == 'post' %}
+	<script src="/assets/js/post-toc.js" defer></script>
+	{% endif %}
 	{% if page.layout == 'photo_set' %}
 	<script src="/assets/js/photo-lightbox.js" defer></script>
 	{% endif %}
