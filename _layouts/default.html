@@ -2,34 +2,51 @@
 <html lang="{{ page.lang | default: site.lang | default: 'zh-CN' }}">
 <head>
 	<meta charset="utf-8">
-	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=2, viewport-fit=cover">
-	<title> Jon Showing - {{ page.title }}</title>
-	<meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160, '...' | default: site.description }}">
+	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	{% assign site_title = site.title | default: 'Jon Showing' %}
+	{% assign raw_desc = page.description | default: page.excerpt | strip_html | strip_newlines | strip %}
+	{% if raw_desc == "" %}
+	  {% assign raw_desc = site.description %}
+	{% endif %}
+	{% assign meta_desc = raw_desc | truncate: 160, '...' | escape %}
+	{% assign raw_image = page.image | default: site.social_image %}
+	{% if raw_image contains '://' %}
+	  {% assign meta_image = raw_image %}
+	{% elsif raw_image %}
+	  {% assign meta_image = raw_image | prepend: site.url %}
+	{% endif %}
+	<title>{% if page.title %}{{ site_title }} - {{ page.title }}{% else %}{{ site_title }}{% endif %}</title>
+	<meta name="description" content="{{ meta_desc }}">
+	{% if page.robots %}
+	<meta name="robots" content="{{ page.robots | escape }}">
+	{% endif %}
 	<link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
 	<!-- Open Graph -->
-	<meta property="og:site_name" content="{{ site.title | default: 'Jon Showing' }}">
-	<meta property="og:title" content="{{ page.title | default: site.title }}">
-	<meta property="og:description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160, '...' | default: site.description }}">
+	<meta property="og:site_name" content="{{ site_title | escape }}">
+	<meta property="og:title" content="{{ page.title | default: site_title | escape }}">
+	<meta property="og:description" content="{{ meta_desc }}">
 	<meta property="og:url" content="{{ site.url }}{{ page.url }}">
 	<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-	<meta property="og:image" content="{{ page.image | default: site.social_image | prepend: site.url }}">
+	{% if meta_image %}
+	<meta property="og:image" content="{{ meta_image }}">
+	{% endif %}
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="{{ page.title | default: site.title }}">
-	<meta name="twitter:description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160, '...' | default: site.description }}">
-	<meta name="twitter:image" content="{{ page.image | default: site.social_image | prepend: site.url }}">
+	<meta name="twitter:title" content="{{ page.title | default: site_title | escape }}">
+	<meta name="twitter:description" content="{{ meta_desc }}">
+	{% if meta_image %}
+	<meta name="twitter:image" content="{{ meta_image }}">
+	{% endif %}
 
 	<!-- Structured data (JSON-LD) -->
 	{% include structured-data.html %}
-	<link rel="stylesheet" href="/assets/css/styles.css"></link>
-	<link rel="alternate" type="application/rss+xml" href="{{ site.url }}/feed.xml">
-	<!-- <link rel="stylesheet" href=
-"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.css"></link> -->
+	<link rel="stylesheet" href="/assets/css/styles.css">
+	<link rel="alternate" type="application/rss+xml" title="{{ site_title | escape }}" href="{{ site.url }}/feed.xml">
 	<script src="https://kit.fontawesome.com/135e018b83.js" crossorigin="anonymous"></script>
 	{% assign show_postcard = false %}
-	{% if page.layout != 'post' and page.layout != 'photo_set' and page.category != 'photo' and page.layout != 'thought' and page.category != 'project' and page.category != 'projectlist' and page.category != 'acgbm' %}
+	{% if page.url == '/' or page.category == 'bloglist' or (page.category == 'thought' and page.layout != 'thought') %}
 	  {% assign show_postcard = true %}
 	{% endif %}
 	<script src="/assets/js/utils.js" defer></script>
@@ -51,61 +68,59 @@
 	<script src="/assets/js/site.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-R6BJK9WV14"></script>
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-84283556-1"></script>
 	<script>
 	  window.dataLayer = window.dataLayer || [];
 	  function gtag(){dataLayer.push(arguments);}
 	  gtag('js', new Date());
 
 	  gtag('config', 'G-R6BJK9WV14');
-	  gtag('config', 'UA-84283556-1');
 	</script>
 </head>
-
+<body>
 <div class="reading-progress-bar"></div>
 <div class="content-wrapper">
-	<div class="nav-container">
-		<div class="logo"><a href="/"><img src="/assets/logo.png" alt="{{ site.title | default: 'Jon Showing' }}"></a></div>
-		<div class="menu-button"><span id="menu-button"><i class="fa-solid fa-bars"></i></span></div>
-		<ul class="nav-list">
-			<li class="nav-item {% if page.layout == 'default'%}selected{% endif %}">
-				<a class="nav-link" href="/"><span nav-hover="关于">About</span></a>
-			</li>
-			<li class="nav-item {% if page.category == 'photo' or page.layout == 'photo_set'%}selected{% endif %}">
-				<a class="nav-link" href="/photo/"><span nav-hover="摄影">Photo</span></a>
-			</li>
-			<li class="nav-item {% if page.category == 'bloglist' or page.layout == 'post' %}selected{% endif %}">
-				<a class="nav-link" href="/blog/"><span nav-hover="日志">Blog</span></a>
-			</li>
-			<li class="nav-item {% if page.category == 'project' or page.category == 'projectlist' %}selected{% endif %}">
-				<a class="nav-link" href="/project/"><span nav-hover="项目">Project</span></a>
-			</li>
-			<li class="nav-item {% if page.category == 'thought' or page.layout == 'thought' %}selected{% endif %}">
-				<a class="nav-link" href="/thought/"><span nav-hover="日常想法">Thought</span></a>
-			</li>
-			<li class="nav-item {% if page.category == 'acgbm' or page.layout == 'acgbm' %}selected{% endif %}">
-				<a class="nav-link" href="/ACGBM/"><span nav-hover="书影游">ACGBM</span></a>
-			</li>
-		</ul>
-	</div>
+	<header class="nav-container">
+		<div class="logo"><a href="/"><img src="/assets/logo.png" alt="{{ site_title | escape }}"></a></div>
+		<div class="menu-button"><span id="menu-button" role="button" tabindex="0" aria-label="切换导航菜单" aria-expanded="false"><i class="fa-solid fa-bars"></i></span></div>
+		<nav aria-label="主导航">
+			<ul class="nav-list">
+				<li class="nav-item {% if page.url == '/' %}selected{% endif %}">
+					<a class="nav-link" href="/"><span data-nav-hover="关于">About</span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'photo' or page.layout == 'photo_set' %}selected{% endif %}">
+					<a class="nav-link" href="/photo/"><span data-nav-hover="摄影">Photo</span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'bloglist' or page.layout == 'post' or page.layout == 'tagpage' or page.category == 'tags' %}selected{% endif %}">
+					<a class="nav-link" href="/blog/"><span data-nav-hover="日志">Blog</span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'project' or page.category == 'projectlist' %}selected{% endif %}">
+					<a class="nav-link" href="/project/"><span data-nav-hover="项目">Project</span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'thought' or page.layout == 'thought' %}selected{% endif %}">
+					<a class="nav-link" href="/thought/"><span data-nav-hover="日常想法">Thought</span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'acgbm' or page.layout == 'acgbm' %}selected{% endif %}">
+					<a class="nav-link" href="/ACGBM/"><span data-nav-hover="书影游">ACGBM</span></a>
+				</li>
+			</ul>
+		</nav>
+	</header>
 	{% if show_postcard %}
 	<div class="image-container" id="image-container">
 		<div id="postcard-photo">
 			<span class="loader"></span>
-			<img src="/assets/pics/default.jpg" style="width: 100%;" id="photo" alt="{{ page.image_alt | default: page.title | default: site.title }}">
+			<img src="/assets/pics/default.jpg" style="width: 100%;" id="photo" alt="{{ page.image_alt | default: page.title | default: site_title | escape }}">
 			<div id="greeting"><img src="/assets/greeting.png" alt="greeting"></div>
 			<div id="location"></div>
 			<div id="metas"></div>
 		</div>
 	</div>
 	{% endif %}
-		<!-- {{page.category}}
-			{{page.layout}} -->
-		<div id="main-content" role="main" class="{% if page.layout == 'photo_set' %}photolist-wrapper
-			{% elsif page.category == 'photo' or page.category == 'projectlist'%} photoset-wrapper 
-				{% elsif page.category == 'blog' or page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'default' %}main-text{% else %}wrapper{% endif %}">
+	<main id="main-content" class="{% if page.layout == 'photo_set' %}photolist-wrapper
+		{% elsif page.category == 'photo' or page.category == 'projectlist' %}photoset-wrapper
+		{% elsif page.category == 'blog' or page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'default' or page.layout == 'tagpage' %}main-text{% else %}wrapper{% endif %}">
 		{{ content }}
-	</div>
+	</main>
 
 	<footer class="footer">
 		<div class="footer-inner">
@@ -122,4 +137,5 @@
 		</div>
 	</footer>
 </div>
+</body>
 </html>
