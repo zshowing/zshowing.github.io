@@ -1,6 +1,23 @@
 permalink: /blog/:year/:month/:day/:title/
 
-exclude: [".rvmrc", "README.md", "Rakefile", "/bin", "/vendor"]
+url: "https://jon.observer"
+baseurl: ""
+timezone: Asia/Shanghai
+lang: zh-CN
+
+exclude:
+  - .rvmrc
+  - README.md
+  - Rakefile
+  - /bin
+  - /vendor
+  - Gemfile
+  - Gemfile.lock
+  - theme-jon.gemspec
+  - update_csv.py
+  - generateTags.py
+  - .env
+  - .DS_Store
 
 markdown: kramdown
 kramdown:
@@ -9,10 +26,12 @@ kramdown:
   hard_wrap: true
   syntax_highlighter: rouge
 
-title : Jon Showing
-author :
-  name : Jon Showing
-  email : zshowing@gmail.com
+title: Jon Showing
+description: "Jon Showing 的个人网站，记录摄影、日志、项目、日常想法与书影游。"
+social_image: /assets/pics/default.jpg
+author:
+  name: Jon Showing
+  email: zshowing@gmail.com
 
 future: true
 
