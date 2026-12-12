@@ -15,10 +15,10 @@ category: projectlist
 	<div class="project-single-important">
 		<div class="project-single-image">
 			<a class="project-thumbnail" href="{{ project_page.url }}"><img loading="lazy" decoding="async" src="/assets/projects/{{ project_page.cover }}.jpeg" alt="{{ project_page.title | escape }}"></a>
-		<span class="project-date">{{ project_page.datedesc }} ©</span>
+		<span class="project-date"><span class="vt-date-text">{{ project_page.datedesc }}</span> ©</span>
 		</div>
 		<div class="project-meta">
-			<a class="project-thumbnail" href="{{ project_page.url }}"><div class="project-title">{{ project_page.title }}</div></a>
+			<a class="project-thumbnail" href="{{ project_page.url }}"><div class="project-title"><span class="vt-project-title-text">{{ project_page.title }}</span></div></a>
 			<div class="project-description">{{ project_page.description }}</div>
 		</div>
 	</div>

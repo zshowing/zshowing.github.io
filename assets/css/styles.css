@@ -19,6 +19,64 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 原生跨页平滑转场与共享元素形变（Safari 18.2+ / Chrome 126+，旧浏览器无感降级） */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: ease;
+}
+
+.post-title > span,
+.vt-heading-text,
+.vt-date-text,
+.single-post .description .vt-desc-text,
+.post-desc .vt-desc-text,
+.photo .photo-description .vt-desc-text {
+  display: inline-block;
+}
+
+::view-transition-group(vt-title) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(vt-date) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(vt-desc) {
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(vt-title),
+::view-transition-new(vt-title),
+::view-transition-old(vt-date),
+::view-transition-new(vt-date),
+::view-transition-old(vt-desc),
+::view-transition-new(vt-desc) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+::view-transition-group(vt-photo-cover) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(vt-photo-cover),
+::view-transition-new(vt-photo-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 body {
   background-color: #f3f3f3;
   margin: 0;
@@ -5687,6 +5745,12 @@ html[data-theme="dark"] .footer-inner {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   .nav-icon-btn,
   .site-search-dialog,
   .site-search-wander,

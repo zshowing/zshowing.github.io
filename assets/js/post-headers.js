@@ -160,7 +160,12 @@
 
       const descEl = document.createElement('div');
       descEl.className = isCategoryView ? 'description desc-in-category' : 'description';
-      descEl.textContent = post.description || '';
+      if (post.description) {
+        const descSpan = document.createElement('span');
+        descSpan.className = 'vt-desc-text';
+        descSpan.textContent = post.description;
+        descEl.appendChild(descSpan);
+      }
 
       li.appendChild(dateEl);
       li.appendChild(titleWrap);

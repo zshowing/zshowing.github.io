@@ -8,13 +8,7 @@ category: thought
 {% for thought in thought_pages %}
 <div id="index-thought-{% increment i %}" class="single-thought">
   <div class="thought-title">
-    <a href="{{ site.baseurl }}{{ thought.url }}">
-      {% if thought.titlehtml %}
-        {{ thought.titlehtml }}
-      {% else %}
-        {{ thought.title }}
-      {% endif %}
-    </a>
+    <a href="{{ site.baseurl }}{{ thought.url }}"><span class="vt-thought-title-text">{% if thought.titlehtml %}{{ thought.titlehtml }}{% else %}{{ thought.title }}{% endif %}</span></a>
   </div>
   <div class="thought-description">
     {{ thought.description }}

@@ -5,7 +5,7 @@ category: thought
 ---
 
 <div class="thought-content">
-	<h1> {{ page.title }}</h1>
+	<h1><span class="vt-heading-text">{{ page.title }}</span></h1>
 	{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
 </div>
 {% include comments-giscus.html %}

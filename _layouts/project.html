@@ -3,8 +3,8 @@ layout: default
 title: Project - {{ page.title }}
 category: project
 ---
-<h1>{{ page.title }}</h1>
-<div class="project-detail-date">{{ page.datedesc }}</div>
+<h1><span class="vt-heading-text">{{ page.title }}</span></h1>
+<div class="project-detail-date"><span class="vt-date-text">{{ page.datedesc }}</span></div>
 <div class="project-content">
 	{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
 </div>
