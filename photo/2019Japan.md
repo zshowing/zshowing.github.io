@@ -10,7 +10,7 @@ photos:
 ---
 详细的游记可见：
 [「从花火大会到濑户内海，以及之间的一切 Part 1」](/blog/2019/08/29/From-hanabi-to-Seto-naikai-1/)、
-[「从花火大会到濑户内海，以及之间的一切 Part 2」](/blog/2019/08/29/From-hanabi-to-Seto-naikai-2/)，
-以及[「从花火大会到濑户内海，以及之间的一切 Part 3」](/blog/2019/08/29/From-hanabi-to-Seto-naikai-3/)。
+[「从花火大会到濑户内海，以及之间的一切 Part 2」](/blog/2019/08/30/From-hanabi-to-Seto-naikai-2/)，
+以及[「从花火大会到濑户内海，以及之间的一切 Part 3」](/blog/2019/08/31/From-hanabi-to-Seto-naikai-3/)。
 
 ---

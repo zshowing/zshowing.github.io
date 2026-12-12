@@ -10,7 +10,7 @@ layout: default
 {% if page.description %}
   <div class="photo-description">{{ page.description }}</div>
 {% endif %}
-<div>{{ content }}</div>
+<div>{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
 <div class="photo-list">
   <div class="photo-item">
   {% for i in (1..num) %}

@@ -6,7 +6,7 @@ category: project
 <h1>{{ page.title }}</h1>
 <div class="project-detail-date">{{ page.datedesc }}</div>
 <div class="project-content">
-	{{ content }}
+	{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
 </div>
 {% include comments-giscus.html %}
 {% include code-style.html %}
