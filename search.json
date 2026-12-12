@@ -1,0 +1,36 @@
+---
+layout: null
+---
+{% assign thought_pages = site.pages | where: "layout", "thought" | sort: "date" | reverse %}
+{% assign project_pages = site.pages | where: "layout", "project" | sort: "date" | reverse %}
+{% assign photo_pages = site.pages | where: "layout", "photo_set" | reverse %}
+{% assign has_item = false %}
+{"items":[
+{% for post in site.posts %}
+{% assign display_cates = "" | split: "" %}
+{% for cate in post.categories %}
+  {% if cate != 'blog' %}
+    {% assign display_cates = display_cates | push: cate %}
+  {% endif %}
+{% endfor %}
+{% if has_item %},{% endif %}{% assign has_item = true %}{"t":"blog","title":{{ post.title | default: '' | strip_html | normalize_whitespace | jsonify }},"url":{{ post.url | prepend: site.baseurl | jsonify }},"date":{{ post.date | date: '%Y-%m-%d' | jsonify }},"desc":{{ post.description | default: '' | strip_html | normalize_whitespace | jsonify }},"tags":{{ post.tags | jsonify }},"cates":{{ display_cates | jsonify }},"body":{{ post.content | strip_html | normalize_whitespace | jsonify }}}
+{% endfor %}
+{% for thought in thought_pages %}
+{% if has_item %},{% endif %}{% assign has_item = true %}{"t":"thought","title":{{ thought.title | default: '' | strip_html | normalize_whitespace | jsonify }},"url":{{ thought.url | prepend: site.baseurl | jsonify }},"date":{{ thought.date | date: '%Y-%m' | jsonify }},"desc":{{ thought.description | default: '' | strip_html | normalize_whitespace | jsonify }},"body":{{ thought.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
+{% endfor %}
+{% for project in project_pages %}
+{% if has_item %},{% endif %}{% assign has_item = true %}{"t":"project","title":{{ project.title | default: '' | strip_html | normalize_whitespace | jsonify }},"url":{{ project.url | prepend: site.baseurl | jsonify }},"date":{{ project.datedesc | default: '' | strip_html | normalize_whitespace | jsonify }},"meta":{{ project.type | default: '' | strip_html | normalize_whitespace | jsonify }},"desc":{{ project.description | default: '' | strip_html | normalize_whitespace | jsonify }},"body":{{ project.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
+{% endfor %}
+{% for photo_page in photo_pages %}
+{% assign photo_meta = '' %}
+{% if photo_page.photos and photo_page.photos.size %}
+  {% assign photo_meta = photo_page.photos.size | append: ' 张照片' %}
+{% endif %}
+{% if has_item %},{% endif %}{% assign has_item = true %}{"t":"photo","title":{{ photo_page.title | default: '' | strip_html | normalize_whitespace | jsonify }},"url":{{ photo_page.url | prepend: site.baseurl | jsonify }},"date":{{ photo_page.datedesc | default: '' | strip_html | normalize_whitespace | jsonify }},"meta":{{ photo_meta | jsonify }},"desc":{{ photo_page.description | default: '' | strip_html | normalize_whitespace | jsonify }},"body":{{ photo_page.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
+{% endfor %}
+],"tags":[
+{% assign has_tag = false %}
+{% for tag in site.tags %}
+{% if has_tag %},{% endif %}{% assign has_tag = true %}{"name":{{ tag[0] | jsonify }},"url":{{ tag[0] | prepend: '/tag/' | append: '/' | prepend: site.baseurl | jsonify }},"count":{{ tag[1].size }}}
+{% endfor %}
+]}
