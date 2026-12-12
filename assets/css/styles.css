@@ -1313,6 +1313,221 @@ td {
   margin: 20px auto 60px auto;
 }
 
+.photo-list img.is-lightbox-trigger {
+  cursor: zoom-in;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.photo-list img.is-lightbox-trigger:hover {
+  box-shadow: 0 12px 24px rgb(6 6 6 / 26%);
+}
+
+.photo-list img.is-lightbox-trigger:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
+}
+
+html.lightbox-open,
+html:has(dialog.photo-lightbox[open]) {
+  overflow: hidden;
+}
+
+dialog.photo-lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #f3f3f3;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+dialog.photo-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.photo-lightbox[open] {
+    opacity: 0;
+  }
+}
+
+dialog.photo-lightbox::backdrop {
+  background: rgba(12, 12, 12, 0.92);
+  backdrop-filter: blur(4px);
+}
+
+.photo-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  flex-shrink: 0;
+}
+
+.photo-lightbox-counter {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.8);
+  user-select: none;
+}
+
+.photo-lightbox-close,
+.photo-lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.photo-lightbox-close:hover,
+.photo-lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.photo-lightbox-close:focus-visible,
+.photo-lightbox-nav:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.photo-lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 72px;
+}
+
+.photo-lightbox-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.photo-lightbox-img.is-loading {
+  opacity: 0.35;
+}
+
+.photo-lightbox-spinner {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border-top: 3px solid var(--color-red);
+  border-right: 3px solid transparent;
+  animation: rotation 0.9s linear infinite;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.photo-lightbox-spinner.is-visible {
+  opacity: 1;
+}
+
+.photo-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.photo-lightbox-prev {
+  left: 18px;
+}
+
+.photo-lightbox-next {
+  right: 18px;
+}
+
+.photo-lightbox-hint {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 10px 16px 16px;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  user-select: none;
+}
+
+@media only screen and (max-width: 700px) {
+  .photo-lightbox-bar {
+    padding: 10px 14px;
+  }
+
+  .photo-lightbox-stage {
+    padding: 0 12px;
+  }
+
+  .photo-lightbox-nav {
+    width: 38px;
+    height: 38px;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .photo-lightbox-prev {
+    left: 10px;
+  }
+
+  .photo-lightbox-next {
+    right: 10px;
+  }
+
+  .photo-lightbox-hint {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .photo-lightbox-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.photo-lightbox,
+  .photo-lightbox-img,
+  .photo-list img.is-lightbox-trigger {
+    transition: none;
+  }
+}
+
 .photo-list {
   margin: 60px 20px;
 }
