@@ -15,6 +15,24 @@ category: acgbm
 {% assign all_years = years | uniq | sort | reverse %}
 
 <div class="main-text">
+  <section class="acgbm-stats" id="acgbm-stats" data-baseurl="{{ site.baseurl }}" aria-label="历年书影游数据统计">
+    <div class="acgbm-stats-head">
+      <div class="acgbm-stats-heading">
+        <h2>ARCHIVE</h2>
+        <span class="acgbm-stats-sub" id="acgbm-stats-sub">历年书影游记录与评分分布</span>
+      </div>
+      <div class="acgbm-stats-tabs" role="tablist" aria-label="按媒介筛选统计">
+        <button type="button" class="acgbm-tab is-active" data-scope="all" role="tab" aria-selected="true">全部</button>
+        <button type="button" class="acgbm-tab" data-scope="book" role="tab" aria-selected="false"><span class="acgbm-dot is-book" aria-hidden="true"></span>书</button>
+        <button type="button" class="acgbm-tab" data-scope="movie" role="tab" aria-selected="false"><span class="acgbm-dot is-movie" aria-hidden="true"></span>影</button>
+        <button type="button" class="acgbm-tab" data-scope="game" role="tab" aria-selected="false"><span class="acgbm-dot is-game" aria-hidden="true"></span>游</button>
+      </div>
+    </div>
+    <div class="acgbm-stats-body" id="acgbm-stats-body">
+      <div class="acgbm-stats-loading">正在汇总历年档案…</div>
+    </div>
+  </section>
+
   <h2>TOP PICK</h2>
   <p>这里汇集了我最喜欢的一些书籍、电影、剧集和游戏等。<br>之前我颁发过一届的<a href="/blog/2021/12/31/the-first-jonscar/">Jonscar</a>，这里也许可以称为<strong>终身Jonscar</strong>。</p>
   <div>
@@ -123,7 +141,8 @@ category: acgbm
     <h2>FULL LIST</h2>
     <p>上面是精选，这里则是我所有在豆瓣标记过的书影游作品的详细列表，您可以点击相应的年份和评分来查看。</p>
     <div class="movie-type">
-      <a data-value="book" href="#" class="selected">书</a>
+      <a data-value="" href="#" class="selected">全部</a>
+      <a data-value="book" href="#">书</a>
       <a data-value="movie" href="#">影</a>
       <a data-value="game" href="#">游</a>
     </div>

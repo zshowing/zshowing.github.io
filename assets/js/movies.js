@@ -9,9 +9,9 @@
   let activeObserver = null;
 
   const TYPE_MAP = {
-    book: { label: '书籍', action: '阅读', folder: 'books', json: 'books.json' },
-    movie: { label: '影视剧', action: '看', folder: 'movies', json: 'movies.json' },
-    game: { label: '游戏', action: '玩', folder: 'games', json: 'games.json' }
+    book: { short: '书', label: '书籍', action: '阅读', folder: 'books', json: 'books.json' },
+    movie: { short: '影', label: '影视剧', action: '看', folder: 'movies', json: 'movies.json' },
+    game: { short: '游', label: '游戏', action: '玩', folder: 'games', json: 'games.json' }
   };
 
   function clearSlideState(el) {
@@ -184,17 +184,13 @@
   }
 
   function updateMoviesListTitle(type, year, rate) {
-    const typeConfig = TYPE_MAP[type] || { label: '', action: '' };
+    const typeConfig = TYPE_MAP[type] || { label: '书影游', action: '标记' };
     const typeString = typeConfig.label;
     const actionString = typeConfig.action;
 
     let title = year ? `${year}年${actionString}过的` : `全部${actionString}过的`;
 
-    if (title.includes('全部')) {
-      if (rate && !rate.includes('全部')) {
-        title += rate;
-      }
-    } else if (rate) {
+    if (rate && !rate.includes('全部')) {
       title += rate;
     }
 
@@ -225,7 +221,7 @@
     return items;
   }
 
-  function buildCard(item, type, baseUrl) {
+  function buildCard(item, type, baseUrl, isMixed) {
     const config = TYPE_MAP[type];
     const card = document.createElement('div');
     card.className = 'movie-single';
@@ -285,7 +281,7 @@
     if (item.d) {
       const dateEl = document.createElement('div');
       dateEl.className = 'movie-date';
-      dateEl.textContent = `${item.d}标记`;
+      dateEl.textContent = isMixed ? `${config.short} · ${item.d}标记` : `${item.d}标记`;
       card.appendChild(dateEl);
     }
 
@@ -308,13 +304,15 @@
     if (statusEl) statusEl.textContent = `共 ${items.length} 条记录`;
 
     const baseUrl = getBaseUrl();
+    const isMixed = !type;
     let rendered = 0;
 
     function appendNextBatch() {
       const fragment = document.createDocumentFragment();
       const end = Math.min(rendered + BATCH_SIZE, items.length);
       for (let i = rendered; i < end; i++) {
-        fragment.appendChild(buildCard(items[i], type, baseUrl));
+        const item = items[i];
+        fragment.appendChild(buildCard(item, item._type || type, baseUrl, isMixed));
       }
       rendered = end;
 
@@ -366,7 +364,7 @@
     const statusEl = document.getElementById('movie-status');
     if (!container) return;
 
-    const type = typeEl ? typeEl.dataset.value : 'book';
+    const type = typeEl ? typeEl.dataset.value : '';
     const year = yearEl ? yearEl.dataset.value : '';
     const rate = rateEl ? rateEl.dataset.value : '';
     const rateText = rateEl ? rateEl.textContent : '';
@@ -377,7 +375,21 @@
     if (statusEl) statusEl.textContent = '加载中...';
 
     try {
-      const allItems = await fetchTypeData(type);
+      let allItems;
+      if (type) {
+        allItems = await fetchTypeData(type);
+      } else {
+        const [books, movies, games] = await Promise.all([
+          fetchTypeData('book'),
+          fetchTypeData('movie'),
+          fetchTypeData('game')
+        ]);
+        allItems = []
+          .concat(books.map((item) => Object.assign({ _type: 'book' }, item)))
+          .concat(movies.map((item) => Object.assign({ _type: 'movie' }, item)))
+          .concat(games.map((item) => Object.assign({ _type: 'game' }, item)))
+          .sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+      }
       if (requestId !== activeRequestId) return;
 
       const targetRate = rate ? Number(rate) : null;
@@ -392,6 +404,34 @@
       if (requestId !== activeRequestId) return;
       console.error('Failed to load ACGBM data:', err);
       if (statusEl) statusEl.textContent = '数据加载失败，请稍后重试。';
+    }
+  }
+
+  function applyFilter(options) {
+    const opts = options || {};
+    const shouldScroll = opts.scroll !== false;
+    const listSection = document.querySelector('.movies-list');
+    if (!listSection) return;
+
+    function selectInGroup(selector, value) {
+      const group = listSection.querySelector(selector);
+      if (!group) return;
+      const target = group.querySelector(`a[data-value="${value}"]`);
+      if (!target) return;
+      group.querySelectorAll('a.selected').forEach((el) => el.classList.remove('selected'));
+      target.classList.add('selected');
+    }
+
+    if (opts.type !== undefined && opts.type !== null) selectInGroup('.movie-type', opts.type);
+    if (opts.year !== undefined) selectInGroup('.movie-year', opts.year);
+    if (opts.rate !== undefined) selectInGroup('.movie-rate', opts.rate);
+
+    filterMovies();
+    if (shouldScroll) {
+      listSection.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start'
+      });
     }
   }
 
@@ -416,7 +456,15 @@
         });
       });
     }
+
+    if (typeof window.initAcgbmStats === 'function') {
+      window.initAcgbmStats();
+    }
   }
 
+  window.ACGBMData = {
+    fetchTypeData,
+    applyFilter
+  };
   window.initMoviesPage = initMoviesPage;
 })();
