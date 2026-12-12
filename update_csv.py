@@ -15,19 +15,26 @@ SAVE_PATHS = {
     'game': os.path.join(IMAGE_BASE_DIR, 'games')
 }
 
+DOUBAN_COOKIE = os.environ.get("DOUBAN_COOKIE", "").strip()
+if not DOUBAN_COOKIE:
+    raise RuntimeError("环境变量 DOUBAN_COOKIE 未设置，请在 GitHub Actions Secrets 或本地环境中配置。")
+
+ck_match = re.search(r'(?:^|;\s*)ck=([^;]+)', DOUBAN_COOKIE)
+DOUBAN_CK = ck_match.group(1).strip('"') if ck_match else ""
+
 headers = {
   'Accept': '*/*',
   'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8,zh-TW;q=0.7,ja;q=0.6',
   'Connection': 'keep-alive',
-  'Cookie': 'bid=7zyg7vIr5Go; ll="108288"; __utmc=30149280; dbcl2="1413857:x3ei+7EvR20"; ck=67nb; push_doumail_num=0; __utmv=30149280.141; douban-fav-remind=1; ct=y; frodotk="b325bdb8c6e2d4401971392a54a87cc0"; talionusr="eyJpZCI6ICIxNDEzODU3IiwgIm5hbWUiOiAiU2hvd2luZyBWMS40LjEifQ=="; frodotk_db="cbd21e88d2f04c5563765b9a78d0e4ff"; gr_user_id=6c78f367-848e-45ac-9030-2a4b54e4cb0f; push_noty_num=0; __utmz=30149280.1678360558.60.6.utmcsr=google|utmccn=(organic)|utmcmd=organic|utmctr=(not%20provided); __utma=30149280.1533361119.1677587027.1678434211.1678442707.64; ap_v=0,6.0; bid=vi1-QrygRos',
+  'Cookie': DOUBAN_COOKIE,
   'Sec-Fetch-Dest': 'empty',
   'Sec-Fetch-Mode': 'cors',
   'Sec-Fetch-Site': 'none',
-  'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36',
+  'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   'referer': 'https://m.douban.com/',
   'sec-ch-ua': '"Chromium";v="110", "Not A(Brand";v="24", "Google Chrome";v="110"',
   'sec-ch-ua-mobile': '?0',
-  'sec-ch-ua-platform': '"macOS"'
+  'sec-ch-ua-platform': '"macOS"',
 }
 
 loadtypes = ['movie', 'book', 'game']
@@ -82,7 +89,10 @@ def read_website_data(latest_data, searchtype):
 	df = pd.read_csv('./_data/' + searchtype + 's.csv')
 	isFirst = True
 	while not found:
-		url = "https://m.douban.com/rexxar/api/v2/user/1413857/interests?type="+searchtype+"&status=done&start="+str(index)+"&count=50&ck=67nb&for_mobile=1"
+		url = (
+    f"https://m.douban.com/rexxar/api/v2/user/1413857/interests"
+    f"?type={searchtype}&status=done&start={index}&count=50&ck={DOUBAN_CK}&for_mobile=1"
+)
 		response = requests.request("GET", url, headers=headers)
 		result = response.json()
 		rows = result['interests']
