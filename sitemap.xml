@@ -4,9 +4,18 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {% for page in site.pages %}
-    {% if page.sitemap != false and page.url and page.url != '/404.html' %}
+    {% assign is_noindex = false %}
+    {% if page.robots and page.robots contains 'noindex' %}
+      {% assign is_noindex = true %}
+    {% endif %}
+    {% assign ext = page.url | split: '.' | last %}
+    {% assign is_utility = false %}
+    {% if ext == 'xml' or ext == 'txt' or ext == 'json' or ext == 'css' or ext == 'js' %}
+      {% assign is_utility = true %}
+    {% endif %}
+    {% if page.sitemap != false and is_noindex == false and is_utility == false and page.url and page.url != '/404.html' %}
   <url>
-    <loc>{{ site.url }}{{ page.url | replace: 'index.html','' }}</loc>
+    <loc>{{ site.url | append: page.url | replace: 'index.html', '' | xml_escape }}</loc>
     {% if page.last_modified_at %}
     <lastmod>{{ page.last_modified_at | date_to_xmlschema }}</lastmod>
     {% elsif page.date %}
@@ -17,9 +26,11 @@ layout: null
   {% endfor %}
 
   {% for post in site.posts %}
+    {% unless post.sitemap == false or post.robots contains 'noindex' %}
   <url>
-    <loc>{{ site.url }}{{ post.url }}</loc>
-    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    <loc>{{ site.url | append: post.url | xml_escape }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
   </url>
+    {% endunless %}
   {% endfor %}
 </urlset>
