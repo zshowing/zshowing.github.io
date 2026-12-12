@@ -57,6 +57,15 @@ function initSite() {
   if (typeof window.initMoviesPage === 'function') {
     window.initMoviesPage();
   }
+
+  document.querySelectorAll('.shady').forEach((el) => {
+    if (!el.hasAttribute('tabindex')) {
+      el.setAttribute('tabindex', '0');
+    }
+    el.addEventListener('click', () => {
+      el.classList.toggle('is-revealed');
+    });
+  });
 }
 
 if (document.readyState === 'loading') {

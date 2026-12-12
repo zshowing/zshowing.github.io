@@ -3054,9 +3054,12 @@ dialog.photo-lightbox::backdrop {
   transition: all 0.3s ease;
 }
 
-.shady:hover {
-    color: #FFF;
-    box-shadow:0px -20px 0px #000000 inset;
+.shady:hover,
+.shady:focus-visible,
+.shady.is-revealed {
+  color: #FFF;
+  box-shadow: 0px -20px 0px #000000 inset;
+  outline: none;
 }
 
 .emline {
@@ -3074,105 +3077,231 @@ strong {
   font-weight: 900;
 }
 
-/* CSS talk bubble */
-.talk-bubble {
-  margin: 40px;
-  display: block;
+/* 404 页面与漫画风对话气泡 */
+.notfound-page {
+  margin: 10px auto 24px;
+  max-width: 600px;
+  text-align: center;
+}
+
+.notfound-code {
+  margin: 26px 0 18px;
+  font-family: 'American Typewriter', serif;
+  font-size: 4.2em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.notfound-lead {
+  line-height: 2;
+}
+
+.comic-dialogue {
+  --comic-bg: #fffdf9;
+  --comic-ink: #23201d;
+  --comic-shadow: #23201d;
+  --comic-dots: rgba(35, 32, 29, 0.085);
   position: relative;
-  width: 200px;
-  height: auto;
-  background-color: white;
-}
-.border{
-  border: 2px solid #666;
-}
-.round{
-  border-radius: 30px;
-  -webkit-border-radius: 30px;
-  -moz-border-radius: 30px;
+  max-width: 520px;
+  margin: 36px auto 12px;
+  padding: 6px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.right-top {
-  margin-left: auto;
-  margin-right: 60px;
+.comic-row {
+  position: relative;
+  display: flex;
 }
 
-.left-top {
-  margin-left: 60px;
-  margin-right: auto;
+.comic-row-left {
+  justify-content: flex-start;
+  padding-right: 48px;
 }
 
-/* Right triangle placed top left flush. */
-.tri-right.border.left-top:before {
-  content: ' ';
-  position: absolute;
-  width: 0;
-  height: 0;
-  left: -34px;
-  right: auto;
-  top: -2px;
-  bottom: auto;
-  border: 32px solid;
-  border-color: #666 transparent transparent transparent;
-}
-.tri-right.left-top:after{
-  content: ' ';
-  position: absolute;
-  width: 0;
-  height: 0;
-  left: -29px;
-  right: auto;
-  top: 0px;
-  bottom: auto;
-  border: 29px solid;
-  border-color: white transparent transparent transparent;
+.comic-row-right {
+  justify-content: flex-end;
+  padding-left: 48px;
+  margin-top: -4px;
 }
 
-/* Right triangle placed top right flush. */
-.tri-right.border.right-top:before {
-  content: ' ';
-  position: absolute;
-  width: 0;
-  height: 0;
-  left: auto;
-  right: -34px;
-  top: -2px;
-  bottom: auto;
-  border: 32px solid;
-  border-color: #666 transparent transparent transparent;
-}
-.tri-right.right-top:after{
-  content: ' ';
-  position: absolute;
-  width: 0;
-  height: 0;
-  left: auto;
-  right: -29px;
-  top: 0px;
-  bottom: auto;
-  border: 29px solid;
-  border-color: white transparent transparent transparent;
+.comic-bubble {
+  position: relative;
+  display: inline-block;
+  max-width: 310px;
+  filter: drop-shadow(5px 5px 0 var(--comic-shadow));
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.24s ease;
+  animation: comicPopIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* talk bubble contents */
-.talktext{
-  padding: 1em;
+.comic-bubble-left {
+  transform: rotate(-1.6deg);
+  animation-delay: 0.06s;
+}
+
+.comic-bubble-right {
+  transform: rotate(1.7deg);
+  animation-delay: 0.24s;
+}
+
+.comic-bubble-left:hover {
+  transform: rotate(-0.6deg) translateY(-2px) scale(1.02);
+  filter: drop-shadow(7px 7px 0 var(--comic-shadow));
+}
+
+.comic-bubble-right:hover {
+  transform: rotate(0.7deg) translateY(-2px) scale(1.02);
+  filter: drop-shadow(7px 7px 0 var(--comic-shadow));
+}
+
+@keyframes comicPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.comic-bubble-body {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--comic-bg);
+  border: 2.2px solid var(--comic-ink);
+  padding: 18px 24px 20px;
   text-align: left;
-  font-size: 1.2em;
-  line-height: 1.5em;
-}
-.talktext p{
-  margin: 0;
-  font-size: 1em;
-  line-height: 1.5em;
-  letter-spacing: normal;
-  font-weight: 100;
 }
 
-.talktext .smallcaps {
-  font-family: Alegreya, serif; /* Alegreya from Google Fonts */
-  font-variant: small-caps; /* should use OpenType smcp feature */
-  font-size: 1.5em;
+.comic-bubble-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background-image:
+    radial-gradient(var(--comic-dots) 1.15px, transparent 1.15px),
+    radial-gradient(var(--comic-dots) 1.15px, transparent 1.15px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  pointer-events: none;
+}
+
+.comic-bubble-left .comic-bubble-body {
+  border-radius: 28px 34px 26px 24px / 24px 30px 22px 26px;
+}
+
+.comic-bubble-right .comic-bubble-body {
+  border-radius: 34px 26px 24px 30px / 28px 24px 26px 22px;
+  padding: 20px 26px 22px;
+}
+
+.comic-tail {
+  position: absolute;
+  bottom: -21px;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.comic-bubble-left .comic-tail {
+  left: 36px;
+}
+
+.comic-bubble-right .comic-tail {
+  right: 36px;
+  transform: scaleX(-1);
+}
+
+.comic-tail-fill {
+  fill: var(--comic-bg);
+  stroke: none;
+}
+
+.comic-tail-stroke {
+  fill: none;
+  stroke: var(--comic-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.comic-sparks {
+  position: absolute;
+  top: -16px;
+  right: -14px;
+  pointer-events: none;
+  overflow: visible;
+  animation: comicPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.34s both;
+}
+
+.comic-sparks path {
+  fill: none;
+  stroke: var(--color-red);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.comic-bubble-body .comic-line {
+  margin: 0;
+  font-family: 'American Typewriter', Georgia, serif;
+  font-size: 1.08em;
+  line-height: 1.48;
+  letter-spacing: 0.01em;
+  color: #24211e;
+}
+
+.comic-bubble-body .comic-line-muted {
+  font-style: italic;
+  color: #4b4640;
+}
+
+.comic-bubble-body .comic-line strong {
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+
+.comic-bubble-body .smallcaps {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: 'American Typewriter', Georgia, serif;
+  font-variant: small-caps;
+  font-weight: 700;
+  font-size: 1.38em;
+  letter-spacing: 0.04em;
+  color: var(--color-red);
+}
+
+@media only screen and (max-width: 560px) {
+  .comic-dialogue {
+    padding: 4px 4px 16px;
+    gap: 28px;
+  }
+
+  .comic-row-left {
+    padding-right: 24px;
+  }
+
+  .comic-row-right {
+    padding-left: 24px;
+    margin-top: 0;
+  }
+
+  .comic-bubble {
+    max-width: 86%;
+  }
+
+  .comic-sparks {
+    top: -14px;
+    right: -6px;
+    width: 30px;
+    height: 28px;
+  }
 }
 
 ul.tag-cloud {
@@ -4280,10 +4409,55 @@ ul.tag-cloud a::after {
 }
 
 .site-search-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   padding: 7px 16px 5px;
   font-size: 12px;
   color: #8d877f;
   flex-shrink: 0;
+}
+
+.site-search-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-search-wander {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid #e0dcd5;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #6b665f;
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.site-search-wander:hover:not(:disabled) {
+  color: var(--color-red);
+  border-color: var(--color-red);
+  background-color: rgba(210, 73, 54, 0.05);
+}
+
+.site-search-wander:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 1px;
+}
+
+.site-search-wander:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .site-search-results {
@@ -4621,6 +4795,97 @@ ul.tag-cloud a::after {
   }
 }
 
+/* 404 页面温柔引路与随机漫游操作条 */
+.notfound-guide {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid #e2dfd8;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.notfound-hint {
+  margin: 0 0 16px;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #77726a;
+}
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.notfound-action,
+.main-text .notfound-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 1px solid #d8d4cc;
+  border-radius: 999px;
+  background-color: #faf9f7;
+  color: #44403b;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.main-text .notfound-action::before,
+.main-text .notfound-action::after {
+  content: none;
+}
+
+.notfound-action:hover:not(:disabled),
+.main-text .notfound-action:hover {
+  border-color: var(--color-red);
+  color: var(--color-red);
+  background-color: rgba(210, 73, 54, 0.05);
+}
+
+.notfound-action:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.notfound-action:focus-visible,
+.main-text .notfound-action:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.notfound-action:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.notfound-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid #d9d5cd;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background-color: #f3f1ed;
+  color: #77726a;
+  font-family: 'Lato', system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.notfound-action:hover .notfound-kbd {
+  border-color: rgba(210, 73, 54, 0.35);
+  color: var(--color-red);
+}
+
 /* ==========================================================================
    深夜模式（暖炭纸 Dark Mode）
    ========================================================================== */
@@ -4830,6 +5095,50 @@ html[data-theme="dark"] .site-search-footer kbd {
   color: #b5b0a7;
 }
 
+html[data-theme="dark"] .site-search-wander {
+  border-color: #3a3733;
+  color: #a39e95;
+}
+
+html[data-theme="dark"] .site-search-wander:hover:not(:disabled) {
+  border-color: var(--color-red);
+  color: var(--color-red);
+  background-color: rgba(224, 100, 82, 0.12);
+}
+
+html[data-theme="dark"] .notfound-guide {
+  border-top-color: #33302d;
+}
+
+html[data-theme="dark"] .notfound-hint {
+  color: #948f87;
+}
+
+html[data-theme="dark"] .notfound-action,
+html[data-theme="dark"] .main-text .notfound-action {
+  border-color: #3c3935;
+  background-color: #242220;
+  color: #d6d2ca;
+}
+
+html[data-theme="dark"] .notfound-action:hover:not(:disabled),
+html[data-theme="dark"] .main-text .notfound-action:hover {
+  border-color: var(--color-red);
+  color: var(--color-red);
+  background-color: rgba(224, 100, 82, 0.12);
+}
+
+html[data-theme="dark"] .notfound-kbd {
+  border-color: #43403c;
+  background-color: #1c1a19;
+  color: #9b968e;
+}
+
+html[data-theme="dark"] .notfound-action:hover .notfound-kbd {
+  border-color: rgba(224, 100, 82, 0.45);
+  color: var(--color-red);
+}
+
 /* 首页 / 日志 / 想法顶部明信片（暗暖棉纸底框 + 微纸质纤维杂质纹理） */
 html[data-theme="dark"] .image-container,
 html[data-theme="dark"] .project-single-image {
@@ -4965,8 +5274,28 @@ html[data-theme="dark"] .sns li:hover > .fa-github + a {
 }
 
 html[data-theme="dark"] .shady {
-  color: #2a2826;
-  box-shadow: 0px -20px 0px #2a2826 inset;
+  background-color: #3d3934;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    rgba(255, 248, 236, 0.06) 4px 8px
+  );
+  border-radius: 3px;
+  padding: 0.08em 0.34em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 236, 0.09);
+  cursor: help;
+}
+
+html[data-theme="dark"] .shady:hover,
+html[data-theme="dark"] .shady:focus-visible,
+html[data-theme="dark"] .shady.is-revealed {
+  background-color: #292623;
+  background-image: none;
+  color: #f2eee6;
+  box-shadow: none;
 }
 
 /* 日志列表与 3D 飞行卡片 */
@@ -5155,19 +5484,23 @@ html[data-theme="dark"] .project-important .project-title {
   border-bottom-color: #3a3734;
 }
 
-html[data-theme="dark"] .talk-bubble {
-  background-color: #252321;
-  border-color: #423f3b;
+html[data-theme="dark"] .comic-dialogue {
+  --comic-bg: #262421;
+  --comic-ink: #cfc9be;
+  --comic-shadow: rgba(207, 201, 190, 0.22);
+  --comic-dots: rgba(235, 228, 216, 0.1);
 }
 
-html[data-theme="dark"] .tri-right.left-top:after,
-html[data-theme="dark"] .tri-right.right-top:after {
-  border-color: #252321 transparent transparent transparent;
+html[data-theme="dark"] .comic-bubble-body .comic-line {
+  color: #eae6de;
 }
 
-html[data-theme="dark"] .tri-right.border.left-top:before,
-html[data-theme="dark"] .tri-right.border.right-top:before {
-  border-color: #423f3b transparent transparent transparent;
+html[data-theme="dark"] .comic-bubble-body .comic-line-muted {
+  color: #bcb6ac;
+}
+
+html[data-theme="dark"] .comic-bubble-body .smallcaps {
+  color: var(--color-red);
 }
 
 html[data-theme="dark"] ul.tag-cloud a {
@@ -5356,9 +5689,14 @@ html[data-theme="dark"] .footer-inner {
 @media (prefers-reduced-motion: reduce) {
   .nav-icon-btn,
   .site-search-dialog,
+  .site-search-wander,
+  .notfound-action,
+  .comic-bubble,
+  .comic-sparks,
   html.theme-transition,
   html.theme-transition body,
   html.theme-transition .content-wrapper {
     transition: none;
+    animation: none;
   }
 }

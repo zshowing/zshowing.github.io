@@ -46,6 +46,11 @@
     '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5M10 14L19 5M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>' +
     '</svg>';
 
+  const SHUFFLE_SVG =
+    '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false">' +
+    '<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>' +
+    '</svg>';
+
   const ENTITY_MAP = {
     '&amp;': '&',
     '&lt;': '<',
@@ -190,7 +195,8 @@
     let inputEl = null;
     let clearBtn = null;
     let tabsEl = null;
-    let statusEl = null;
+    let statusTextEl = null;
+    let wanderBtn = null;
     let resultsEl = null;
     let liveEl = null;
 
@@ -432,6 +438,88 @@
       return base.filter((item) => item.t === scope);
     }
 
+    function pickRandomIndex(len) {
+      if (len <= 1) return 0;
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        return buf[0] % len;
+      }
+      return Math.floor(Math.random() * len);
+    }
+
+    function normalizePath(url) {
+      try {
+        const parsed = new URL(url, window.location.origin);
+        return parsed.pathname.replace(/\/+$/, '') || '/';
+      } catch (e) {
+        return (url || '').replace(/\/+$/, '') || '/';
+      }
+    }
+
+    function wanderRandom(scope, buttonEl) {
+      const targetScope = scope || 'all';
+      const loader = targetScope === 'acgbm' ? loadAcgbmIndex() : loadSiteIndex();
+      const labelEl = buttonEl ? buttonEl.querySelector('[data-wander-label], span') : null;
+      const origText = labelEl ? labelEl.textContent : '';
+      if (buttonEl) {
+        buttonEl.disabled = true;
+        if (labelEl && buttonEl.dataset.loadingText) {
+          labelEl.textContent = buttonEl.dataset.loadingText;
+        }
+      }
+
+      return loader.then(() => {
+        let pool;
+        if (targetScope === 'all') {
+          pool = (siteItems || []).slice();
+        } else {
+          pool = getPoolForScope(targetScope).slice();
+        }
+
+        const currentPath = normalizePath(window.location.pathname);
+        const candidates = pool.filter((item) => item.external || normalizePath(item.url) !== currentPath);
+        const finalPool = candidates.length ? candidates : pool;
+
+        if (!finalPool.length) {
+          if (buttonEl) {
+            buttonEl.disabled = false;
+            if (labelEl && origText) labelEl.textContent = origText;
+          }
+          if (statusTextEl) {
+            statusTextEl.textContent = '暂时无法获取随机内容，请稍后再试';
+          }
+          return false;
+        }
+
+        const chosen = finalPool[pickRandomIndex(finalPool.length)];
+        if (dialogEl && dialogEl.open) {
+          dialogEl.close();
+        }
+
+        if (chosen.external) {
+          if (buttonEl) {
+            buttonEl.disabled = false;
+            if (labelEl && origText) labelEl.textContent = origText;
+          }
+          window.open(chosen.url, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = chosen.url;
+        }
+        return true;
+      });
+    }
+
+    function syncWanderButton() {
+      if (!wanderBtn) return;
+      const scopeObj = SCOPES.find((s) => s.id === activeScope);
+      const isSpecific = activeScope !== 'all' && scopeObj;
+      const label = isSpecific ? `随机一篇${scopeObj.label}` : '随便逛逛';
+      wanderBtn.title = isSpecific ? `在「${scopeObj.label}」中随机漫游` : '随机漫游站内任意一篇日志、想法、项目或摄影集';
+      const span = wanderBtn.querySelector('span');
+      if (span) span.textContent = label;
+    }
+
     function syncTabsUI() {
       if (!tabsEl) return;
       tabsEl.querySelectorAll('.site-search-tab').forEach((btn) => {
@@ -439,6 +527,7 @@
         btn.classList.toggle('is-active', isActive);
         btn.setAttribute('aria-selected', String(isActive));
       });
+      syncWanderButton();
     }
 
     function setActiveIndex(nextIdx, shouldScroll) {
@@ -598,7 +687,7 @@
 
       if (activeScope === 'acgbm') {
         const preview = (acgbmItems || []).slice(0, 12);
-        statusEl.textContent = `书影游索引已就绪 · 共 ${(acgbmItems || []).length} 条记录`;
+        statusTextEl.textContent = `书影游索引已就绪 · 共 ${(acgbmItems || []).length} 条记录`;
         const head = document.createElement('div');
         head.className = 'site-search-section-label';
         head.textContent = '最近标记';
@@ -619,7 +708,7 @@
       if (activeScope === 'all') {
         const blogs = (siteItems || []).filter((item) => item.t === 'blog').slice(0, 5);
         const totalDocs = (siteItems || []).length + (acgbmItems ? acgbmItems.length : 0);
-        statusEl.textContent = acgbmItems
+        statusTextEl.textContent = acgbmItems
           ? `已索引 ${totalDocs} 篇内容与书影游记录、${(siteTags || []).length} 个标签`
           : `已索引 ${totalDocs} 篇站内内容、${(siteTags || []).length} 个标签`;
 
@@ -672,7 +761,7 @@
       const pool = getPoolForScope(activeScope);
       const preview = pool.slice(0, 12);
       const scopeObj = SCOPES.find((s) => s.id === activeScope);
-      statusEl.textContent = `${scopeObj ? scopeObj.label : ''} · 共 ${pool.length} 项`;
+      statusTextEl.textContent = `${scopeObj ? scopeObj.label : ''} · 共 ${pool.length} 项`;
 
       if (preview.length) {
         const head = document.createElement('div');
@@ -702,7 +791,7 @@
 
       if (activeScope === 'acgbm') {
         if (acgbmLoadError) {
-          statusEl.textContent = '书影游索引加载失败';
+          statusTextEl.textContent = '书影游索引加载失败';
           resultsEl.textContent = '';
           const errBox = document.createElement('div');
           errBox.className = 'site-search-empty';
@@ -711,7 +800,7 @@
           return;
         }
         if (acgbmItems === null) {
-          statusEl.textContent = '正在加载书影游索引…';
+          statusTextEl.textContent = '正在加载书影游索引…';
           resultsEl.textContent = '';
           const loading = document.createElement('div');
           loading.className = 'site-search-empty';
@@ -722,7 +811,7 @@
         }
       } else {
         if (siteLoadError) {
-          statusEl.textContent = '搜索索引加载失败';
+          statusTextEl.textContent = '搜索索引加载失败';
           resultsEl.textContent = '';
           const errBox = document.createElement('div');
           errBox.className = 'site-search-empty';
@@ -731,7 +820,7 @@
           return;
         }
         if (siteItems === null) {
-          statusEl.textContent = '正在加载全站索引…';
+          statusTextEl.textContent = '正在加载全站索引…';
           resultsEl.textContent = '';
           const loading = document.createElement('div');
           loading.className = 'site-search-empty';
@@ -765,7 +854,7 @@
       resultsEl.textContent = '';
 
       if (total === 0) {
-        statusEl.textContent = '未找到匹配内容';
+        statusTextEl.textContent = '未找到匹配内容';
         if (liveEl) liveEl.textContent = '未找到匹配内容';
 
         const empty = document.createElement('div');
@@ -782,7 +871,7 @@
       const statusMsg = total > MAX_RESULTS
         ? `找到 ${total} 条结果（显示前 ${MAX_RESULTS} 条）`
         : `找到 ${total} 条结果`;
-      statusEl.textContent = statusMsg;
+      statusTextEl.textContent = statusMsg;
       if (liveEl) liveEl.textContent = statusMsg;
 
       const frag = document.createDocumentFragment();
@@ -881,9 +970,24 @@
         tabsEl.appendChild(btn);
       });
 
-      // 状态条
-      statusEl = document.createElement('div');
-      statusEl.className = 'site-search-status';
+      // 状态条（左侧计数 + 右侧「随便逛逛」随机漫游）
+      const statusBar = document.createElement('div');
+      statusBar.className = 'site-search-status';
+
+      statusTextEl = document.createElement('span');
+      statusTextEl.className = 'site-search-status-text';
+
+      wanderBtn = document.createElement('button');
+      wanderBtn.type = 'button';
+      wanderBtn.className = 'site-search-wander';
+      wanderBtn.innerHTML = SHUFFLE_SVG + '<span>随便逛逛</span>';
+      wanderBtn.addEventListener('click', () => {
+        wanderRandom(activeScope, wanderBtn);
+      });
+
+      statusBar.appendChild(statusTextEl);
+      statusBar.appendChild(wanderBtn);
+      syncWanderButton();
 
       // 结果列表
       resultsEl = document.createElement('div');
@@ -910,7 +1014,7 @@
 
       panel.appendChild(header);
       panel.appendChild(tabsEl);
-      panel.appendChild(statusEl);
+      panel.appendChild(statusBar);
       panel.appendChild(resultsEl);
       panel.appendChild(footer);
       panel.appendChild(liveEl);
@@ -994,6 +1098,27 @@
     }
 
     triggerBtn.addEventListener('click', openSearch);
+
+    // 绑定页面内声明式入口（如 404 页的搜索/随机漫游按钮）
+    document.querySelectorAll('[data-search-shortcut]').forEach((el) => {
+      el.textContent = shortcutText;
+    });
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', () => openSearch());
+    });
+
+    document.querySelectorAll('[data-wander-random]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scope = btn.dataset.wanderRandom || 'all';
+        wanderRandom(scope, btn);
+      });
+    });
+
+    window.SiteSearch = {
+      open: openSearch,
+      wander: wanderRandom
+    };
 
     document.addEventListener('keydown', (e) => {
       // ⌘K / Ctrl+K 随时切换搜索
