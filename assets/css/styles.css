@@ -2014,12 +2014,31 @@ dialog.photo-lightbox::backdrop {
   flex-shrink: 0;
 }
 
+.photo-lightbox-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
 .photo-lightbox-counter {
   font-family: 'Lato', sans-serif;
   font-size: 0.95rem;
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.8);
   user-select: none;
+}
+
+.photo-lightbox-status {
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.52);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  user-select: none;
+}
+
+.photo-lightbox-status.is-visible {
+  opacity: 1;
 }
 
 .photo-lightbox-close,

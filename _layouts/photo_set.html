@@ -14,7 +14,10 @@ layout: default
 <div class="photo-list">
   <div class="photo-item">
   {% for i in (1..num) %}
-    <img loading="lazy" decoding="async" src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" alt="{{ page.title | escape }} - {{ i }}">
+    <picture>
+      <source srcset="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.webp" type="image/webp">
+      <img loading="lazy" decoding="async" src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" data-full-src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" alt="{{ page.title | escape }} - {{ i }}">
+    </picture>
   {% endfor %}
   </div>
 </div>

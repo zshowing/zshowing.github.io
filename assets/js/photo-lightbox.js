@@ -16,7 +16,10 @@
 
     dialog.innerHTML =
       '<div class="photo-lightbox-bar">' +
-        '<span class="photo-lightbox-counter" aria-live="polite"></span>' +
+        '<div class="photo-lightbox-meta">' +
+          '<span class="photo-lightbox-counter" aria-live="polite"></span>' +
+          '<span class="photo-lightbox-status" aria-live="polite"></span>' +
+        '</div>' +
         '<button type="button" class="photo-lightbox-close" aria-label="关闭大图 (Esc)">' + CLOSE_SVG + '</button>' +
       '</div>' +
       '<div class="photo-lightbox-stage">' +
@@ -32,6 +35,7 @@
     document.body.appendChild(dialog);
 
     const counterEl = dialog.querySelector('.photo-lightbox-counter');
+    const statusEl = dialog.querySelector('.photo-lightbox-status');
     const closeBtn = dialog.querySelector('.photo-lightbox-close');
     const prevBtn = dialog.querySelector('.photo-lightbox-prev');
     const nextBtn = dialog.querySelector('.photo-lightbox-next');
@@ -48,13 +52,29 @@
     let currentIndex = 0;
     let loadToken = 0;
     const preloaded = new Set();
+    const loadedFull = new Set();
+
+    function getPreviewSrc(el) {
+      return el.currentSrc || el.src || '';
+    }
+
+    function getFullSrc(el) {
+      return el.dataset.fullSrc || el.currentSrc || el.src || '';
+    }
+
+    function setStatus(text) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.classList.toggle('is-visible', Boolean(text));
+    }
 
     function preloadIndex(idx) {
       const target = ((idx % photos.length) + photos.length) % photos.length;
-      const src = photos[target].currentSrc || photos[target].src;
+      const src = getFullSrc(photos[target]);
       if (!src || preloaded.has(src)) return;
       preloaded.add(src);
       const loader = new Image();
+      loader.onload = () => loadedFull.add(src);
       loader.src = src;
     }
 
@@ -63,37 +83,76 @@
       currentIndex = ((index % total) + total) % total;
 
       const source = photos[currentIndex];
-      const src = source.currentSrc || source.src;
+      const previewSrc = getPreviewSrc(source);
+      const fullSrc = getFullSrc(source);
       const alt = source.alt || `第 ${currentIndex + 1} 张照片`;
 
       counterEl.textContent = `${currentIndex + 1} / ${total}`;
       imgEl.alt = alt;
 
       const token = ++loadToken;
-      imgEl.classList.add('is-loading');
-      spinnerEl.classList.add('is-visible');
+      const hasPreview = Boolean(previewSrc && previewSrc !== fullSrc && source.complete && source.naturalWidth > 0);
+      const alreadyFull = loadedFull.has(fullSrc) || previewSrc === fullSrc;
 
-      const loader = new Image();
-      loader.onload = () => {
-        if (token !== loadToken) return;
-        imgEl.src = src;
+      if (alreadyFull) {
         spinnerEl.classList.remove('is-visible');
-        requestAnimationFrame(() => {
+        setStatus('');
+        imgEl.src = fullSrc;
+        imgEl.classList.remove('is-loading');
+      } else if (hasPreview) {
+        // 先 0ms 瞬时呈现已缓存的 WebP 预览，同时后台静默升级为高清原图 JPG
+        spinnerEl.classList.remove('is-visible');
+        imgEl.src = previewSrc;
+        imgEl.classList.remove('is-loading');
+        setStatus('正在加载原图…');
+
+        const loader = new Image();
+        loader.onload = () => {
+          loadedFull.add(fullSrc);
+          if (token !== loadToken) return;
+          imgEl.src = fullSrc;
+          setStatus('');
+        };
+        loader.onerror = () => {
+          if (token !== loadToken) return;
+          setStatus('');
+        };
+        loader.src = fullSrc;
+
+        if (loader.complete && loader.naturalWidth > 0) {
+          loadedFull.add(fullSrc);
+          imgEl.src = fullSrc;
+          setStatus('');
+        }
+      } else {
+        setStatus('');
+        imgEl.classList.add('is-loading');
+        spinnerEl.classList.add('is-visible');
+
+        const loader = new Image();
+        loader.onload = () => {
+          loadedFull.add(fullSrc);
+          if (token !== loadToken) return;
+          imgEl.src = fullSrc;
+          spinnerEl.classList.remove('is-visible');
+          requestAnimationFrame(() => {
+            imgEl.classList.remove('is-loading');
+          });
+        };
+        loader.onerror = () => {
+          if (token !== loadToken) return;
+          imgEl.src = previewSrc || fullSrc;
+          spinnerEl.classList.remove('is-visible');
           imgEl.classList.remove('is-loading');
-        });
-      };
-      loader.onerror = () => {
-        if (token !== loadToken) return;
-        imgEl.src = src;
-        spinnerEl.classList.remove('is-visible');
-        imgEl.classList.remove('is-loading');
-      };
-      loader.src = src;
+        };
+        loader.src = fullSrc;
 
-      if (loader.complete && loader.naturalWidth > 0) {
-        imgEl.src = src;
-        spinnerEl.classList.remove('is-visible');
-        imgEl.classList.remove('is-loading');
+        if (loader.complete && loader.naturalWidth > 0) {
+          loadedFull.add(fullSrc);
+          imgEl.src = fullSrc;
+          spinnerEl.classList.remove('is-visible');
+          imgEl.classList.remove('is-loading');
+        }
       }
 
       if (total > 1) {
