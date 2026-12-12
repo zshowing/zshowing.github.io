@@ -1,0 +1,12 @@
+{% assign stat_posts_count = site.posts.size %}
+{% assign stat_thoughts_count = site.pages | where: "layout", "thought" | size %}
+{% assign stat_photo_sets = site.pages | where: "layout", "photo_set" %}
+{% assign stat_photos_count = 0 %}
+{% for pset in stat_photo_sets %}
+  {% if pset.photos and pset.photos.size %}
+    {% assign stat_photos_count = stat_photos_count | plus: pset.photos.size %}
+  {% endif %}
+{% endfor %}
+<div class="footer-stats" aria-label="站点统计">
+  <a class="footer-stat" href="{{ site.baseurl }}/blog/"><span class="footer-stat-num">{{ stat_posts_count }}</span><span class="footer-stat-unit">篇日志</span></a><span class="footer-stat-sep" aria-hidden="true">·</span><a class="footer-stat" href="{{ site.baseurl }}/thought/"><span class="footer-stat-num">{{ stat_thoughts_count }}</span><span class="footer-stat-unit">篇想法</span></a><span class="footer-stat-sep" aria-hidden="true">·</span><span class="footer-stat"><span class="footer-stat-unit">总共</span><span class="footer-stat-num" id="footer-char-count">30 万+</span><span class="footer-stat-unit">字</span></span><span class="footer-stat-sep" aria-hidden="true">·</span><a class="footer-stat" href="{{ site.baseurl }}/photo/"><span class="footer-stat-num">{{ stat_photos_count }}</span><span class="footer-stat-unit">张精选照片</span></a>
+</div>

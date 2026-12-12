@@ -98,6 +98,7 @@
 	<script src="/assets/js/acgbm-stats.js" defer></script>
 	{% endif %}
 	<script src="/assets/js/site.js" defer></script>
+	<script src="/assets/js/site-stats.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-R6BJK9WV14"></script>
 	<script>
@@ -183,6 +184,7 @@
 
 	<footer class="footer">
 		<div class="footer-inner">
+			{% include footer-stats.html %}
 			<div class="copyright">
 				© 2016 – 
 				<span itemprop="copyrightYear">{{ site.time | date: "%Y" }}</span>
