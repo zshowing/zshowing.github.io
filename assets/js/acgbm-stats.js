@@ -4,9 +4,9 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const SERIES = [
-    { key: 'movie', label: '影', full: '影视', color: '#3D5A73' },
-    { key: 'book', label: '书', full: '书籍', color: '#D24936' },
-    { key: 'game', label: '游', full: '游戏', color: '#C48A2C' }
+    { key: 'movie', label: '影', full: '影视', color: 'var(--ink-movie)' },
+    { key: 'book', label: '书', full: '书籍', color: 'var(--ink-book)' },
+    { key: 'game', label: '游', full: '游戏', color: 'var(--ink-game)' }
   ];
 
   const SERIES_BY_KEY = {
@@ -283,8 +283,8 @@
     const defs = svgEl('defs');
     const clipId = 'acgbm-star-clip-' + Math.random().toString(36).slice(2, 7);
 
-    const bgGroup = svgEl('g', { fill: '#dcdad5' });
-    const fgGroup = svgEl('g', { fill: '#C48A2C', 'clip-path': `url(#${clipId})` });
+    const bgGroup = svgEl('g', { fill: 'var(--acgbm-star-bg, #dcdad5)' });
+    const fgGroup = svgEl('g', { fill: 'var(--ink-game)', 'clip-path': `url(#${clipId})` });
 
     for (let i = 0; i < 5; i++) {
       const tx = i * 19;
@@ -338,7 +338,7 @@
         y1: y.toFixed(1),
         x2: W - padR,
         y2: y.toFixed(1),
-        stroke: isBase ? '#b8b5af' : '#e1dfdb',
+        stroke: isBase ? 'var(--acgbm-baseline, #b8b5af)' : 'var(--acgbm-grid, #e1dfdb)',
         'stroke-width': isBase ? '1' : '0.75'
       }));
       gridGroup.appendChild(svgEl('text', {
@@ -360,7 +360,7 @@
         y1: avgY.toFixed(1),
         x2: W - padR,
         y2: avgY.toFixed(1),
-        stroke: '#9a968f',
+        stroke: 'var(--acgbm-avg-stroke, #9a968f)',
         'stroke-width': '0.9',
         'stroke-dasharray': '3 3'
       }));
@@ -723,7 +723,7 @@
         width: barMaxW,
         height: barH,
         rx: '1.5',
-        fill: '#e6e4df'
+        fill: 'var(--acgbm-track, #e6e4df)'
       }));
 
       let cursorX = barX;

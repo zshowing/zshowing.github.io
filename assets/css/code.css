@@ -67,3 +67,70 @@ pre{
 .vg { color: #008080 } /* Name.Variable.Global */
 .vi { color: #008080 } /* Name.Variable.Instance */
 .il { color: #009999 } /* Literal.Number.Integer.Long */
+
+/* 深夜模式代码高亮（暖炭底 + 低刺激印刷体配色） */
+html[data-theme="dark"] pre {
+  background-color: #211f1d;
+  border-left-color: #3a3734;
+  color: #dcd7cf;
+}
+html[data-theme="dark"] .hll { background-color: #363228 }
+html[data-theme="dark"] .c,
+html[data-theme="dark"] .cm,
+html[data-theme="dark"] .cp,
+html[data-theme="dark"] .c1,
+html[data-theme="dark"] .cs { color: #7f9a73 }
+html[data-theme="dark"] .err { color: #f08a82; background-color: #3d2220 }
+html[data-theme="dark"] .k,
+html[data-theme="dark"] .o,
+html[data-theme="dark"] .kc,
+html[data-theme="dark"] .kd,
+html[data-theme="dark"] .kn,
+html[data-theme="dark"] .kp,
+html[data-theme="dark"] .kr,
+html[data-theme="dark"] .ow { color: #e8e2d9 }
+html[data-theme="dark"] .kt,
+html[data-theme="dark"] .nc { color: #8cb2d8 }
+html[data-theme="dark"] .m,
+html[data-theme="dark"] .mf,
+html[data-theme="dark"] .mh,
+html[data-theme="dark"] .mi,
+html[data-theme="dark"] .mo,
+html[data-theme="dark"] .il { color: #7ac4bd }
+html[data-theme="dark"] .s,
+html[data-theme="dark"] .sb,
+html[data-theme="dark"] .sc,
+html[data-theme="dark"] .sd,
+html[data-theme="dark"] .s2,
+html[data-theme="dark"] .se,
+html[data-theme="dark"] .sh,
+html[data-theme="dark"] .si,
+html[data-theme="dark"] .sx,
+html[data-theme="dark"] .s1 { color: #e28678 }
+html[data-theme="dark"] .sr { color: #8cc285 }
+html[data-theme="dark"] .ss { color: #d19ad6 }
+html[data-theme="dark"] .na,
+html[data-theme="dark"] .no,
+html[data-theme="dark"] .nv,
+html[data-theme="dark"] .vc,
+html[data-theme="dark"] .vg,
+html[data-theme="dark"] .vi { color: #7fc0b8 }
+html[data-theme="dark"] .nb { color: #7eb8dc }
+html[data-theme="dark"] .nd { color: #9ab5b5 }
+html[data-theme="dark"] .ni { color: #c79be0 }
+html[data-theme="dark"] .ne,
+html[data-theme="dark"] .nf,
+html[data-theme="dark"] .nl { color: #e5a365 }
+html[data-theme="dark"] .nn,
+html[data-theme="dark"] .gp { color: #a8a39b }
+html[data-theme="dark"] .nt { color: #8cb2d8 }
+html[data-theme="dark"] .gd { color: #f2b4ae; background-color: #3c2220 }
+html[data-theme="dark"] .gi { color: #b7e0b1; background-color: #1f3320 }
+html[data-theme="dark"] .ge { color: #dcd7cf }
+html[data-theme="dark"] .gr,
+html[data-theme="dark"] .gt { color: #ef7c72 }
+html[data-theme="dark"] .gh,
+html[data-theme="dark"] .go,
+html[data-theme="dark"] .gu,
+html[data-theme="dark"] .bp { color: #8c877f }
+html[data-theme="dark"] .w { color: #4a4744 }

@@ -4,6 +4,17 @@
 	<meta charset="utf-8">
 	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="theme-color" content="#f3f3f3">
+	<script>
+	  (function() {
+	    try {
+	      var saved = localStorage.getItem('theme');
+	      var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+	      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+	      var meta = document.querySelector('meta[name="theme-color"]');
+	      if (meta) meta.content = dark ? '#191817' : '#f3f3f3';
+	    } catch (e) {}
+	  })();
+	</script>
 	<link rel="icon" href="/favicon.ico" sizes="any">
 	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 	{% assign site_title = site.title | default: 'Jon Showing' %}
@@ -60,6 +71,7 @@
 	  {% assign show_postcard = true %}
 	{% endif %}
 	<script src="/assets/js/utils.js" defer></script>
+	<script src="/assets/js/theme.js" defer></script>
 	<script src="/assets/js/nav-menu.js" defer></script>
 	{% if show_postcard %}
 	<script src="/assets/js/data/home-photos.js" defer></script>
@@ -98,7 +110,13 @@
 <div class="content-wrapper">
 	<header class="nav-container">
 		<div class="logo"><a href="/"><img src="/assets/logo.png" alt="{{ site_title | escape }}"></a></div>
-		<div class="menu-button"><span id="menu-button" role="button" tabindex="0" aria-label="切换导航菜单" aria-expanded="false"><i class="fa-solid fa-bars"></i></span></div>
+		<div class="nav-actions">
+			<div class="menu-button"><span id="menu-button" role="button" tabindex="0" aria-label="切换导航菜单" aria-expanded="false"><i class="fa-solid fa-bars"></i></span></div>
+			<button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换到深夜模式" aria-pressed="false" title="切换到深夜模式">
+				<svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+				<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+			</button>
+		</div>
 		<nav aria-label="主导航">
 			<ul class="nav-list">
 				<li class="nav-item {% if page.url == '/' %}selected{% endif %}">
