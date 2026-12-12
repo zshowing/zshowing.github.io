@@ -29,7 +29,7 @@ title: 主页
 		<img class="douban" src="/assets/font/douban.svg" alt=""><a href="https://www.douban.com/people/zshowing">豆瓣</a>2011年注册，精神角落，活跃至今。
 	</li>
 	<li>
-		<i class="fa fa-instagram" aria-hidden="true"></i><a class="instagram" href="https://www.instagram.com/zshowing/">Instagram</a>这里有没有更新可能是衡量我日子过得好不好的最直观反映。
+		<i class="fa-brands fa-instagram" aria-hidden="true"></i><a class="instagram" href="https://www.instagram.com/zshowing/">Instagram</a>这里有没有更新可能是衡量我日子过得好不好的最直观反映。
 	</li>
 	<li>
 		<i class="fa-brands fa-telegram"></i><a href="https://t.me/jonshowing">Telegram频道</a>2022年建立，还没完全想好它的定位。
