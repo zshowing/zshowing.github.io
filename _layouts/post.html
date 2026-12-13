@@ -64,7 +64,7 @@ comments: true
 <div class="post-tags">
   {% for tag in page.tags %}
     {% capture tag_name %}{{ tag }}{% endcapture %}
-    <span class="post-single-tag"><a href="{{ site.baseurl }}/tag/{{ tag_name }}">{{ tag_name }}</a></span>
+    <span class="post-single-tag"><a href="{{ site.baseurl }}/tag/{{ tag_name }}/"><span class="vt-tag-name">{{ tag_name }}</span></a></span>
   {% endfor %}
 </div>
 

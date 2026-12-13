@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="tag">
-  <h1 class="post-group-title">Tag: {{ page.tag }}</h1>
+  <h1 class="post-group-title">Tag: <span class="vt-tag-name">{{ page.tag }}</span></h1>
   <div>
     {% for post in site.tags[page.tag] %}
       <div class="single-post">

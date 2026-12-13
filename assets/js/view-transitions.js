@@ -152,6 +152,16 @@
     return document.querySelector('.post-meta .post-desc .vt-desc-text') || document.querySelector('.post-meta .post-desc');
   }
 
+  function findTagHeadingTarget() {
+    return document.querySelector('.tag h1 .vt-tag-name') || document.querySelector('.tag h1');
+  }
+
+  function findTagLinkTextByPath(selector, targetPath) {
+    const link = findLinkByPath(selector, targetPath);
+    if (!link) return null;
+    return link.querySelector('.vt-tag-name') || link;
+  }
+
   function findDetailHeadingTarget() {
     return document.querySelector('#main-content h1 .vt-heading-text') || document.querySelector('#main-content h1');
   }
@@ -243,29 +253,49 @@
     let hasDate = false;
     let hasDesc = false;
     let hasCover = false;
+    let hasTag = false;
 
-    // 1. 日志列表 / 标签页 -> 日志详情（标题 + 日期 + 简介）
+    // 1. 日志列表 / 标签页 -> 日志详情（区分从标签页点击文章 vs 从标签页后退回带标签的文章）
     if ((fromRoute === 'blog-list' || fromRoute === 'tag-list') && toRoute === 'post') {
-      const link = findLinkByPath('.single-post .title a[href]', toPath);
-      if (link) {
-        const row = link.closest('.single-post');
-        hasTitle = tracker.tag(link, 'vt-title');
-        if (row) {
-          hasDate = tracker.tag(row.querySelector('.date'), 'vt-date');
-          hasDesc = tagTextOrFallback(
-            tracker,
-            row.querySelector('.description .vt-desc-text'),
-            row.querySelector('.description'),
-            'vt-desc'
-          );
+      const clickedPost = getFreshClickedAnchor(toPath);
+      const isPostClick = fromRoute === 'blog-list' || Boolean(clickedPost && clickedPost.matches('.single-post .title a[href]'));
+      if (isPostClick) {
+        const link = findLinkByPath('.single-post .title a[href]', toPath);
+        if (link) {
+          const row = link.closest('.single-post');
+          hasTitle = tracker.tag(link, 'vt-title');
+          if (row) {
+            hasDate = tracker.tag(row.querySelector('.date'), 'vt-date');
+            hasDesc = tagTextOrFallback(
+              tracker,
+              row.querySelector('.description .vt-desc-text'),
+              row.querySelector('.description'),
+              'vt-desc'
+            );
+          }
         }
+      } else {
+        hasTag = tracker.tag(findTagHeadingTarget(), 'vt-tag');
       }
     }
-    // 2. 日志详情 -> 日志列表 / 标签页（含 Safari 18.x 浏览器后退）
+    // 1b. 标签云 (/tag/) -> 标签详情页 (/tag/xxx/)
+    else if (fromRoute === 'tag-cloud' && toRoute === 'tag-list') {
+      hasTag = tracker.tag(findTagLinkTextByPath('.tag-cloud a[href]', toPath), 'vt-tag');
+    }
+    // 1c. 标签详情页 (/tag/xxx/) -> 标签云 (/tag/) 或 Safari 18.x 浏览器后退
+    else if (fromRoute === 'tag-list' && (toRoute === 'tag-cloud' || toRoute === 'unknown')) {
+      hasTag = tracker.tag(findTagHeadingTarget(), 'vt-tag');
+    }
+    // 2. 日志详情 -> 日志列表 / 标签页（点击文末标签跳标签页 vs 浏览器后退回列表）
     else if (fromRoute === 'post' && (toRoute === 'blog-list' || toRoute === 'tag-list' || toRoute === 'unknown')) {
-      hasTitle = tracker.tag(findPostTitleTarget(), 'vt-title');
-      hasDate = tracker.tag(findPostDateTarget(), 'vt-date');
-      hasDesc = tracker.tag(findPostDescTarget(), 'vt-desc');
+      const clickedTag = toRoute === 'tag-list' ? getFreshClickedAnchor(toPath) : null;
+      if (clickedTag && clickedTag.matches('.post-tags a[href]')) {
+        hasTag = tracker.tag(clickedTag.querySelector('.vt-tag-name') || clickedTag, 'vt-tag');
+      } else {
+        hasTitle = tracker.tag(findPostTitleTarget(), 'vt-title');
+        hasDate = tracker.tag(findPostDateTarget(), 'vt-date');
+        hasDesc = tracker.tag(findPostDescTarget(), 'vt-desc');
+      }
     }
     // 3. 日志详情 -> 另一篇日志（上下篇导航 / 系列文章卡片：标题 + 日期）
     else if (fromRoute === 'post' && toRoute === 'post') {
@@ -347,7 +377,7 @@
       hasTitle = tracker.tag(findDetailHeadingTarget(), 'vt-title');
     }
 
-    if (hasTitle || hasDate || hasDesc || hasCover) {
+    if (hasTitle || hasDate || hasDesc || hasCover || hasTag) {
       writeHandoff({
         from: fromPath,
         to: toPath || '*',
@@ -355,6 +385,7 @@
         hasDate,
         hasDesc,
         hasCover,
+        hasTag,
         ts: Date.now()
       });
       e.viewTransition.finished.finally(tracker.cleanup);
@@ -388,9 +419,21 @@
 
     // 列表 / 标签 / 上一篇 -> 日志详情
     if (toRoute === 'post' && (fromRoute === 'blog-list' || fromRoute === 'tag-list' || fromRoute === 'post')) {
-      if (handoff.hasTitle) tracker.tag(findPostTitleTarget(), 'vt-title');
-      if (handoff.hasDate) tracker.tag(findPostDateTarget(), 'vt-date');
-      if (handoff.hasDesc) tracker.tag(findPostDescTarget(), 'vt-desc');
+      if (fromRoute === 'tag-list' && handoff.hasTag) {
+        tracker.tag(findTagLinkTextByPath('.post-tags a[href]', fromPath), 'vt-tag');
+      } else {
+        if (handoff.hasTitle) tracker.tag(findPostTitleTarget(), 'vt-title');
+        if (handoff.hasDate) tracker.tag(findPostDateTarget(), 'vt-date');
+        if (handoff.hasDesc) tracker.tag(findPostDescTarget(), 'vt-desc');
+      }
+    }
+    // 标签云 / 日志底部标签 -> 标签详情页
+    else if (toRoute === 'tag-list' && (fromRoute === 'tag-cloud' || fromRoute === 'post') && handoff.hasTag) {
+      tracker.tag(findTagHeadingTarget(), 'vt-tag');
+    }
+    // 标签详情页 -> 标签云
+    else if (fromRoute === 'tag-list' && toRoute === 'tag-cloud' && handoff.hasTag) {
+      tracker.tag(findTagLinkTextByPath('.tag-cloud a[href]', fromPath), 'vt-tag');
     }
     // 日志详情 -> 日志列表 / 标签页
     else if (fromRoute === 'post' && (toRoute === 'blog-list' || toRoute === 'tag-list')) {

@@ -37,6 +37,7 @@ html {
 
 .post-title > span,
 .vt-heading-text,
+.vt-tag-name,
 .vt-date-text,
 .single-post .description .vt-desc-text,
 .post-desc .vt-desc-text,
@@ -44,7 +45,8 @@ html {
   display: inline-block;
 }
 
-::view-transition-group(vt-title) {
+::view-transition-group(vt-title),
+::view-transition-group(vt-tag) {
   animation-duration: 0.34s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -61,6 +63,8 @@ html {
 
 ::view-transition-old(vt-title),
 ::view-transition-new(vt-title),
+::view-transition-old(vt-tag),
+::view-transition-new(vt-tag),
 ::view-transition-old(vt-date),
 ::view-transition-new(vt-date),
 ::view-transition-old(vt-desc),
