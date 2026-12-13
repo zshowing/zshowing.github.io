@@ -1,3 +1,10 @@
 .DS_Store
 _site/
+.jekyll-cache/
+vendor/
+.env
+.vscode/
+workers/**/node_modules/
+workers/**/.wrangler/
+
 
