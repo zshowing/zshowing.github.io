@@ -35,6 +35,7 @@
   function registerPostHeaders() {
     const dateBtn = document.getElementById('sort-btn-date');
     const categoryBtn = document.getElementById('sort-btn-category');
+    const sortBar = document.querySelector('.post-sort');
     const allPosts = document.getElementById('all-posts');
 
     if (!dateBtn || !categoryBtn || !allPosts) return;
@@ -42,15 +43,100 @@
     const buttons = { date: dateBtn, category: categoryBtn };
     const defaultLabels = { date: '按时间显示', category: '按分类显示' };
     const baseUrl = allPosts.dataset.baseurl || '';
+    const HYSTERESIS_RATIO = 1.08;
     let currentView = 'date';
     let postsCache = null;
     let fetchPromise = null;
     let switchToken = 0;
     let activeAnimations = [];
-    let headers = Array.from(allPosts.querySelectorAll('.post-group-title'));
+    let sections = [];
+    let activeSectionIndex = -1;
+    let activeLabelAnim = null;
+    let scrollRafId = 0;
+    let anchorLock = null;
+
+    function rebuildSections() {
+      const headers = Array.from(allPosts.querySelectorAll('.post-group-title'));
+      sections = headers.map((header) => {
+        const nextEl = header.nextElementSibling;
+        const list = nextEl && nextEl.tagName === 'UL' ? nextEl : null;
+        return {
+          id: header.id || '',
+          label: (header.textContent || '').trim(),
+          header,
+          list
+        };
+      });
+      activeSectionIndex = -1;
+    }
 
     function getOffsetTop(el) {
       return el.getBoundingClientRect().top + window.scrollY;
+    }
+
+    function clamp01(val) {
+      return val <= 0 ? 0 : (val >= 1 ? 1 : val);
+    }
+
+    // 分段线性视觉注意力密度函数 w(u) 在区间 [a, b] 上的解析积分
+    // 顶部 (u=0) 权重 0.9，视觉焦点峰值 (u=p) 权重 2.0，底边 (u=1) 权重 0.35
+    function integrateAttentionWeight(a, b, p) {
+      const w0 = 0.9;
+      const wPeak = 2.0;
+      const w1 = 0.35;
+      let area = 0;
+      if (a < p) {
+        const x1 = a;
+        const x2 = Math.min(b, p);
+        const y1 = w0 + (wPeak - w0) * (x1 / p);
+        const y2 = w0 + (wPeak - w0) * (x2 / p);
+        area += (y1 + y2) * 0.5 * (x2 - x1);
+      }
+      if (b > p) {
+        const x1 = Math.max(a, p);
+        const x2 = b;
+        const span = Math.max(0.001, 1 - p);
+        const y1 = wPeak - (wPeak - w1) * ((x1 - p) / span);
+        const y2 = wPeak - (wPeak - w1) * ((x2 - p) / span);
+        area += (y1 + y2) * 0.5 * (x2 - x1);
+      }
+      return area;
+    }
+
+    function setActiveButtonLabel(activeBtn, nextLabel, animate) {
+      if (activeBtn.textContent === nextLabel) return;
+      activeBtn.textContent = nextLabel;
+      if (animate && !prefersReducedMotion() && typeof activeBtn.animate === 'function') {
+        if (activeLabelAnim) {
+          try { activeLabelAnim.cancel(); } catch (e) {}
+        }
+        activeLabelAnim = activeBtn.animate(
+          [
+            { opacity: 0.42, transform: 'translateY(3px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ],
+          { duration: 160, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      }
+    }
+
+    function clearAnchorLock() {
+      if (!anchorLock) return;
+      clearTimeout(anchorLock.timer);
+      anchorLock = null;
+    }
+
+    function lockAnchorSection(id) {
+      clearAnchorLock();
+      const idx = sections.findIndex((s) => s.id === id);
+      if (idx < 0) return;
+      anchorLock = {
+        index: idx,
+        timer: setTimeout(() => {
+          anchorLock = null;
+          updateSectionLabel(false);
+        }, 1200)
+      };
     }
 
     function cancelActiveAnimations() {
@@ -78,28 +164,102 @@
       }
     }
 
-    function updateSectionLabel() {
+    function updateSectionLabel(animate) {
       const activeBtn = buttons[currentView];
       const defaultLabel = defaultLabels[currentView];
-      const scrollPos = window.scrollY;
 
-      if (getOffsetTop(allPosts) >= scrollPos) {
-        activeBtn.textContent = defaultLabel;
+      if (!sections.length) {
+        activeSectionIndex = -1;
+        setActiveButtonLabel(activeBtn, defaultLabel, false);
         return;
       }
 
-      let matched = null;
-      for (let i = 0; i < headers.length; i++) {
-        const thisHeader = headers[i];
-        const nextHeader = headers[i + 1];
-        if (getOffsetTop(thisHeader) <= scrollPos + 5) {
-          if (!nextHeader || getOffsetTop(nextHeader) >= scrollPos) {
-            matched = thisHeader.textContent;
-          }
+      const sortRect = sortBar ? sortBar.getBoundingClientRect() : null;
+      const isSticky = sortRect
+        ? sortRect.top <= 2
+        : allPosts.getBoundingClientRect().top <= 0;
+
+      // 吸顶栏尚未吸顶时保持显示默认切换名称（按时间显示 / 按分类显示）
+      if (!isSticky) {
+        activeSectionIndex = -1;
+        setActiveButtonLabel(activeBtn, defaultLabel, Boolean(animate));
+        return;
+      }
+
+      // 刚通过分类锚点跳入时短暂锁定目标分组，避免短分类被相邻长分类瞬间覆盖
+      if (anchorLock && sections[anchorLock.index]) {
+        activeSectionIndex = anchorLock.index;
+        setActiveButtonLabel(activeBtn, sections[anchorLock.index].label || defaultLabel, Boolean(animate));
+        return;
+      }
+
+      const viewTop = Math.max(sortRect ? sortRect.bottom : 0, 0);
+      const viewBottom = window.innerHeight || document.documentElement.clientHeight || 800;
+      const viewH = Math.max(1, viewBottom - viewTop);
+
+      // 正常阅读焦点在视口上 28%；接近列表尾端时平滑下移至 58%，让底部短分组也能自然激活
+      const listBottom = allPosts.getBoundingClientRect().bottom;
+      const tailDist = listBottom - viewBottom;
+      const tailRatio = clamp01(1 - tailDist / (viewH * 0.45));
+      const focalPeak = 0.28 + tailRatio * 0.30;
+
+      let bestIdx = -1;
+      let bestScore = 0;
+      let currentScore = 0;
+
+      for (let i = 0; i < sections.length; i++) {
+        const sec = sections[i];
+        const headerRect = sec.header.getBoundingClientRect();
+        const secTop = headerRect.top;
+        const secBottom = sec.list ? sec.list.getBoundingClientRect().bottom : headerRect.bottom;
+
+        const a = clamp01((secTop - viewTop) / viewH);
+        const b = clamp01((secBottom - viewTop) / viewH);
+        if (b <= a) continue;
+
+        const score = integrateAttentionWeight(a, b, focalPeak);
+        if (i === activeSectionIndex) {
+          currentScore = score;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
         }
       }
 
-      activeBtn.textContent = matched || defaultLabel;
+      // 8% 迟滞防抖：当前分组仍在视口内时，新分组需明显成为主体才切换
+      if (
+        activeSectionIndex >= 0 &&
+        currentScore > 0 &&
+        bestIdx !== activeSectionIndex &&
+        bestScore < currentScore * HYSTERESIS_RATIO
+      ) {
+        bestIdx = activeSectionIndex;
+      }
+
+      if (bestIdx >= 0) {
+        activeSectionIndex = bestIdx;
+        setActiveButtonLabel(activeBtn, sections[bestIdx].label || defaultLabel, Boolean(animate));
+      } else {
+        // 极端情况（滚到页脚下方列表已完全离开视口）：保持最后一个已过顶线的分组
+        let fallbackIdx = -1;
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].header.getBoundingClientRect().top <= viewTop + 8) {
+            fallbackIdx = i;
+          }
+        }
+        activeSectionIndex = fallbackIdx;
+        const label = fallbackIdx >= 0 ? sections[fallbackIdx].label : defaultLabel;
+        setActiveButtonLabel(activeBtn, label || defaultLabel, Boolean(animate));
+      }
+    }
+
+    function scheduleSectionUpdate() {
+      if (scrollRafId) return;
+      scrollRafId = requestAnimationFrame(() => {
+        scrollRafId = 0;
+        updateSectionLabel(true);
+      });
     }
 
     function fetchPosts() {
@@ -542,7 +702,8 @@
         allPosts.textContent = '';
         allPosts.appendChild(nextContent);
         currentView = targetView;
-        headers = Array.from(allPosts.querySelectorAll('.post-group-title'));
+        clearAnchorLock();
+        rebuildSections();
         updateTabStates();
 
         if (!opts.skipUrlUpdate) {
@@ -552,7 +713,7 @@
         if (opts.scrollToId) {
           allPosts.style.minHeight = '';
           scrollToAnchor(opts.scrollToId);
-          updateSectionLabel();
+          updateSectionLabel(false);
           return;
         }
 
@@ -563,7 +724,7 @@
           }
         }
 
-        updateSectionLabel();
+        updateSectionLabel(false);
 
         if (canFlip && firstRects && firstRects.size > 0) {
           playFlipAnimation(firstRects, token);
@@ -575,7 +736,7 @@
         cancelActiveAnimations();
         allPosts.style.minHeight = '';
         updateTabStates();
-        updateSectionLabel();
+        updateSectionLabel(false);
       }
     }
 
@@ -583,8 +744,9 @@
       if (!id) return;
       const target = document.getElementById(id);
       if (!target) return;
+      lockAnchorSection(id);
       target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-      setTimeout(updateSectionLabel, 350);
+      setTimeout(() => updateSectionLabel(false), 350);
     }
 
     function decodeHash() {
@@ -630,11 +792,15 @@
       }
     });
 
-    const handleScroll = throttle(updateSectionLabel, CONFIG.SCROLL_THROTTLE);
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('wheel', clearAnchorLock, { passive: true });
+    window.addEventListener('touchmove', clearAnchorLock, { passive: true });
+    window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+    window.addEventListener('resize', scheduleSectionUpdate, { passive: true });
 
+    rebuildSections();
     updateTabStates();
     handleInitialRoute();
+    updateSectionLabel(false);
     prefetchPostsOnIdle();
   }
 

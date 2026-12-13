@@ -902,6 +902,7 @@ blockquote li:last-child {
 .post-group-title {
   font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
   margin: 60px 0px 20px -30px;
+  scroll-margin-top: 56px;
 }
 
 .post img, .thought-content img, .main-text img, .photo-list img, .photolist-wrapper img {
