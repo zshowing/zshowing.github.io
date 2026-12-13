@@ -23,6 +23,25 @@
     return svg;
   }
 
+  function createExternalArrowIcon() {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'home-pulse-ext-icon');
+    svg.setAttribute('viewBox', '0 0 12 12');
+    svg.setAttribute('width', '11');
+    svg.setAttribute('height', '11');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.35');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    path.setAttribute('d', 'M3.25 8.75L8.75 3.25M4.25 3.25h4.5v4.5');
+    svg.appendChild(path);
+    return svg;
+  }
+
   function isSafeThreadsUrl(raw) {
     if (typeof raw !== 'string') return false;
     try {
@@ -102,9 +121,9 @@
       more.rel = 'noopener noreferrer';
       more.textContent = `@${profile.username}`;
       const arrow = document.createElement('span');
-      arrow.className = 'home-pulse-arrow';
+      arrow.className = 'home-pulse-arrow is-external';
       arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '↗';
+      arrow.appendChild(createExternalArrowIcon());
       more.appendChild(arrow);
       head.appendChild(more);
     }

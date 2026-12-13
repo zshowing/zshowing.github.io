@@ -908,6 +908,10 @@ dialog.photo-lightbox::backdrop {
   transform: translateX(2px);
 }
 
+.main-text .home-pulse-more:hover .home-pulse-arrow.is-external {
+  transform: translate(1.5px, -1.5px);
+}
+
 .home-pulse-list {
   list-style: none;
   margin: 0;
@@ -1017,12 +1021,19 @@ dialog.photo-lightbox::backdrop {
 }
 
 .home-pulse-arrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
   font-family: 'Lato', sans-serif;
   font-size: 12.5px;
   color: var(--ink-subtle);
   transition: transform 0.18s var(--ease-out-expo), color 0.16s ease;
+}
+
+.home-pulse-ext-icon {
+  display: block;
+  width: 11px;
+  height: 11px;
 }
 
 .home-pulse-threads {

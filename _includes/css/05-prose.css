@@ -162,16 +162,18 @@ blockquote li:last-child {
 .main-text > p a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after,
 .colophon-page a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after,
 .photolist-wrapper a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after {
-  content: "↗";
+  content: "";
   display: inline-block;
-  font-family: 'Lato', system-ui, sans-serif;
-  font-size: 0.72em;
-  line-height: 1;
+  width: 0.72em;
+  height: 0.72em;
   margin-left: 0.16em;
-  margin-right: 0.1em;
-  vertical-align: 0.16em;
+  margin-right: 0.08em;
+  vertical-align: 0.06em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 9L9 3M4 3h5v5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 9L9 3M4 3h5v5'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0.52;
-  transition: transform 0.18s var(--ease-out-expo), opacity 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s var(--ease-out-expo), opacity 0.18s ease, background-color 0.18s ease;
 }
 
 .post a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor):not(.notfound-action):hover::after,
@@ -181,7 +183,7 @@ blockquote li:last-child {
 .colophon-page a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after,
 .photolist-wrapper a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after {
   opacity: 0.95;
-  color: var(--color-red);
+  background-color: var(--color-red);
   transform: translate(1px, -1px);
 }
 

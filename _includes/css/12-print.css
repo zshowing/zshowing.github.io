@@ -211,9 +211,21 @@
   .thought-content a[href^="http"]::after,
   .project-content a[href^="http"]::after {
     content: " (" attr(href) ")";
+    width: auto;
+    height: auto;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    opacity: 1;
     font-size: 0.8em;
     color: #666;
     word-break: break-all;
+  }
+
+  .main-text > p a[href^="http"]::after,
+  .colophon-page a[href^="http"]::after,
+  .photolist-wrapper a[href^="http"]::after {
+    display: none;
   }
 
   blockquote,
