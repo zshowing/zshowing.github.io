@@ -254,6 +254,72 @@ function initHoverPrefetch() {
   }, { passive: true });
 }
 
+function initDynamicCardLighting() {
+  const cards = Array.from(
+    document.querySelectorAll('.photo .photo-cover-link, .photo-list .photo-item-card, .project-single-image')
+  );
+  if (!cards.length) return;
+  if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) return;
+  if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  cards.forEach((card) => {
+    const maxTilt = card.classList.contains('photo-item-card') ? 1.1 : 1.6;
+    let rafId = 0;
+    let lastX = 0;
+    let lastY = 0;
+
+    function applyLight() {
+      rafId = 0;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const nx = Math.max(-1, Math.min(1, ((lastX - rect.left) / rect.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((lastY - rect.top) / rect.height) * 2 - 1));
+
+      // 按压角微微下沉、对角轻抬，投影顺势向抬起侧拉长，整张纸面随倾角承接宽幅环境漫反射
+      const rx = (-ny * maxTilt).toFixed(2);
+      const ry = (nx * maxTilt).toFixed(2);
+      const sx = (-nx * 1.05).toFixed(3);
+      const sy = (-ny * 0.9 + 0.42).toFixed(3);
+      const sheenAngle = (135 + nx * 32 - ny * 26).toFixed(1);
+
+      card.classList.add('is-light-tracking');
+      card.style.setProperty('--rx', `${rx}deg`);
+      card.style.setProperty('--ry', `${ry}deg`);
+      card.style.setProperty('--sx', sx);
+      card.style.setProperty('--sy', sy);
+      card.style.setProperty('--sheen-angle', `${sheenAngle}deg`);
+      card.style.setProperty('--glare-opacity', '1');
+    }
+
+    function resetLight() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      card.classList.remove('is-light-tracking');
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+      card.style.removeProperty('--sx');
+      card.style.removeProperty('--sy');
+      card.style.removeProperty('--sheen-angle');
+      card.style.removeProperty('--glare-opacity');
+    }
+
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyLight);
+      }
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', resetLight, { passive: true });
+    card.addEventListener('pointerdown', resetLight, { passive: true });
+  });
+}
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
@@ -262,6 +328,7 @@ function initSite() {
   registerScrollPercent();
   initBackToTop();
   initHoverPrefetch();
+  initDynamicCardLighting();
 
   if (typeof registerPostHeaders === 'function' && document.getElementById('all-posts')) {
     registerPostHeaders();

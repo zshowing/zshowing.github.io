@@ -6,6 +6,33 @@
   --table-row-odd-bg-color: #f9f9f9;
   --table-row-hover-bg-color: #f5f5f5;
   --color-red: rgb(210, 73, 54);
+  /* 物理斜侧光纸面阴影体系（光源左上方 10:30 → 贴桌暗缝 + 右下主投影 + 柔和半影） */
+  --shadow-paper-subtle:
+    0 0 0 1px rgba(26, 22, 17, 0.045),
+    1px 1.5px 2px rgba(26, 22, 17, 0.08),
+    3px 5px 12px -2px rgba(26, 22, 17, 0.08);
+  --shadow-paper:
+    0 0 0 1px rgba(26, 22, 17, 0.05),
+    1px 1.5px 2px rgba(26, 22, 17, 0.16),
+    3px 5px 9px -1px rgba(26, 22, 17, 0.15),
+    7px 11px 24px -6px rgba(26, 22, 17, 0.13);
+  --shadow-paper-hover:
+    0 0 0 1px rgba(26, 22, 17, 0.06),
+    2px 3px 4px rgba(26, 22, 17, 0.14),
+    5px 9px 16px -2px rgba(26, 22, 17, 0.17),
+    11px 18px 34px -8px rgba(26, 22, 17, 0.16);
+  --shadow-media:
+    0 0 0 1px rgba(26, 22, 17, 0.05),
+    1px 2px 3px rgba(26, 22, 17, 0.14),
+    4px 7px 14px -2px rgba(26, 22, 17, 0.14),
+    8px 14px 28px -8px rgba(26, 22, 17, 0.12);
+  --shadow-float:
+    0 0 0 1px rgba(26, 22, 17, 0.06),
+    1px 3px 6px rgba(26, 22, 17, 0.10),
+    3px 8px 18px -4px rgba(26, 22, 17, 0.11);
+  --paper-bevel:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0 rgba(26, 22, 17, 0.04);
 }
 
 @font-face {
@@ -940,7 +967,7 @@ blockquote li:last-child {
   display: block;
   margin-top: 25px;
   margin-bottom: 25px;
-  box-shadow: 0px 8px 16px rgb(6 6 6 / 20%);
+  box-shadow: var(--shadow-media);
 }
 
 .post-title {
@@ -1401,14 +1428,14 @@ h3:focus-within > .heading-anchor,
   display: inline-block;
   padding: 42px 62px;
   border: 0.5px solid #ddd;
-  transition: box-shadow 0.167s linear, background-color 0.167s linear, border-color 0.167s linear;
-  box-shadow: 0px 8px 16px rgba(6, 6, 6, 0.05);
+  transition: box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+  box-shadow: var(--shadow-paper-subtle);
 }
 
 .post-series:hover {
   background-color: #f6f5f4;
   border-color: transparent;
-  box-shadow: 0px 8px 16px rgba(6, 6, 6, 0.2);
+  box-shadow: var(--shadow-paper-hover);
 }
 
 .post-series ul {
@@ -1679,7 +1706,7 @@ html[data-theme="dark"] .reading-progress-bar {
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-float);
   color: #333;
   font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 12.5px;
@@ -1822,7 +1849,7 @@ html[data-theme="dark"] .reading-progress-bar {
   background: rgba(250, 249, 246, 0.88);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-float);
   color: #555;
   cursor: pointer;
   opacity: 0;
@@ -1859,7 +1886,7 @@ body:has(.photoset-wrapper) .back-to-top {
     opacity: 1;
     color: var(--color-red);
     border-color: rgba(210, 73, 54, 0.32);
-    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.11);
+    box-shadow: var(--shadow-paper-hover);
   }
 
   .back-to-top:hover svg {
@@ -2098,7 +2125,7 @@ body:has(.photoset-wrapper) .back-to-top {
   background-color: #f6f5f4;
   border: none;
   border-bottom: none;
-  box-shadow: 0px 8px 16px rgba(6, 6, 6, 0.16);
+  box-shadow: var(--shadow-paper);
   color: var(--text-color);
 }
 
@@ -2369,14 +2396,41 @@ td {
   display: inline-block;
 }
 
+.photo .photo-cover-link {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: #e6e4e0;
+  box-shadow: var(--shadow-paper);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo .photo-cover-link picture {
+  display: block;
+}
+
 .photo img {
+  display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
   vertical-align: middle;
   object-fit: cover;
   border-radius: 5px;
   background-color: #e6e4e0;
-  box-shadow: 4px 4px 6px rgba(6, 6, 6, 0.3);
+  box-shadow: var(--shadow-paper);
+  transition: box-shadow 0.28s ease;
+}
+
+.photo .photo-cover-link img {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.photo .photo-grid:hover .photo-cover-link:not(.is-light-tracking) {
+  box-shadow: var(--shadow-paper-hover);
 }
 
 .photo .photo-meta {
@@ -2463,11 +2517,38 @@ td {
   clear: both;
 }
 
+.photo-list .photo-item-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px auto 60px auto;
+  background-color: #e6e4e0;
+  box-shadow: var(--shadow-media);
+  transform: perspective(1050px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-list .photo-item-card:hover:not(.is-light-tracking) {
+  box-shadow: var(--shadow-paper-hover);
+}
+
 .photo-list img {
   max-width: 100%;
   height: auto;
   margin: 20px auto 60px auto;
   background-color: #e6e4e0;
+}
+
+.photo-list .photo-item-card img {
+  display: block;
+  margin: 0;
+  box-shadow: none;
+}
+
+.photo-list .photo-item-card img.is-lightbox-trigger:hover {
+  box-shadow: none;
 }
 
 .photo-list img.is-lightbox-trigger,
@@ -2482,7 +2563,7 @@ td {
 .post img.is-lightbox-trigger:hover,
 .thought-content img.is-lightbox-trigger:hover,
 .project-content img.is-lightbox-trigger:hover {
-  box-shadow: 0 12px 24px rgb(6 6 6 / 26%);
+  box-shadow: var(--shadow-paper-hover);
 }
 
 .photo-list img.is-lightbox-trigger:focus-visible,
@@ -2895,16 +2976,74 @@ dialog.photo-lightbox::backdrop {
 }
 
 .project-list a:hover > img{
-  opacity: 0.8;
+  opacity: 0.94;
 }
 
 .project-single-image {
+  position: relative;
+  overflow: hidden;
   background-color: white;
   padding: 10px 25px;
-  box-shadow: 4px 4px 6px rgba(6, 6, 6, 0.3);
+  --card-bevel: var(--paper-bevel);
+  box-shadow: var(--paper-bevel), var(--shadow-paper);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 450px;
   box-sizing: border-box;
   margin: 0 auto;
+}
+
+.project-single-important:hover .project-single-image:not(.is-light-tracking),
+.project-single-normal:hover .project-single-image:not(.is-light-tracking) {
+  box-shadow: var(--paper-bevel), var(--shadow-paper-hover);
+}
+
+/* 可点击相册/项目卡片：随鼠标动态光影 + 极轻物理微倾 + 纸面环境光漫反射 */
+.photo .photo-cover-link::after,
+.photo-list .photo-item-card::after,
+.project-single-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--glare-opacity, 0);
+  background: linear-gradient(
+    var(--sheen-angle, 135deg),
+    rgba(255, 252, 246, 0.10) 0%,
+    rgba(255, 252, 246, 0.03) 34%,
+    transparent 56%,
+    rgba(26, 22, 17, 0.035) 100%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+
+.photo .photo-cover-link.is-light-tracking,
+.photo-list .photo-item-card.is-light-tracking,
+.project-single-image.is-light-tracking {
+  will-change: transform, box-shadow;
+  transition: transform 0.08s linear, box-shadow 0.08s linear;
+  box-shadow:
+    var(--card-bevel, 0 0 0 1px rgba(26, 22, 17, 0.055)),
+    calc(var(--sx, 0.45) * 2.4px) calc(var(--sy, 0.65) * 2.4px) 4px rgba(26, 22, 17, 0.16),
+    calc(var(--sx, 0.45) * 7.5px) calc(var(--sy, 0.65) * 9px) 16px -2px rgba(26, 22, 17, 0.18),
+    calc(var(--sx, 0.45) * 14px) calc(var(--sy, 0.65) * 18px) 34px -8px rgba(26, 22, 17, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo .photo-cover-link,
+  .photo-list .photo-item-card,
+  .project-single-image {
+    transform: none !important;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .photo .photo-cover-link::after,
+  .photo-list .photo-item-card::after,
+  .project-single-image::after {
+    display: none;
+  }
 }
 
 .project-normal::after {
@@ -4728,7 +4867,7 @@ ul.tag-cloud a::after {
   font-size: 0.95em;
   line-height: 1.5;
   margin: 25px auto;
-  box-shadow: 0px 8px 16px rgb(6 6 6 / 12%);
+  box-shadow: var(--shadow-paper-subtle);
 }
 
 .movie-cover-fallback.is-large {
@@ -6003,6 +6142,28 @@ html[data-theme="dark"] {
   --link-color: #bbb5ab;
   --text-color: #d8d4cc;
   --link-hover-color: #f0ece4;
+  --shadow-paper-subtle:
+    1px 1.5px 2px rgba(0, 0, 0, 0.42),
+    3px 6px 14px -2px rgba(0, 0, 0, 0.40);
+  --shadow-paper:
+    1px 2px 3px rgba(0, 0, 0, 0.56),
+    4px 7px 14px -2px rgba(0, 0, 0, 0.50),
+    9px 15px 32px -6px rgba(0, 0, 0, 0.54);
+  --shadow-paper-hover:
+    2px 3px 5px rgba(0, 0, 0, 0.58),
+    6px 11px 22px -2px rgba(0, 0, 0, 0.54),
+    13px 22px 42px -8px rgba(0, 0, 0, 0.60);
+  --shadow-media:
+    0 0 0 1px rgba(255, 248, 236, 0.05),
+    1px 2px 3px rgba(0, 0, 0, 0.52),
+    4px 8px 16px -2px rgba(0, 0, 0, 0.48),
+    9px 16px 32px -8px rgba(0, 0, 0, 0.52);
+  --shadow-float:
+    1px 3px 6px rgba(0, 0, 0, 0.44),
+    4px 9px 20px -4px rgba(0, 0, 0, 0.52);
+  --paper-bevel:
+    inset 1px 1px 0 rgba(255, 248, 236, 0.075),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.22);
   --table-row-odd-bg-color: #211f1d;
   --table-row-hover-bg-color: #292724;
   --color-red: #e06452;
@@ -6367,6 +6528,10 @@ html[data-theme="dark"] .project-single-image {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.075'/%3E%3Ccircle cx='24' cy='38' r='0.9' fill='%23efe7da' opacity='0.11'/%3E%3Ccircle cx='112' cy='22' r='0.7' fill='%230c0b0a' opacity='0.22'/%3E%3Ccircle cx='78' cy='96' r='1' fill='%23e8dfd0' opacity='0.09'/%3E%3Ccircle cx='141' cy='128' r='0.8' fill='%230c0b0a' opacity='0.2'/%3E%3Ccircle cx='46' cy='142' r='0.7' fill='%23efe7da' opacity='0.1'/%3E%3Cpath d='M92 64l5 2' stroke='%23e8dfd0' stroke-width='0.6' stroke-linecap='round' opacity='0.09'/%3E%3Cpath d='M32 108l4-2' stroke='%230c0b0a' stroke-width='0.6' stroke-linecap='round' opacity='0.18'/%3E%3C/svg%3E");
   background-size: 100% 100%, 160px 160px;
   border: 1px solid rgba(255, 248, 236, 0.05);
+  box-shadow: var(--paper-bevel), var(--shadow-paper);
+}
+
+html[data-theme="dark"] .image-container {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
 }
 
@@ -6462,7 +6627,7 @@ html[data-theme="dark"] .thought-content img,
 html[data-theme="dark"] .main-text img,
 html[data-theme="dark"] .photo-list img,
 html[data-theme="dark"] .photolist-wrapper img {
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-media);
   filter: brightness(0.94);
   transition: filter 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -6570,7 +6735,7 @@ html[data-theme="dark"] .post-series {
 html[data-theme="dark"] .post-series:hover {
   background-color: #23211f;
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.46);
+  box-shadow: var(--shadow-paper-hover);
 }
 
 html[data-theme="dark"] .post-series-title #series,
@@ -6625,21 +6790,21 @@ html[data-theme="dark"] .post-toc-fab {
   background: rgba(36, 34, 32, 0.92);
   border-color: #3f3c38;
   color: #e2ded6;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-float);
 }
 
 html[data-theme="dark"] .back-to-top {
   background: rgba(34, 32, 30, 0.88);
   border-color: #3a3733;
   color: #a8a299;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+  box-shadow: var(--shadow-float);
 }
 
 @media (hover: hover) {
   html[data-theme="dark"] .back-to-top:hover {
     color: var(--color-red);
     border-color: rgba(224, 100, 82, 0.42);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    box-shadow: var(--shadow-paper-hover);
   }
 }
 
@@ -6702,7 +6867,7 @@ html[data-theme="dark"] .post-nav {
 html[data-theme="dark"] .post-nav-item:hover,
 html[data-theme="dark"] .main-text .post-nav-item:hover {
   background-color: #23211f;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.46);
+  box-shadow: var(--shadow-paper);
 }
 
 html[data-theme="dark"] .post-nav-label,
@@ -6719,10 +6884,44 @@ html[data-theme="dark"] .post-nav-item:hover .post-nav-title {
 }
 
 /* 摄影、项目、日常想法、标签云 */
+html[data-theme="dark"] .photo .photo-cover-link,
+html[data-theme="dark"] .photo-list .photo-item-card,
 html[data-theme="dark"] .photo img,
 html[data-theme="dark"] .photo-list img {
   background-color: #252321;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+  box-shadow: var(--shadow-paper);
+}
+
+html[data-theme="dark"] .photo .photo-cover-link img,
+html[data-theme="dark"] .photo-list .photo-item-card img {
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .photo .photo-grid:hover .photo-cover-link:not(.is-light-tracking),
+html[data-theme="dark"] .photo-list .photo-item-card:hover:not(.is-light-tracking) {
+  box-shadow: var(--shadow-paper-hover);
+}
+
+html[data-theme="dark"] .photo .photo-cover-link::after,
+html[data-theme="dark"] .photo-list .photo-item-card::after,
+html[data-theme="dark"] .project-single-image::after {
+  background: linear-gradient(
+    var(--sheen-angle, 135deg),
+    rgba(255, 248, 236, 0.055) 0%,
+    rgba(255, 248, 236, 0.015) 36%,
+    transparent 58%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+}
+
+html[data-theme="dark"] .photo .photo-cover-link.is-light-tracking,
+html[data-theme="dark"] .photo-list .photo-item-card.is-light-tracking,
+html[data-theme="dark"] .project-single-image.is-light-tracking {
+  box-shadow:
+    var(--card-bevel, 0 0 0 1px rgba(255, 248, 236, 0.06)),
+    calc(var(--sx, 0.45) * 2.6px) calc(var(--sy, 0.65) * 2.8px) 5px rgba(0, 0, 0, 0.56),
+    calc(var(--sx, 0.45) * 8px) calc(var(--sy, 0.65) * 10px) 20px -2px rgba(0, 0, 0, 0.54),
+    calc(var(--sx, 0.45) * 15px) calc(var(--sy, 0.65) * 20px) 40px -8px rgba(0, 0, 0, 0.60);
 }
 
 html[data-theme="dark"] .photo .photo-title,
@@ -6743,8 +6942,9 @@ html[data-theme="dark"] .project-description {
   color: #9b968e;
 }
 
-html[data-theme="dark"] .project-single-image {
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+html[data-theme="dark"] .project-single-important:hover .project-single-image:not(.is-light-tracking),
+html[data-theme="dark"] .project-single-normal:hover .project-single-image:not(.is-light-tracking) {
+  box-shadow: var(--paper-bevel), var(--shadow-paper-hover);
 }
 
 html[data-theme="dark"] .project-important .project-title {
@@ -6930,7 +7130,7 @@ html[data-theme="dark"] .expand-all-button:hover {
 html[data-theme="dark"] .movie-cover-fallback {
   background-color: #272523;
   color: #a8a39b;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-paper-subtle);
 }
 
 html[data-theme="dark"] .movie-load-more {
@@ -7133,6 +7333,18 @@ html[data-theme="dark"] .footer-updated {
     filter: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .photo-list .photo-item-card,
+  html[data-theme="dark"] .photo-list .photo-item-card {
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .photo-list .photo-item-card::after {
+    display: none !important;
   }
 
   .image-slider-track {
