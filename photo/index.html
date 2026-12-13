@@ -3,7 +3,7 @@ layout: page
 title: Photo
 category: photo
 ---
-<div class="title-handwriting"><span>/</span><img src="/assets/photo.png" alt="Photo"><span>/</span></div>
+<div class="title-handwriting"><span>/</span><picture><source srcset="/assets/photo.webp" type="image/webp"><img src="/assets/photo.png" alt="Photo"></picture><span>/</span></div>
 
 <div class="photo">
   {% assign photo_pages = site.pages | where: "layout", "photo_set" %}

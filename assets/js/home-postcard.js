@@ -2,10 +2,12 @@
   'use strict';
 
   const MANUAL_FADE_DURATION = 580;
+  const PRELOAD_DELAY_MS = 2500;
 
   let firstTime = true;
   let changeTimeout = null;
   let fadeTimeout = null;
+  let preloadTimeout = null;
   let loadToken = 0;
   let isPaused = false;
   let playlist = [];
@@ -53,15 +55,37 @@
     };
   }
 
+  function toWebpSrc(imageName) {
+    return '/assets/pics/' + imageName.replace(/\.(jpe?g|png)$/i, '.webp');
+  }
+
+  function toOrigSrc(imageName) {
+    return '/assets/pics/' + imageName;
+  }
+
   function preloadAt(pos) {
     const { images } = getPhotoData();
     if (!images.length || !playlist.length) return;
     const idx = playlist[wrapPos(pos, playlist.length)];
-    const src = '/assets/pics/' + images[idx];
+    const src = toWebpSrc(images[idx]);
     if (preloadedSrcs.has(src)) return;
     preloadedSrcs.add(src);
     const img = new Image();
+    img.decoding = 'async';
     img.src = src;
+  }
+
+  function schedulePreload(nextPos, extraPos, isInitial) {
+    clearTimeout(preloadTimeout);
+    if (document.hidden || playlist.length <= 1) return;
+    const delay = isInitial ? PRELOAD_DELAY_MS : 600;
+    preloadTimeout = setTimeout(() => {
+      if (document.hidden) return;
+      preloadAt(nextPos);
+      if (typeof extraPos === 'number') {
+        preloadAt(extraPos);
+      }
+    }, delay);
   }
 
   function scheduleNext() {
@@ -74,8 +98,10 @@
 
   function showPosition(pos, options) {
     const manual = Boolean(options && options.manual);
+    const dir = options && options.dir ? options.dir : 1;
     clearTimeout(changeTimeout);
     clearTimeout(fadeTimeout);
+    clearTimeout(preloadTimeout);
 
     const photoEl = document.getElementById('photo');
     if (!photoEl) return;
@@ -89,7 +115,10 @@
 
     currentPos = wrapPos(pos, playlist.length);
     const imageName = images[playlist[currentPos]];
-    const src = '/assets/pics/' + imageName;
+    const webpSrc = toWebpSrc(imageName);
+    const origSrc = toOrigSrc(imageName);
+    let activeSrc = webpSrc;
+    let triedFallback = false;
     const [location, meta] = metas[imageName] || ['', ''];
 
     const captionEl = document.getElementById('postcard-caption');
@@ -97,9 +126,10 @@
     const metasEl = document.getElementById('metas');
 
     const token = ++loadToken;
+    const isInitialLoad = firstTime;
     photoEl.classList.toggle('is-manual-switch', manual);
 
-    if (firstTime) {
+    if (isInitialLoad) {
       updatePhotoHeight(photoEl);
       photoEl.style.opacity = '0';
       if (captionEl) captionEl.classList.add('is-fading');
@@ -112,16 +142,25 @@
     }
 
     const preloader = new Image();
+    preloader.decoding = 'async';
+    if (isInitialLoad) {
+      try {
+        preloader.fetchPriority = 'high';
+      } catch (e) {
+        // ignore unsupported browsers
+      }
+    }
+
     preloader.onload = function() {
       if (token !== loadToken) return;
-      preloadedSrcs.add(src);
+      preloadedSrcs.add(activeSrc);
 
       currentNaturalW = preloader.naturalWidth || CONFIG.IMAGE_RATIO_W;
       currentNaturalH = preloader.naturalHeight || CONFIG.IMAGE_RATIO_H;
 
       const applySwap = () => {
         if (token !== loadToken) return;
-        photoEl.src = src;
+        photoEl.src = activeSrc;
         updateInfo();
         updatePhotoHeight(photoEl);
         hideLoader();
@@ -130,16 +169,17 @@
           photoEl.style.opacity = '1';
           if (captionEl) captionEl.classList.remove('is-fading');
         });
+        const wasFirst = firstTime;
         firstTime = false;
         scheduleNext();
         if (playlist.length > 1) {
-          preloadAt(currentPos + 1);
-          preloadAt(currentPos - 1);
+          // 首屏显示完延迟再只预加载下 1 张，不与首屏抢带宽；手动往回翻时再顺手预加载前一张
+          schedulePreload(currentPos + (dir < 0 ? -1 : 1), (!wasFirst && manual) ? currentPos + (dir < 0 ? 1 : -1) : undefined, wasFirst);
         }
       };
 
       const alreadyHidden = manual && photoEl.style.opacity === '0';
-      if (firstTime || prefersReducedMotion() || alreadyHidden) {
+      if (isInitialLoad || prefersReducedMotion() || alreadyHidden) {
         applySwap();
       } else {
         const waitMs = manual ? MANUAL_FADE_DURATION : CONFIG.FADE_DURATION;
@@ -151,14 +191,20 @@
 
     preloader.onerror = function() {
       if (token !== loadToken) return;
-      console.error('Failed to load image:', src);
+      if (!triedFallback && activeSrc !== origSrc) {
+        triedFallback = true;
+        activeSrc = origSrc;
+        preloader.src = origSrc;
+        return;
+      }
+      console.error('Failed to load image:', activeSrc);
       hideLoader();
       photoEl.style.opacity = '1';
       if (captionEl) captionEl.classList.remove('is-fading');
       scheduleNext();
     };
 
-    preloader.src = src;
+    preloader.src = activeSrc;
   }
 
   function bindProximityFade(controlsEl) {
@@ -228,13 +274,13 @@
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        showPosition(currentPos - 1, { manual: true });
+        showPosition(currentPos - 1, { manual: true, dir: -1 });
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        showPosition(currentPos + 1, { manual: true });
+        showPosition(currentPos + 1, { manual: true, dir: 1 });
       });
     }
 
@@ -274,6 +320,7 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         clearTimeout(changeTimeout);
+        clearTimeout(preloadTimeout);
       } else {
         scheduleNext();
       }

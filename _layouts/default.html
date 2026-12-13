@@ -118,7 +118,7 @@
 {% endif %}
 <div class="content-wrapper">
 	<header class="nav-container">
-		<div class="logo"><a href="/"><img src="/assets/logo.png" alt="{{ site_title | escape }}"></a></div>
+		<div class="logo"><a href="/"><picture><source srcset="/assets/logo.webp" type="image/webp"><img src="/assets/logo.png" alt="{{ site_title | escape }}"></picture></a></div>
 		<div class="nav-actions">
 			<div class="menu-button"><span id="menu-button" role="button" tabindex="0" aria-label="切换导航菜单" aria-expanded="false"><svg class="icon-menu-bars" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-menu-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></span></div>
 			<button type="button" class="nav-icon-btn search-toggle" id="search-toggle" data-baseurl="{{ site.baseurl }}" aria-label="全站搜索 (⌘K)" aria-haspopup="dialog" title="全站搜索 (⌘K)">
@@ -157,8 +157,8 @@
 		<div id="postcard-photo">
 			<div class="postcard-stage">
 				<span class="loader"></span>
-				<img src="/assets/pics/default.jpg" id="photo" alt="{{ page.image_alt | default: page.title | default: site_title | escape }}">
-				<div id="greeting"><img src="/assets/greeting.png" alt="你好，我是张硕。"></div>
+				<img src="/assets/pics/default.webp" id="photo" alt="{{ page.image_alt | default: page.title | default: site_title | escape }}">
+				<div id="greeting"><picture><source srcset="/assets/greeting.webp" type="image/webp"><img src="/assets/greeting.png" alt="你好，我是张硕。"></picture></div>
 				<div class="postcard-controls" id="postcard-controls" role="group" aria-label="明信片屏保控制">
 					<button type="button" class="postcard-ctrl-btn" id="postcard-prev" aria-label="上一张" title="上一张">
 						<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>

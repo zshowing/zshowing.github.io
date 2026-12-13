@@ -10,7 +10,8 @@
 
 @font-face {
   font-family: "Lato";
-  src: url(/assets/font/Lato-Regular.ttf) format("truetype");
+  src: url(/assets/font/Lato-Regular.woff2) format("woff2"),
+       url(/assets/font/Lato-Regular.ttf) format("truetype");
   font-display: swap;
 }
 
@@ -312,6 +313,12 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   clear: both;
 }
 
+.logo picture,
+#greeting picture,
+.title-handwriting picture {
+  display: contents;
+}
+
 #postcard-photo {
   width: 90%;
   margin-left: auto;
@@ -319,7 +326,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   padding-top: 20px;
   padding-bottom: 20px;
   position: relative;
-  animation: fadeIn 2s;
+  animation: fadeIn 0.45s ease-out;
 }
 
 @keyframes fadeIn {
