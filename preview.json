@@ -1,0 +1,64 @@
+---
+layout: null
+---
+{% assign thought_pages = site.pages | where: "layout", "thought" | sort: "date" | reverse %}
+{% assign project_pages = site.pages | where: "layout", "project" | sort: "date" | reverse %}
+{% assign photo_pages = site.pages | where: "layout", "photo_set" | reverse %}
+{% assign total_photos = 0 %}
+{% for p in photo_pages %}
+  {% assign total_photos = total_photos | plus: p.photos.size %}
+{% endfor %}
+{% assign total_acgbm = site.data.movies.size | plus: site.data.books.size | plus: site.data.games.size %}
+{% assign has_item = false %}
+{
+  "/blog": {"t":"栏目","title":"日志","meta":{{ site.posts.size | append: " 篇日志" | jsonify }},"desc":"按时间或分类浏览自 2005 年以来的全部个人文章与长文归档。"},
+  "/thought": {"t":"栏目","title":"日常想法存档","meta":{{ thought_pages.size | append: " 篇存档" | jsonify }},"desc":"收集近些年散落在各处社交平台上的想法、记录与片段观察。"},
+  "/photo": {"t":"栏目","title":"摄影","meta":{{ photo_pages.size | append: " 组相册 · " | append: total_photos | append: " 张照片" | jsonify }},"desc":"按旅程与主题整理的个人旅行及日常摄影集。"},
+  "/project": {"t":"栏目","title":"项目","meta":{{ project_pages.size | append: " 个项目" | jsonify }},"desc":"涵盖软件开发、平面与视觉设计、影音作品及独立折腾记录。"},
+  "/ACGBM": {"t":"栏目","title":"书影游（ACGBM）","meta":{{ total_acgbm | append: " 条记录" | jsonify }},"desc":"同步自豆瓣的历年电影、书籍与游戏标记，含趋势统计与评分分布。"},
+  "/tag": {"t":"栏目","title":"标签云","meta":{{ site.tags.size | append: " 个标签" | jsonify }},"desc":"按文章数量按比例排布的全站日志主题标签。"},
+  "/colophon": {"t":"版记","title":"版记 / Colophon","meta":"2016–2026","desc":"客观记录本站视觉设计语言、色彩语法、活字排版与十年演进轨迹。"}
+{% for post in site.posts %}
+  {% assign p_chars = post.content | strip_html | normalize_whitespace | remove: ' ' | size %}
+  {% assign p_imgs = post.content | split: '<img ' | size | minus: 1 %}
+  {% assign p_img_secs = p_imgs | times: 30 %}
+  {% assign p_text_secs = p_chars | times: 60 | divided_by: 400 %}
+  {% assign p_read_min = p_text_secs | plus: p_img_secs | plus: 30 | divided_by: 60 %}
+  {% if p_read_min < 1 %}{% assign p_read_min = 1 %}{% endif %}
+  {% assign p_desc = post.description | default: '' | strip_html | normalize_whitespace %}
+  {% if p_desc == '' %}
+    {% assign p_desc = post.content | strip_html | normalize_whitespace | truncate: 96, '…' %}
+  {% endif %}
+  {% assign p_key = post.url | prepend: site.baseurl | replace: '/index.html', '' %}
+  ,{{ p_key | jsonify }}: {"t":"日志","title":{{ post.title | default: '' | strip_html | normalize_whitespace | jsonify }},"date":{{ post.date | date: '%Y-%m-%d' | jsonify }},"meta":{{ p_read_min | prepend: '约 ' | append: ' 分钟' | jsonify }},"desc":{{ p_desc | truncate: 110, '…' | jsonify }}}
+{% endfor %}
+{% for thought in thought_pages %}
+  {% assign t_desc = thought.description | default: '' | strip_html | normalize_whitespace %}
+  {% if t_desc == '' %}
+    {% assign t_desc = thought.content | markdownify | strip_html | normalize_whitespace | truncate: 96, '…' %}
+  {% endif %}
+  {% assign t_key = thought.url | prepend: site.baseurl | replace: '/index.html', '' %}
+  ,{{ t_key | jsonify }}: {"t":"日常想法","title":{{ thought.title | default: '' | strip_html | normalize_whitespace | jsonify }},"date":{{ thought.date | date: '%Y-%m' | jsonify }},"desc":{{ t_desc | truncate: 110, '…' | jsonify }}}
+{% endfor %}
+{% for project in project_pages %}
+  {% assign pr_desc = project.description | default: '' | strip_html | normalize_whitespace %}
+  {% if pr_desc == '' %}
+    {% assign pr_desc = project.content | markdownify | strip_html | normalize_whitespace | truncate: 96, '…' %}
+  {% endif %}
+  {% assign pr_key = project.url | prepend: site.baseurl | replace: '/index.html', '' %}
+  ,{{ pr_key | jsonify }}: {"t":"项目","title":{{ project.title | default: '' | strip_html | normalize_whitespace | jsonify }},"date":{{ project.datedesc | default: '' | strip_html | normalize_whitespace | jsonify }},"meta":{{ project.type | default: '' | strip_html | normalize_whitespace | jsonify }},"desc":{{ pr_desc | truncate: 110, '…' | jsonify }}}
+{% endfor %}
+{% for photo_page in photo_pages %}
+  {% assign ph_meta = '' %}
+  {% if photo_page.photos and photo_page.photos.size %}
+    {% assign ph_meta = photo_page.photos.size | append: ' 张照片' %}
+  {% endif %}
+  {% assign ph_desc = photo_page.description | default: '' | strip_html | normalize_whitespace %}
+  {% assign ph_key = photo_page.url | prepend: site.baseurl | replace: '/index.html', '' %}
+  ,{{ ph_key | jsonify }}: {"t":"摄影","title":{{ photo_page.title | default: '' | strip_html | normalize_whitespace | jsonify }},"date":{{ photo_page.datedesc | default: '' | strip_html | normalize_whitespace | jsonify }},"meta":{{ ph_meta | jsonify }},"desc":{{ ph_desc | truncate: 110, '…' | jsonify }}}
+{% endfor %}
+{% for tag in site.tags %}
+  {% assign tg_key = tag[0] | prepend: '/tag/' | prepend: site.baseurl %}
+  ,{{ tg_key | jsonify }}: {"t":"标签","title":{{ tag[0] | prepend: '#' | jsonify }},"meta":{{ tag[1].size | append: ' 篇日志' | jsonify }},"desc":"浏览该主题标签下的全部归档日志。"}
+{% endfor %}
+}

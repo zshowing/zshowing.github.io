@@ -45,6 +45,25 @@
 html {
   background-color: #f3f3f3;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* 现代出版级微排版：标题均衡换行防孤字，段落优美断行 */
+h1,
+h2,
+h3,
+.post-title,
+.post-nav-title,
+.photo .photo-title {
+  text-wrap: balance;
+}
+
+p,
+blockquote,
+.main-text li,
+.post-desc,
+.photo-description {
+  text-wrap: pretty;
 }
 
 ::selection {
@@ -1009,6 +1028,140 @@ blockquote li:last-child {
   color: var(--link-hover-color);
 }
 
+/* 正文外链轻标识（↗）：仅作用于指向外部域名的纯文本链接，排除站内链/社交列表/图文按钮 */
+.post a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor):not(.notfound-action)::after,
+.thought-content a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor)::after,
+.project-content a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor)::after,
+.main-text > p a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after,
+.colophon-page a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after,
+.photolist-wrapper a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after {
+  content: "↗";
+  display: inline-block;
+  font-family: 'Lato', system-ui, sans-serif;
+  font-size: 0.72em;
+  line-height: 1;
+  margin-left: 0.16em;
+  margin-right: 0.1em;
+  vertical-align: 0.16em;
+  opacity: 0.52;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, color 0.18s ease;
+}
+
+.post a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor):not(.notfound-action):hover::after,
+.thought-content a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor):hover::after,
+.project-content a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor):hover::after,
+.main-text > p a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after,
+.colophon-page a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after,
+.photolist-wrapper a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after {
+  opacity: 0.95;
+  color: var(--color-red);
+  transform: translate(1px, -1px);
+}
+
+/* 站内链接纸片微预览（Link Preview Popover） */
+.link-preview-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(320px, calc(100vw - 28px));
+  padding: 13px 15px 14px;
+  border: 1px solid rgba(26, 22, 17, 0.08);
+  border-top: 2px solid var(--color-red);
+  border-radius: 5px;
+  background: rgba(252, 251, 248, 0.97);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--paper-bevel), var(--shadow-paper);
+  color: var(--text-color);
+  pointer-events: none;
+  z-index: 1600;
+  opacity: 0;
+  transform: translateY(var(--lp-shift, 4px));
+  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-preview-popover[data-placement="below"] {
+  --lp-shift: -4px;
+}
+
+.link-preview-popover.is-open,
+.link-preview-popover:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .link-preview-popover:popover-open {
+    opacity: 0;
+    transform: translateY(var(--lp-shift, 4px));
+  }
+}
+
+.link-preview-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: #8a847b;
+  font-variant-numeric: tabular-nums;
+}
+
+.link-preview-type {
+  color: var(--color-red);
+  font-weight: 500;
+}
+
+.link-preview-sep {
+  opacity: 0.45;
+}
+
+.link-preview-title {
+  margin: 0;
+  font-family: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1f1d1a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-wrap: balance;
+}
+
+.link-preview-desc {
+  margin: 6px 0 0;
+  font-family: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #5d5852;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-preview-popover {
+    transition: none;
+    transform: none;
+  }
+
+  .post a[href^="http"]::after,
+  .thought-content a[href^="http"]::after,
+  .project-content a[href^="http"]::after,
+  .main-text > p a[href^="http"]::after,
+  .colophon-page a[href^="http"]::after,
+  .photolist-wrapper a[href^="http"]::after {
+    transition: none;
+    transform: none !important;
+  }
+}
+
 .main-text h2,
 .main-text h3,
 .main-text h4,
@@ -1503,6 +1656,26 @@ h3:focus-within > .heading-anchor,
   opacity: 0.88;
   pointer-events: none;
   transition: width 0.1s linear;
+}
+
+@keyframes reading-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .reading-progress-bar {
+    width: 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    transition: none;
+    animation: reading-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6808,6 +6981,25 @@ html[data-theme="dark"] .back-to-top {
   }
 }
 
+html[data-theme="dark"] .link-preview-popover {
+  background: rgba(36, 34, 32, 0.97);
+  border-color: rgba(255, 248, 236, 0.08);
+  border-top-color: var(--color-red);
+  color: #d8d4cc;
+}
+
+html[data-theme="dark"] .link-preview-eyebrow {
+  color: #969087;
+}
+
+html[data-theme="dark"] .link-preview-title {
+  color: #eeeae2;
+}
+
+html[data-theme="dark"] .link-preview-desc {
+  color: #a9a39a;
+}
+
 html[data-theme="dark"] .post-toc-dialog {
   background: #232120;
   color: #dcd8d0;
@@ -7249,6 +7441,7 @@ html[data-theme="dark"] .footer-updated {
   #giscus-comments,
   .comments,
   .site-search-dialog,
+  .link-preview-popover,
   .heading-anchor,
   .notfound-guide,
   .image-slider-btn,

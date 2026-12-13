@@ -96,6 +96,7 @@
 	          { "href_matches": "/*" },
 	          { "not": { "href_matches": "/feed.*" } },
 	          { "not": { "href_matches": "/search.json" } },
+	          { "not": { "href_matches": "/preview.json" } },
 	          { "not": { "href_matches": "/sitemap.xml" } },
 	          { "not": { "href_matches": "/robots.txt" } },
 	          { "not": { "href_matches": "/assets/*" } },
@@ -112,6 +113,7 @@
 	          { "href_matches": "/*" },
 	          { "not": { "href_matches": "/feed.*" } },
 	          { "not": { "href_matches": "/search.json" } },
+	          { "not": { "href_matches": "/preview.json" } },
 	          { "not": { "href_matches": "/sitemap.xml" } },
 	          { "not": { "href_matches": "/robots.txt" } },
 	          { "not": { "href_matches": "/assets/*" } },
@@ -208,7 +210,7 @@
 	</script>
 </head>
 <body>
-{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' %}
+{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'photo_set' %}
 <div class="reading-progress-bar" aria-hidden="true"></div>
 {% endif %}
 <div class="content-wrapper">

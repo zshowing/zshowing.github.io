@@ -3,6 +3,11 @@ function registerScrollPercent() {
   const contentWrapper = document.querySelector('.content-wrapper');
   if (!readingProgressBar || !contentWrapper) return;
 
+  // 支持 CSS 原生 Scroll-Driven Animation 时完全交给合成线程驱动，0 JS 滚动开销
+  if (window.CSS && typeof window.CSS.supports === 'function' && window.CSS.supports('animation-timeline', 'scroll()')) {
+    return;
+  }
+
   const handleScroll = throttle(() => {
     const docHeight = contentWrapper.offsetHeight;
     const winHeight = window.innerHeight;
@@ -155,7 +160,7 @@ function initHoverPrefetch() {
 
   const MAX_PREFETCH = 16;
   const HOVER_DELAY_MS = 140;
-  const EXCLUDED_PATH = /^\/(assets\/|feed\.|search\.json|sitemap\.xml|robots\.txt)/i;
+  const EXCLUDED_PATH = /^\/(assets\/|feed\.|search\.json|preview\.json|sitemap\.xml|robots\.txt)/i;
   const prefetched = new Set();
   const supportsLinkPrefetch = (() => {
     try {
@@ -320,6 +325,283 @@ function initDynamicCardLighting() {
   });
 }
 
+function initLinkPreviews() {
+  if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const mainEl = document.getElementById('main-content');
+  if (!mainEl || (!mainEl.classList.contains('main-text') && !mainEl.classList.contains('photolist-wrapper'))) return;
+
+  const SHOW_DELAY_MS = 300;
+  const HIDE_DELAY_MS = 90;
+  const EXCLUDED_PATH = /^\/(assets\/|feed\.|search\.json|preview\.json|sitemap\.xml|robots\.txt)/i;
+  const PROSE_SELECTOR = '.post a[href], .thought-content a[href], .project-content a[href], .main-text > p a[href], .colophon-page a[href], .photolist-wrapper a[href]';
+  const SKIP_SELECTOR = '.heading-anchor, .post-tags a, .post-series a, .post-nav a, .sns a, .notfound-action, [download], [data-no-preview]';
+
+  const baseUrl = (document.getElementById('search-toggle') && document.getElementById('search-toggle').dataset.baseurl) || '';
+  let indexPromise = null;
+  let indexMap = null;
+  let popoverEl = null;
+  let supportsPopover = false;
+  let showTimer = null;
+  let hideTimer = null;
+  let activeAnchor = null;
+  let lastPointerY = 0;
+
+  function normalizeKey(pathname) {
+    let p = pathname || '/';
+    try {
+      p = decodeURIComponent(p);
+    } catch (e) {
+      // keep raw
+    }
+    p = p.replace(/\/index\.html$/i, '');
+    p = p.replace(/\/+$/, '') || '/';
+    return p;
+  }
+
+  function loadPreviewIndex() {
+    if (indexMap) return Promise.resolve(indexMap);
+    if (indexPromise) return indexPromise;
+    indexPromise = fetch(`${baseUrl}/preview.json`, { credentials: 'same-origin' })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((raw) => {
+        const map = new Map();
+        Object.keys(raw || {}).forEach((k) => {
+          map.set(normalizeKey(k), raw[k]);
+        });
+        indexMap = map;
+        return map;
+      })
+      .catch(() => {
+        indexPromise = null;
+        return null;
+      });
+    return indexPromise;
+  }
+
+  function ensurePopover() {
+    if (popoverEl) return popoverEl;
+    popoverEl = document.createElement('div');
+    popoverEl.className = 'link-preview-popover';
+    popoverEl.setAttribute('role', 'tooltip');
+    popoverEl.setAttribute('aria-hidden', 'true');
+    if (typeof popoverEl.showPopover === 'function') {
+      popoverEl.setAttribute('popover', 'manual');
+      supportsPopover = true;
+    } else {
+      popoverEl.hidden = true;
+    }
+    document.body.appendChild(popoverEl);
+    return popoverEl;
+  }
+
+  function resolveInternalKey(anchor) {
+    if (!anchor || !anchor.matches || !anchor.matches(PROSE_SELECTOR)) return null;
+    if (anchor.matches(SKIP_SELECTOR)) return null;
+    if (anchor.querySelector('img, svg')) return null;
+    const rawHref = anchor.getAttribute('href');
+    if (!rawHref || rawHref.startsWith('#')) return null;
+
+    let url;
+    try {
+      url = new URL(anchor.href, window.location.origin);
+    } catch (e) {
+      return null;
+    }
+    if (url.origin !== window.location.origin) return null;
+    if (EXCLUDED_PATH.test(url.pathname)) return null;
+
+    const targetKey = normalizeKey(url.pathname);
+    const currentKey = normalizeKey(window.location.pathname);
+    if (targetKey === currentKey) return null;
+    return targetKey;
+  }
+
+  function getAnchorRectNearPointer(anchor, pointerY) {
+    const rects = anchor.getClientRects();
+    if (!rects || rects.length <= 1) return anchor.getBoundingClientRect();
+    let best = rects[0];
+    let bestDist = Infinity;
+    for (let i = 0; i < rects.length; i++) {
+      const r = rects[i];
+      if (!r.width || !r.height) continue;
+      const midY = (r.top + r.bottom) / 2;
+      const dist = Math.abs(midY - pointerY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = r;
+      }
+    }
+    return best;
+  }
+
+  function renderPopoverContent(el, item) {
+    el.textContent = '';
+
+    const eyebrow = document.createElement('div');
+    eyebrow.className = 'link-preview-eyebrow';
+
+    const parts = [];
+    if (item.t) {
+      const typeSpan = document.createElement('span');
+      typeSpan.className = 'link-preview-type';
+      typeSpan.textContent = item.t;
+      parts.push(typeSpan);
+    }
+    if (item.date) parts.push(document.createTextNode(item.date));
+    if (item.meta) parts.push(document.createTextNode(item.meta));
+
+    parts.forEach((node, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement('span');
+        sep.className = 'link-preview-sep';
+        sep.textContent = '·';
+        eyebrow.appendChild(sep);
+      }
+      eyebrow.appendChild(node);
+    });
+    if (parts.length) el.appendChild(eyebrow);
+
+    const title = document.createElement('div');
+    title.className = 'link-preview-title';
+    title.textContent = item.title || '';
+    el.appendChild(title);
+
+    if (item.desc) {
+      const desc = document.createElement('p');
+      desc.className = 'link-preview-desc';
+      desc.textContent = item.desc;
+      el.appendChild(desc);
+    }
+  }
+
+  function positionPopover(el, anchor) {
+    const rect = getAnchorRectNearPointer(anchor, lastPointerY);
+    const vw = window.innerWidth || document.documentElement.clientWidth;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const margin = 14;
+    const gap = 10;
+
+    const cardRect = el.getBoundingClientRect();
+    const cardW = cardRect.width || 300;
+    const cardH = cardRect.height || 110;
+
+    let left = rect.left + (rect.width - cardW) / 2;
+    left = Math.max(margin, Math.min(vw - cardW - margin, left));
+
+    let placement = 'above';
+    let top = rect.top - cardH - gap;
+    if (top < margin && rect.bottom + gap + cardH <= vh - margin) {
+      placement = 'below';
+      top = rect.bottom + gap;
+    } else if (top < margin) {
+      placement = rect.top > vh - rect.bottom ? 'above' : 'below';
+      top = placement === 'above'
+        ? Math.max(margin, rect.top - cardH - gap)
+        : Math.min(vh - cardH - margin, rect.bottom + gap);
+    }
+
+    el.dataset.placement = placement;
+    el.style.left = `${Math.round(left)}px`;
+    el.style.top = `${Math.round(top)}px`;
+  }
+
+  function hidePreview(immediate) {
+    clearTimeout(showTimer);
+    showTimer = null;
+    clearTimeout(hideTimer);
+    const doHide = () => {
+      hideTimer = null;
+      activeAnchor = null;
+      if (!popoverEl) return;
+      popoverEl.classList.remove('is-open');
+      popoverEl.setAttribute('aria-hidden', 'true');
+      if (supportsPopover) {
+        try {
+          if (popoverEl.matches(':popover-open')) {
+            popoverEl.hidePopover();
+          }
+        } catch (e) {}
+      } else {
+        popoverEl.hidden = true;
+      }
+    };
+    if (immediate) {
+      doHide();
+    } else {
+      hideTimer = setTimeout(doHide, HIDE_DELAY_MS);
+    }
+  }
+
+  function showPreviewFor(anchor, key) {
+    loadPreviewIndex().then((map) => {
+      if (!map || activeAnchor !== anchor || !anchor.isConnected) return;
+      const item = map.get(key);
+      if (!item || !item.title) return;
+
+      const el = ensurePopover();
+      renderPopoverContent(el, item);
+      el.setAttribute('aria-hidden', 'false');
+
+      if (supportsPopover) {
+        try {
+          if (!el.matches(':popover-open')) {
+            el.showPopover();
+          }
+        } catch (e) {}
+      } else {
+        el.hidden = false;
+      }
+
+      positionPopover(el, anchor);
+      el.classList.add('is-open');
+    });
+  }
+
+  mainEl.addEventListener('pointerover', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!anchor) return;
+    const key = resolveInternalKey(anchor);
+    if (!key) return;
+
+    lastPointerY = e.clientY;
+    clearTimeout(hideTimer);
+    hideTimer = null;
+
+    if (activeAnchor === anchor && popoverEl && popoverEl.classList.contains('is-open')) {
+      return;
+    }
+
+    clearTimeout(showTimer);
+    activeAnchor = anchor;
+    // 提前启动一次 6KB 索引预热，300ms 到点立即展示无白等
+    loadPreviewIndex();
+    showTimer = setTimeout(() => {
+      showTimer = null;
+      if (activeAnchor === anchor) {
+        showPreviewFor(anchor, key);
+      }
+    }, SHOW_DELAY_MS);
+  }, { passive: true });
+
+  mainEl.addEventListener('pointerout', (e) => {
+    if (!activeAnchor) return;
+    const related = e.relatedTarget;
+    if (related && activeAnchor.contains(related)) return;
+    hidePreview(false);
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => hidePreview(true), { passive: true });
+  window.addEventListener('pointerdown', () => hidePreview(true), { passive: true });
+  window.addEventListener('pageswap', () => hidePreview(true));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hidePreview(true);
+  });
+}
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
@@ -329,6 +611,7 @@ function initSite() {
   initBackToTop();
   initHoverPrefetch();
   initDynamicCardLighting();
+  initLinkPreviews();
 
   if (typeof registerPostHeaders === 'function' && document.getElementById('all-posts')) {
     registerPostHeaders();
