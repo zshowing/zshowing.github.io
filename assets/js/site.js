@@ -112,12 +112,41 @@ function initHeadingAnchors() {
   });
 }
 
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  let visible = false;
+
+  const updateVisibility = () => {
+    const threshold = Math.max(480, window.innerHeight * 0.75);
+    const shouldShow = window.scrollY > threshold;
+    if (shouldShow === visible) return;
+    visible = shouldShow;
+    btn.classList.toggle('is-visible', visible);
+    btn.setAttribute('aria-hidden', String(!visible));
+  };
+
+  const handleScroll = throttle(updateVisibility, CONFIG.SCROLL_THROTTLE);
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', handleScroll, { passive: true });
+  updateVisibility();
+
+  btn.addEventListener('click', () => {
+    const behavior = (typeof prefersReducedMotion === 'function' && prefersReducedMotion())
+      ? 'auto'
+      : 'smooth';
+    window.scrollTo({ top: 0, behavior });
+  });
+}
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
   }
 
   registerScrollPercent();
+  initBackToTop();
 
   if (typeof registerPostHeaders === 'function' && document.getElementById('all-posts')) {
     registerPostHeaders();
