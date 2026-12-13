@@ -234,9 +234,10 @@
 	{% if show_postcard %}
 	<div class="image-container" id="image-container">
 		<div id="postcard-photo">
-			<div class="postcard-stage">
+			<div class="postcard-stage" id="postcard-stage">
 				<span class="loader"></span>
-				<img src="/assets/pics/default.webp" id="photo" alt="{{ page.image_alt | default: page.title | default: site_title | escape }}">
+				<img src="/assets/pics/default.webp" id="photo" class="postcard-photo-layer is-active" alt="{{ page.image_alt | default: page.title | default: site_title | escape }}">
+				<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="photo-next" class="postcard-photo-layer" alt="" aria-hidden="true">
 				<div id="greeting"><picture><source srcset="/assets/greeting.webp" type="image/webp"><img src="/assets/greeting.png" alt="你好，我是张硕。"></picture></div>
 				<div class="postcard-controls" id="postcard-controls" role="group" aria-label="明信片屏保控制">
 					<button type="button" class="postcard-ctrl-btn" id="postcard-prev" aria-label="上一张" title="上一张">

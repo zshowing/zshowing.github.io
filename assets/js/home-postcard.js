@@ -1,17 +1,22 @@
 (function() {
   'use strict';
 
-  const MANUAL_FADE_DURATION = 580;
+  const AUTO_CROSSFADE_MS = 900;
+  const MANUAL_CROSSFADE_MS = 480;
+  const INITIAL_FADE_MS = 550;
+  const CAPTION_SWAP_MS = 220;
   const PRELOAD_DELAY_MS = 2500;
 
   let firstTime = true;
   let changeTimeout = null;
-  let fadeTimeout = null;
+  let settleTimeout = null;
+  let captionTimeout = null;
   let preloadTimeout = null;
   let loadToken = 0;
   let isPaused = false;
   let playlist = [];
   let currentPos = 0;
+  let activeLayerIdx = 0;
   let currentNaturalW = CONFIG.IMAGE_RATIO_W;
   let currentNaturalH = CONFIG.IMAGE_RATIO_H;
   const preloadedSrcs = new Set();
@@ -39,12 +44,22 @@
     }
   }
 
-  function updatePhotoHeight(photoEl) {
+  function getLayers() {
+    const primary = document.getElementById('photo');
+    const secondary = document.getElementById('photo-next');
+    if (!primary) return [];
+    return secondary ? [primary, secondary] : [primary];
+  }
+
+  function updateStageHeight() {
+    const stage = document.getElementById('postcard-stage') || document.querySelector('.postcard-stage');
     const container = document.getElementById('postcard-photo');
-    const width = photoEl.clientWidth || (container ? container.clientWidth : 0);
+    if (!stage) return;
+    const width = stage.clientWidth || (container ? container.clientWidth : 0);
     if (!width || !currentNaturalW) return;
     const height = calculateImageHeight(width, currentNaturalW, currentNaturalH);
-    photoEl.style.height = Math.ceil(height) + 'px';
+    stage.style.height = Math.ceil(height) + 'px';
+    stage.classList.add('is-crossfade-ready');
   }
 
   function getPhotoData() {
@@ -96,15 +111,43 @@
     }, CONFIG.CHANGE_INTERVAL);
   }
 
+  function clearFadeClasses(layer) {
+    layer.classList.remove('is-fading-initial', 'is-fading-auto', 'is-fading-manual');
+  }
+
+  function updateCaption(captionEl, locationEl, metasEl, location, meta, immediate) {
+    clearTimeout(captionTimeout);
+    if (!captionEl) {
+      if (locationEl) locationEl.textContent = location;
+      if (metasEl) metasEl.textContent = meta;
+      return;
+    }
+
+    if (immediate || prefersReducedMotion()) {
+      if (locationEl) locationEl.textContent = location;
+      if (metasEl) metasEl.textContent = meta;
+      captionEl.classList.remove('is-fading');
+      return;
+    }
+
+    captionEl.classList.add('is-fading');
+    captionTimeout = setTimeout(() => {
+      if (locationEl) locationEl.textContent = location;
+      if (metasEl) metasEl.textContent = meta;
+      requestAnimationFrame(() => {
+        captionEl.classList.remove('is-fading');
+      });
+    }, CAPTION_SWAP_MS);
+  }
+
   function showPosition(pos, options) {
     const manual = Boolean(options && options.manual);
     const dir = options && options.dir ? options.dir : 1;
     clearTimeout(changeTimeout);
-    clearTimeout(fadeTimeout);
     clearTimeout(preloadTimeout);
 
-    const photoEl = document.getElementById('photo');
-    if (!photoEl) return;
+    const layers = getLayers();
+    if (!layers.length) return;
 
     const { images, metas } = getPhotoData();
     if (!images.length) return;
@@ -120,6 +163,7 @@
     let activeSrc = webpSrc;
     let triedFallback = false;
     const [location, meta] = metas[imageName] || ['', ''];
+    const altText = location ? (meta ? `${location} · ${meta}` : location) : '明信片照片';
 
     const captionEl = document.getElementById('postcard-caption');
     const locationEl = document.getElementById('location');
@@ -127,18 +171,15 @@
 
     const token = ++loadToken;
     const isInitialLoad = firstTime;
-    photoEl.classList.toggle('is-manual-switch', manual);
 
     if (isInitialLoad) {
-      updatePhotoHeight(photoEl);
-      photoEl.style.opacity = '0';
+      updateStageHeight();
+      layers[0].style.opacity = '0';
+      if (layers[1]) {
+        layers[1].style.opacity = '0';
+        layers[1].style.zIndex = '0';
+      }
       if (captionEl) captionEl.classList.add('is-fading');
-    }
-
-    function updateInfo() {
-      if (locationEl) locationEl.textContent = location;
-      if (metasEl) metasEl.textContent = meta;
-      photoEl.alt = location ? (meta ? `${location} · ${meta}` : location) : '明信片照片';
     }
 
     const preloader = new Image();
@@ -151,41 +192,112 @@
       }
     }
 
-    preloader.onload = function() {
+    function commitSwap() {
       if (token !== loadToken) return;
       preloadedSrcs.add(activeSrc);
 
       currentNaturalW = preloader.naturalWidth || CONFIG.IMAGE_RATIO_W;
       currentNaturalH = preloader.naturalHeight || CONFIG.IMAGE_RATIO_H;
 
-      const applySwap = () => {
-        if (token !== loadToken) return;
-        photoEl.src = activeSrc;
-        updateInfo();
-        updatePhotoHeight(photoEl);
-        hideLoader();
-        requestAnimationFrame(() => {
-          if (token !== loadToken) return;
-          photoEl.style.opacity = '1';
-          if (captionEl) captionEl.classList.remove('is-fading');
-        });
-        const wasFirst = firstTime;
-        firstTime = false;
+      const reduced = prefersReducedMotion();
+      const wasFirst = firstTime;
+      firstTime = false;
+      hideLoader();
+
+      // 首次加载或单层降级：在当前层平滑淡入
+      if (wasFirst || layers.length < 2) {
+        const baseLayer = layers[0];
+        clearFadeClasses(baseLayer);
+        baseLayer.src = activeSrc;
+        baseLayer.alt = altText;
+        baseLayer.setAttribute('aria-hidden', 'false');
+        baseLayer.style.zIndex = '1';
+        updateStageHeight();
+
+        if (reduced) {
+          baseLayer.style.opacity = '1';
+        } else {
+          baseLayer.classList.add('is-fading-initial');
+          void baseLayer.offsetWidth;
+          baseLayer.style.opacity = '1';
+        }
+
+        updateCaption(captionEl, locationEl, metasEl, location, meta, true);
         scheduleNext();
         if (playlist.length > 1) {
-          // 首屏显示完延迟再只预加载下 1 张，不与首屏抢带宽；手动往回翻时再顺手预加载前一张
-          schedulePreload(currentPos + (dir < 0 ? -1 : 1), (!wasFirst && manual) ? currentPos + (dir < 0 ? 1 : -1) : undefined, wasFirst);
+          schedulePreload(currentPos + 1, undefined, true);
         }
-      };
+        return;
+      }
 
-      const alreadyHidden = manual && photoEl.style.opacity === '0';
-      if (isInitialLoad || prefersReducedMotion() || alreadyHidden) {
-        applySwap();
+      // 双层 A/B 交叉溶解：底层保持旧图不透明，新图叠在顶层从 0 -> 1 溶解，全程绝不露白底
+      clearTimeout(settleTimeout);
+      const prevIdx = activeLayerIdx;
+      const nextIdx = prevIdx === 0 ? 1 : 0;
+      const prevLayer = layers[prevIdx];
+      const nextLayer = layers[nextIdx];
+
+      // 锁定旧图为不透明底层（防止快速连点时半透明态残留）
+      clearFadeClasses(prevLayer);
+      prevLayer.style.zIndex = '1';
+      prevLayer.style.opacity = '1';
+      prevLayer.setAttribute('aria-hidden', 'true');
+
+      // 准备新图置于顶层且完全透明
+      clearFadeClasses(nextLayer);
+      nextLayer.style.zIndex = '2';
+      nextLayer.style.opacity = '0';
+      nextLayer.src = activeSrc;
+      nextLayer.alt = altText;
+      nextLayer.setAttribute('aria-hidden', 'false');
+
+      // 立刻切换逻辑激活层，保证极速连点也无缝衔接
+      activeLayerIdx = nextIdx;
+      updateStageHeight();
+
+      if (reduced) {
+        nextLayer.style.opacity = '1';
+        nextLayer.style.zIndex = '1';
+        prevLayer.style.opacity = '0';
+        prevLayer.style.zIndex = '0';
+        updateCaption(captionEl, locationEl, metasEl, location, meta, true);
       } else {
-        const waitMs = manual ? MANUAL_FADE_DURATION : CONFIG.FADE_DURATION;
-        photoEl.style.opacity = '0';
-        if (captionEl) captionEl.classList.add('is-fading');
-        fadeTimeout = setTimeout(applySwap, waitMs);
+        const fadeClass = manual ? 'is-fading-manual' : 'is-fading-auto';
+        const durationMs = manual ? MANUAL_CROSSFADE_MS : AUTO_CROSSFADE_MS;
+
+        // 强制浏览器提交初始 opacity: 0，再开启 GPU 合成层交叉溶解
+        void nextLayer.offsetWidth;
+        nextLayer.classList.add(fadeClass);
+        nextLayer.style.opacity = '1';
+
+        updateCaption(captionEl, locationEl, metasEl, location, meta, false);
+
+        settleTimeout = setTimeout(() => {
+          if (activeLayerIdx !== nextIdx) return;
+          clearFadeClasses(nextLayer);
+          nextLayer.style.zIndex = '1';
+          prevLayer.style.opacity = '0';
+          prevLayer.style.zIndex = '0';
+        }, durationMs + 40);
+      }
+
+      scheduleNext();
+      if (playlist.length > 1) {
+        schedulePreload(
+          currentPos + (dir < 0 ? -1 : 1),
+          manual ? currentPos + (dir < 0 ? 1 : -1) : undefined,
+          false
+        );
+      }
+    }
+
+    preloader.onload = function() {
+      if (token !== loadToken) return;
+      // 提前完成图片解码，避免溶解第一帧掉帧
+      if (typeof preloader.decode === 'function') {
+        preloader.decode().then(commitSwap, commitSwap);
+      } else {
+        commitSwap();
       }
     };
 
@@ -199,7 +311,7 @@
       }
       console.error('Failed to load image:', activeSrc);
       hideLoader();
-      photoEl.style.opacity = '1';
+      layers[activeLayerIdx].style.opacity = '1';
       if (captionEl) captionEl.classList.remove('is-fading');
       scheduleNext();
     };
@@ -314,7 +426,7 @@
     showPosition(0, { manual: false });
 
     window.addEventListener('resize', throttle(() => {
-      updatePhotoHeight(photoEl);
+      updateStageHeight();
     }, 150), { passive: true });
 
     document.addEventListener('visibilitychange', () => {

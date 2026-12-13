@@ -336,20 +336,47 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
 
 .postcard-stage {
   position: relative;
+  overflow: hidden;
+  transition: height 0.5s ease;
 }
 
-#photo {
+.postcard-photo-layer {
   display: block;
   width: 100%;
   position: relative;
   object-fit: cover;
   border: none !important;
   outline: none !important;
-  transition: opacity 1s ease, height 0.5s ease;
+  z-index: 1;
 }
 
-#photo.is-manual-switch {
-  transition: opacity 0.62s ease, height 0.5s ease;
+#photo-next {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.postcard-stage.is-crossfade-ready .postcard-photo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.postcard-photo-layer.is-fading-initial {
+  transition: opacity 0.55s ease;
+}
+
+.postcard-photo-layer.is-fading-auto {
+  transition: opacity 0.9s ease;
+}
+
+.postcard-photo-layer.is-fading-manual {
+  transition: opacity 0.48s ease;
 }
 
 #greeting {
@@ -357,7 +384,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   bottom: 0;
   left: 30px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
 #greeting img {
@@ -372,7 +399,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   position: absolute;
   top: 14px;
   right: 14px;
-  z-index: 3;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -452,7 +479,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   position: absolute;
   right: 30px;
   bottom: 36px;
-  z-index: 2;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -460,7 +487,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   max-width: 56%;
   text-align: right;
   pointer-events: none;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.28s ease;
 }
 
 .postcard-caption.is-fading {
@@ -535,6 +562,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   left: 50%;
   margin-top: -24px;
   margin-left: -24px;
+  z-index: 3;
 }
 
 @keyframes rotation {
@@ -1249,7 +1277,8 @@ h3:focus-within > .heading-anchor,
 
 @media (prefers-reduced-motion: reduce) {
   .image-slider-track,
-  #photo,
+  .postcard-stage,
+  .postcard-photo-layer,
   .postcard-caption,
   .postcard-controls,
   .postcard-ctrl-btn {
@@ -6341,7 +6370,7 @@ html[data-theme="dark"] .project-single-image {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
 }
 
-html[data-theme="dark"] #postcard-photo #photo {
+html[data-theme="dark"] #postcard-photo .postcard-photo-layer {
   filter: brightness(0.94);
 }
 
