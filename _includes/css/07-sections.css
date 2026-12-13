@@ -602,6 +602,10 @@ dialog.photo-lightbox::backdrop {
   flex: auto;
 }
 
+.project-list picture {
+  display: block;
+}
+
 .project-list img {
   width: 350px;
   max-width: 100%;
@@ -616,7 +620,7 @@ dialog.photo-lightbox::backdrop {
   color: var(--text-color);
 }
 
-.project-list a:hover > img {
+.project-list a:hover img {
   opacity: 0.94;
 }
 

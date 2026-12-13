@@ -6,7 +6,7 @@ date: 2026-02-24
 type: 工具
 ---
 
-![](/assets/projects/regexdic-ui.jpeg)
+<picture><source srcset="/assets/projects/regexdic-ui.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="1280" height="938" src="/assets/projects/regexdic-ui.jpeg" data-full-src="/assets/projects/regexdic-ui.jpeg" alt="正则单词搜索"></picture>
 
 继[北京地铁等时线](/project/beijing-metro-contour-line)项目之后，这又是个Vibe Coding的项目，使用的也是Codex。
 

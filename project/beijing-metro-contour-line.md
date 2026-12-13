@@ -6,7 +6,7 @@ date: 2026-02-04
 type: 工具
 ---
 
-![](/assets/projects/bjmetro-contour-line.jpeg)
+<picture><source srcset="/assets/projects/bjmetro-contour-line.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="1992" height="1298" src="/assets/projects/bjmetro-contour-line.jpeg" data-full-src="/assets/projects/bjmetro-contour-line.jpeg" alt="北京地铁等时线"></picture>
 
 这是个Vibe Coding的实验结果，使用的是Codex。
 
