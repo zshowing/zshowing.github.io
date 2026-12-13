@@ -61,9 +61,10 @@
 	<link rel="stylesheet" href="https://fontsapi.zeoseven.com/79/main/result.css" media="print" onload="this.media='all'">
 	<noscript><link rel="stylesheet" href="https://fontsapi.zeoseven.com/79/main/result.css"></noscript>
 	{% endunless %}
-	<link rel="stylesheet" href="/assets/css/styles.css">
+	{% assign asset_v = site.time | date: '%s' %}
+	<link rel="stylesheet" href="/assets/css/styles.css?v={{ asset_v }}">
 	<link rel="expect" blocking="render" href="#main-content">
-	<script src="/assets/js/view-transitions.js"></script>
+	<script src="/assets/js/view-transitions.js?v={{ asset_v }}"></script>
 	<link rel="alternate" type="application/rss+xml" title="{{ site_title | escape }}" href="{{ site.url }}/feed.xml">
 	<script src="https://kit.fontawesome.com/135e018b83.js" crossorigin="anonymous" defer></script>
 	{% assign show_postcard = false %}
@@ -72,36 +73,36 @@
 	{% elsif page.category == 'thought' and page.layout != 'thought' %}
 	  {% assign show_postcard = true %}
 	{% endif %}
-	<script src="/assets/js/utils.js" defer></script>
-	<script src="/assets/js/theme.js" defer></script>
-	<script src="/assets/js/nav-menu.js" defer></script>
-	<script src="/assets/js/site-search.js" defer></script>
+	<script src="/assets/js/utils.js?v={{ asset_v }}" defer></script>
+	<script src="/assets/js/theme.js?v={{ asset_v }}" defer></script>
+	<script src="/assets/js/nav-menu.js?v={{ asset_v }}" defer></script>
+	<script src="/assets/js/site-search.js?v={{ asset_v }}" defer></script>
 	{% if show_postcard %}
-	<script src="/assets/js/data/home-photos.js" defer></script>
-	<script src="/assets/js/home-postcard.js" defer></script>
+	<script src="/assets/js/data/home-photos.js?v={{ asset_v }}" defer></script>
+	<script src="/assets/js/home-postcard.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' %}
-	<script src="/assets/js/image-slider.js" defer></script>
-	<script src="/assets/js/content-media.js" defer></script>
+	<script src="/assets/js/image-slider.js?v={{ asset_v }}" defer></script>
+	<script src="/assets/js/content-media.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.layout == 'post' %}
-	<script src="/assets/js/post-toc.js" defer></script>
+	<script src="/assets/js/post-toc.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.layout == 'photo_set' %}
-	<script src="/assets/js/photo-lightbox.js" defer></script>
+	<script src="/assets/js/photo-lightbox.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.category == 'bloglist' %}
-	<script src="/assets/js/post-headers.js" defer></script>
+	<script src="/assets/js/post-headers.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.category == 'acgbm' %}
-	<script src="/assets/js/movies.js" defer></script>
-	<script src="/assets/js/acgbm-stats.js" defer></script>
+	<script src="/assets/js/movies.js?v={{ asset_v }}" defer></script>
+	<script src="/assets/js/acgbm-stats.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'photo_set' %}
-	<script src="/assets/js/post-likes.js" defer></script>
+	<script src="/assets/js/post-likes.js?v={{ asset_v }}" defer></script>
 	{% endif %}
-	<script src="/assets/js/site.js" defer></script>
-	<script src="/assets/js/site-stats.js?v={{ site.time | date: '%s' }}" defer></script>
+	<script src="/assets/js/site.js?v={{ asset_v }}" defer></script>
+	<script src="/assets/js/site-stats.js?v={{ asset_v }}" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-R6BJK9WV14"></script>
 	<script>
