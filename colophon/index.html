@@ -42,14 +42,13 @@ description: jon.observer 的设计说明与技术档案：轻拟物与纸质隐
     <h2 id="colophon-skeuo" class="colophon-sec-title"><span class="colophon-sec-num">01</span>拟物、纸质与手工细节</h2>
     <p>站点视觉体系以克制的<strong>轻拟物与纸质印刷隐喻</strong>为主线，避免高饱和渐变或重度立体拟物，通过纸色、相纸边距、柔和投影与手写笔迹建立实体阅读物的触感。</p>
     <p>首页、日志列表与日常想法列表顶部均置有<strong>明信片式轮播相框</strong>，采用白色卡纸边框、投影、照片角落手写问候语及拍摄地点与器材落款（移动端移至照片下方排版），灵感源于实体明信片。同类装裱处理亦延伸至项目页的相纸边框（附底部年份 <code>©</code> 落款）、摄影集照片投影，以及深夜模式下以 SVG 噪点叠加纤维杂质的<strong>暗棉纸底框</strong>。</p>
-    <p>纸面与手工细节贯穿多个局部：摄影页与项目页顶部采用<strong>手写中文题图</strong>（深夜模式反色为暖纸白墨），左上角沿用自 2016 年绘制的印章式 Logo；系列文章卡片与文末上下篇导航静止时无框贴纸、悬停时微浮现影；日志列表切换排序方式时，条目以 3D FLIP 卡片形态起落归位；正文配备 <code>0.5px</code> 细线、虚线分隔符、可悬停或点击揭晓的<span class="shady" tabindex="0">黑幕涂黑</span>与<span class="emline">朱砂底线强调</span>；404 页面以带弯弧尾巴与 Ben-Day 印刷网点的漫画分镜气泡呈现对话。</p>
+    <p>纸面与手工细节贯穿多个局部：摄影页与项目页顶部采用<strong>手写中文题图</strong>（深夜模式反色为暖纸白墨），左上角沿用自 2016 年绘制的印章式 Logo；系列文章卡片与文末上下篇导航静止时无框贴纸、悬停时微浮现影；可点击的图片在光标移上去之后会有浮起效果；正文配备 <code>0.5px</code> 细线、虚线分隔符、可悬停或点击揭晓的<span class="shady" tabindex="0">黑幕涂黑</span>与<span class="emline">朱砂底线强调</span>；<a href="{{ site.baseurl }}/404/">404 页面</a>以漫画式的对话气泡呈现。</p>
   </section>
 
   <section class="colophon-section" aria-labelledby="colophon-color">
     <h2 id="colophon-color" class="colophon-sec-title"><span class="colophon-sec-num">02</span>色彩语法：暖纸、暖炭与朱砂红</h2>
-    <p>全站采用单一强调色体系：以低饱和暖灰纸面作底，将视觉焦点统一收束至<strong>朱砂红</strong>（<code>#D24936</code>）。仅有两处受控破例：其一为 ACGBM 书影游统计图区分三类媒介，选用低饱和「朱砂书 / 靛灰影 / 赭黄游」三色；其二为首页社交平台列表平时保持统一灰阶，仅在悬停单条链接时显示对应平台品牌色（Mastodon 紫、豆瓣绿、Instagram 玫红、Telegram 与 Bilibili 蓝）。</p>
+    <p>全站采用单一强调色体系：以低饱和暖灰纸面作底，将视觉焦点统一收束至<strong>朱砂红</strong>（<code>#D24936</code>）。</p>
     <p>以朱砂红为核心，全站建立了一套统一的<strong>标点与层级符号系统</strong>：正文 <code>H2</code> 至 <code>H5</code> 依次前缀由粗至细递减的四级竖块 <code>▌ ▍ ▎ ▏</code>；手写题图、项目类型与日常想法摘要两侧使用斜杠 <code>/ … /</code>；项目详情日期前缀竖块 <code>▍</code>，ACGBM 标记日期前缀三角 <code>▸</code>；日志、想法与重点项目在悬停时浮现微箭头 <code>→</code>；标签云按文章数量以同一红系连续映射字号与透明度；文本划选（<code>::selection</code>）、阅读进度条、搜索命中高亮与点赞反馈均归入此色系。</p>
-    <p>深夜模式采用暖炭画布（<code>#191817</code>）配暖米正文（<code>#DEDAD2</code>），避开纯黑高反差；朱砂红在暗底上提亮至 <code>#E06452</code>，阅读进度条同步调整为 3px 微光渐变以维持可见度。外观默认随系统 <code>prefers-color-scheme</code> 自动切换，仅在用户手动切至与系统相反主题时记录覆盖值，待系统下次切换至一致状态后自动恢复跟随。</p>
 
     <div class="colophon-red-grammar" aria-label="站点红色视觉符号示例">
       <span class="colophon-rg-chip"><span class="colophon-rg-mark">▌▍▎▏</span> 四级标题竖块</span>
@@ -108,8 +107,6 @@ description: jon.observer 的设计说明与技术档案：轻拟物与纸质隐
 
   <section class="colophon-section" aria-labelledby="colophon-typography">
     <h2 id="colophon-typography" class="colophon-sec-title"><span class="colophon-sec-num">03</span>活字排版与交互规范</h2>
-    <p>正文阅读区固定为 <code>700px</code> 单栏版心，兼顾宽屏留白与中文单行阅读长度。中文正文及引用块限定使用<strong>屏显臻宋</strong>，不应用于导航栏及界面控件；同时启用 <code>text-autospace: normal</code>（中西文与数字自动间距）、<code>hanging-punctuation: allow-end</code>（行尾标点悬挂）以及正文超链接两侧自动插入的 <code>\2009</code> 窄空格，并配套 <code>@media print</code> 白纸黑墨打印样式与正文标题 <code>#</code> 锚点复制功能。</p>
-
     <div class="colophon-specimens">
       <div class="colophon-specimen">
         <div class="colophon-specimen-head">
@@ -138,17 +135,11 @@ description: jon.observer 的设计说明与技术档案：轻拟物与纸质隐
         <div class="colophon-specimen-note">用于按钮、长文目录、搜索结果及筛选控件等界面文本，与正文衬线体系形成清晰区隔。</div>
       </div>
     </div>
-
-    <ul class="colophon-notes">
-      <li><strong>双语翻牌导航</strong>：桌面顶栏未选中项以英文靠右排开，当前栏目自动移到左侧 Logo 旁并沿 X 轴 3D 翻转为朱砂红中文；悬停其余英文项也会同步翻面，底线随之翻到顶边。</li>
-      <li><strong>平时隐身、按需出现</strong>：明信片控制条仅在指针靠近右上角时渐显；日志分类视图默认只显示年月、悬停才露出具体日份，吸顶栏随滚动自动显示当前年份或分类；ACGBM 精选以首尾手风琴按需展开；长文目录在宽屏退守右侧留白，搜索与组图灯箱均通过原生 <code>&lt;dialog&gt;</code> 按需呼出。</li>
-      <li><strong>过渡与衔接</strong>：各栏目标题采用从左向右划出的渐变细下划线；博文多图轮播随单张照片比例自适应高度；日志切换通过 3D FLIP 卡片重排，列表进详情页则由原生 <code>View Transitions</code> 让标题、日期、简介与相册封面平滑衔接、按后退再归位。</li>
-    </ul>
   </section>
 
   <section class="colophon-section" aria-labelledby="colophon-archive">
     <h2 id="colophon-archive" class="colophon-sec-title"><span class="colophon-sec-num">04</span>栏目结构与站内统计</h2>
-    <p>全站依据内容体裁与更新频次划分为六个栏目：<strong>About</strong>（个人简介与明信片屏保）、<strong>Photo</strong>（按主题成组的双栏摄影画廊）、<strong>Blog</strong>（长文、系列与标签云）、<strong>Project</strong>（重点项目与常规作品陈列）、<strong>Thought</strong>（按年份与季度归档的碎片动态）以及 <strong>ACGBM</strong>（跨越二十年的书影游档案、「终身 Jonscar」精选与原生 SVG 统计图）。底层以纯静态 Markdown / CSV / JSON 构建并托管于 GitHub Pages，域名与媒体存储基于 Cloudflare DNS / R2，轻量点赞计数由 Cloudflare Workers + KV 驱动，评论由 Giscus 承载，兼顾长期可维护性与无框架低依赖。</p>
+    <p>全站依据内容体裁与更新频次划分为六个栏目，底层以纯静态 Markdown / CSV / JSON 构建并托管于 GitHub Pages，域名与媒体存储基于自己所拥有的 Cloudflare DNS / R2，点赞计数及threads读取由 Cloudflare Workers + KV 驱动，评论由 Giscus 承载，兼顾长期可维护性与无框架低依赖。</p>
 
     <div class="colophon-metrics">
       <a class="colophon-metric" href="{{ site.baseurl }}/blog/">
@@ -171,24 +162,6 @@ description: jon.observer 的设计说明与技术档案：轻拟物与纸质隐
         <span class="colophon-metric-label">部书影游</span>
         <span class="colophon-metric-sub">{{ c_books }} 书 · {{ c_movies }} 影 · {{ c_games }} 游</span>
       </a>
-    </div>
-
-    <div class="colophon-refactor-strip" aria-label="2026 重构量化指标">
-      <div class="colophon-rf-item">
-        <span class="colophon-rf-val">780 / 781</span>
-        <span class="colophon-rf-label">历史外链图迁入 R2</span>
-        <span class="colophon-rf-sub">总计 930.1 MB，覆盖 77 篇文档 929 处引用（余 1 处 2010 年失效源无法恢复）</span>
-      </div>
-      <div class="colophon-rf-item">
-        <span class="colophon-rf-val">-65.4%</span>
-        <span class="colophon-rf-label">本地相册 WebP 压缩</span>
-        <span class="colophon-rf-sub">396 张原图 145.7 MB → 50.5 MB，保留全部原图与 Display P3 色彩配置</span>
-      </div>
-      <div class="colophon-rf-item">
-        <span class="colophon-rf-val">16 / 0</span>
-        <span class="colophon-rf-label">原生脚本 / 前端框架</span>
-        <span class="colophon-rf-sub">移除 jQuery 与 Slick 依赖，全站 193 页 0 处有效断链</span>
-      </div>
     </div>
   </section>
 
