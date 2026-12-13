@@ -1,0 +1,41 @@
+<div class="title-handwriting" data-handwriting>
+	<span class="title-handwriting-slash" aria-hidden="true">/</span>
+	<h1 class="title-handwriting-stage">
+		<span class="title-handwriting-fallback">{{ include.text }}</span>
+		<picture class="title-handwriting-art">
+			<source srcset="/assets/{{ include.name }}.webp" type="image/webp">
+			<img src="/assets/{{ include.name }}.png" width="{{ include.width }}" height="{{ include.height }}" fetchpriority="high" alt="">
+		</picture>
+	</h1>
+	<span class="title-handwriting-slash" aria-hidden="true">/</span>
+</div>
+<script>
+(function() {
+	var el = document.currentScript && document.currentScript.previousElementSibling;
+	if (!el || !el.hasAttribute('data-handwriting')) return;
+	var img = el.querySelector('img');
+	if (!img) return;
+	var done = false;
+	function reveal(instant) {
+		if (done) return;
+		done = true;
+		if (instant) {
+			el.classList.add('is-loaded', 'is-instant');
+			return;
+		}
+		var apply = function() {
+			requestAnimationFrame(function() { el.classList.add('is-loaded'); });
+		};
+		if (typeof img.decode === 'function') {
+			img.decode().then(apply, apply);
+		} else {
+			apply();
+		}
+	}
+	if (img.complete && img.naturalWidth > 0) {
+		reveal(true);
+	} else {
+		img.addEventListener('load', function() { reveal(false); }, { once: true });
+	}
+})();
+</script>

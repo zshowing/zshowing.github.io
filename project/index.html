@@ -3,11 +3,7 @@ layout: page
 title: Project
 category: projectlist
 ---
-<div class="title-handwriting">
-	<span>/</span>
-	<picture><source srcset="/assets/projects.webp" type="image/webp"><img src="/assets/projects.png" width="1188" height="409" decoding="async" alt="Project"></picture>
-	<span>/</span>
-</div>
+{% include title-handwriting.html text="作品展示" name="projects" width=1188 height=409 %}
 {% assign project_pages = site.pages | where: "layout", "project" %}
 <div class="project-list project-important">
 	{% assign important_projects = project_pages | where: 'important', 'true' %}

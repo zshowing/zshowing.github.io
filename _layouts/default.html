@@ -6,6 +6,7 @@
 	<meta name="theme-color" content="#f3f3f3">
 	<script>
 	  (function() {
+	    document.documentElement.classList.add('js');
 	    try {
 	      var saved = localStorage.getItem('theme');
 	      var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);

@@ -71,12 +71,23 @@
   .home-pulse-row,
   .home-pulse-arrow,
   .home-pulse-threads,
+  .title-handwriting-fallback,
+  .title-handwriting-art img,
   html.theme-transition,
   html.theme-transition body,
   html.theme-transition .content-wrapper {
     scroll-behavior: auto;
     transition: none;
     animation: none;
+  }
+
+  .title-handwriting-fallback {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .title-handwriting-art img {
+    transform: none !important;
   }
 
   .photo .photo-cover-link,

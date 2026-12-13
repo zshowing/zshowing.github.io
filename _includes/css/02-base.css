@@ -162,8 +162,7 @@ html[data-theme="dark"] .reading-progress-bar {
 }
 
 .logo picture,
-#greeting picture,
-.title-handwriting picture {
+#greeting picture {
   display: contents;
 }
 
