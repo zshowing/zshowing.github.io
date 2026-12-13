@@ -50,22 +50,9 @@ html.theme-transition .post-toc-inline {
   transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
 }
 
-/* 现代出版级微排版：标题均衡换行防孤字，段落优美断行 */
-h1,
-h2,
-h3,
-.post-title,
-.post-nav-title,
-.photo .photo-title {
+/* 仅对页面主标题启用均衡换行防单字孤行；中文正文禁用 text-wrap: pretty（避免 Safari 对 CJK 强行缩短行宽） */
+h1 {
   text-wrap: balance;
-}
-
-p,
-blockquote,
-.main-text li,
-.post-desc,
-.photo-description {
-  text-wrap: pretty;
 }
 
 ::selection {
