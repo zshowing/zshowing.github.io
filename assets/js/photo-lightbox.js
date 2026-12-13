@@ -25,7 +25,6 @@
       '<div class="photo-lightbox-stage">' +
         '<button type="button" class="photo-lightbox-nav photo-lightbox-prev" aria-label="上一张 (←)">' + PREV_SVG + '</button>' +
         '<div class="photo-lightbox-frame">' +
-          '<span class="photo-lightbox-spinner" aria-hidden="true"></span>' +
           '<img class="photo-lightbox-img" alt="">' +
         '</div>' +
         '<button type="button" class="photo-lightbox-nav photo-lightbox-next" aria-label="下一张 (→)">' + NEXT_SVG + '</button>' +
@@ -41,8 +40,16 @@
     const nextBtn = dialog.querySelector('.photo-lightbox-next');
     const stageEl = dialog.querySelector('.photo-lightbox-stage');
     const frameEl = dialog.querySelector('.photo-lightbox-frame');
-    const spinnerEl = dialog.querySelector('.photo-lightbox-spinner');
     const imgEl = dialog.querySelector('.photo-lightbox-img');
+    const spinnerRing = typeof createProgressRing === 'function'
+      ? createProgressRing({ className: 'photo-lightbox-spinner', showPercent: true })
+      : null;
+    const spinnerEl = spinnerRing ? spinnerRing.el : document.createElement('span');
+    if (!spinnerRing) {
+      spinnerEl.className = 'photo-lightbox-spinner';
+      spinnerEl.setAttribute('aria-hidden', 'true');
+    }
+    frameEl.insertBefore(spinnerEl, imgEl);
 
     if (photos.length <= 1) {
       prevBtn.hidden = true;
@@ -51,8 +58,27 @@
 
     let currentIndex = 0;
     let loadToken = 0;
+    let activeAbort = null;
+    let activeBlobRevoke = null;
     const preloaded = new Set();
     const loadedFull = new Set();
+
+    function releaseActiveBlob() {
+      if (typeof activeBlobRevoke === 'function') {
+        activeBlobRevoke();
+        activeBlobRevoke = null;
+      }
+    }
+
+    function showSpinner() {
+      if (spinnerRing) spinnerRing.reset();
+      spinnerEl.classList.add('is-ring-active', 'is-visible');
+    }
+
+    function hideSpinner() {
+      spinnerEl.classList.remove('is-visible', 'is-ring-active');
+      if (spinnerRing) spinnerRing.reset();
+    }
 
     function getPreviewSrc(el) {
       return el.currentSrc || el.src || '';
@@ -91,68 +117,123 @@
       imgEl.alt = alt;
 
       const token = ++loadToken;
+      if (activeAbort) {
+        activeAbort.abort();
+        activeAbort = null;
+      }
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      activeAbort = controller;
+
       const hasPreview = Boolean(previewSrc && previewSrc !== fullSrc && source.complete && source.naturalWidth > 0);
       const alreadyFull = loadedFull.has(fullSrc) || previewSrc === fullSrc;
 
+      function applyImage(src, revokeFn) {
+        const prevRevoke = activeBlobRevoke;
+        activeBlobRevoke = revokeFn || null;
+        imgEl.src = src;
+        if (prevRevoke && prevRevoke !== activeBlobRevoke) {
+          prevRevoke();
+        }
+      }
+
+      function loadViaImageElement(onDone, onFail) {
+        const loader = new Image();
+        loader.onload = () => {
+          loadedFull.add(fullSrc);
+          if (token !== loadToken) return;
+          onDone(fullSrc, null);
+        };
+        loader.onerror = () => {
+          if (token !== loadToken) return;
+          onFail();
+        };
+        loader.src = fullSrc;
+        if (loader.complete && loader.naturalWidth > 0) {
+          loadedFull.add(fullSrc);
+          if (token === loadToken) onDone(fullSrc, null);
+        }
+      }
+
+      function loadFullAsset(onProgress, onDone, onFail) {
+        if (typeof fetchImageWithProgress === 'function') {
+          fetchImageWithProgress(fullSrc, {
+            signal: controller ? controller.signal : undefined,
+            onProgress(ratio) {
+              if (token !== loadToken) return;
+              onProgress(ratio);
+            }
+          })
+            .then((res) => {
+              if (token !== loadToken) {
+                if (res && typeof res.revoke === 'function') res.revoke();
+                return;
+              }
+              if (res && res.blobUrl) {
+                loadedFull.add(fullSrc);
+                onDone(res.blobUrl, res.revoke);
+              } else {
+                loadViaImageElement(onDone, onFail);
+              }
+            })
+            .catch((err) => {
+              if (err && err.name === 'AbortError') return;
+              if (token !== loadToken) return;
+              loadViaImageElement(onDone, onFail);
+            });
+        } else {
+          loadViaImageElement(onDone, onFail);
+        }
+      }
+
       if (alreadyFull) {
-        spinnerEl.classList.remove('is-visible');
+        hideSpinner();
         setStatus('');
-        imgEl.src = fullSrc;
+        applyImage(fullSrc, null);
         imgEl.classList.remove('is-loading');
       } else if (hasPreview) {
-        // 先 0ms 瞬时呈现已缓存的 WebP 预览，同时后台静默升级为高清原图 JPG
-        spinnerEl.classList.remove('is-visible');
-        imgEl.src = previewSrc;
+        // 先 0ms 瞬时呈现已缓存的 WebP 预览，同时流式升级高清原图并实时回报百分比
+        hideSpinner();
+        applyImage(previewSrc, null);
         imgEl.classList.remove('is-loading');
         setStatus('正在加载原图…');
 
-        const loader = new Image();
-        loader.onload = () => {
-          loadedFull.add(fullSrc);
-          if (token !== loadToken) return;
-          imgEl.src = fullSrc;
-          setStatus('');
-        };
-        loader.onerror = () => {
-          if (token !== loadToken) return;
-          setStatus('');
-        };
-        loader.src = fullSrc;
-
-        if (loader.complete && loader.naturalWidth > 0) {
-          loadedFull.add(fullSrc);
-          imgEl.src = fullSrc;
-          setStatus('');
-        }
+        loadFullAsset(
+          (ratio) => {
+            const pct = Math.round(ratio * 100);
+            if (pct > 0 && pct < 100) {
+              setStatus(`正在加载原图 ${pct}%`);
+            }
+          },
+          (src, revokeFn) => {
+            applyImage(src, revokeFn);
+            setStatus('');
+          },
+          () => {
+            setStatus('');
+          }
+        );
       } else {
         setStatus('');
         imgEl.classList.add('is-loading');
-        spinnerEl.classList.add('is-visible');
+        showSpinner();
 
-        const loader = new Image();
-        loader.onload = () => {
-          loadedFull.add(fullSrc);
-          if (token !== loadToken) return;
-          imgEl.src = fullSrc;
-          spinnerEl.classList.remove('is-visible');
-          requestAnimationFrame(() => {
+        loadFullAsset(
+          (ratio) => {
+            if (spinnerRing) spinnerRing.setProgress(ratio);
+          },
+          (src, revokeFn) => {
+            applyImage(src, revokeFn);
+            hideSpinner();
+            requestAnimationFrame(() => {
+              imgEl.classList.remove('is-loading');
+            });
+          },
+          () => {
+            applyImage(previewSrc || fullSrc, null);
+            hideSpinner();
             imgEl.classList.remove('is-loading');
-          });
-        };
-        loader.onerror = () => {
-          if (token !== loadToken) return;
-          imgEl.src = previewSrc || fullSrc;
-          spinnerEl.classList.remove('is-visible');
-          imgEl.classList.remove('is-loading');
-        };
-        loader.src = fullSrc;
-
-        if (loader.complete && loader.naturalWidth > 0) {
-          loadedFull.add(fullSrc);
-          imgEl.src = fullSrc;
-          spinnerEl.classList.remove('is-visible');
-          imgEl.classList.remove('is-loading');
-        }
+          }
+        );
       }
 
       if (total > 1) {
@@ -183,6 +264,14 @@
     }
 
     function handleCloseCleanup() {
+      loadToken += 1;
+      if (activeAbort) {
+        activeAbort.abort();
+        activeAbort = null;
+      }
+      hideSpinner();
+      setStatus('');
+      releaseActiveBlob();
       document.documentElement.classList.remove('lightbox-open');
       const targetThumb = photos[currentIndex];
       if (targetThumb) {

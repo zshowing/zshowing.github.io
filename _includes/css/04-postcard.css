@@ -308,21 +308,73 @@ html.js .title-handwriting.is-instant .title-handwriting-art img {
   bottom: 5px;
 }
 
-.loader {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: inline-block;
-  border-top: 3px solid var(--color-red);
-  border-right: 3px solid transparent;
-  box-sizing: border-box;
-  animation: rotation 1s linear infinite;
+/* 统一 SVG 环形图片加载器（支持实时字节进度与平滑旋转降级） */
+.img-progress-ring {
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-top: -24px;
-  margin-left: -24px;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-subtle);
+  pointer-events: none;
   z-index: 3;
+  transition: opacity 0.22s ease;
+}
+
+.img-progress-ring.is-compact {
+  width: 34px;
+  height: 34px;
+}
+
+.img-progress-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.img-progress-ring.is-ring-active:not(.is-determinate) .img-progress-svg {
+  animation: rotation 1.05s linear infinite;
+}
+
+.img-progress-track {
+  stroke: currentColor;
+  opacity: 0.18;
+}
+
+.img-progress-arc {
+  stroke: var(--color-red);
+  stroke-linecap: round;
+  stroke-dasharray: 113.1;
+  stroke-dashoffset: 82;
+}
+
+.img-progress-ring.is-determinate .img-progress-arc {
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+.img-progress-pct {
+  position: absolute;
+  font-family: 'Lato', var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink-muted);
+  line-height: 1;
+  user-select: none;
+}
+
+.img-progress-ring.is-postcard-loader {
+  opacity: 0;
+}
+
+.img-progress-ring.is-postcard-loader.is-visible {
+  opacity: 1;
 }
 
 @keyframes rotation {

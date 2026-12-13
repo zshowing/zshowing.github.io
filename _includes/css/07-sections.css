@@ -482,16 +482,17 @@ dialog.photo-lightbox::backdrop {
 }
 
 .photo-lightbox-spinner {
-  position: absolute;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border-top: 3px solid var(--color-red);
-  border-right: 3px solid transparent;
-  animation: rotation 0.9s linear infinite;
+  width: 46px;
+  height: 46px;
+  color: rgba(255, 255, 255, 0.3);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.15s ease;
+  transition: opacity 0.18s ease;
+}
+
+.photo-lightbox-spinner .img-progress-pct {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 10px;
 }
 
 .photo-lightbox-spinner.is-visible {
@@ -620,8 +621,65 @@ dialog.photo-lightbox::backdrop {
   color: var(--text-color);
 }
 
+.project-single-image .project-thumbnail {
+  position: relative;
+  display: block;
+}
+
 .project-list a:hover img {
   opacity: 0.94;
+}
+
+/* 全站画廊、项目与正文图片加载占位环 + 平滑淡入（缓存命中零闪烁） */
+.photo .photo-cover-link.is-img-loading,
+.photo-list .photo-item-card.is-img-loading,
+.project-single-image .project-thumbnail.is-img-loading {
+  background-color: var(--bg-surface-muted);
+}
+
+.photo .photo-cover-link.is-img-loading img,
+.photo-list .photo-item-card.is-img-loading img,
+.project-single-image .project-thumbnail.is-img-loading img,
+.prose-img-frame.is-img-loading img {
+  opacity: 0;
+}
+
+.photo .photo-cover-link.is-img-loaded img,
+.photo-list .photo-item-card.is-img-loaded img,
+.project-single-image .project-thumbnail.is-img-loaded img,
+.prose-img-frame.is-img-loaded img {
+  opacity: 1;
+  transition: opacity 0.36s ease;
+}
+
+.img-card-loader {
+  opacity: 0;
+}
+
+.is-img-loading > .img-card-loader.is-ring-visible {
+  opacity: 1;
+}
+
+.prose-img-frame {
+  display: block;
+  position: relative;
+  margin: 25px auto;
+}
+
+.prose-img-frame.is-img-loading {
+  min-height: 180px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-muted);
+}
+
+.prose-img-frame.is-img-loaded {
+  min-height: 0;
+  background-color: transparent;
+}
+
+.prose-img-frame img {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .project-single-image {

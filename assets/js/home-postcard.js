@@ -13,6 +13,10 @@
   let captionTimeout = null;
   let preloadTimeout = null;
   let loadToken = 0;
+  let activeAbortController = null;
+  let loaderDelayTimer = null;
+  let loaderRing = null;
+  const layerBlobRevokers = [null, null];
   let isPaused = false;
   let playlist = [];
   let currentPos = 0;
@@ -51,10 +55,40 @@
     return ((pos % length) + length) % length;
   }
 
+  function getPostcardLoader() {
+    if (loaderRing) return loaderRing;
+    const el = document.getElementById('postcard-loader');
+    if (!el || typeof bindProgressRing !== 'function') return null;
+    loaderRing = bindProgressRing(el, { showPercent: true });
+    return loaderRing;
+  }
+
+  function showLoader(immediate) {
+    clearTimeout(loaderDelayTimer);
+    const ring = getPostcardLoader();
+    if (!ring || !ring.el) return;
+    ring.reset();
+    if (immediate) {
+      ring.el.classList.add('is-ring-active', 'is-visible');
+    } else {
+      loaderDelayTimer = setTimeout(() => {
+        ring.el.classList.add('is-ring-active', 'is-visible');
+      }, 180);
+    }
+  }
+
   function hideLoader() {
-    const loader = document.querySelector('#postcard-photo .loader');
-    if (loader) {
-      loader.style.display = 'none';
+    clearTimeout(loaderDelayTimer);
+    const ring = getPostcardLoader();
+    if (!ring || !ring.el) return;
+    ring.el.classList.remove('is-visible', 'is-ring-active');
+    ring.reset();
+  }
+
+  function revokeLayerBlob(idx) {
+    if (typeof layerBlobRevokers[idx] === 'function') {
+      layerBlobRevokers[idx]();
+      layerBlobRevokers[idx] = null;
     }
   }
 
@@ -186,6 +220,13 @@
     const token = ++loadToken;
     const isInitialLoad = firstTime;
 
+    if (activeAbortController) {
+      activeAbortController.abort();
+      activeAbortController = null;
+    }
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    activeAbortController = controller;
+
     if (isInitialLoad) {
       updateStageHeight();
       layers[0].style.opacity = '0';
@@ -194,6 +235,9 @@
         layers[1].style.zIndex = '0';
       }
       if (captionEl) captionEl.classList.add('is-fading');
+      showLoader(true);
+    } else if (manual && !preloadedSrcs.has(webpSrc)) {
+      showLoader(false);
     }
 
     const preloader = new Image();
@@ -206,9 +250,28 @@
       }
     }
 
+    let pendingBlobUrl = null;
+    let pendingRevoke = null;
+
+    function releasePendingBlob() {
+      if (typeof pendingRevoke === 'function') {
+        pendingRevoke();
+        pendingRevoke = null;
+        pendingBlobUrl = null;
+      }
+    }
+
     function commitSwap() {
-      if (token !== loadToken) return;
+      if (token !== loadToken) {
+        releasePendingBlob();
+        return;
+      }
       preloadedSrcs.add(activeSrc);
+
+      const displaySrc = pendingBlobUrl || activeSrc;
+      const swapRevoke = pendingRevoke;
+      pendingBlobUrl = null;
+      pendingRevoke = null;
 
       currentNaturalW = preloader.naturalWidth || CONFIG.IMAGE_RATIO_W;
       currentNaturalH = preloader.naturalHeight || CONFIG.IMAGE_RATIO_H;
@@ -222,7 +285,9 @@
       if (wasFirst || layers.length < 2) {
         const baseLayer = layers[0];
         clearFadeClasses(baseLayer);
-        baseLayer.src = activeSrc;
+        revokeLayerBlob(0);
+        layerBlobRevokers[0] = swapRevoke;
+        baseLayer.src = displaySrc;
         baseLayer.alt = altText;
         baseLayer.setAttribute('aria-hidden', 'false');
         baseLayer.style.zIndex = '1';
@@ -259,9 +324,11 @@
 
       // 准备新图置于顶层且完全透明
       clearFadeClasses(nextLayer);
+      revokeLayerBlob(nextIdx);
+      layerBlobRevokers[nextIdx] = swapRevoke;
       nextLayer.style.zIndex = '2';
       nextLayer.style.opacity = '0';
-      nextLayer.src = activeSrc;
+      nextLayer.src = displaySrc;
       nextLayer.alt = altText;
       nextLayer.setAttribute('aria-hidden', 'false');
 
@@ -274,6 +341,7 @@
         nextLayer.style.zIndex = '1';
         prevLayer.style.opacity = '0';
         prevLayer.style.zIndex = '0';
+        revokeLayerBlob(prevIdx);
         updateCaption(captionEl, locationEl, metasEl, location, meta, true);
       } else {
         const fadeClass = manual ? 'is-fading-manual' : 'is-fading-auto';
@@ -292,6 +360,7 @@
           nextLayer.style.zIndex = '1';
           prevLayer.style.opacity = '0';
           prevLayer.style.zIndex = '0';
+          revokeLayerBlob(prevIdx);
         }, durationMs + 40);
       }
 
@@ -306,7 +375,10 @@
     }
 
     preloader.onload = function() {
-      if (token !== loadToken) return;
+      if (token !== loadToken) {
+        releasePendingBlob();
+        return;
+      }
       // 提前完成图片解码，避免溶解第一帧掉帧
       if (typeof preloader.decode === 'function') {
         preloader.decode().then(commitSwap, commitSwap);
@@ -316,7 +388,11 @@
     };
 
     preloader.onerror = function() {
-      if (token !== loadToken) return;
+      if (token !== loadToken) {
+        releasePendingBlob();
+        return;
+      }
+      releasePendingBlob();
       if (!triedFallback && activeSrc !== origSrc) {
         triedFallback = true;
         activeSrc = origSrc;
@@ -330,7 +406,37 @@
       scheduleNext();
     };
 
-    preloader.src = activeSrc;
+    const ring = getPostcardLoader();
+    const shouldStream = (isInitialLoad || manual) && typeof fetchImageWithProgress === 'function';
+    if (shouldStream) {
+      fetchImageWithProgress(activeSrc, {
+        signal: controller ? controller.signal : undefined,
+        onProgress(ratio) {
+          if (token !== loadToken || !ring) return;
+          ring.setProgress(ratio);
+        }
+      })
+        .then((res) => {
+          if (token !== loadToken) {
+            if (res && typeof res.revoke === 'function') res.revoke();
+            return;
+          }
+          if (res && res.blobUrl) {
+            pendingBlobUrl = res.blobUrl;
+            pendingRevoke = res.revoke;
+            preloader.src = res.blobUrl;
+          } else {
+            preloader.src = activeSrc;
+          }
+        })
+        .catch((err) => {
+          if (err && err.name === 'AbortError') return;
+          if (token !== loadToken) return;
+          preloader.src = activeSrc;
+        });
+    } else {
+      preloader.src = activeSrc;
+    }
   }
 
   function bindProximityFade(controlsEl) {

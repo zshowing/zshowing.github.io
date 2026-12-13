@@ -602,6 +602,116 @@ function initLinkPreviews() {
   });
 }
 
+function initImageLoadIndicators() {
+  if (typeof createProgressRing !== 'function') return;
+
+  const observerMap = new WeakMap();
+  const io = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const cb = observerMap.get(entry.target);
+          if (cb) cb(entry.isIntersecting);
+        });
+      }, { rootMargin: '220px 0px' })
+    : null;
+
+  function attachLoader(frame, img) {
+    if (!frame || !img || frame.dataset.imgLoaderBound === '1') return;
+    if (img.complete && img.naturalWidth > 0) return;
+    frame.dataset.imgLoaderBound = '1';
+
+    const ring = createProgressRing({ className: 'is-compact img-card-loader', showPercent: false });
+    const ringEl = ring.el;
+    frame.classList.add('is-img-loading');
+    frame.appendChild(ringEl);
+
+    let settled = false;
+    let showTimer = null;
+
+    function setActive(active) {
+      if (settled) return;
+      if (active) {
+        ringEl.classList.add('is-ring-active');
+        if (!showTimer && !ringEl.classList.contains('is-ring-visible')) {
+          showTimer = setTimeout(() => {
+            showTimer = null;
+            if (!settled) ringEl.classList.add('is-ring-visible');
+          }, 140);
+        }
+      } else {
+        clearTimeout(showTimer);
+        showTimer = null;
+        ringEl.classList.remove('is-ring-active', 'is-ring-visible');
+      }
+    }
+
+    function finish(ok) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(showTimer);
+      showTimer = null;
+      if (io) {
+        io.unobserve(frame);
+        observerMap.delete(frame);
+      }
+
+      const reveal = () => {
+        frame.classList.remove('is-img-loading');
+        if (ok) frame.classList.add('is-img-loaded');
+        ringEl.classList.remove('is-ring-visible', 'is-ring-active');
+        setTimeout(() => {
+          if (ringEl.parentNode === frame) {
+            ringEl.remove();
+          }
+        }, 260);
+      };
+
+      if (ok && typeof img.decode === 'function') {
+        img.decode().then(reveal, reveal);
+      } else {
+        reveal();
+      }
+    }
+
+    img.addEventListener('load', () => finish(true), { once: true });
+    img.addEventListener('error', () => finish(false), { once: true });
+
+    if (img.complete && img.naturalWidth > 0) {
+      finish(true);
+      return;
+    }
+
+    if (io) {
+      observerMap.set(frame, setActive);
+      io.observe(frame);
+    } else {
+      setActive(true);
+    }
+  }
+
+  // 1. 摄影列表、相册详情与项目卡片（容器已有精确尺寸，零抖动）
+  document.querySelectorAll('.photo .photo-cover-link, .photo-list .photo-item-card, .project-single-image .project-thumbnail').forEach((frame) => {
+    const img = frame.querySelector('img');
+    if (img) attachLoader(frame, img);
+  });
+
+  // 2. 日志、日常想法与项目详情正文大图（跳过轮播、社交小图标与已缓存图）
+  document.querySelectorAll('.post img, .thought-content img, .project-content img').forEach((img) => {
+    if (img.complete && img.naturalWidth > 0) return;
+    if (img.closest('.image-slider, .sns, .home-pulse, .photo-lightbox, .title-handwriting, .prose-img-frame')) return;
+    const attrW = Number(img.getAttribute('width')) || 0;
+    if (attrW > 0 && attrW < 80) return;
+
+    const targetNode = img.parentElement && img.parentElement.tagName === 'PICTURE' ? img.parentElement : img;
+    if (!targetNode.parentNode) return;
+    const frame = document.createElement('span');
+    frame.className = 'prose-img-frame';
+    targetNode.parentNode.insertBefore(frame, targetNode);
+    frame.appendChild(targetNode);
+    attachLoader(frame, img);
+  });
+}
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
@@ -611,6 +721,7 @@ function initSite() {
   initBackToTop();
   initHoverPrefetch();
   initDynamicCardLighting();
+  initImageLoadIndicators();
   initLinkPreviews();
 
   if (typeof registerPostHeaders === 'function' && document.getElementById('all-posts')) {

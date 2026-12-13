@@ -78,7 +78,8 @@
 	    window.__INITIAL_POSTCARD__ = pick;
 	    var link = document.createElement('link');
 	    link.rel = 'preload';
-	    link.as = 'image';
+	    link.as = 'fetch';
+	    link.crossOrigin = 'anonymous';
 	    link.fetchPriority = 'high';
 	    link.href = '{{ site.baseurl }}/assets/pics/' + pick.replace(/\.(jpe?g|png)$/i, '.webp');
 	    document.head.appendChild(link);
@@ -257,7 +258,7 @@
 	<div class="image-container" id="image-container">
 		<div id="postcard-photo">
 			<div class="postcard-stage" id="postcard-stage">
-				<span class="loader"></span>
+				<span class="img-progress-ring is-postcard-loader is-ring-active is-visible" id="postcard-loader" aria-hidden="true"><svg class="img-progress-svg" viewBox="0 0 44 44" width="44" height="44"><circle class="img-progress-track" cx="22" cy="22" r="18" fill="none" stroke-width="2"/><circle class="img-progress-arc" cx="22" cy="22" r="18" fill="none" stroke-width="2"/></svg><span class="img-progress-pct"></span></span>
 				<img src="/assets/pics/default.webp" id="photo" class="postcard-photo-layer is-active" alt="{{ page.image_alt | default: page.title | default: site_title | escape }}">
 				<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="photo-next" class="postcard-photo-layer" alt="" aria-hidden="true">
 				<div id="greeting"><picture><source srcset="/assets/greeting.webp" type="image/webp"><img src="/assets/greeting.png" alt="你好，我是张硕。"></picture></div>
