@@ -17,6 +17,7 @@ exclude:
   - update_csv.py
   - generateTags.py
   - migrate_images_to_r2.py
+  - workers
   - .env
   - .DS_Store
 

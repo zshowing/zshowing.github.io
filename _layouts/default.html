@@ -97,6 +97,9 @@
 	<script src="/assets/js/movies.js" defer></script>
 	<script src="/assets/js/acgbm-stats.js" defer></script>
 	{% endif %}
+	{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'photo_set' %}
+	<script src="/assets/js/post-likes.js" defer></script>
+	{% endif %}
 	<script src="/assets/js/site.js" defer></script>
 	<script src="/assets/js/site-stats.js?v={{ site.time | date: '%s' }}" defer></script>
 	<!-- Google tag (gtag.js) -->

@@ -9,6 +9,8 @@ category: thought
 	{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
 </div>
 
+{% include like-button.html %}
+
 {% assign sorted_thoughts = site.pages | where: "layout", "thought" | sort: "date" %}
 {% assign prev_thought = nil %}
 {% assign next_thought = nil %}
