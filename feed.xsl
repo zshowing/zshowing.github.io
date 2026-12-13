@@ -46,6 +46,16 @@
           })();
         ]]></script>
         <style><![CDATA[
+          @font-face {
+            font-family: "Solway";
+            font-style: normal;
+            font-weight: 400;
+            src: url(/assets/font/Solway-Regular-subset.woff2) format("woff2");
+            unicode-range: U+0020-007E, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+            size-adjust: 98%;
+            font-display: swap;
+          }
+
           :root {
             --bg: #f3f3f3;
             --surface: #faf9f7;
@@ -119,7 +129,7 @@
             gap: 10px;
             color: var(--text);
             text-decoration: none;
-            font-family: 'American Typewriter', Georgia, serif;
+            font-family: 'American Typewriter', 'Solway', Georgia, serif;
             font-size: 16px;
           }
 
@@ -162,7 +172,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            font-family: 'American Typewriter', Georgia, serif;
+            font-family: 'American Typewriter', 'Solway', Georgia, serif;
             font-size: 12px;
             letter-spacing: 0.1em;
             color: var(--accent);
@@ -258,7 +268,7 @@
           }
 
           .rss-list-meta {
-            font-family: 'American Typewriter', Georgia, serif;
+            font-family: 'American Typewriter', 'Solway', Georgia, serif;
             font-size: 12px;
             color: var(--subtle);
           }
@@ -310,7 +320,7 @@
           }
 
           .rss-item-date {
-            font-family: 'American Typewriter', Georgia, serif;
+            font-family: 'American Typewriter', 'Solway', Georgia, serif;
             font-variant-numeric: tabular-nums;
             font-size: 12.5px;
             color: var(--subtle);

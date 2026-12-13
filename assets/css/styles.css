@@ -6,6 +6,7 @@
   --table-row-odd-bg-color: #f9f9f9;
   --table-row-hover-bg-color: #f5f5f5;
   --color-red: rgb(210, 73, 54);
+  --font-typewriter: 'American Typewriter', 'Solway';
   /* 物理斜侧光纸面阴影体系（光源左上方 10:30 → 贴桌暗缝 + 右下主投影 + 柔和半影） */
   --shadow-paper-subtle:
     0 0 0 1px rgba(26, 22, 17, 0.045),
@@ -39,6 +40,17 @@
   font-family: "Lato";
   src: url(/assets/font/Lato-Regular.woff2) format("woff2"),
        url(/assets/font/Lato-Regular.ttf) format("truetype");
+  font-display: swap;
+}
+
+/* 跨平台打字机衬线第二顺位（SIL OFL）：苹果设备命中原生 American Typewriter 后 0 字节零请求；非苹果平台按需加载 9.1 KB ASCII+标点子集 */
+@font-face {
+  font-family: "Solway";
+  font-style: normal;
+  font-weight: 400;
+  src: url(/assets/font/Solway-Regular-subset.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+  size-adjust: 98%;
   font-display: swap;
 }
 
@@ -347,7 +359,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   float: right;
   padding: 15px;
   font-size: 1.5em;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-weight: 100;
 }
 
@@ -587,7 +599,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
 .title-handwriting span {
   color: var(--color-red);
   font-size: 3em;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-weight: 100;
   padding: 0 5px;
   position: relative;
@@ -765,7 +777,7 @@ blockquote li:last-child {
   justify-content: right;
   align-items: center;
   gap: 8px;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   color: var(--text-color);
 }
 
@@ -1185,7 +1197,7 @@ blockquote li:last-child {
   display: inline-block;
   margin-left: 0.42em;
   border-bottom: none;
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 0.78em;
   font-weight: 400;
   line-height: 1;
@@ -1279,7 +1291,7 @@ h3:focus-within > .heading-anchor,
 /*.main-text h2::after {
   content: " 𝄂";
   margin-left: 5px;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-weight: 100;
   font-size: 1.2em;
   color: var(--color-red);
@@ -2232,7 +2244,7 @@ body:has(.photoset-wrapper) .back-to-top {
 }
 
 .like-count {
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-variant-numeric: tabular-nums;
   font-size: 13.5px;
   padding-left: 7px;
@@ -2491,7 +2503,7 @@ td {
 .thought-description {
   display: inline-block;
   color: #555;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-weight: 100;
   margin-left: 10px;
 }
@@ -2631,7 +2643,7 @@ td {
   font-size: 0.7em;
   padding-left: 10px;
   color: #555;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
 }
 
 .photo-date::before {
@@ -2671,7 +2683,7 @@ td {
 .photo .photo-description {
   font-size: 1em;
   color: #555;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
 }
 
 .photo-grid {
@@ -3024,7 +3036,7 @@ dialog.photo-lightbox::backdrop {
 
 .photolist-wrapper .photo-date {
   color: #555;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   padding-bottom: 10px;
 }
 
@@ -3232,7 +3244,7 @@ dialog.photo-lightbox::backdrop {
 
 .project-date {
   font-size: 0.7em;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   color: #555;
   padding-right: 10px;
 }
@@ -3288,7 +3300,7 @@ dialog.photo-lightbox::backdrop {
 
 .project-type {
   display: inline-block;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-size: .9em;
   margin-bottom: 3px;
 }
@@ -3310,7 +3322,7 @@ dialog.photo-lightbox::backdrop {
 
 .project-description {
   font-size: 1em;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-weight: 100;
   color: #555;
   line-height: 1.7;
@@ -3772,7 +3784,7 @@ a.footer-stat:hover .footer-stat-num {
 }
 
 .footer-stat-num {
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-variant-numeric: tabular-nums;
   font-size: 1.04em;
   color: #605c56;
@@ -3791,7 +3803,7 @@ a.footer-stat:hover .footer-stat-num {
 }
 
 .footer-updated time {
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -3949,7 +3961,7 @@ strong {
 
 .notfound-code {
   margin: 26px 0 18px;
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-size: 4.2em;
   font-weight: 700;
   line-height: 1;
@@ -4112,7 +4124,7 @@ strong {
 
 .comic-bubble-body .comic-line {
   margin: 0;
-  font-family: 'American Typewriter', Georgia, serif;
+  font-family: var(--font-typewriter), Georgia, serif;
   font-size: 1.08em;
   line-height: 1.48;
   letter-spacing: 0.01em;
@@ -4132,7 +4144,7 @@ strong {
 .comic-bubble-body .smallcaps {
   display: inline-block;
   margin-top: 3px;
-  font-family: 'American Typewriter', Georgia, serif;
+  font-family: var(--font-typewriter), Georgia, serif;
   font-variant: small-caps;
   font-weight: 700;
   font-size: 1.38em;
@@ -4725,7 +4737,7 @@ ul.tag-cloud a::after {
 }
 
 .acgbm-avg-num {
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 32px;
   line-height: 1.05;
   color: #1f1f1f;
@@ -5454,7 +5466,7 @@ ul.tag-cloud a::after {
   align-items: baseline;
   gap: 6px;
   margin-left: auto;
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 11.5px;
   color: #8f8980;
   white-space: nowrap;
@@ -5525,7 +5537,7 @@ ul.tag-cloud a::after {
 }
 
 .site-search-tag-pill span {
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-size: 11px;
   color: #938d84;
 }
@@ -5773,7 +5785,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-kicker {
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 12px;
   letter-spacing: 0.14em;
   color: var(--color-red);
@@ -5827,7 +5839,7 @@ ul.tag-cloud a::after {
 
 .colophon-ai-tag {
   margin-left: auto;
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 11px;
   letter-spacing: 0.03em;
   color: #8f8981;
@@ -5869,7 +5881,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-sec-num {
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-size: 0.86em;
   font-weight: 400;
   color: var(--color-red);
@@ -5900,7 +5912,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-rg-mark {
-  font-family: 'American Typewriter', serif;
+  font-family: var(--font-typewriter), serif;
   font-size: 1.15em;
   color: var(--color-red);
 }
@@ -6003,7 +6015,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-swatch-meta code {
-  font-family: 'American Typewriter', ui-monospace, monospace;
+  font-family: var(--font-typewriter), ui-monospace, monospace;
   font-size: 11px;
   color: #8c867e;
   background: none;
@@ -6058,7 +6070,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-sample.is-typewriter {
-  font-family: 'American Typewriter', Georgia, serif;
+  font-family: var(--font-typewriter), Georgia, serif;
   font-size: 18px;
   line-height: 1.5;
   letter-spacing: 0.01em;
@@ -6122,7 +6134,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-metric-val {
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-variant-numeric: tabular-nums;
   font-size: 1.65em;
   line-height: 1.15;
@@ -6168,7 +6180,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-rf-val {
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-variant-numeric: tabular-nums;
   font-size: 1.25em;
   color: var(--color-red);
@@ -6201,7 +6213,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-log-year {
-  font-family: 'American Typewriter', 'Lato', "PingFang SC", serif;
+  font-family: var(--font-typewriter), 'Lato', "PingFang SC", serif;
   font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--color-red);
@@ -6235,7 +6247,7 @@ ul.tag-cloud a::after {
 }
 
 .colophon-tl-date {
-  font-family: 'American Typewriter', 'Lato', serif;
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   color: #8d877f;
