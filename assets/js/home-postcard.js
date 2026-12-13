@@ -21,13 +21,27 @@
   let currentNaturalH = CONFIG.IMAGE_RATIO_H;
   const preloadedSrcs = new Set();
 
-  function buildPlaylist(length) {
-    const order = Array.from({ length }, (_, i) => i);
+  function buildPlaylist(images) {
+    const order = Array.from({ length: images.length }, (_, i) => i);
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       const tmp = order[i];
       order[i] = order[j];
       order[j] = tmp;
+    }
+
+    // 优先使用 <head> 内联脚本已并行预加载好的首张随机图，确保 100% 命中 preload 缓存
+    const preferred = window.__INITIAL_POSTCARD__;
+    if (preferred) {
+      const prefIdx = images.indexOf(preferred);
+      if (prefIdx !== -1) {
+        const pos = order.indexOf(prefIdx);
+        if (pos > 0) {
+          order[pos] = order[0];
+          order[0] = prefIdx;
+        }
+      }
+      window.__INITIAL_POSTCARD__ = null;
     }
     return order;
   }
@@ -153,7 +167,7 @@
     if (!images.length) return;
 
     if (playlist.length !== images.length) {
-      playlist = buildPlaylist(images.length);
+      playlist = buildPlaylist(images);
     }
 
     currentPos = wrapPos(pos, playlist.length);
@@ -419,7 +433,7 @@
     if (!photoEl) return;
 
     const { images } = getPhotoData();
-    playlist = buildPlaylist(images.length);
+    playlist = buildPlaylist(images);
     currentPos = 0;
 
     bindControls();
