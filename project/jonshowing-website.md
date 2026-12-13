@@ -1,7 +1,7 @@
 ---
-title : 个人网站
+title: 个人网站
 cover: jonshowing-website
-datedesc: 2016年，2023年
+datedesc: 2016年，2023年，2026年
 date: 2023-03-01
 type: 设计/程序
 ---
@@ -33,7 +33,7 @@ type: 设计/程序
 
 这个博客显然只有日志区，主题也只是加上了我自己的logo而已，不管从哪方面讲都很难称作我的作品。因此，我的那个愿望也继续被埋藏起来，等待复苏的时机。
 
-到了2022年9月底，我偶然看到一篇[介绍自己博客技术演化的文章](https://mebtte.com/migration_of_my_blog_structure)，里面提到了基于Github Pages和Github Actions的建站方案，这比我之前用Hexo在本地build然后推送酷了不少，看起来很有搞头。但此时我处于一波情绪低谷，完全提不起力气做稍微困难的事情。10月初的时候我花了几天时间挑出了上面明信片封面所需的[精选照片](https://www.douban.com/photos/album/1897181383/)，又差不多完成了上方明信片部分的开发，就遇到了设计和程序上的双重停滞。一直拖到2023年1月，在我搜到了另一个开发者Marc基于Jekyll搭建的[开源个人网站](https://github.com/marcgg/marcgg.github.com)之后，才照猫画虎开始有实质性进展。
+到了2022年9月底，我偶然看到一篇[介绍自己博客技术演化的文章](https://mebtte.com/migration_of_my_blog_structure)，里面提到了基于Github Pages和Github Actions的建站方案，这比我之前用Hexo在本地build然后推送酷了不少，看起来很有搞头。但此时我处于一波情绪低谷，完全提不起力气做稍微困难的事情。10月初的时候我花了几天时间挑出了上面明信片封面所需的[精选照片](https://www.douban.com/photos/album/1897181383/)，又差不多完成了上方明信片部分的开发，就遇到了设计和程序上的双重停滞。一直拖到2023年1月，在我搜到了另一个开发者Marc基于Jekyll搭建的[开源个人网站](https://marcgg.com/)之后，才照猫画虎开始有实质性进展。
 
 在设计上，我参考了许多其他站点，但细节上还是自己把控，希望最终尽量在视觉上有统一性。值得一提的是，我有意在很多地方想向明信片的样式靠拢，因为**这些年联系越来越少的好朋友们给我寄过的实体明信片是给了我很多力量和抚慰的事物**，我想在自己的线上空间复刻这个感觉。
 
@@ -51,15 +51,14 @@ type: 设计/程序
 
 以下是一些我能想得起来的参考：
 
-- 首先依然是整站开发加速的开端来自于Marc的[开源个人网站](https://github.com/marcgg/marcgg.github.com)
+- 首先依然是整站开发加速的开端来自于Marc的[开源个人网站](https://marcgg.com/)（似乎目前已不在Github）
 - 部分设计依旧是之前blog主题[Next](https://theme-next.js.org/docs/)的复刻，比如表格配色，底部版权栏
-- 首页增加友情链接区域的想法来自于看到[「小球飞鱼」](https://mantyke.icu/friendslink/)站写在友链页的一句话：
-> 我想，交换友链仍然是赛博世界珍贵的仪式感之一：好，我们现在是朋友了！
 - 导航栏的翻转效果来自于搜到的一个示例：[https://codepen.io/kanishkkunal/pen/wgEBgX](https://codepen.io/kanishkkunal/pen/wgEBgX)
 - 看到这么一篇[Google Fonts 已支持思源宋体！](https://io-oi.me/tech/noto-serif-sc-added-on-google-fonts/)之后，把本站的阅读字体也改成了思源宋。衬线字体更适合阅读，这点是真的。
 - Jekyll没有原生支持tag生成，[Jekyll Tags on Github Pages](https://longqian.me/2017/02/09/github-jekyll-tag/)这个页面介绍了通过脚本辅助达到类似效果的办法
 - [404页面](/404)的对话气泡代码参考了[https://codepen.io/Founts/pen/AJyVOr](https://codepen.io/Founts/pen/AJyVOr)。当然，这个设计来自于我翻看到自己2015年的[一条广播](https://www.douban.com/people/zshowing/status/1665917007/)
 - 首页的loading特效来自于[https://cssloaders.github.io/](https://cssloaders.github.io/)
+- 2026年，在Gemini Antigravity帮助下进行了一系列的重构和功能更新。
 
 ---
 
