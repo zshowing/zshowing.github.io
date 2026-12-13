@@ -262,10 +262,19 @@
     ratingEl.className = 'movie-rating';
     if (ratingVal > 0) {
       ratingEl.setAttribute('aria-label', `${ratingVal} 星`);
+      const svgNS = 'http://www.w3.org/2000/svg';
       for (let i = 0; i < ratingVal; i++) {
-        const star = document.createElement('i');
-        star.className = 'fa-solid fa-star';
+        const star = document.createElementNS(svgNS, 'svg');
+        star.setAttribute('class', 'movie-star-icon');
+        star.setAttribute('viewBox', '0 0 24 24');
+        star.setAttribute('width', '12');
+        star.setAttribute('height', '12');
         star.setAttribute('aria-hidden', 'true');
+        star.setAttribute('focusable', 'false');
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('fill', 'currentColor');
+        path.setAttribute('d', 'M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z');
+        star.appendChild(path);
         ratingEl.appendChild(star);
       }
     }
