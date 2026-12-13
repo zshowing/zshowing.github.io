@@ -333,7 +333,7 @@ function initLinkPreviews() {
   const SHOW_DELAY_MS = 300;
   const HIDE_DELAY_MS = 90;
   const EXCLUDED_PATH = /^\/(assets\/|feed\.|search\.json|preview\.json|sitemap\.xml|robots\.txt)/i;
-  const PROSE_SELECTOR = '.post a[href], .thought-content a[href], .project-content a[href], .main-text > p a[href], .colophon-page a[href], .photolist-wrapper a[href]';
+  const PROSE_SELECTOR = '.post a[href], .thought-content a[href], .project-content a[href], .main-text > p a[href], .colophon-page a[href], .photolist-wrapper a[href], .home-pulse-post-link';
   const SKIP_SELECTOR = '.heading-anchor, .post-tags a, .post-series a, .post-nav a, .sns a, .notfound-action, [download], [data-no-preview]';
 
   const baseUrl = (document.getElementById('search-toggle') && document.getElementById('search-toggle').dataset.baseurl) || '';

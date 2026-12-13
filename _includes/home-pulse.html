@@ -1,0 +1,73 @@
+{% assign hp_posts = site.posts | slice: 0, 3 %}
+{% assign hp_acgbm_pool = "" | split: "" %}
+{% assign hp_books = site.data.books | sort: "date" | reverse %}
+{% assign hp_picked = 0 %}
+{% for item in hp_books %}
+  {% if item.visibility != "private" and item.title %}
+    {% assign hp_title = item.title | strip | replace: "§~§", " " %}
+    {% assign hp_comment = item.comment | default: "" | strip_newlines | strip | truncate: 80 | replace: "§~§", " " %}
+    {% assign hp_rec = item.date | append: "§~§book§~§书§~§" | append: hp_title | append: "§~§" | append: item.mine | append: "§~§" | append: item.link | append: "§~§" | append: hp_comment | append: "§~§END" %}
+    {% assign hp_acgbm_pool = hp_acgbm_pool | push: hp_rec %}
+    {% assign hp_picked = hp_picked | plus: 1 %}
+    {% if hp_picked == 3 %}{% break %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% assign hp_movies = site.data.movies | sort: "date" | reverse %}
+{% assign hp_picked = 0 %}
+{% for item in hp_movies %}
+  {% if item.visibility != "private" and item.title %}
+    {% assign hp_title = item.title | strip | replace: "§~§", " " %}
+    {% assign hp_comment = item.comment | default: "" | strip_newlines | strip | truncate: 80 | replace: "§~§", " " %}
+    {% assign hp_rec = item.date | append: "§~§movie§~§影§~§" | append: hp_title | append: "§~§" | append: item.mine | append: "§~§" | append: item.link | append: "§~§" | append: hp_comment | append: "§~§END" %}
+    {% assign hp_acgbm_pool = hp_acgbm_pool | push: hp_rec %}
+    {% assign hp_picked = hp_picked | plus: 1 %}
+    {% if hp_picked == 3 %}{% break %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% assign hp_games = site.data.games | sort: "date" | reverse %}
+{% assign hp_picked = 0 %}
+{% for item in hp_games %}
+  {% if item.visibility != "private" and item.title %}
+    {% assign hp_title = item.title | strip | replace: "§~§", " " %}
+    {% assign hp_comment = item.comment | default: "" | strip_newlines | strip | truncate: 80 | replace: "§~§", " " %}
+    {% assign hp_rec = item.date | append: "§~§game§~§游§~§" | append: hp_title | append: "§~§" | append: item.mine | append: "§~§" | append: item.link | append: "§~§" | append: hp_comment | append: "§~§END" %}
+    {% assign hp_acgbm_pool = hp_acgbm_pool | push: hp_rec %}
+    {% assign hp_picked = hp_picked | plus: 1 %}
+    {% if hp_picked == 3 %}{% break %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% assign hp_recent_acgbm = hp_acgbm_pool | sort | reverse %}
+<section class="home-pulse" aria-label="最近更新">
+<div class="home-pulse-grid">
+<div class="home-pulse-col home-pulse-col-posts">
+<div class="home-pulse-head">
+<span class="home-pulse-kicker">日志</span>
+<a class="home-pulse-more" href="{{ site.baseurl }}/blog/" data-no-preview>全部<span class="home-pulse-arrow" aria-hidden="true">→</span></a>
+</div>
+<ul class="home-pulse-list">
+{% for post in hp_posts %}
+<li><a class="home-pulse-row home-pulse-post-link" href="{{ site.baseurl }}{{ post.url }}"><span class="home-pulse-title"><span class="vt-home-title">{{ post.title }}</span></span><time class="home-pulse-date" datetime="{{ post.date | date: '%Y-%m-%d' }}"><span class="vt-date-text">{{ post.date | date: "%Y.%m" }}</span></time></a></li>
+{% endfor %}
+</ul>
+</div>
+<div class="home-pulse-col home-pulse-col-acgbm">
+<div class="home-pulse-head">
+<span class="home-pulse-kicker">书影游</span>
+<a class="home-pulse-more" href="{{ site.baseurl }}/ACGBM/" data-no-preview>全部<span class="home-pulse-arrow" aria-hidden="true">→</span></a>
+</div>
+<ul class="home-pulse-list">
+{% for rec in hp_recent_acgbm limit: 3 %}
+{% assign parts = rec | split: "§~§" %}
+{% assign hp_d = parts[0] %}
+{% assign hp_type = parts[1] %}
+{% assign hp_label = parts[2] %}
+{% assign hp_t = parts[3] %}
+{% assign hp_stars = parts[4] | plus: 0 | round %}
+{% assign hp_link = parts[5] %}
+{% assign hp_c = parts[6] %}
+<li><a class="home-pulse-row home-pulse-acgbm-link" href="{{ hp_link | escape }}" target="_blank" rel="noopener noreferrer" title="{{ hp_t | escape }}{% if hp_c and hp_c != '' %} — {{ hp_c | escape }}{% endif %}"><span class="home-pulse-media is-{{ hp_type }}"><span class="home-pulse-dot" aria-hidden="true"></span>{{ hp_label }}</span><span class="home-pulse-title">{{ hp_t }}</span>{% if hp_stars > 0 %}<span class="home-pulse-stars" aria-label="评分 {{ hp_stars }} 星">{% for s in (1..5) %}<span class="hp-star{% if s <= hp_stars %} is-on{% endif %}" aria-hidden="true">★</span>{% endfor %}</span>{% endif %}<time class="home-pulse-date" datetime="{{ hp_d | date: '%Y-%m-%d' }}">{{ hp_d | date: "%Y.%m" }}</time></a></li>
+{% endfor %}
+</ul>
+</div>
+</div>
+</section>

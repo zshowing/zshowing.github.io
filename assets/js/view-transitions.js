@@ -255,27 +255,35 @@
     let hasCover = false;
     let hasTag = false;
 
-    // 1. 日志列表 / 标签页 -> 日志详情（区分从标签页点击文章 vs 从标签页后退回带标签的文章）
-    if ((fromRoute === 'blog-list' || fromRoute === 'tag-list') && toRoute === 'post') {
-      const clickedPost = getFreshClickedAnchor(toPath);
-      const isPostClick = fromRoute === 'blog-list' || Boolean(clickedPost && clickedPost.matches('.single-post .title a[href]'));
-      if (isPostClick) {
-        const link = findLinkByPath('.single-post .title a[href]', toPath);
-        if (link) {
-          const row = link.closest('.single-post');
-          hasTitle = tracker.tag(link, 'vt-title');
-          if (row) {
-            hasDate = tracker.tag(row.querySelector('.date'), 'vt-date');
-            hasDesc = tagTextOrFallback(
-              tracker,
-              row.querySelector('.description .vt-desc-text'),
-              row.querySelector('.description'),
-              'vt-desc'
-            );
-          }
+    // 1. 日志列表 / 标签页 / 首页近期日志 -> 日志详情（区分从标签页点击文章 vs 从标签页后退回带标签的文章）
+    if ((fromRoute === 'blog-list' || fromRoute === 'tag-list' || fromRoute === 'home') && toRoute === 'post') {
+      if (fromRoute === 'home') {
+        const homePostLink = findLinkByPath('.home-pulse-post-link', toPath);
+        if (homePostLink) {
+          hasTitle = tracker.tag(homePostLink.querySelector('.vt-home-title') || homePostLink, 'vt-title');
+          hasDate = tracker.tag(homePostLink.querySelector('.vt-date-text'), 'vt-date');
         }
       } else {
-        hasTag = tracker.tag(findTagHeadingTarget(), 'vt-tag');
+        const clickedPost = getFreshClickedAnchor(toPath);
+        const isPostClick = fromRoute === 'blog-list' || Boolean(clickedPost && clickedPost.matches('.single-post .title a[href]'));
+        if (isPostClick) {
+          const link = findLinkByPath('.single-post .title a[href]', toPath);
+          if (link) {
+            const row = link.closest('.single-post');
+            hasTitle = tracker.tag(link, 'vt-title');
+            if (row) {
+              hasDate = tracker.tag(row.querySelector('.date'), 'vt-date');
+              hasDesc = tagTextOrFallback(
+                tracker,
+                row.querySelector('.description .vt-desc-text'),
+                row.querySelector('.description'),
+                'vt-desc'
+              );
+            }
+          }
+        } else {
+          hasTag = tracker.tag(findTagHeadingTarget(), 'vt-tag');
+        }
       }
     }
     // 1b. 标签云 (/tag/) -> 标签详情页 (/tag/xxx/)
@@ -286,8 +294,8 @@
     else if (fromRoute === 'tag-list' && (toRoute === 'tag-cloud' || toRoute === 'unknown')) {
       hasTag = tracker.tag(findTagHeadingTarget(), 'vt-tag');
     }
-    // 2. 日志详情 -> 日志列表 / 标签页（点击文末标签跳标签页 vs 浏览器后退回列表）
-    else if (fromRoute === 'post' && (toRoute === 'blog-list' || toRoute === 'tag-list' || toRoute === 'unknown')) {
+    // 2. 日志详情 -> 日志列表 / 标签页 / 首页（点击文末标签跳标签页 vs 浏览器后退回列表或首页）
+    else if (fromRoute === 'post' && (toRoute === 'blog-list' || toRoute === 'tag-list' || toRoute === 'home' || toRoute === 'unknown')) {
       const clickedTag = toRoute === 'tag-list' ? getFreshClickedAnchor(toPath) : null;
       if (clickedTag && clickedTag.matches('.post-tags a[href]')) {
         hasTag = tracker.tag(clickedTag.querySelector('.vt-tag-name') || clickedTag, 'vt-tag');
@@ -417,8 +425,8 @@
     const toRoute = classifyRoute(toPath);
     const tracker = makeTagTracker();
 
-    // 列表 / 标签 / 上一篇 -> 日志详情
-    if (toRoute === 'post' && (fromRoute === 'blog-list' || fromRoute === 'tag-list' || fromRoute === 'post')) {
+    // 列表 / 标签 / 首页 / 上一篇 -> 日志详情
+    if (toRoute === 'post' && (fromRoute === 'blog-list' || fromRoute === 'tag-list' || fromRoute === 'home' || fromRoute === 'post')) {
       if (fromRoute === 'tag-list' && handoff.hasTag) {
         tracker.tag(findTagLinkTextByPath('.post-tags a[href]', fromPath), 'vt-tag');
       } else {
@@ -452,6 +460,14 @@
             );
           }
         }
+      }
+    }
+    // 日志详情 -> 首页近期日志
+    else if (fromRoute === 'post' && toRoute === 'home') {
+      const homePostLink = findLinkByPath('.home-pulse-post-link', fromPath);
+      if (homePostLink) {
+        if (handoff.hasTitle) tracker.tag(homePostLink.querySelector('.vt-home-title') || homePostLink, 'vt-title');
+        if (handoff.hasDate) tracker.tag(homePostLink.querySelector('.vt-date-text'), 'vt-date');
       }
     }
     // 摄影集列表 -> 摄影集详情
