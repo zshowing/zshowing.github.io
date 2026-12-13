@@ -102,14 +102,50 @@
 	{% endif %}
 	<script src="/assets/js/site.js?v={{ asset_v }}" defer></script>
 	<script src="/assets/js/site-stats.js?v={{ asset_v }}" defer></script>
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-R6BJK9WV14"></script>
+	<!-- Google tag (gtag.js) - 首屏渲染后再静默挂载：不阻塞解析/首屏，同时兼顾快速跳转不漏统计 -->
 	<script>
 	  window.dataLayer = window.dataLayer || [];
 	  function gtag(){dataLayer.push(arguments);}
 	  gtag('js', new Date());
-
 	  gtag('config', 'G-R6BJK9WV14');
+	  (function() {
+	    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') return;
+	    var loaded = false;
+	    var timer = null;
+	    function cleanup() {
+	      clearTimeout(timer);
+	      window.removeEventListener('load', loadGtag);
+	      window.removeEventListener('pointerdown', loadGtag);
+	      window.removeEventListener('keydown', loadGtag);
+	      window.removeEventListener('scroll', loadGtag);
+	    }
+	    function loadGtag() {
+	      if (loaded) return;
+	      loaded = true;
+	      cleanup();
+	      var s = document.createElement('script');
+	      s.async = true;
+	      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-R6BJK9WV14';
+	      document.head.appendChild(s);
+	    }
+	    function arm() {
+	      if (loaded) return;
+	      window.addEventListener('pointerdown', loadGtag, { once: true, passive: true });
+	      window.addEventListener('keydown', loadGtag, { once: true, passive: true });
+	      window.addEventListener('scroll', loadGtag, { once: true, passive: true });
+	      timer = setTimeout(loadGtag, 1500);
+	    }
+	    if (document.readyState === 'complete') {
+	      loadGtag();
+	    } else {
+	      window.addEventListener('load', loadGtag, { once: true });
+	      if (document.readyState === 'loading') {
+	        document.addEventListener('DOMContentLoaded', arm, { once: true });
+	      } else {
+	        arm();
+	      }
+	    }
+	  })();
 	</script>
 </head>
 <body>
