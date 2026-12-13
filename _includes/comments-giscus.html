@@ -1,25 +1,33 @@
 <div class="giscus-wrapper" id="giscus-wrapper"></div>
 <script>
   (function() {
-    var wrapper = document.getElementById('giscus-wrapper');
-    if (!wrapper) return;
-    var isDark = document.documentElement.dataset.theme === 'dark';
-    var script = document.createElement('script');
-    script.src = 'https://giscus.app/client.js';
-    script.setAttribute('data-repo', 'zshowing/zshowing.github.io');
-    script.setAttribute('data-repo-id', 'MDEwOlJlcG9zaXRvcnk2ODMxMDU3Mw==');
-    script.setAttribute('data-category', 'Announcements');
-    script.setAttribute('data-category-id', 'DIC_kwDOBBJWLc4CUkLK');
-    script.setAttribute('data-mapping', 'pathname');
-    script.setAttribute('data-strict', '0');
-    script.setAttribute('data-reactions-enabled', '0');
-    script.setAttribute('data-emit-metadata', '0');
-    script.setAttribute('data-input-position', 'top');
-    script.setAttribute('data-theme', isDark ? 'noborder_dark' : 'light');
-    script.setAttribute('data-lang', 'zh-CN');
-    script.setAttribute('data-loading', 'lazy');
-    script.crossOrigin = 'anonymous';
-    script.async = true;
-    wrapper.appendChild(script);
+    function mountGiscus() {
+      var wrapper = document.getElementById('giscus-wrapper');
+      if (!wrapper || wrapper.dataset.loaded === '1') return;
+      wrapper.dataset.loaded = '1';
+      var isDark = document.documentElement.dataset.theme === 'dark';
+      var script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.setAttribute('data-repo', 'zshowing/zshowing.github.io');
+      script.setAttribute('data-repo-id', 'MDEwOlJlcG9zaXRvcnk2ODMxMDU3Mw==');
+      script.setAttribute('data-category', 'Announcements');
+      script.setAttribute('data-category-id', 'DIC_kwDOBBJWLc4CUkLK');
+      script.setAttribute('data-mapping', 'pathname');
+      script.setAttribute('data-strict', '0');
+      script.setAttribute('data-reactions-enabled', '0');
+      script.setAttribute('data-emit-metadata', '0');
+      script.setAttribute('data-input-position', 'top');
+      script.setAttribute('data-theme', isDark ? 'noborder_dark' : 'light');
+      script.setAttribute('data-lang', 'zh-CN');
+      script.setAttribute('data-loading', 'lazy');
+      script.crossOrigin = 'anonymous';
+      script.async = true;
+      wrapper.appendChild(script);
+    }
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', mountGiscus, { once: true });
+    } else {
+      mountGiscus();
+    }
   })();
 </script>

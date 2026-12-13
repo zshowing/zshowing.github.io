@@ -140,6 +140,120 @@ function initBackToTop() {
   });
 }
 
+function initHoverPrefetch() {
+  // Chrome/Edge 已使用原生 <script type="speculationrules">，此处仅作 Safari / Firefox 降级
+  if (typeof HTMLScriptElement !== 'undefined' &&
+      typeof HTMLScriptElement.supports === 'function' &&
+      HTMLScriptElement.supports('speculationrules')) {
+    return;
+  }
+
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$/i.test(conn.effectiveType || ''))) {
+    return;
+  }
+
+  const MAX_PREFETCH = 16;
+  const HOVER_DELAY_MS = 140;
+  const EXCLUDED_PATH = /^\/(assets\/|feed\.|search\.json|sitemap\.xml|robots\.txt)/i;
+  const prefetched = new Set();
+  const supportsLinkPrefetch = (() => {
+    try {
+      const l = document.createElement('link');
+      return Boolean(l.relList && typeof l.relList.supports === 'function' && l.relList.supports('prefetch'));
+    } catch (e) {
+      return false;
+    }
+  })();
+
+  let hoverTimer = null;
+  let pendingAnchor = null;
+
+  function resolveEligibleUrl(anchor) {
+    if (!anchor || anchor.hasAttribute('download') || anchor.hasAttribute('data-no-prefetch')) return null;
+    if (anchor.target && anchor.target !== '_self') return null;
+    const rawHref = anchor.getAttribute('href');
+    if (!rawHref || rawHref.startsWith('#')) return null;
+
+    let url;
+    try {
+      url = new URL(anchor.href, window.location.origin);
+    } catch (e) {
+      return null;
+    }
+
+    if (url.origin !== window.location.origin) return null;
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    if (url.pathname === window.location.pathname && url.search === window.location.search) return null;
+    if (EXCLUDED_PATH.test(url.pathname)) return null;
+
+    url.hash = '';
+    return url.href;
+  }
+
+  function triggerPrefetch(anchor) {
+    if (prefetched.size >= MAX_PREFETCH) return;
+    const href = resolveEligibleUrl(anchor);
+    if (!href || prefetched.has(href)) return;
+    prefetched.add(href);
+
+    if (supportsLinkPrefetch) {
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'document';
+      link.href = href;
+      document.head.appendChild(link);
+    } else if (typeof window.fetch === 'function') {
+      // Safari 等未启用 link[rel=prefetch] 的浏览器：低优先级同源拉取以命中 HTTP 缓存
+      window.fetch(href, {
+        credentials: 'same-origin',
+        priority: 'low',
+        headers: { Accept: 'text/html,application/xhtml+xml' }
+      }).catch(() => {});
+    }
+  }
+
+  function cancelPending() {
+    clearTimeout(hoverTimer);
+    hoverTimer = null;
+    pendingAnchor = null;
+  }
+
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!anchor || anchor === pendingAnchor) return;
+    cancelPending();
+    if (!resolveEligibleUrl(anchor)) return;
+    pendingAnchor = anchor;
+    hoverTimer = setTimeout(() => {
+      const target = pendingAnchor;
+      pendingAnchor = null;
+      hoverTimer = null;
+      if (target && target.isConnected) {
+        triggerPrefetch(target);
+      }
+    }, HOVER_DELAY_MS);
+  }, { passive: true });
+
+  document.addEventListener('pointerout', (e) => {
+    if (!pendingAnchor) return;
+    const related = e.relatedTarget;
+    if (related && pendingAnchor.contains(related)) return;
+    cancelPending();
+  }, { passive: true });
+
+  document.addEventListener('touchstart', (e) => {
+    const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (anchor) triggerPrefetch(anchor);
+  }, { passive: true });
+
+  document.addEventListener('focusin', (e) => {
+    const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (anchor) triggerPrefetch(anchor);
+  }, { passive: true });
+}
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
@@ -147,6 +261,7 @@ function initSite() {
 
   registerScrollPercent();
   initBackToTop();
+  initHoverPrefetch();
 
   if (typeof registerPostHeaders === 'function' && document.getElementById('all-posts')) {
     registerPostHeaders();

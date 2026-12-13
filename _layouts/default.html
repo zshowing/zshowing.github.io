@@ -65,6 +65,42 @@
 	<link rel="stylesheet" href="/assets/css/styles.css?v={{ asset_v }}">
 	<link rel="expect" blocking="render" href="#main-content">
 	<script src="/assets/js/view-transitions.js?v={{ asset_v }}"></script>
+	<script type="speculationrules">
+	{
+	  "prefetch": [
+	    {
+	      "where": {
+	        "and": [
+	          { "href_matches": "/*" },
+	          { "not": { "href_matches": "/feed.*" } },
+	          { "not": { "href_matches": "/search.json" } },
+	          { "not": { "href_matches": "/sitemap.xml" } },
+	          { "not": { "href_matches": "/robots.txt" } },
+	          { "not": { "href_matches": "/assets/*" } },
+	          { "not": { "selector_matches": "[download], [target='_blank'], [data-no-prefetch]" } }
+	        ]
+	      },
+	      "eagerness": "moderate"
+	    }
+	  ],
+	  "prerender": [
+	    {
+	      "where": {
+	        "and": [
+	          { "href_matches": "/*" },
+	          { "not": { "href_matches": "/feed.*" } },
+	          { "not": { "href_matches": "/search.json" } },
+	          { "not": { "href_matches": "/sitemap.xml" } },
+	          { "not": { "href_matches": "/robots.txt" } },
+	          { "not": { "href_matches": "/assets/*" } },
+	          { "not": { "selector_matches": "[download], [target='_blank'], [data-no-prefetch]" } }
+	        ]
+	      },
+	      "eagerness": "conservative"
+	    }
+	  ]
+	}
+	</script>
 	<link rel="alternate" type="application/rss+xml" title="{{ site_title | escape }}" href="{{ site.url }}/feed.xml">
 	{% assign show_postcard = false %}
 	{% if page.url == '/' or page.category == 'bloglist' %}
@@ -135,15 +171,22 @@
 	      window.addEventListener('scroll', loadGtag, { once: true, passive: true });
 	      timer = setTimeout(loadGtag, 1500);
 	    }
-	    if (document.readyState === 'complete') {
-	      loadGtag();
-	    } else {
-	      window.addEventListener('load', loadGtag, { once: true });
-	      if (document.readyState === 'loading') {
-	        document.addEventListener('DOMContentLoaded', arm, { once: true });
+	    function start() {
+	      if (document.readyState === 'complete') {
+	        loadGtag();
 	      } else {
-	        arm();
+	        window.addEventListener('load', loadGtag, { once: true });
+	        if (document.readyState === 'loading') {
+	          document.addEventListener('DOMContentLoaded', arm, { once: true });
+	        } else {
+	          arm();
+	        }
 	      }
+	    }
+	    if (document.prerendering) {
+	      document.addEventListener('prerenderingchange', start, { once: true });
+	    } else {
+	      start();
 	    }
 	  })();
 	</script>

@@ -175,9 +175,17 @@
     document.querySelectorAll('.like-widget').forEach(initLikeWidget);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPostLikes);
+  function startPostLikes() {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPostLikes, { once: true });
+    } else {
+      initPostLikes();
+    }
+  }
+
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', startPostLikes, { once: true });
   } else {
-    initPostLikes();
+    startPostLikes();
   }
 })();
