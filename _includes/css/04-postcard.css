@@ -1,0 +1,378 @@
+/* ==========================================================================
+   04 · Postcard Hero Frame（首页 / 日志 / 想法顶部明信片屏保与暗棉纸底框）
+   ========================================================================== */
+
+.image-container {
+  margin: 30px auto;
+  width: 85%;
+  background-color: #ffffff;
+  box-shadow: 4px 4px 6px rgba(6, 6, 6, 0.3);
+  clear: both;
+}
+
+#postcard-photo {
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  position: relative;
+  animation: fadeIn 0.45s ease-out;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.postcard-stage {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.5s ease;
+}
+
+.postcard-photo-layer {
+  display: block;
+  width: 100%;
+  position: relative;
+  object-fit: cover;
+  border: none;
+  outline: none;
+  z-index: 1;
+}
+
+#photo-next {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.postcard-stage.is-crossfade-ready .postcard-photo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.postcard-photo-layer.is-fading-initial {
+  transition: opacity 0.55s ease;
+}
+
+.postcard-photo-layer.is-fading-auto {
+  transition: opacity 0.9s ease;
+}
+
+.postcard-photo-layer.is-fading-manual {
+  transition: opacity 0.48s ease;
+}
+
+#greeting {
+  position: absolute;
+  bottom: 0;
+  left: 30px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#greeting img {
+  display: block;
+  width: 50%;
+  border: none;
+  outline: none;
+}
+
+/* 明信片屏保角落极简半透明控件 */
+.postcard-controls {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  opacity: 0.72;
+  transition: opacity 0.3s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.postcard-controls:hover {
+  background: rgba(18, 18, 18, 0.52);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .postcard-controls {
+    opacity: var(--ctrl-proximity, 0);
+  }
+
+  .postcard-controls.is-tracking {
+    transition: opacity 0.08s linear, background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .postcard-controls:has(:focus-visible) {
+    opacity: 1;
+  }
+}
+
+.postcard-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.postcard-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.postcard-ctrl-btn:active {
+  transform: scale(0.9);
+}
+
+.postcard-ctrl-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 1px;
+}
+
+.postcard-ctrl-btn .icon-play {
+  display: none;
+}
+
+.postcard-ctrl-btn[aria-pressed="true"] .icon-pause {
+  display: none;
+}
+
+.postcard-ctrl-btn[aria-pressed="true"] .icon-play {
+  display: block;
+}
+
+.postcard-caption {
+  position: absolute;
+  right: 30px;
+  bottom: 36px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  max-width: 56%;
+  text-align: right;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.postcard-caption.is-fading {
+  opacity: 0;
+}
+
+#location {
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.35;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75), 2px 2px 8px rgba(0, 0, 0, 0.65);
+  font-family: var(--font-ui);
+}
+
+#metas {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75), 2px 2px 8px rgba(0, 0, 0, 0.65);
+  font-family: var(--font-ui);
+}
+
+#words {
+  position: absolute;
+  top: 20px;
+  margin-left: 30px;
+  margin-right: 30px;
+  visibility: visible;
+}
+
+#author {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+}
+
+.title-handwriting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 40px;
+}
+
+.title-handwriting img {
+  max-width: 200px;
+  display: inline-block;
+}
+
+.title-handwriting span {
+  color: var(--color-red);
+  font-size: 3em;
+  font-family: var(--font-typewriter), serif;
+  font-weight: 100;
+  padding: 0 5px;
+  position: relative;
+  bottom: 5px;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-block;
+  border-top: 3px solid var(--color-red);
+  border-right: 3px solid transparent;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -24px;
+  margin-left: -24px;
+  z-index: 3;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 深夜暗暖棉纸底框 + 微纸质纤维杂质纹理（保持用户偏好的原有明信片阴影） */
+html[data-theme="dark"] .image-container,
+html[data-theme="dark"] .project-single-image {
+  background-color: #292724;
+  background-image:
+    linear-gradient(160deg, rgba(255, 248, 236, 0.035) 0%, transparent 55%, rgba(0, 0, 0, 0.09) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.075'/%3E%3Ccircle cx='24' cy='38' r='0.9' fill='%23efe7da' opacity='0.11'/%3E%3Ccircle cx='112' cy='22' r='0.7' fill='%230c0b0a' opacity='0.22'/%3E%3Ccircle cx='78' cy='96' r='1' fill='%23e8dfd0' opacity='0.09'/%3E%3Ccircle cx='141' cy='128' r='0.8' fill='%230c0b0a' opacity='0.2'/%3E%3Ccircle cx='46' cy='142' r='0.7' fill='%23efe7da' opacity='0.1'/%3E%3Cpath d='M92 64l5 2' stroke='%23e8dfd0' stroke-width='0.6' stroke-linecap='round' opacity='0.09'/%3E%3Cpath d='M32 108l4-2' stroke='%230c0b0a' stroke-width='0.6' stroke-linecap='round' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 160px 160px;
+  border: 1px solid rgba(255, 248, 236, 0.05);
+  box-shadow: var(--paper-bevel), var(--shadow-paper);
+}
+
+html[data-theme="dark"] .image-container {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme="dark"] #postcard-photo .postcard-photo-layer {
+  filter: brightness(0.94);
+}
+
+html[data-theme="dark"] .title-handwriting img {
+  filter: invert(0.88);
+}
+
+@media only screen and (max-width: 1100px) {
+  .image-container {
+    width: 100%;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .title-handwriting img {
+    max-width: 40%;
+  }
+
+  #postcard-photo {
+    padding-top: 14px;
+    padding-bottom: 0;
+  }
+
+  #greeting {
+    left: 16px;
+  }
+
+  .postcard-controls {
+    top: 10px;
+    right: 10px;
+    padding: 2px 3px;
+  }
+
+  .postcard-ctrl-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .postcard-caption {
+    position: static;
+    max-width: none;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 11px 2px 13px;
+    min-height: 35px;
+    pointer-events: auto;
+  }
+
+  #location {
+    color: var(--text-color);
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    text-shadow: none;
+  }
+
+  #metas {
+    color: var(--ink-subtle);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-shadow: none;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  #greeting {
+    left: 10px;
+  }
+
+  #postcard-photo {
+    width: 93%;
+    padding-top: 11px;
+  }
+
+  .postcard-controls {
+    top: 8px;
+    right: 8px;
+  }
+
+  .postcard-ctrl-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .postcard-caption {
+    padding: 9px 1px 11px;
+    min-height: 32px;
+  }
+
+  #location {
+    font-size: 12px;
+  }
+
+  #metas {
+    font-size: 10.5px;
+  }
+}

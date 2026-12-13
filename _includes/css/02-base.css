@@ -1,0 +1,214 @@
+/* ==========================================================================
+   02 · Base Layout, Micro-Typography, View Transitions & Reading Progress
+   ========================================================================== */
+
+html {
+  background-color: var(--bg-page);
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-color);
+  margin: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.content-wrapper {
+  position: relative;
+  background-color: var(--bg-page);
+  color: var(--text-color);
+  max-width: 1200px;
+  margin-right: auto;
+  margin-left: auto;
+  margin-bottom: 30px;
+  padding-left: 50px;
+  padding-right: 50px;
+}
+
+.main-text {
+  width: 700px;
+  margin: 80px auto;
+}
+
+.wrapper {
+  max-width: 700px;
+  margin: 60px auto;
+  clear: both;
+}
+
+html.theme-transition,
+html.theme-transition body,
+html.theme-transition .content-wrapper,
+html.theme-transition .image-container,
+html.theme-transition .project-single-image,
+html.theme-transition .post-series,
+html.theme-transition .post-nav-item,
+html.theme-transition .post-toc-inline {
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+/* 现代出版级微排版：标题均衡换行防孤字，段落优美断行 */
+h1,
+h2,
+h3,
+.post-title,
+.post-nav-title,
+.photo .photo-title {
+  text-wrap: balance;
+}
+
+p,
+blockquote,
+.main-text li,
+.post-desc,
+.photo-description {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+/* 原生跨页平滑转场与共享元素形变（Safari 18.2+ / Chrome 126+，旧浏览器无感降级） */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: ease;
+}
+
+.post-title > span,
+.vt-heading-text,
+.vt-tag-name,
+.vt-date-text,
+.single-post .description .vt-desc-text,
+.post-desc .vt-desc-text,
+.photo .photo-description .vt-desc-text {
+  display: inline-block;
+}
+
+::view-transition-group(vt-title),
+::view-transition-group(vt-tag) {
+  animation-duration: 0.34s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-group(vt-date) {
+  animation-duration: 0.32s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-group(vt-desc) {
+  animation-duration: 0.36s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-old(vt-title),
+::view-transition-new(vt-title),
+::view-transition-old(vt-tag),
+::view-transition-new(vt-tag),
+::view-transition-old(vt-date),
+::view-transition-new(vt-date),
+::view-transition-old(vt-desc),
+::view-transition-new(vt-desc) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+::view-transition-group(vt-photo-cover) {
+  animation-duration: 0.38s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-old(vt-photo-cover),
+::view-transition-new(vt-photo-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 顶部阅读进度条（支持 CSS Scroll-Driven Animation 时零 JS 合成线程驱动） */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--color-red);
+  z-index: 1000;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+@keyframes reading-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .reading-progress-bar {
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: none;
+    animation: reading-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+html[data-theme="dark"] .reading-progress-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #e06452 0%, #f18372 100%);
+  box-shadow: 0 0 8px rgba(224, 100, 82, 0.55);
+}
+
+.logo picture,
+#greeting picture,
+.title-handwriting picture {
+  display: contents;
+}
+
+@media only screen and (max-width: 900px) {
+  .main-text {
+    width: auto;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  html {
+    width: 100%;
+    overflow: auto;
+  }
+
+  .wrapper {
+    margin: 30px auto;
+  }
+
+  .main-text {
+    margin: 30px 10px;
+  }
+
+  .content-wrapper {
+    padding-left: 35px;
+    padding-right: 35px;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .content-wrapper {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

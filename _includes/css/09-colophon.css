@@ -1,0 +1,526 @@
+/* ==========================================================================
+   09 · Colophon Page（/colophon/ 版记页 — 全语义 Token 自动适配日夜）
+   ========================================================================== */
+
+.colophon-page {
+  padding: 6px 0 18px;
+}
+
+.colophon-header {
+  padding-bottom: 24px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.colophon-kicker {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--color-red);
+  margin-bottom: 8px;
+}
+
+.colophon-title {
+  margin: 0 0 14px;
+  font-family: var(--font-ui);
+  font-size: 2em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink-heading);
+}
+
+.colophon-epigraph {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+/* Gemini 生成与共创标识卡片 */
+.colophon-ai-banner {
+  margin: 0 0 26px;
+  padding: 15px 18px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--color-red);
+  border-radius: 0 9px 9px 0;
+  background-color: var(--bg-surface);
+}
+
+.colophon-ai-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-family: var(--font-ui);
+}
+
+.colophon-gemini-icon {
+  color: var(--color-red);
+  flex-shrink: 0;
+}
+
+.colophon-ai-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-heading);
+  letter-spacing: 0.02em;
+}
+
+.colophon-ai-tag {
+  margin-left: auto;
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--ink-subtle);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface-subtle);
+}
+
+.colophon-ai-desc {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.colophon-ai-desc strong {
+  font-weight: 600;
+  color: var(--ink-heading);
+}
+
+.colophon-section {
+  margin-bottom: 42px;
+}
+
+.colophon-sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-ui);
+  font-size: 1.08em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-heading);
+}
+
+.colophon-sec-num {
+  font-family: var(--font-typewriter), serif;
+  font-size: 0.86em;
+  font-weight: 400;
+  color: var(--color-red);
+  letter-spacing: 0.04em;
+}
+
+/* 配色标本 */
+.colophon-red-grammar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 16px;
+}
+
+.colophon-rg-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.colophon-rg-mark {
+  font-family: var(--font-typewriter), serif;
+  font-size: 1.15em;
+  color: var(--color-red);
+}
+
+.colophon-notes,
+.main-text .colophon-notes {
+  margin: 18px 0 0;
+  padding-left: 1.25em;
+}
+
+.colophon-notes li,
+.main-text .colophon-notes li {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 0.55em;
+}
+
+.colophon-notes li:last-child,
+.main-text .colophon-notes li:last-child {
+  margin-bottom: 0;
+}
+
+.colophon-notes code,
+.colophon-timeline code,
+.colophon-epigraph code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--code-bg);
+  color: var(--code-ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.colophon-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.colophon-palette-group {
+  padding: 16px 16px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+}
+
+.colophon-palette-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-subtle);
+  margin-bottom: 12px;
+}
+
+.colophon-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+.colophon-swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.colophon-chip {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.colophon-chip.is-dark-chip {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.colophon-chip.is-cotton-paper {
+  background-color: #292724;
+  background-image:
+    linear-gradient(160deg, rgba(255, 248, 236, 0.05) 0%, transparent 55%, rgba(0, 0, 0, 0.12) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.11'/%3E%3C/svg%3E");
+}
+
+.colophon-swatch-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--font-ui);
+}
+
+.colophon-swatch-meta strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-color);
+  line-height: 1.25;
+}
+
+.colophon-swatch-meta code {
+  font-family: var(--font-typewriter), ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--ink-subtle);
+  background: none;
+  padding: 0;
+  line-height: 1.2;
+}
+
+/* 活字标本 */
+.colophon-specimens {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colophon-specimen {
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+}
+
+.colophon-specimen-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+  font-family: var(--font-ui);
+}
+
+.colophon-specimen-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.colophon-specimen-role {
+  font-size: 12px;
+  color: var(--ink-subtle);
+}
+
+.colophon-sample {
+  margin: 0 0 10px;
+  color: var(--ink-strong);
+}
+
+.colophon-sample.is-serif {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.colophon-sample.is-typewriter {
+  font-family: var(--font-typewriter), Georgia, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.colophon-sample.is-ui {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.colophon-specimen-note {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* 此刻馆藏四格 KPI */
+.colophon-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1.5px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.colophon-metric,
+.main-text .colophon-metric {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px 15px;
+  border-bottom: none;
+  border-right: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.18s ease;
+}
+
+.main-text .colophon-metric::before,
+.main-text .colophon-metric::after {
+  content: none;
+}
+
+.colophon-metric:last-child {
+  border-right: none;
+}
+
+.colophon-metric:hover,
+.main-text .colophon-metric:hover {
+  background-color: var(--bg-surface-muted);
+  border-bottom: none;
+}
+
+.colophon-metric-val {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.65em;
+  line-height: 1.15;
+  color: var(--ink-heading);
+  transition: color 0.18s ease;
+}
+
+.colophon-metric:hover .colophon-metric-val {
+  color: var(--color-red);
+}
+
+.colophon-metric-label {
+  margin-top: 5px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.colophon-metric-sub {
+  margin-top: 4px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-subtle);
+}
+
+/* 2026 重构量化三格 */
+.colophon-refactor-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.colophon-rf-item {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background-color: var(--bg-surface);
+}
+
+.colophon-rf-val {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25em;
+  color: var(--color-red);
+  line-height: 1.2;
+}
+
+.colophon-rf-label {
+  margin-top: 5px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-heading);
+}
+
+.colophon-rf-sub {
+  margin-top: 3px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-subtle);
+}
+
+/* 演进手记时间线 */
+.colophon-log-group {
+  margin-bottom: 24px;
+}
+
+.colophon-log-group:last-child {
+  margin-bottom: 0;
+}
+
+.colophon-log-year {
+  font-family: var(--font-typewriter), 'Lato', "PingFang SC", serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--color-red);
+  margin-bottom: 10px;
+}
+
+.colophon-timeline,
+.main-text .colophon-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 1px solid var(--border-default);
+}
+
+.colophon-timeline li,
+.main-text .colophon-timeline li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--text-color);
+}
+
+.colophon-timeline li:last-child,
+.main-text .colophon-timeline li:last-child {
+  margin-bottom: 0;
+}
+
+.colophon-tl-date {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+}
+
+.colophon-foot {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.colophon-foot p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.colophon-foot .colophon-foot-ai {
+  margin-top: 10px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-subtle);
+}
+
+@media only screen and (max-width: 680px) {
+  .colophon-ai-tag {
+    margin-left: 0;
+  }
+
+  .colophon-palette-grid,
+  .colophon-refactor-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .colophon-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colophon-metric:nth-child(2n) {
+    border-right: none;
+  }
+
+  .colophon-metric:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .colophon-timeline li,
+  .main-text .colophon-timeline li {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14px;
+  }
+}

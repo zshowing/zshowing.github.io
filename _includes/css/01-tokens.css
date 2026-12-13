@@ -1,0 +1,207 @@
+/* ==========================================================================
+   01 · Design Tokens & Typography Faces（日间暖纸 / 深夜暖炭语义体系）
+   ========================================================================== */
+
+:root {
+  /* 纸面与容器层次 */
+  --bg-page: #f3f3f3;
+  --bg-surface: #faf9f7;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-subtle: #f5f3ef;
+  --bg-surface-muted: #f0ece4;
+  --bg-surface-hover: rgba(26, 22, 17, 0.04);
+  --bg-frosted: rgba(252, 251, 248, 0.96);
+  --backdrop-scrim: rgba(22, 20, 18, 0.36);
+
+  /* 墨色与正文层次 */
+  --text-color: #333;
+  --ink-strong: #1f1d1a;
+  --ink-heading: #2b2926;
+  --ink-secondary: #555;
+  --ink-muted: #77726a;
+  --ink-subtle: #8f8980;
+  --ink-faint: #a6a098;
+  --blockquote-color: #666;
+  --link-color: #555;
+  --link-hover-color: #222;
+
+  /* 边框与细线 */
+  --border-hairline: rgba(26, 22, 17, 0.08);
+  --border-subtle: #e6e2da;
+  --border-default: #dcd8d0;
+  --border-strong: #c8c3ba;
+  --rule-heavy: #2f2d2a;
+
+  /* 行内代码与轻量标签色 */
+  --code-bg: rgba(0, 0, 0, 0.05);
+  --code-ink: inherit;
+  --badge-red-ink: #a63a2b;
+  --badge-movie-ink: #35526b;
+  --badge-movie-bg: rgba(61, 90, 115, 0.12);
+  --badge-game-ink: #91631a;
+  --badge-game-bg: rgba(196, 138, 44, 0.14);
+  --mark-bg: rgba(210, 73, 54, 0.14);
+  --mark-ink: #b53625;
+
+  /* 导航专用 Token */
+  --nav-ink: #353535;
+  --nav-line: rgba(26, 22, 17, 0.2);
+  --nav-icon: #555;
+  --nav-icon-hover-bg: rgba(0, 0, 0, 0.05);
+
+  /* 朱砂红与媒介语义色 */
+  --color-red: rgb(210, 73, 54);
+  --color-red-soft: rgba(210, 73, 54, 0.1);
+  --color-red-border: rgba(210, 73, 54, 0.32);
+  --selection-bg: rgba(210, 73, 54, 0.18);
+  --selection-ink: #1f1d1a;
+  --ink-book: #D24936;
+  --ink-movie: #3D5A73;
+  --ink-game: #C48A2C;
+  --star-on: #c48a2c;
+  --star-off: #dad5cd;
+
+  /* 表格 */
+  --table-row-odd-bg-color: #f9f9f9;
+  --table-row-hover-bg-color: #f5f5f5;
+
+  /* 活字体系 */
+  --font-serif: "Clear Han Serif", 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  --font-ui: 'Lato', "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-typewriter: 'American Typewriter', 'Solway';
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 圆角与缓动 */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 物理斜侧光纸面阴影体系（光源左上方 10:30 → 贴桌暗缝 + 右下主投影 + 柔和半影） */
+  --shadow-paper-subtle:
+    0 0 0 1px rgba(26, 22, 17, 0.045),
+    1px 1.5px 2px rgba(26, 22, 17, 0.08),
+    3px 5px 12px -2px rgba(26, 22, 17, 0.08);
+  --shadow-paper:
+    0 0 0 1px rgba(26, 22, 17, 0.05),
+    1px 1.5px 2px rgba(26, 22, 17, 0.16),
+    3px 5px 9px -1px rgba(26, 22, 17, 0.15),
+    7px 11px 24px -6px rgba(26, 22, 17, 0.13);
+  --shadow-paper-hover:
+    0 0 0 1px rgba(26, 22, 17, 0.06),
+    2px 3px 4px rgba(26, 22, 17, 0.14),
+    5px 9px 16px -2px rgba(26, 22, 17, 0.17),
+    11px 18px 34px -8px rgba(26, 22, 17, 0.16);
+  --shadow-media:
+    0 0 0 1px rgba(26, 22, 17, 0.05),
+    1px 2px 3px rgba(26, 22, 17, 0.14),
+    4px 7px 14px -2px rgba(26, 22, 17, 0.14),
+    8px 14px 28px -8px rgba(26, 22, 17, 0.12);
+  --shadow-float:
+    0 0 0 1px rgba(26, 22, 17, 0.06),
+    1px 3px 6px rgba(26, 22, 17, 0.10),
+    3px 8px 18px -4px rgba(26, 22, 17, 0.11);
+  --paper-bevel:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0 rgba(26, 22, 17, 0.04);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: #191817;
+  --bg-surface: #22201e;
+  --bg-surface-elevated: #282623;
+  --bg-surface-subtle: #252320;
+  --bg-surface-muted: #2c2926;
+  --bg-surface-hover: rgba(255, 255, 255, 0.05);
+  --bg-frosted: rgba(34, 32, 30, 0.95);
+  --backdrop-scrim: rgba(8, 7, 6, 0.66);
+
+  --text-color: #d8d4cc;
+  --ink-strong: #f0ece4;
+  --ink-heading: #ece8e0;
+  --ink-secondary: #b9b4ac;
+  --ink-muted: #9a958d;
+  --ink-subtle: #827d75;
+  --ink-faint: #6c6760;
+  --blockquote-color: #9e9990;
+  --link-color: #bbb5ab;
+  --link-hover-color: #f0ece4;
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: #2e2c29;
+  --border-default: #3a3733;
+  --border-strong: #4b4742;
+  --rule-heavy: #54504a;
+
+  --code-bg: #262422;
+  --code-ink: #e2c5a8;
+  --badge-red-ink: #f08a7a;
+  --badge-movie-ink: #8cb2d4;
+  --badge-movie-bg: rgba(108, 148, 184, 0.2);
+  --badge-game-ink: #e4b668;
+  --badge-game-bg: rgba(214, 160, 73, 0.2);
+  --mark-bg: rgba(224, 100, 82, 0.25);
+  --mark-ink: #f6a092;
+
+  --nav-ink: #ccc7be;
+  --nav-line: rgba(255, 255, 255, 0.18);
+  --nav-icon: #a9a49b;
+  --nav-icon-hover-bg: rgba(255, 255, 255, 0.08);
+
+  --color-red: #e06452;
+  --color-red-soft: rgba(224, 100, 82, 0.16);
+  --color-red-border: rgba(224, 100, 82, 0.42);
+  --selection-bg: rgba(224, 100, 82, 0.34);
+  --selection-ink: #faf7f2;
+  --ink-book: #e06452;
+  --ink-movie: #6c94b8;
+  --ink-game: #d6a049;
+  --star-on: #d6a049;
+  --star-off: #3d3934;
+
+  --table-row-odd-bg-color: #211f1d;
+  --table-row-hover-bg-color: #292724;
+
+  --shadow-paper-subtle:
+    1px 1.5px 2px rgba(0, 0, 0, 0.42),
+    3px 6px 14px -2px rgba(0, 0, 0, 0.40);
+  --shadow-paper:
+    1px 2px 3px rgba(0, 0, 0, 0.56),
+    4px 7px 14px -2px rgba(0, 0, 0, 0.50),
+    9px 15px 32px -6px rgba(0, 0, 0, 0.54);
+  --shadow-paper-hover:
+    2px 3px 5px rgba(0, 0, 0, 0.58),
+    6px 11px 22px -2px rgba(0, 0, 0, 0.54),
+    13px 22px 42px -8px rgba(0, 0, 0, 0.60);
+  --shadow-media:
+    0 0 0 1px rgba(255, 248, 236, 0.05),
+    1px 2px 3px rgba(0, 0, 0, 0.52),
+    4px 8px 16px -2px rgba(0, 0, 0, 0.48),
+    9px 16px 32px -8px rgba(0, 0, 0, 0.52);
+  --shadow-float:
+    1px 3px 6px rgba(0, 0, 0, 0.44),
+    4px 9px 20px -4px rgba(0, 0, 0, 0.52);
+  --paper-bevel:
+    inset 1px 1px 0 rgba(255, 248, 236, 0.075),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.22);
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url(/assets/font/Lato-Regular.woff2) format("woff2"),
+       url(/assets/font/Lato-Regular.ttf) format("truetype");
+  font-display: swap;
+}
+
+/* 跨平台打字机衬线第二顺位（SIL OFL）：苹果设备命中原生 American Typewriter 后 0 字节零请求；非苹果平台按需加载 9.1 KB ASCII+标点子集 */
+@font-face {
+  font-family: "Solway";
+  font-style: normal;
+  font-weight: 400;
+  src: url(/assets/font/Solway-Regular-subset.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
+  size-adjust: 98%;
+  font-display: swap;
+}

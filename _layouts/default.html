@@ -216,8 +216,30 @@
 <div class="content-wrapper">
 	<header class="nav-container">
 		<div class="logo"><a href="/"><picture><source srcset="/assets/logo.webp" type="image/webp"><img src="/assets/logo.png" alt="{{ site_title | escape }}"></picture></a></div>
+		<nav class="site-nav" aria-label="主导航">
+			<ul class="nav-list" id="nav-list">
+				<li class="nav-item {% if page.url == '/' %}selected{% endif %}">
+					<a class="nav-link" href="/"{% if page.url == '/' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">About</span><span class="nav-face nav-face-back" aria-hidden="true">关于</span></span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'photo' or page.layout == 'photo_set' %}selected{% endif %}">
+					<a class="nav-link" href="/photo/"{% if page.category == 'photo' or page.layout == 'photo_set' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">Photo</span><span class="nav-face nav-face-back" aria-hidden="true">摄影</span></span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'bloglist' or page.layout == 'post' or page.layout == 'tagpage' or page.category == 'tags' %}selected{% endif %}">
+					<a class="nav-link" href="/blog/"{% if page.category == 'bloglist' or page.layout == 'post' or page.layout == 'tagpage' or page.category == 'tags' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">Blog</span><span class="nav-face nav-face-back" aria-hidden="true">日志</span></span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'project' or page.category == 'projectlist' %}selected{% endif %}">
+					<a class="nav-link" href="/project/"{% if page.category == 'project' or page.category == 'projectlist' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">Project</span><span class="nav-face nav-face-back" aria-hidden="true">项目</span></span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'thought' or page.layout == 'thought' %}selected{% endif %}">
+					<a class="nav-link" href="/thought/"{% if page.category == 'thought' or page.layout == 'thought' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">Thought</span><span class="nav-face nav-face-back" aria-hidden="true">日常想法</span></span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'acgbm' or page.layout == 'acgbm' %}selected{% endif %}">
+					<a class="nav-link" href="/ACGBM/"{% if page.category == 'acgbm' or page.layout == 'acgbm' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">ACGBM</span><span class="nav-face nav-face-back" aria-hidden="true">书影游</span></span></a>
+				</li>
+			</ul>
+		</nav>
 		<div class="nav-actions">
-			<div class="menu-button"><span id="menu-button" role="button" tabindex="0" aria-label="切换导航菜单" aria-expanded="false"><svg class="icon-menu-bars" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-menu-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></span></div>
+			<div class="menu-button"><button type="button" id="menu-button" class="nav-icon-btn" aria-label="切换导航菜单" aria-controls="nav-list" aria-expanded="false"><svg class="icon-menu-bars" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-menu-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 			<button type="button" class="nav-icon-btn search-toggle" id="search-toggle" data-baseurl="{{ site.baseurl }}" aria-label="全站搜索 (⌘K)" aria-haspopup="dialog" title="全站搜索 (⌘K)">
 				<svg class="icon-search" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 15.8L20.2 20.2"/></svg>
 			</button>
@@ -226,28 +248,6 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
 			</button>
 		</div>
-		<nav aria-label="主导航">
-			<ul class="nav-list">
-				<li class="nav-item {% if page.url == '/' %}selected{% endif %}">
-					<a class="nav-link" href="/"><span data-nav-hover="关于">About</span></a>
-				</li>
-				<li class="nav-item {% if page.category == 'photo' or page.layout == 'photo_set' %}selected{% endif %}">
-					<a class="nav-link" href="/photo/"><span data-nav-hover="摄影">Photo</span></a>
-				</li>
-				<li class="nav-item {% if page.category == 'bloglist' or page.layout == 'post' or page.layout == 'tagpage' or page.category == 'tags' %}selected{% endif %}">
-					<a class="nav-link" href="/blog/"><span data-nav-hover="日志">Blog</span></a>
-				</li>
-				<li class="nav-item {% if page.category == 'project' or page.category == 'projectlist' %}selected{% endif %}">
-					<a class="nav-link" href="/project/"><span data-nav-hover="项目">Project</span></a>
-				</li>
-				<li class="nav-item {% if page.category == 'thought' or page.layout == 'thought' %}selected{% endif %}">
-					<a class="nav-link" href="/thought/"><span data-nav-hover="日常想法">Thought</span></a>
-				</li>
-				<li class="nav-item {% if page.category == 'acgbm' or page.layout == 'acgbm' %}selected{% endif %}">
-					<a class="nav-link" href="/ACGBM/"><span data-nav-hover="书影游">ACGBM</span></a>
-				</li>
-			</ul>
-		</nav>
 	</header>
 	{% if show_postcard %}
 	<div class="image-container" id="image-container">

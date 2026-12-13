@@ -1,0 +1,283 @@
+/* ==========================================================================
+   12 · Reduced Motion & Paper Print Styles（统一降级与纸质打印排版）
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .reading-progress-bar {
+    transition: none;
+  }
+
+  .link-preview-popover {
+    transition: none;
+    transform: none;
+  }
+
+  .post a[href^="http"]::after,
+  .thought-content a[href^="http"]::after,
+  .project-content a[href^="http"]::after,
+  .main-text > p a[href^="http"]::after,
+  .colophon-page a[href^="http"]::after,
+  .photolist-wrapper a[href^="http"]::after {
+    transition: none;
+    transform: none !important;
+  }
+
+  .image-slider-track,
+  .postcard-stage,
+  .postcard-photo-layer,
+  .postcard-caption,
+  .postcard-controls,
+  .postcard-ctrl-btn,
+  .post-sort .post-sort-toggle,
+  .post-toc-sticky,
+  .post-toc-link,
+  .post-toc-chevron,
+  .post-toc-fab,
+  .back-to-top,
+  .back-to-top svg,
+  .post-nav-item,
+  .post-nav-arrow,
+  .post-nav-title,
+  dialog.photo-lightbox,
+  .photo-lightbox-img,
+  .photo-list img.is-lightbox-trigger,
+  .post img.is-lightbox-trigger,
+  .thought-content img.is-lightbox-trigger,
+  .project-content img.is-lightbox-trigger,
+  .acgbm-tab,
+  .acgbm-col-bg,
+  .acgbm-bar-seg,
+  .acgbm-bar-val,
+  .acgbm-x-label,
+  .acgbm-rating-row,
+  .acgbm-rating-row-bg,
+  .acgbm-compare-row,
+  .nav-icon-btn,
+  .site-search-dialog,
+  .site-search-wander,
+  .notfound-action,
+  .comic-bubble,
+  .comic-sparks,
+  .heading-anchor,
+  .like-btn,
+  .like-heart-svg,
+  .like-sparks i,
+  .home-pulse-row,
+  .home-pulse-arrow,
+  html.theme-transition,
+  html.theme-transition body,
+  html.theme-transition .content-wrapper {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+
+  .photo .photo-cover-link,
+  .photo-list .photo-item-card,
+  .project-single-image {
+    transform: none !important;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .photo .photo-cover-link::after,
+  .photo-list .photo-item-card::after,
+  .project-single-image::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   纸质打印与 PDF 导出样式（@media print）
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html,
+  body,
+  .content-wrapper,
+  html[data-theme="dark"],
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] .content-wrapper {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .content-wrapper {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .main-text,
+  .wrapper,
+  .photoset-wrapper,
+  .photolist-wrapper {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .nav-container,
+  .reading-progress-bar,
+  #image-container,
+  .post-toc-rail,
+  .post-toc-inline,
+  .post-toc-fab,
+  .back-to-top,
+  .post-toc-dialog,
+  .post-nav,
+  .like-widget,
+  .post-sort,
+  .giscus,
+  #giscus-comments,
+  .comments,
+  .site-search-dialog,
+  .photo-lightbox,
+  .heading-anchor,
+  .image-slider-btn,
+  .image-slider-dots,
+  .notfound-guide,
+  .colophon-ai-tag {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .post-title,
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] .post-title {
+    color: #111 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] .main-text li {
+    color: #111 !important;
+    font-size: 11pt;
+    line-height: 1.75;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .post-meta,
+  .post-desc,
+  html[data-theme="dark"] .post-meta,
+  html[data-theme="dark"] .post-desc {
+    color: #555 !important;
+  }
+
+  .main-text a,
+  .photolist-wrapper a,
+  html[data-theme="dark"] .main-text a,
+  html[data-theme="dark"] .photolist-wrapper a {
+    color: #111 !important;
+    border-bottom: 0.5pt solid #888 !important;
+    text-decoration: none !important;
+  }
+
+  .post a[href^="http"]::after,
+  .thought-content a[href^="http"]::after,
+  .project-content a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+    word-break: break-all;
+  }
+
+  blockquote,
+  html[data-theme="dark"] blockquote {
+    border-left-color: #999 !important;
+    color: #444 !important;
+  }
+
+  pre,
+  html[data-theme="dark"] pre {
+    background: #f7f7f7 !important;
+    border-left-color: #bbb !important;
+    color: #111 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  .post img,
+  .thought-content img,
+  .main-text img,
+  .photo-list img,
+  .photolist-wrapper img,
+  html[data-theme="dark"] .post img,
+  html[data-theme="dark"] .thought-content img,
+  html[data-theme="dark"] .main-text img {
+    max-width: 100% !important;
+    max-height: 75vh !important;
+    width: auto !important;
+    height: auto !important;
+    box-shadow: none !important;
+    filter: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .photo-list .photo-item-card,
+  html[data-theme="dark"] .photo-list .photo-item-card {
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .photo-list .photo-item-card::after {
+    display: none !important;
+  }
+
+  .image-slider-track {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .image-slider-slide {
+    width: 100% !important;
+    margin-bottom: 12pt;
+  }
+
+  .post-series,
+  html[data-theme="dark"] .post-series {
+    background: transparent !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    padding: 16pt 20pt !important;
+  }
+
+  .shady,
+  html[data-theme="dark"] .shady {
+    background: #eee !important;
+    background-image: none !important;
+    color: #222 !important;
+    box-shadow: none !important;
+  }
+
+  .footer-inner {
+    margin-top: 24pt;
+    padding: 12pt 0 0 !important;
+    border-top: 1px solid #ccc !important;
+    font-size: 9pt;
+    color: #666 !important;
+  }
+}
