@@ -817,6 +817,9 @@ dialog.photo-lightbox::backdrop {
 }
 
 .home-pulse-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 600;
@@ -958,6 +961,72 @@ dialog.photo-lightbox::backdrop {
   font-size: 12.5px;
   color: var(--ink-subtle);
   transition: transform 0.18s var(--ease-out-expo), color 0.16s ease;
+}
+
+.home-pulse-threads {
+  margin-top: 24px;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.home-pulse-threads.is-ready {
+  opacity: 1;
+}
+
+.home-pulse-threads .home-pulse-head {
+  align-items: center;
+}
+
+.home-pulse-threads-icon {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.home-pulse-threads-list li + li {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.main-text .home-pulse-thread-row {
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 8px;
+}
+
+.home-pulse-thread-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: inherit;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-autospace: normal;
+}
+
+.home-pulse-thread-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-default);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.5;
+  vertical-align: 0.08em;
+  color: var(--ink-subtle);
+}
+
+.home-pulse-thread-row:hover .home-pulse-thread-badge {
+  border-color: var(--color-red-border);
+  color: var(--color-red);
+}
+
+.home-pulse-thread-date {
+  align-self: baseline;
 }
 
 /* ---- 首页社交列表 ---- */

@@ -134,6 +134,9 @@
 	<script src="/assets/js/data/home-photos.js?v={{ asset_v }}" defer></script>
 	<script src="/assets/js/home-postcard.js?v={{ asset_v }}" defer></script>
 	{% endif %}
+	{% if page.url == '/' %}
+	<script src="/assets/js/home-threads.js?v={{ asset_v }}" defer></script>
+	{% endif %}
 	{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' %}
 	<script src="/assets/js/image-slider.js?v={{ asset_v }}" defer></script>
 	<script src="/assets/js/content-media.js?v={{ asset_v }}" defer></script>

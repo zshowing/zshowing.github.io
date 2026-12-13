@@ -21,10 +21,17 @@
       "custom_domain": true
     }
   ],
+  "triggers": {
+    "crons": ["*/30 * * * *"]
+  },
   "kv_namespaces": [
     {
       "binding": "LIKES_KV",
-      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+      "id": "REPLACE_WITH_YOUR_LIKES_KV_NAMESPACE_ID"
+    },
+    {
+      "binding": "THREADS_KV",
+      "id": "REPLACE_WITH_YOUR_THREADS_KV_NAMESPACE_ID"
     }
   ],
   "vars": {
