@@ -1,0 +1,112 @@
+<div class="image-container thought-postcard-card" id="thought-postcard-card" data-endpoint="{{ site.baseurl }}/thought/moments.json">
+	<div class="thought-postcard" id="thought-postcard">
+		<div class="postcard-controls thought-postcard-controls" id="thought-postcard-controls" role="group" aria-label="明信片想法切换控制">
+			<button type="button" class="postcard-ctrl-btn" id="thought-postcard-prev" aria-label="上一条想法" title="上一条">
+				<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+			</button>
+			<button type="button" class="postcard-ctrl-btn" id="thought-postcard-toggle" aria-label="暂停自动切换" aria-pressed="false" title="暂停自动切换">
+				<svg class="icon-pause" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M9 6.5v11M15 6.5v11"/></svg>
+				<svg class="icon-play" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.5 6.3c0-.8.87-1.28 1.55-.86l8.6 5.3a1 1 0 0 1 0 1.72l-8.6 5.3c-.68.42-1.55-.06-1.55-.86V6.3z"/></svg>
+			</button>
+			<button type="button" class="postcard-ctrl-btn" id="thought-postcard-next" aria-label="换一条想法" title="换一条">
+				<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+			</button>
+		</div>
+
+		<a class="tp-clipped-photo" id="tp-clipped-photo" href="{{ site.baseurl }}/thought/" aria-label="查看该想法及原图" hidden>
+			<span class="tp-clipped-frame">
+				<img class="tp-clipped-img" id="tp-clipped-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async">
+			</span>
+			<svg class="tp-paperclip" viewBox="0 0 22 58" width="22" height="58" aria-hidden="true" focusable="false">
+				<path class="tp-clip-shadow" d="M 3.5 11.5 L 3.5 46 C 3.5 53 14 53 14 46 L 14 30 C 14 25.5 8 25.5 8 30 L 8 42.5" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+				<path class="tp-clip-wire" d="M 16.5 11.5 L 16.5 8.5 C 16.5 1.5 3.5 1.5 3.5 8.5 L 3.5 46 C 3.5 53 14 53 14 46 L 14 30 C 14 25.5 8 25.5 8 30 L 8 42.5" fill="none" stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round"/>
+				<circle class="tp-clip-tip" cx="8" cy="42.5" r="1.15"/>
+				<path class="tp-clip-glint" d="M 16 11 L 16 8.5 C 16 2.2 4 2.2 4 8.5 L 4 46 C 4 52.2 13.4 52.2 13.4 46 L 13.4 30 C 13.4 26.1 8.5 26.1 8.5 30 L 8.5 42" fill="none" stroke-width="0.7" stroke-linecap="round"/>
+			</svg>
+		</a>
+
+		<div class="tp-top-bar">
+			<div class="tp-postcode" id="tp-postcode" aria-label="明信片日期邮编">
+				<span class="tp-code-box"></span>
+				<span class="tp-code-box"></span>
+				<span class="tp-code-box"></span>
+				<span class="tp-code-box"></span>
+				<span class="tp-code-box"></span>
+				<span class="tp-code-box"></span>
+			</div>
+			<div class="tp-header-mark" aria-hidden="true">
+				<span class="tp-header-en">POST CARD</span>
+				<span class="tp-header-zh">明 信 片</span>
+			</div>
+		</div>
+
+		<div class="tp-body">
+			<div class="tp-message-col">
+				<div class="tp-message-date">
+					<span class="tp-date-period" id="tp-date-period"></span>
+					<span class="tp-date-sep" aria-hidden="true">·</span>
+					<span class="tp-date-day" id="tp-date-day"></span>
+					<span class="tp-has-img" id="tp-has-img" hidden>含图</span>
+				</div>
+				<div class="tp-message-wrap">
+					<p class="tp-message-text" id="tp-message-text" aria-live="polite"></p>
+				</div>
+				<div class="tp-message-foot">
+					<a class="tp-source-link" id="tp-source-link" href="{{ site.baseurl }}/thought/">
+						<span id="tp-source-label">查看原条目</span><span class="tp-source-arrow" aria-hidden="true">→</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="tp-divider" aria-hidden="true"></div>
+
+			<div class="tp-address-col">
+				<div class="tp-postage-area" aria-hidden="true">
+					<svg class="tp-postmark" viewBox="0 0 156 76" width="156" height="76" focusable="false">
+						<g fill="none" stroke="currentColor">
+							<circle cx="38" cy="38" r="32" stroke-width="1.25"/>
+							<circle cx="38" cy="38" r="22.5" stroke-width="0.75" stroke-dasharray="2 1.5"/>
+							<line x1="12" y1="30" x2="64" y2="30" stroke-width="0.8"/>
+							<line x1="12" y1="46" x2="64" y2="46" stroke-width="0.8"/>
+							<path d="M74 22 Q86 15 98 22 T122 22 T146 22" stroke-width="1.15" stroke-linecap="round"/>
+							<path d="M76 32 Q88 25 100 32 T124 32 T148 32" stroke-width="1.15" stroke-linecap="round"/>
+							<path d="M76 42 Q88 35 100 42 T124 42 T148 42" stroke-width="1.15" stroke-linecap="round"/>
+							<path d="M74 52 Q86 45 98 52 T122 52 T146 52" stroke-width="1.15" stroke-linecap="round"/>
+						</g>
+						<text x="38" y="21.5" text-anchor="middle" font-size="5.3" letter-spacing="1.2" fill="currentColor" font-family="'American Typewriter', 'Solway', serif">JON.OBSERVER</text>
+						<text x="38" y="40.5" text-anchor="middle" font-size="7.4" font-weight="600" letter-spacing="0.4" fill="currentColor" font-family="'American Typewriter', 'Solway', serif" id="tp-postmark-date">2025.01</text>
+						<text x="38" y="57.5" text-anchor="middle" font-size="5.2" letter-spacing="1.4" fill="currentColor" font-family="'American Typewriter', 'Solway', serif">BEIJING</text>
+					</svg>
+					<div class="tp-stamp">
+						<div class="tp-stamp-inner">
+							<span class="tp-stamp-top">JON POST</span>
+							<svg class="tp-stamp-seal" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+								<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" d="M19 5.5H6.5L18.5 16.5M5.5 8.5L17.5 18.5H5"/>
+							</svg>
+							<span class="tp-stamp-val" id="tp-stamp-year">2025</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="tp-address-lines">
+					<div class="tp-addr-line">
+						<span class="tp-addr-label">TO</span>
+						<span class="tp-addr-val tp-addr-mono">You</span>
+					</div>
+					<div class="tp-addr-line">
+						<span class="tp-addr-label">FROM</span>
+						<span class="tp-addr-val tp-addr-mono">Jon Showing</span>
+					</div>
+					<div class="tp-addr-line">
+						<span class="tp-addr-label">ARCHIVE</span>
+						<a class="tp-addr-val tp-addr-link" id="tp-addr-archive" href="{{ site.baseurl }}/thought/">日常想法存档</a>
+					</div>
+					<div class="tp-addr-foot">
+						<span class="tp-addr-note">THOUGHT ARCHIVE · 2018–2025</span>
+						<span class="tp-addr-counter" id="tp-counter"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

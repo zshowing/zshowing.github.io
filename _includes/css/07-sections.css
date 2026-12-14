@@ -69,6 +69,23 @@
   color: var(--text-color);
   margin-bottom: 5px;
   margin-left: -3px;
+  scroll-margin-top: 28px;
+}
+
+.thought-content h3:target,
+.thought-content h3.is-hash-target {
+  color: var(--color-red);
+  animation: thoughtTargetPulse 2s ease;
+}
+
+@keyframes thoughtTargetPulse {
+  0% {
+    background-color: var(--color-red-soft);
+    border-radius: 3px;
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 .thought-content h3::before {

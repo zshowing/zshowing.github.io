@@ -1,0 +1,55 @@
+---
+layout: null
+---
+{% assign thought_pages = site.pages | where: "layout", "thought" | sort: "date" | reverse %}
+{"periods":[
+{% for thought in thought_pages %}{% unless forloop.first %},{% endunless %}[{{ thought.date | date: "%Y" | jsonify }},{{ thought.title | default: "" | strip_html | strip | jsonify }},{{ thought.url | prepend: site.baseurl | jsonify }}]{% endfor %}
+],"items":[
+{% assign has_item = false %}
+{% for thought in thought_pages %}
+{% assign p_idx = forloop.index0 %}
+{% assign html = thought.content | markdownify %}
+{% assign chunks = html | split: '<h3 ' %}
+{% for chunk in chunks offset: 1 %}
+  {% assign h_parts = chunk | split: '</h3>' %}
+  {% if h_parts.size >= 2 %}
+    {% assign h_open = h_parts[0] %}
+    {% assign anchor_id = "" %}
+    {% if h_open contains 'id="' %}
+      {% assign anchor_id = h_open | split: 'id="' | last | split: '"' | first %}
+    {% endif %}
+    {% assign date_label = h_open | split: '>' | last | strip_html | normalize_whitespace | strip %}
+    {% assign body_html = h_parts[1] | split: '<h2' | first %}
+    {% assign img_src = "" %}
+    {% if body_html contains '<img' %}
+      {% assign after_img = body_html | split: '<img' %}
+      {% assign first_img_tag = after_img[1] | split: '>' | first %}
+      {% if first_img_tag contains 'src="' %}
+        {% assign img_src = first_img_tag | split: 'src="' | last | split: '"' | first | strip %}
+      {% endif %}
+    {% endif %}
+    {% assign body_text = body_html | replace: '</p>', '§BR§' | replace: '<br />', '§BR§' | replace: '<br/>', '§BR§' | replace: '<br>', '§BR§' | replace: '</blockquote>', '§BR§' | replace: '</li>', '§BR§' | strip_html | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&nbsp;', ' ' | replace: '&amp;', '&' %}
+    {% assign lines = body_text | split: '§BR§' %}
+    {% assign clean_lines = "" | split: "" %}
+    {% for ln in lines %}
+      {% assign t_ln = ln | normalize_whitespace | strip %}
+      {% if t_ln != "" %}
+        {% assign clean_lines = clean_lines | push: t_ln %}
+      {% endif %}
+    {% endfor %}
+    {% assign joined = clean_lines | join: "
+" | strip %}
+    {% assign text_len = joined | size %}
+    {% if text_len >= 18 %}
+      {% assign is_truncated = 0 %}
+      {% assign final_text = joined %}
+      {% if text_len > 320 %}
+        {% assign final_text = joined | truncate: 320, "…" %}
+        {% assign is_truncated = 1 %}
+      {% endif %}
+{% if has_item %},{% endif %}{% assign has_item = true %}[{{ p_idx }},{{ date_label | jsonify }},{{ anchor_id | jsonify }},{{ final_text | jsonify }},{{ img_src | jsonify }},{{ is_truncated }}]
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% endfor %}
+]}

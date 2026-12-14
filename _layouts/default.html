@@ -64,10 +64,11 @@
 	{% endunless %}
 	{% assign asset_v = site.time | date: '%s' %}
 	{% assign show_postcard = false %}
+	{% assign show_thought_postcard = false %}
 	{% if page.url == '/' or page.category == 'bloglist' %}
 	  {% assign show_postcard = true %}
 	{% elsif page.category == 'thought' and page.layout != 'thought' %}
-	  {% assign show_postcard = true %}
+	  {% assign show_thought_postcard = true %}
 	{% endif %}
 	{% if show_postcard %}
 	<script>
@@ -99,6 +100,7 @@
 	          { "not": { "href_matches": "/feed.*" } },
 	          { "not": { "href_matches": "/search.json" } },
 	          { "not": { "href_matches": "/preview.json" } },
+	          { "not": { "href_matches": "/thought/moments.json" } },
 	          { "not": { "href_matches": "/sitemap.xml" } },
 	          { "not": { "href_matches": "/robots.txt" } },
 	          { "not": { "href_matches": "/assets/*" } },
@@ -116,6 +118,7 @@
 	          { "not": { "href_matches": "/feed.*" } },
 	          { "not": { "href_matches": "/search.json" } },
 	          { "not": { "href_matches": "/preview.json" } },
+	          { "not": { "href_matches": "/thought/moments.json" } },
 	          { "not": { "href_matches": "/sitemap.xml" } },
 	          { "not": { "href_matches": "/robots.txt" } },
 	          { "not": { "href_matches": "/assets/*" } },
@@ -135,6 +138,9 @@
 	{% if show_postcard %}
 	<script src="/assets/js/data/home-photos.js?v={{ asset_v }}" defer></script>
 	<script src="/assets/js/home-postcard.js?v={{ asset_v }}" defer></script>
+	{% endif %}
+	{% if show_thought_postcard %}
+	<script src="/assets/js/thought-postcard.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.url == '/' %}
 	<script src="/assets/js/home-threads.js?v={{ asset_v }}" defer></script>
@@ -281,6 +287,8 @@
 			</div>
 		</div>
 	</div>
+	{% elsif show_thought_postcard %}
+	{% include thought-postcard.html %}
 	{% endif %}
 	<main id="main-content" class="{% if page.layout == 'photo_set' %}photolist-wrapper
 		{% elsif page.category == 'photo' or page.category == 'projectlist' %}photoset-wrapper

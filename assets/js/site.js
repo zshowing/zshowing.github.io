@@ -712,6 +712,117 @@ function initImageLoadIndicators() {
   });
 }
 
+function initHashAnchorScroll() {
+  function resolveHashTarget() {
+    const rawHash = window.location.hash;
+    if (!rawHash || rawHash.length < 2) return null;
+    let id = rawHash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch (e) {
+      // keep raw hash if malformed
+    }
+    return document.getElementById(id);
+  }
+
+  function jumpToTarget(target) {
+    const cs = window.getComputedStyle(target);
+    const marginTop = parseFloat(cs.scrollMarginTop) || 28;
+    const targetY = Math.max(0, window.scrollY + target.getBoundingClientRect().top - marginTop);
+    if (Math.abs(window.scrollY - targetY) < 2) return;
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.round(targetY));
+    html.style.scrollBehavior = prev;
+  }
+
+  let releaseCurrentLock = null;
+
+  function lockToHashTarget() {
+    if (typeof releaseCurrentLock === 'function') {
+      releaseCurrentLock();
+      releaseCurrentLock = null;
+    }
+
+    const target = resolveHashTarget();
+    if (!target) return;
+
+    let active = true;
+    let rafId = 0;
+
+    function syncPosition() {
+      rafId = 0;
+      if (!active) return;
+      jumpToTarget(target);
+    }
+
+    function scheduleSync() {
+      if (!active || rafId) return;
+      rafId = requestAnimationFrame(syncPosition);
+    }
+
+    const scopeEl = document.getElementById('main-content') || document.body;
+    const ro = typeof ResizeObserver === 'function'
+      ? new ResizeObserver(scheduleSync)
+      : null;
+    if (ro && scopeEl) ro.observe(scopeEl);
+
+    function onLoad() {
+      scheduleSync();
+    }
+
+    function onUserInteract(e) {
+      if (e.type === 'keydown') {
+        const scrollKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+        if (!scrollKeys.includes(e.key)) return;
+      }
+      release();
+    }
+
+    function release() {
+      if (!active) return;
+      active = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      clearTimeout(expireTimer);
+      if (ro) ro.disconnect();
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('wheel', onUserInteract);
+      window.removeEventListener('touchstart', onUserInteract);
+      window.removeEventListener('pointerdown', onUserInteract);
+      window.removeEventListener('keydown', onUserInteract);
+      if (releaseCurrentLock === release) releaseCurrentLock = null;
+    }
+
+    releaseCurrentLock = release;
+    window.addEventListener('load', onLoad, { once: true });
+    window.addEventListener('wheel', onUserInteract, { passive: true });
+    window.addEventListener('touchstart', onUserInteract, { passive: true });
+    window.addEventListener('pointerdown', onUserInteract, { passive: true });
+    window.addEventListener('keydown', onUserInteract);
+
+    const expireTimer = setTimeout(release, 4500);
+
+    // 首次精准对齐，并在屏显臻宋字体加载完成后再对齐一次
+    jumpToTarget(target);
+    requestAnimationFrame(scheduleSync);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleSync);
+    }
+
+    // 触发到达目标的微高亮（避免在未滚到位时提前播完）
+    target.classList.remove('is-hash-target');
+    void target.offsetWidth;
+    target.classList.add('is-hash-target');
+  }
+
+  lockToHashTarget();
+  window.addEventListener('hashchange', lockToHashTarget);
+}
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
@@ -722,6 +833,7 @@ function initSite() {
   initHoverPrefetch();
   initDynamicCardLighting();
   initImageLoadIndicators();
+  initHashAnchorScroll();
   initLinkPreviews();
 
   if (typeof registerPostHeaders === 'function' && document.getElementById('all-posts')) {
