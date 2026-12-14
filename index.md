@@ -3,7 +3,7 @@ layout: default
 title: 主页
 ---
 
-常用网名Jon (Showing)，85后，燕京人士，沪上求学，现在仍暂居于京。
+常用网名Jon (Showing)，燕京人士，沪上求学，现在仍暂居于京。
 程序员，摄影和设计爱好者，互联网原住民，世界观察者。
 
 **职业生涯**的大半时间在开发旅行相关app的公司TouchChina工作，最终负责[从零搭架构重写了地铁通这款app](/blog/2016/09/21/the-rewrite-of-ChinaMetro-V4-0)。
