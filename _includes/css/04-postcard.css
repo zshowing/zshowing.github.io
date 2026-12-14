@@ -622,15 +622,15 @@ html[data-theme="dark"] .title-handwriting img {
   user-select: none;
 }
 
-/* 曲别针在明信片顶边将照片与明信片一同夹住（左缘紧邻中线，不裁切固定宽高，右侧不超邮票、下侧止于 THOUGHT ARCHIVE 上方留白） */
+/* 曲别针在明信片顶边将照片与明信片一同夹住（左缘可自然跨过中线少许，不裁切固定宽高，右侧不超邮票、下侧止于 THOUGHT ARCHIVE 上方留白） */
 .tp-clipped-photo {
   position: absolute;
-  top: 8px;
-  left: calc(57.8% + 14px);
+  top: -66px;
+  left: -48px;
   z-index: 4;
   display: inline-block;
   width: fit-content;
-  max-width: calc(42.2% - 24px);
+  max-width: calc(100% + 48px);
   text-decoration: none;
   border-bottom: none;
   transform: rotate(3.6deg);
@@ -916,14 +916,14 @@ html[data-theme="dark"] .tp-postmark {
   }
 
   .thought-postcard {
-    width: 92%;
+    width: 100%;
     min-height: 0;
-    padding: 18px 2px 18px;
+    padding: 18px 16px 18px;
   }
 
   .thought-postcard-controls {
     top: 12px;
-    right: 0;
+    right: 14px;
   }
 
   .tp-top-bar {
@@ -977,23 +977,45 @@ html[data-theme="dark"] .tp-postmark {
     padding: 4px 0 0;
   }
 
+  .thought-postcard.has-clipped-photo .tp-address-col {
+    min-height: 210px;
+  }
+
   .tp-postage-area {
     display: none;
   }
 
+  /* 手机竖屏：照片上缘与中间横线对齐、右缘贴齐明信片右侧并覆于 TO/FROM/ARCHIVE 之上，曲别针从右侧外缘横向夹住 */
   .tp-clipped-photo {
-    position: relative;
-    top: auto;
+    position: absolute;
+    top: -14px;
     left: auto;
-    right: auto;
-    order: 3;
-    max-width: 86%;
-    margin: 18px auto 4px;
-    transform: rotate(2.6deg);
+    right: -8px;
+    bottom: auto;
+    max-width: calc(100% + 8px);
+    margin: 0;
+    transform: rotate(2deg);
+    transform-origin: 100% 38%;
+  }
+
+  .tp-clipped-photo:hover {
+    transform: rotate(1.2deg);
+  }
+
+  .tp-clipped-frame {
+    padding: 6px 6px 12px;
   }
 
   .tp-clipped-img {
-    max-height: 280px;
+    max-height: 196px;
+  }
+
+  .tp-paperclip {
+    top: 38%;
+    left: auto;
+    right: -19px;
+    transform: rotate(90deg);
+    transform-origin: 11px 11px;
   }
 
   .tp-address-lines {
