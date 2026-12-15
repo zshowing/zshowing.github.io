@@ -167,14 +167,65 @@
 	{% endif %}
 	<script src="/assets/js/site.js?v={{ asset_v }}" defer></script>
 	<script src="/assets/js/site-stats.js?v={{ asset_v }}" defer></script>
-	<!-- Google tag (gtag.js) - 首屏渲染后再静默挂载：不阻塞解析/首屏，同时兼顾快速跳转不漏统计 -->
+	<!-- Google tag (gtag.js) - 首屏渲染后再静默挂载：不阻塞解析/首屏，同时兼顾快速跳转不漏统计；支持 ?notrack=1/0 排除站长自有设备 -->
 	<script>
 	  window.dataLayer = window.dataLayer || [];
 	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-	  gtag('config', 'G-R6BJK9WV14');
 	  (function() {
+	    var GA_ID = 'G-R6BJK9WV14';
+	    var OPT_OUT_KEY = 'jon_ga_optout';
+	    var toggled = null;
+	    var storageOk = true;
+	    var optedOut = false;
+	    try {
+	      var params = new URLSearchParams(location.search);
+	      if (params.has('notrack')) {
+	        var v = params.get('notrack');
+	        if (v === '1' || v === 'true') {
+	          optedOut = true;
+	          toggled = 'off';
+	          try { localStorage.setItem(OPT_OUT_KEY, '1'); } catch (e) { storageOk = false; }
+	        } else if (v === '0' || v === 'false') {
+	          toggled = 'on';
+	          try { localStorage.removeItem(OPT_OUT_KEY); } catch (e) { storageOk = false; }
+	        }
+	        params.delete('notrack');
+	        if (history.replaceState) {
+	          var qs = params.toString();
+	          history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+	        }
+	      }
+	    } catch (e) {}
+	    if (!toggled) {
+	      try { optedOut = localStorage.getItem(OPT_OUT_KEY) === '1'; } catch (e) {}
+	    }
+	    if (toggled) {
+	      var msg = !storageOk
+	        ? '本次已跳过统计，但无法持久化保存（可能处于无痕模式）'
+	        : (toggled === 'off' ? '已对本设备关闭 GA 统计' : '已恢复本设备 GA 统计');
+	      var showNotice = function() {
+	        if (!document.body) return;
+	        var el = document.createElement('div');
+	        el.textContent = msg;
+	        el.setAttribute('role', 'status');
+	        el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:8px 14px;border-radius:999px;background:rgba(28,26,24,0.88);color:#f7f5f0;font:13px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,0.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .25s ease;pointer-events:none;white-space:nowrap;';
+	        document.body.appendChild(el);
+	        requestAnimationFrame(function() { el.style.opacity = '1'; });
+	        setTimeout(function() {
+	          el.style.opacity = '0';
+	          setTimeout(function() { el.remove(); }, 300);
+	        }, 2400);
+	      };
+	      if (document.body) showNotice();
+	      else document.addEventListener('DOMContentLoaded', showNotice, { once: true });
+	    }
+	    if (optedOut) {
+	      window['ga-disable-' + GA_ID] = true;
+	      return;
+	    }
 	    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') return;
+	    gtag('js', new Date());
+	    gtag('config', GA_ID);
 	    var loaded = false;
 	    var timer = null;
 	    function cleanup() {
@@ -190,7 +241,7 @@
 	      cleanup();
 	      var s = document.createElement('script');
 	      s.async = true;
-	      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-R6BJK9WV14';
+	      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
 	      document.head.appendChild(s);
 	    }
 	    function arm() {
