@@ -340,7 +340,7 @@
 
 .post-series {
   margin: 40px auto 0 auto;
-  font-weight: 100;
+  font-weight: 300;
   display: inline-block;
   padding: 42px 62px;
   border: 1px solid var(--border-subtle);
@@ -385,7 +385,7 @@
 .post-series-title #series {
   padding-left: 5px;
   color: var(--ink-muted);
-  font-weight: 200;
+  font-weight: 300;
 }
 
 .post-series-title-section #series-posts {

@@ -46,7 +46,7 @@
   display: inline-block;
   color: var(--ink-muted);
   font-family: var(--font-typewriter), serif;
-  font-weight: 100;
+  font-weight: 300;
   margin-left: 10px;
 }
 
@@ -842,7 +842,7 @@ dialog.photo-lightbox::backdrop {
 .project-description {
   font-size: 1em;
   font-family: var(--font-typewriter), serif;
-  font-weight: 100;
+  font-weight: 300;
   color: var(--ink-muted);
   line-height: 1.7;
   padding-top: 5px;
