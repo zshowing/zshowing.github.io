@@ -14,16 +14,16 @@ type: 设计/程序
 
 之前有篇[日志](/blog/2016/06/26/feeling-of-belong/)总结了在这之前我在网络上寻找归属感的历程，这里只叙述自己决定着手建站的部分。
 在本站之前，我在Bluehost上面花了好几年的钱租服务器，但一直没时间和精力真正动手写，硬盘里只有一个半成品，和一些设计文稿（我戏称这些钱是「给自己留个念想」）。当时设计的首页是这样的：
-![画板 1 - v0510 - with bottom.jpg](https://img.jon.observer/archive/b92bc13fd66d87e1.jpg)
+<picture><source srcset="https://img.jon.observer/archive/b92bc13fd66d87e1.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="1800" height="1125" src="https://img.jon.observer/archive/b92bc13fd66d87e1.jpg" data-full-src="https://img.jon.observer/archive/b92bc13fd66d87e1.jpg" alt="画板 1 - v0510 - with bottom.jpg"></picture>
 
 后来扩展出了整个页面：
-![](https://img.jon.observer/archive/7e9e9019f61193d8.jpg)
-![homepage.jpg](https://img.jon.observer/archive/aad5cb91c0b01901.jpg)
+<picture><source srcset="https://img.jon.observer/archive/7e9e9019f61193d8.webp" type="image/webp"><img decoding="async" width="600" height="799" src="https://img.jon.observer/archive/7e9e9019f61193d8.jpg" data-full-src="https://img.jon.observer/archive/7e9e9019f61193d8.jpg" alt=""></picture>
+<picture><source srcset="https://img.jon.observer/archive/aad5cb91c0b01901.webp" type="image/webp"><img loading="lazy" decoding="async" width="1800" height="5660" src="https://img.jon.observer/archive/aad5cb91c0b01901.jpg" data-full-src="https://img.jon.observer/archive/aad5cb91c0b01901.jpg" alt="homepage.jpg"></picture>
 
 我还真大致把这个页面写了出来，但它显然承载不了我完整的野望。我把它放在那个Bluehost站点，随即不管它了。
 手机里还存有两张当时的效果照：
-![IMG_5997.jpeg](https://img.jon.observer/archive/5c9259c69081a3e2.jpg)
-![IMG_5873.jpeg](https://img.jon.observer/archive/5110ed929f42aca8.jpg)
+<picture><source srcset="https://img.jon.observer/archive/5c9259c69081a3e2.webp" type="image/webp"><img loading="lazy" decoding="async" width="1800" height="1351" src="https://img.jon.observer/archive/5c9259c69081a3e2.jpg" data-full-src="https://img.jon.observer/archive/5c9259c69081a3e2.jpg" alt="IMG_5997.jpeg"></picture>
+<picture><source srcset="https://img.jon.observer/archive/5110ed929f42aca8.webp" type="image/webp"><img loading="lazy" decoding="async" width="1800" height="1349" src="https://img.jon.observer/archive/5110ed929f42aca8.jpg" data-full-src="https://img.jon.observer/archive/5110ed929f42aca8.jpg" alt="IMG_5873.jpeg"></picture>
 
 顺便，可以看到，这套设计里面的Logo和几个手写文字的素材一直沿用到了现在的这个站，也算是一种传承。
 
@@ -38,7 +38,7 @@ type: 设计/程序
 在设计上，我参考了许多其他站点，但细节上还是自己把控，希望最终尽量在视觉上有统一性。值得一提的是，我有意在很多地方想向明信片的样式靠拢，因为**这些年联系越来越少的好朋友们给我寄过的实体明信片是给了我很多力量和抚慰的事物**，我想在自己的线上空间复刻这个感觉。
 
 最终形成了现在的首页：
-![截屏2023-02-28 22.25.41.jpg](https://img.jon.observer/archive/93619fedc2190d0f.jpg)
+<picture><source srcset="https://img.jon.observer/archive/93619fedc2190d0f.webp" type="image/webp"><img loading="lazy" decoding="async" width="1200" height="970" src="https://img.jon.observer/archive/93619fedc2190d0f.jpg" data-full-src="https://img.jon.observer/archive/93619fedc2190d0f.jpg" alt="截屏2023-02-28 22.25.41.jpg"></picture>
 
 这个页面的明信片每5秒钟会轮换展示我拍的照片也是我比较喜爱的设计，我建议您~~也像我一样~~打开之后一直放在那里当作屏保。
 

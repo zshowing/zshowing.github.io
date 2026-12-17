@@ -5,7 +5,7 @@ datedesc: 2019年5月
 date: 2019-05-01
 type: 播客
 ---
-![IMG_6359.jpeg](https://img.jon.observer/archive/332385297d257013.jpg)
+<picture><source srcset="https://img.jon.observer/archive/332385297d257013.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="1080" height="712" src="https://img.jon.observer/archive/332385297d257013.jpg" data-full-src="https://img.jon.observer/archive/332385297d257013.jpg" alt="IMG_6359.jpeg"></picture>
 
 难以想象，我居然录了一期播客。
 
@@ -17,7 +17,7 @@ type: 播客
 
 之前虽然对自己的说话能力之差有心理准备（这也是这档播客录制的初衷），但到真正录制的时候，还是被吓了一跳。之前我认为自己最大的问题是没法连续说出很长的话（比如3分钟以上），以及对和人分享事情这件事缺乏练习，直到我听到了自己说出的话：
 
-![WX20190505-120121@2x.jpeg](https://img.jon.observer/archive/19047103353d4791.jpg)
+<picture><source srcset="https://img.jon.observer/archive/19047103353d4791.webp" type="image/webp"><img decoding="async" width="1794" height="1150" src="https://img.jon.observer/archive/19047103353d4791.jpg" data-full-src="https://img.jon.observer/archive/19047103353d4791.jpg" alt="WX20190505-120121@2x.jpeg"></picture>
 
 （Anderson同学说这是「聊天障碍可视化」……）
 基本是在一个个地往外蹦语素，说话这个模块20年没升级真的是不行。
@@ -26,7 +26,7 @@ type: 播客
 
 最终完成的场景（2019.5.7，凌晨1:21）：
 
-![IMG_6387.jpeg](https://img.jon.observer/archive/79868afc03f2c974.jpg)
+<picture><source srcset="https://img.jon.observer/archive/79868afc03f2c974.webp" type="image/webp"><img loading="lazy" decoding="async" width="1800" height="1350" src="https://img.jon.observer/archive/79868afc03f2c974.jpg" data-full-src="https://img.jon.observer/archive/79868afc03f2c974.jpg" alt="IMG_6387.jpeg"></picture>
 
 一共加起来有40分钟左右，花的时间相比之下完全不成比例。
 但是，这也算是一个还算可以的起步了。
