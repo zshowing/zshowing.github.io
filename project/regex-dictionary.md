@@ -15,3 +15,8 @@ type: 工具
 这个网页以一种可视化的模式实现了这个需求，你甚至不用自己输入那些复杂的语法，直接点击相应的按钮就行。
 
 试用地址：[https://jon.observer/RegexDictionary/](https://jon.observer/RegexDictionary/)
+
+### 版本记录
+
+|2026.2.24|V1.0 By Codex 实现基本功能|
+|12.17|V1.1 By Gemini Neon 全面重构|

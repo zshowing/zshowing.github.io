@@ -5,13 +5,15 @@ category: projectlist
 ---
 {% include title-handwriting.html text="作品展示" name="projects" width=1188 height=409 %}
 {% assign project_pages = site.pages | where: "layout", "project" %}
+{% assign project_webp_paths = site.static_files | where_exp: "f", "f.path contains '/assets/projects/'" | map: "path" %}
 <div class="project-list project-important">
 	{% assign important_projects = project_pages | where: 'important', 'true' %}
 	{% for project_page in important_projects %}
 	{% assign dim = site.data.project_dims[project_page.cover] %}
+	{% assign cover_webp = '/assets/projects/' | append: project_page.cover | append: '.webp' %}
 	<div class="project-single-important">
 		<div class="project-single-image">
-			<a class="project-thumbnail" href="{{ project_page.url }}"><picture><source srcset="/assets/projects/{{ project_page.cover }}.webp" type="image/webp"><img {% if forloop.first %}fetchpriority="high"{% elsif forloop.index > 2 %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="/assets/projects/{{ project_page.cover }}.jpeg" alt="{{ project_page.title | escape }}"></picture></a>
+			<a class="project-thumbnail" href="{{ project_page.url }}"><picture>{% if project_webp_paths contains cover_webp %}<source srcset="{{ cover_webp }}" type="image/webp">{% endif %}<img {% if forloop.first %}fetchpriority="high"{% elsif forloop.index > 2 %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="/assets/projects/{{ project_page.cover }}.jpeg" alt="{{ project_page.title | escape }}"></picture></a>
 		<span class="project-date"><span class="vt-date-text">{{ project_page.datedesc }}</span> ©</span>
 		</div>
 		<div class="project-meta">
@@ -26,9 +28,10 @@ category: projectlist
 	{% assign normal_projects = project_pages | where: 'important', 'false' | sort: 'date' | reverse %}
 	{% for project_page in normal_projects %}
 		{% assign dim = site.data.project_dims[project_page.cover] %}
+		{% assign cover_webp = '/assets/projects/' | append: project_page.cover | append: '.webp' %}
 		<div class="project-single-normal">
 			<div class="project-single-image">
-				<a class="project-thumbnail" href="{{ project_page.url }}"><picture><source srcset="/assets/projects/{{ project_page.cover }}.webp" type="image/webp"><img loading="lazy" decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="/assets/projects/{{ project_page.cover }}.jpeg" alt="{{ project_page.title | escape }}"></picture></a>
+				<a class="project-thumbnail" href="{{ project_page.url }}"><picture>{% if project_webp_paths contains cover_webp %}<source srcset="{{ cover_webp }}" type="image/webp">{% endif %}<img loading="lazy" decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="/assets/projects/{{ project_page.cover }}.jpeg" alt="{{ project_page.title | escape }}"></picture></a>
 			</div>
 			<div class="project-title"><span class="project-type">{% if project_page.type != nil %}{{ project_page.type }}{% endif %}</span><a class="project-thumbnail" href="{{ project_page.url }}">{{ project_page.title }}</a></div>
 		</div>
