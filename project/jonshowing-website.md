@@ -4,6 +4,8 @@ cover: jonshowing-website
 datedesc: 2016年，2023年，2026年
 date: 2023-03-01
 type: 设计/程序
+important: "true"
+description: 即本网站。从零开始一砖一瓦地纯手工打造，寄托了我对于在网络上建个精神角落的向往。当然在2026年由AI从里到外彻底翻修了一遍。
 ---
 
 2022年9月17号，我写道：
