@@ -15,3 +15,18 @@ type: 工具
 确实没想到几乎纯跟AI唠嗑，顶多再加上点debug就能做出来这样的效果。但另一方面，只有我才知道让它往哪个方向进行修改啊。
 
 试用地址：[https://jon.observer/BeijingMetroTravelTimeVisualization/](https://jon.observer/BeijingMetroTravelTimeVisualization/)
+
+---
+
+在12月借助Gemini Neon进行了一版更新：
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://img.jon.observer/archive/beijingmetrovisualization-dark-resized.gif">
+  <source media="(prefers-color-scheme: light)" srcset="https://img.jon.observer/archive/beijingmetrovisualization-resized.gif">
+  <img alt="功能预览图" src="https://img.jon.observer/archive/beijingmetrovisualization.gif" width="600">
+</picture>
+
+### 版本记录
+
+|2026.3.11|V1.0 By Codex 实现基本功能|
+|12.17|V1.1 By Gemini Neon 全面重构|
