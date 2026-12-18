@@ -23,6 +23,9 @@
     1: '一星'
   };
 
+  // 刚使用豆瓣时一次性集中补标历史条目的异常年份：图表中标灰、打星号，不计入峰值与年均统计
+  const EXCLUDED_YEARS = new Set([2009]);
+
   function svgEl(tag, attrs, text) {
     const el = document.createElementNS(SVG_NS, tag);
     if (attrs) {
@@ -240,16 +243,29 @@
       book: row.book,
       movie: row.movie,
       game: row.game,
-      value: scope === 'all' ? row.total : row[scope]
+      value: scope === 'all' ? row.total : row[scope],
+      excluded: EXCLUDED_YEARS.has(row.year)
     }));
 
-    let peakRow = yearRows[0] || { year: spanStart, value: 0 };
-    yearRows.forEach((r) => {
+    const eligibleRows = yearRows.filter((r) => !r.excluded);
+    const peakPool = eligibleRows.length ? eligibleRows : yearRows;
+    let peakRow = peakPool[0] || { year: spanStart, value: 0 };
+    peakPool.forEach((r) => {
       if (r.value > peakRow.value) peakRow = r;
     });
 
+    let excludedTotal = 0;
+    let excludedYearsCount = 0;
+    yearRows.forEach((r) => {
+      if (r.excluded && r.year >= spanStart && r.year <= spanEnd && r.value > 0) {
+        excludedTotal += r.value;
+        excludedYearsCount += 1;
+      }
+    });
+
     const spanYears = Math.max(1, spanEnd - spanStart + 1);
-    const avgPerYear = total / spanYears;
+    const effectiveSpanYears = Math.max(1, spanYears - excludedYearsCount);
+    const avgPerYear = Math.max(0, total - excludedTotal) / effectiveSpanYears;
     const overallRating = computeRatingSubset(agg, scope, null);
 
     return {
@@ -264,6 +280,9 @@
       spanStart,
       spanEnd,
       spanYears,
+      effectiveSpanYears,
+      excludedTotal,
+      excludedYearsCount,
       avgPerYear,
       peakRow,
       yearRows
@@ -382,8 +401,23 @@
     const labelNodes = [];
 
     const anchorSet = new Set();
+    const excludedAnchorSet = new Set();
     rows.forEach((r, idx) => {
-      if (idx === 0 || idx === rows.length - 1 || (r.year % 3 === 0 && idx >= 2 && idx <= rows.length - 3)) {
+      if (r.excluded && r.value > 0) {
+        anchorSet.add(idx);
+        excludedAnchorSet.add(idx);
+      }
+    });
+    rows.forEach((r, idx) => {
+      if (idx === 0 || idx === rows.length - 1) {
+        anchorSet.add(idx);
+      } else if (
+        r.year % 3 === 0 &&
+        idx >= 2 &&
+        idx <= rows.length - 3 &&
+        !excludedAnchorSet.has(idx - 1) &&
+        !excludedAnchorSet.has(idx + 1)
+      ) {
         anchorSet.add(idx);
       }
     });
@@ -391,12 +425,15 @@
     rows.forEach((row, idx) => {
       const cx = padL + slotW * (idx + 0.5);
       const bx = cx - barW / 2;
+      const isExcluded = Boolean(row.excluded && row.value > 0);
 
       const colG = svgEl('g', {
-        class: 'acgbm-bar-col',
+        class: isExcluded ? 'acgbm-bar-col is-excluded' : 'acgbm-bar-col',
         tabindex: '0',
         role: 'button',
-        'aria-label': `${row.year} 年共 ${row.value} 条`
+        'aria-label': isExcluded
+          ? `${row.year} 年共 ${row.value} 条（历史补标，不计入峰值与年均统计）`
+          : `${row.year} 年共 ${row.value} 条`
       });
 
       // 全列命中背景置于柱段底层，确保各色柱段可精确识别点击的媒介类型
@@ -418,52 +455,92 @@
         class: 'acgbm-col-bg'
       }));
 
-      // 堆叠柱段（影 -> 书 -> 游）
-      let currentBottom = padT + plotH;
-      const segOrder = stats.scope === 'all' ? SERIES : stats.activeSeries;
-      const activeSegs = segOrder.filter((s) => row[s.key] > 0);
+      let barTopY = padT + plotH;
 
-      activeSegs.forEach((s, segIdx) => {
-        const val = row[s.key];
-        const rawH = (val / yMax) * plotH;
-        const gap = segIdx > 0 && rawH >= 3 ? 1 : 0;
-        const segH = Math.max(2, rawH - gap);
-        const segY = currentBottom - gap - segH;
+      if (isExcluded) {
+        // 异常补标年份：统一中性灰柱；若超出常规坐标上限，用斜向截断缺口标识 off-scale 数值
+        const yBot = padT + plotH;
+        const fillGray = 'var(--acgbm-excluded-bar, #cfcbc3)';
+        if (row.value > yMax) {
+          const yTop = padT + 2;
+          const x1 = bx;
+          const x2 = bx + barW;
+          const yMid = padT + 26;
+          const halfGap = 1.8;
+          const tilt = 2.5;
+          const topD = `M ${x1.toFixed(1)} ${yTop.toFixed(1)} L ${x2.toFixed(1)} ${yTop.toFixed(1)} L ${x2.toFixed(1)} ${(yMid - halfGap - tilt).toFixed(1)} L ${x1.toFixed(1)} ${(yMid - halfGap + tilt).toFixed(1)} Z`;
+          const botD = `M ${x1.toFixed(1)} ${(yMid + halfGap + tilt).toFixed(1)} L ${x2.toFixed(1)} ${(yMid + halfGap - tilt).toFixed(1)} L ${x2.toFixed(1)} ${yBot.toFixed(1)} L ${x1.toFixed(1)} ${yBot.toFixed(1)} Z`;
+          colG.appendChild(svgEl('path', { d: topD, fill: fillGray, class: 'acgbm-bar-seg is-excluded' }));
+          colG.appendChild(svgEl('path', { d: botD, fill: fillGray, class: 'acgbm-bar-seg is-excluded' }));
+          barTopY = yTop;
+        } else {
+          const segH = Math.max(2, (row.value / yMax) * plotH);
+          const segY = yBot - segH;
+          colG.appendChild(svgEl('rect', {
+            x: bx.toFixed(1),
+            y: segY.toFixed(1),
+            width: barW.toFixed(1),
+            height: segH.toFixed(1),
+            rx: '1',
+            fill: fillGray,
+            class: 'acgbm-bar-seg is-excluded'
+          }));
+          barTopY = segY;
+        }
+      } else {
+        // 堆叠柱段（影 -> 书 -> 游）
+        let currentBottom = padT + plotH;
+        const segOrder = stats.scope === 'all' ? SERIES : stats.activeSeries;
+        const activeSegs = segOrder.filter((s) => row[s.key] > 0);
 
-        colG.appendChild(svgEl('rect', {
-          x: bx.toFixed(1),
-          y: segY.toFixed(1),
-          width: barW.toFixed(1),
-          height: segH.toFixed(1),
-          rx: segIdx === activeSegs.length - 1 ? '1' : '0',
-          fill: s.color,
-          'data-series': s.key,
-          class: 'acgbm-bar-seg'
-        }));
-        currentBottom = segY;
-      });
+        activeSegs.forEach((s, segIdx) => {
+          const val = row[s.key];
+          const rawH = (val / yMax) * plotH;
+          const gap = segIdx > 0 && rawH >= 3 ? 1 : 0;
+          const segH = Math.max(2, rawH - gap);
+          const segY = currentBottom - gap - segH;
 
-      const barTopY = activeSegs.length ? currentBottom : padT + plotH;
-      const isPeak = row.year === stats.peakRow.year && row.value > 0;
+          colG.appendChild(svgEl('rect', {
+            x: bx.toFixed(1),
+            y: segY.toFixed(1),
+            width: barW.toFixed(1),
+            height: segH.toFixed(1),
+            rx: segIdx === activeSegs.length - 1 ? '1' : '0',
+            fill: s.color,
+            'data-series': s.key,
+            class: 'acgbm-bar-seg'
+          }));
+          currentBottom = segY;
+        });
+
+        barTopY = activeSegs.length ? currentBottom : padT + plotH;
+      }
+
+      const isPeak = !isExcluded && row.year === stats.peakRow.year && row.value > 0;
 
       if (row.value > 0) {
         colG.appendChild(svgEl('text', {
           x: cx.toFixed(1),
           y: Math.max(12, barTopY - 6).toFixed(1),
           'text-anchor': 'middle',
-          class: isPeak ? 'acgbm-bar-val is-peak' : 'acgbm-bar-val'
-        }, row.value));
+          class: isExcluded
+            ? 'acgbm-bar-val is-excluded-val'
+            : (isPeak ? 'acgbm-bar-val is-peak' : 'acgbm-bar-val')
+        }, isExcluded ? `${row.value}*` : row.value));
       }
 
       barsGroup.appendChild(colG);
       colNodes.push(colG);
 
+      const xLabelClasses = ['acgbm-x-label'];
+      if (anchorSet.has(idx)) xLabelClasses.push('is-anchor');
+      if (isExcluded) xLabelClasses.push('is-excluded-label');
       const xLabel = svgEl('text', {
         x: cx.toFixed(1),
         y: (padT + plotH + 17).toFixed(1),
         'text-anchor': 'middle',
-        class: anchorSet.has(idx) ? 'acgbm-x-label is-anchor' : 'acgbm-x-label'
-      }, row.year);
+        class: xLabelClasses.join(' ')
+      }, isExcluded ? `${row.year}*` : row.year);
       axisGroup.appendChild(xLabel);
       labelNodes.push(xLabel);
     });
@@ -497,9 +574,10 @@
       }
 
       const row = rows[idx];
+      const isExcludedRow = Boolean(row.excluded && row.value > 0);
       const yearSpan = document.createElement('strong');
       yearSpan.className = 'acgbm-readout-key';
-      yearSpan.textContent = `${row.year} 年`;
+      yearSpan.textContent = isExcludedRow ? `${row.year} 年*` : `${row.year} 年`;
       readoutEl.appendChild(yearSpan);
 
       if (stats.scope === 'all') {
@@ -539,6 +617,13 @@
         detail.className = 'acgbm-readout-detail';
         detail.textContent = `${s.full} ${row.value}`;
         readoutEl.appendChild(detail);
+      }
+
+      if (isExcludedRow) {
+        const noteSpan = document.createElement('span');
+        noteSpan.className = 'acgbm-readout-note';
+        noteSpan.textContent = '历史补标 · 不计入峰值与年均';
+        readoutEl.appendChild(noteSpan);
       }
 
       if (row.value > 0) {
@@ -1019,6 +1104,8 @@
     const kpiStrip = document.createElement('div');
     kpiStrip.className = 'acgbm-kpi-strip';
 
+    const hasExcluded = trendStats.excludedTotal > 0;
+
     const kpis = [
       {
         label: state.scope === 'all' ? '总标记' : `${SERIES_BY_KEY[state.scope].full}总计`,
@@ -1026,14 +1113,14 @@
         sub: `${trendStats.spanStart}–${trendStats.spanEnd} · ${trendStats.spanYears} 年`
       },
       {
-        label: '年均记录',
+        label: hasExcluded ? '年均记录*' : '年均记录',
         value: trendStats.avgPerYear.toFixed(1),
         sub: state.scope === 'all'
           ? `影 ${formatInt(agg.typeSummary.movie.total)} · 书 ${formatInt(agg.typeSummary.book.total)} · 游 ${formatInt(agg.typeSummary.game.total)}`
-          : `跨度 ${trendStats.spanYears} 年`
+          : (hasExcluded ? `跨度 ${trendStats.spanYears} 年 · 计 ${trendStats.effectiveSpanYears} 年` : `跨度 ${trendStats.spanYears} 年`)
       },
       {
-        label: '峰值年份',
+        label: hasExcluded ? '峰值年份*' : '峰值年份',
         value: String(trendStats.peakRow.year),
         sub: `当年 ${formatInt(trendStats.peakRow.value)} 条`
       },
@@ -1128,6 +1215,12 @@
     });
 
     trendPanel.appendChild(trendChartApi.svg);
+    if (hasExcluded) {
+      const trendNote = document.createElement('div');
+      trendNote.className = 'acgbm-panel-note acgbm-trend-note';
+      trendNote.textContent = `* 2009 年为刚使用豆瓣时一次性标注了太多历史条目（共 ${formatInt(trendStats.excludedTotal)} 条），故标灰且不计入峰值与年均统计。`;
+      trendPanel.appendChild(trendNote);
+    }
     bodyEl.appendChild(trendPanel);
 
     renderLowerSection(lowerGrid, agg, state, onSelectScope, handleClearYear, onJumpFilter);

@@ -11,6 +11,7 @@
   --acgbm-track: #eae8e3;
   --acgbm-avg-stroke: #8c877f;
   --acgbm-star-bg: #e2dfd9;
+  --acgbm-excluded-bar: #cfcbc3;
 }
 
 .acgbm-stats-head {
@@ -216,6 +217,11 @@
   color: var(--ink-secondary);
 }
 
+.acgbm-readout-note {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
 .acgbm-readout-chips {
   display: inline-flex;
   align-items: center;
@@ -352,6 +358,14 @@
   transition: opacity 0.18s ease;
 }
 
+.acgbm-bar-col.is-excluded .acgbm-bar-seg {
+  opacity: 0.78;
+}
+
+.acgbm-bar-col.is-excluded.is-active .acgbm-bar-seg {
+  opacity: 0.96;
+}
+
 .acgbm-bar-seg.is-seg-dimmed {
   opacity: 0.35;
 }
@@ -374,12 +388,23 @@
   opacity: 0.85;
 }
 
-.acgbm-bars.has-active .acgbm-bar-val.is-peak {
+.acgbm-bar-val.is-excluded-val {
+  fill: var(--ink-subtle);
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+.acgbm-bars.has-active .acgbm-bar-val.is-peak,
+.acgbm-bars.has-active .acgbm-bar-val.is-excluded-val {
   opacity: 0;
 }
 
 .acgbm-bar-col.is-active .acgbm-bar-val {
   opacity: 1;
+}
+
+.acgbm-bar-col.is-excluded.is-active .acgbm-bar-val.is-excluded-val {
+  fill: var(--ink-secondary);
 }
 
 .acgbm-x-label {
@@ -474,6 +499,11 @@
   font-size: 11px;
   color: var(--ink-subtle);
   font-variant-numeric: tabular-nums;
+}
+
+.acgbm-trend-note {
+  margin-top: 6px;
+  line-height: 1.5;
 }
 
 /* 右侧均分与构成栏 */

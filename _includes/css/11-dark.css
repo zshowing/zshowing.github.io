@@ -167,4 +167,5 @@ html[data-theme="dark"] .acgbm-stats {
   --acgbm-track: #2a2826;
   --acgbm-avg-stroke: #747068;
   --acgbm-star-bg: #34322f;
+  --acgbm-excluded-bar: #44413c;
 }
