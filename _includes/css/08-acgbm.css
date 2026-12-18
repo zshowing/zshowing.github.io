@@ -621,28 +621,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.acgbm-share-bar {
-  display: flex;
-  width: 100%;
-  height: 6px;
-  gap: 1.5px;
-  margin-top: 8px;
-  border-radius: 1px;
-  overflow: hidden;
-}
-
-.acgbm-share-seg {
-  display: block;
-  height: 100%;
-  min-width: 3px;
-}
-
-.acgbm-share-meta {
-  font-size: 11px;
-  color: var(--ink-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
 /* Top Pick & 书影游归档列表 */
 .movie-list .movie-title {
   cursor: pointer;

@@ -973,7 +973,7 @@
 
     const compareTitle = document.createElement('div');
     compareTitle.className = 'acgbm-panel-label';
-    compareTitle.textContent = '各媒介全期均分与占比';
+    compareTitle.textContent = '各媒介全期均分';
     compareBlock.appendChild(compareTitle);
 
     const sortedTypes = ['game', 'book', 'movie'].map((key) => ({
@@ -1011,27 +1011,6 @@
       btn.appendChild(val);
       compareBlock.appendChild(btn);
     });
-
-    const shareBar = document.createElement('div');
-    shareBar.className = 'acgbm-share-bar';
-    shareBar.setAttribute('aria-hidden', 'true');
-    SERIES.forEach((s) => {
-      const count = agg.typeSummary[s.key].total;
-      const seg = document.createElement('span');
-      seg.className = 'acgbm-share-seg';
-      seg.style.width = ((count / Math.max(1, agg.grandTotal)) * 100).toFixed(2) + '%';
-      seg.style.backgroundColor = s.color;
-      shareBar.appendChild(seg);
-    });
-    compareBlock.appendChild(shareBar);
-
-    const shareMeta = document.createElement('div');
-    shareMeta.className = 'acgbm-share-meta';
-    shareMeta.textContent = SERIES.map((s) => {
-      const c = agg.typeSummary[s.key].total;
-      return `${s.label} ${formatPct(c, agg.grandTotal)}`;
-    }).join(' · ');
-    compareBlock.appendChild(shareMeta);
 
     col.appendChild(compareBlock);
     return col;
