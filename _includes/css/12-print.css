@@ -137,8 +137,20 @@
 
   blockquote::before,
   html[data-theme="dark"] blockquote::before {
-    color: #777 !important;
-    opacity: 0.35 !important;
+    background-color: #000 !important;
+    opacity: 0.055 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  blockquote.is-latin,
+  blockquote.is-latin p,
+  blockquote.is-latin li,
+  blockquote:lang(en),
+  blockquote:lang(en) p,
+  blockquote:lang(en) li {
+    line-height: 1.5 !important;
+    text-align: left !important;
   }
 
   .post-end-glyph {

@@ -823,6 +823,24 @@ function initHashAnchorScroll() {
   window.addEventListener('hashchange', lockToHashTarget);
 }
 
+function initLatinBlockquotes() {
+  const quotes = document.querySelectorAll('blockquote');
+  if (!quotes.length) return;
+
+  quotes.forEach((bq) => {
+    const raw = (bq.textContent || '').replace(/https?:\/\/\S+/gi, '');
+    const latin = (raw.match(/[A-Za-z]/g) || []).length;
+    if (latin < 12) return;
+    const cjk = (raw.match(/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length;
+    if (cjk * 6 < latin) {
+      bq.classList.add('is-latin');
+      if (!bq.hasAttribute('lang')) {
+        bq.setAttribute('lang', 'en');
+      }
+    }
+  });
+}
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
@@ -833,6 +851,7 @@ function initSite() {
   initHoverPrefetch();
   initDynamicCardLighting();
   initImageLoadIndicators();
+  initLatinBlockquotes();
   initHashAnchorScroll();
   initLinkPreviews();
 

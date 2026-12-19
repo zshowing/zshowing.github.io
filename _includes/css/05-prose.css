@@ -42,13 +42,15 @@ code {
   font-size: 13px !important;
 }
 
-/* 实体书引录段：极淡暖纸微衬 + 宋版外粗内细双竖线 + 浅朱砂弯引号角标 */
+/* 实体书引录段：极淡暖纸微衬 + 克制淡朱灰宋版双竖线 + 左上角铺底大号淡灰雕版引号 */
 blockquote {
   position: relative;
-  margin: 1.65em 0;
-  padding: 14px 22px 14px 36px;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 1.8em 0;
+  padding: 36px 38px 28px 42px;
   background-color: var(--bg-surface);
-  border-left: 2px solid var(--color-red-border);
+  border-left: 2px solid #c9b8b2;
   box-shadow: inset 2px 0 0 var(--bg-surface), inset 3px 0 0 var(--border-default);
   border-radius: 0 3px 3px 0;
   color: var(--blockquote-color);
@@ -59,21 +61,28 @@ blockquote {
   hanging-punctuation: allow-end;
 }
 
+html[data-theme="dark"] blockquote {
+  border-left-color: #634e49;
+}
+
 blockquote::before {
-  content: "\201C";
+  content: "";
   position: absolute;
-  top: 10px;
-  left: 11px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 28px;
-  line-height: 1;
-  color: var(--color-red);
-  opacity: 0.22;
+  left: 16px;
+  top: 8px;
+  width: 92px;
+  height: 74px;
+  background-color: var(--ink-strong);
+  opacity: 0.048;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 96'%3E%3Cpath fill='%23000' d='M8 66C8 33 25 13 49 5L51 11C32 19 23 33 24 48C40 46 51 56 51 70C51 83 41 92 29 92C16 92 8 82 8 66ZM66 66C66 33 83 13 107 5L109 11C90 19 81 33 82 48C98 46 109 56 109 70C109 83 99 92 87 92C74 92 66 82 66 66Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 96'%3E%3Cpath fill='%23000' d='M8 66C8 33 25 13 49 5L51 11C32 19 23 33 24 48C40 46 51 56 51 70C51 83 41 92 29 92C16 92 8 82 8 66ZM66 66C66 33 83 13 107 5L109 11C90 19 81 33 82 48C98 46 109 56 109 70C109 83 99 92 87 92C74 92 66 82 66 66Z'/%3E%3C/svg%3E") center / contain no-repeat;
   pointer-events: none;
   user-select: none;
+  z-index: -1;
 }
 
 blockquote blockquote {
+  overflow: visible;
   margin: 1em 0;
   padding: 6px 0 6px 16px;
   background-color: transparent;
@@ -83,7 +92,7 @@ blockquote blockquote {
 }
 
 blockquote blockquote::before {
-  content: none;
+  display: none;
 }
 
 blockquote p,
@@ -117,6 +126,53 @@ blockquote li,
 
 blockquote > :last-child,
 blockquote li:last-child {
+  margin-bottom: 0;
+}
+
+/* 英文 / 西文引文自动采用西文出版排版（行高 1.55、紧致段距、左对齐防词间拉裂，上下略补 2px 齐平光学留白） */
+blockquote.is-latin,
+blockquote:lang(en) {
+  padding-top: 38px;
+  padding-bottom: 30px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+blockquote blockquote.is-latin,
+blockquote blockquote:lang(en) {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+blockquote.is-latin p,
+blockquote.is-latin li,
+.main-text blockquote.is-latin li,
+blockquote:lang(en) p,
+blockquote:lang(en) li,
+.main-text blockquote:lang(en) li {
+  line-height: inherit;
+}
+
+blockquote.is-latin p,
+blockquote.is-latin ul,
+blockquote.is-latin ol,
+blockquote:lang(en) p,
+blockquote:lang(en) ul,
+blockquote:lang(en) ol {
+  margin-bottom: 0.9em;
+}
+
+blockquote.is-latin p:has(+ ul),
+blockquote.is-latin p:has(+ ol),
+blockquote:lang(en) p:has(+ ul),
+blockquote:lang(en) p:has(+ ol) {
+  margin-bottom: 0.45em;
+}
+
+blockquote.is-latin > :last-child,
+blockquote.is-latin li:last-child,
+blockquote:lang(en) > :last-child,
+blockquote:lang(en) li:last-child {
   margin-bottom: 0;
 }
 
@@ -525,17 +581,26 @@ strong {
   }
 
   blockquote {
-    margin: 1.45em 0;
-    padding: 12px 16px 12px 30px;
+    margin: 1.5em 0;
+    padding: 28px 22px 22px 26px;
+  }
+
+  blockquote.is-latin,
+  blockquote:lang(en) {
+    padding-top: 30px;
+    padding-bottom: 24px;
   }
 
   blockquote::before {
-    top: 9px;
-    left: 9px;
-    font-size: 24px;
+    left: 11px;
+    top: 6px;
+    width: 72px;
+    height: 58px;
   }
 
-  blockquote blockquote {
+  blockquote blockquote,
+  blockquote blockquote.is-latin,
+  blockquote blockquote:lang(en) {
     padding: 4px 0 4px 12px;
   }
 }
