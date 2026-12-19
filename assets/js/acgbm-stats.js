@@ -358,7 +358,8 @@
         x2: W - padR,
         y2: y.toFixed(1),
         stroke: isBase ? 'var(--acgbm-baseline, #b8b5af)' : 'var(--acgbm-grid, #e1dfdb)',
-        'stroke-width': isBase ? '1' : '0.75'
+        'stroke-width': isBase ? '1' : '0.75',
+        'stroke-dasharray': isBase ? null : '2 3'
       }));
       gridGroup.appendChild(svgEl('text', {
         x: padL - 7,
@@ -1204,6 +1205,16 @@
 
     renderLowerSection(lowerGrid, agg, state, onSelectScope, handleClearYear, onJumpFilter);
     bodyEl.appendChild(lowerGrid);
+
+    const cardFoot = document.createElement('div');
+    cardFoot.className = 'acgbm-card-foot';
+    const footTag = state.scope === 'all'
+      ? 'DOUBAN CATALOG'
+      : `DOUBAN · ${state.scope.toUpperCase()}`;
+    cardFoot.innerHTML =
+      `<span>${footTag} · ${trendStats.spanStart}–${trendStats.spanEnd}</span>` +
+      `<span>${formatInt(trendStats.total)} ENTRIES</span>`;
+    bodyEl.appendChild(cardFoot);
   }
 
   async function initAcgbmStats() {

@@ -140,27 +140,29 @@ category: acgbm
   <div class="movies-list" data-baseurl="{{ site.baseurl }}">
     <h2>FULL LIST</h2>
     <p>上面是精选，这里则是我所有在豆瓣标记过的书影游作品的详细列表，您可以点击相应的年份和评分来查看。</p>
-    <div class="movie-type">
-      <a data-value="" href="#" class="selected">全部</a>
-      <a data-value="book" href="#">书</a>
-      <a data-value="movie" href="#">影</a>
-      <a data-value="game" href="#">游</a>
-    </div>
+    <div class="movie-filters" aria-label="书影游筛选">
+      <div class="movie-type">
+        <a data-value="" href="#" class="selected">全部</a>
+        <a data-value="book" href="#">书</a>
+        <a data-value="movie" href="#">影</a>
+        <a data-value="game" href="#">游</a>
+      </div>
 
-    <div class="movie-year">
-      <a data-value="" href="#">全部</a>
-      {% for year in all_years %}
-        <a data-value="{{ year }}" href="#">{{ year }}</a>
-      {% endfor %}
-    </div>
+      <div class="movie-year">
+        <a data-value="" href="#">全部</a>
+        {% for year in all_years %}
+          <a data-value="{{ year }}" href="#">{{ year }}</a>
+        {% endfor %}
+      </div>
 
-    <div class="movie-rate">
-      <a data-value="" href="#">全部</a>
-      <a data-value="5" href="#">五星</a>
-      <a data-value="4" href="#">四星</a>
-      <a data-value="3" href="#">三星</a>
-      <a data-value="2" href="#">二星</a>
-      <a data-value="1" href="#">一星</a>
+      <div class="movie-rate">
+        <a data-value="" href="#">全部</a>
+        <a data-value="5" href="#">五星</a>
+        <a data-value="4" href="#">四星</a>
+        <a data-value="3" href="#">三星</a>
+        <a data-value="2" href="#">二星</a>
+        <a data-value="1" href="#">一星</a>
+      </div>
     </div>
     <div class="movie-status" id="movie-status" aria-live="polite"></div>
     <div class="all-movies" id="all-movies"></div>

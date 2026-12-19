@@ -365,7 +365,17 @@
     }
   }
 
+  function ensureFilterDefaults() {
+    ['.movie-type', '.movie-year', '.movie-rate'].forEach((selector) => {
+      const group = document.querySelector(selector);
+      if (!group || group.querySelector('a.selected')) return;
+      const allLink = group.querySelector('a[data-value=""]');
+      if (allLink) allLink.classList.add('selected');
+    });
+  }
+
   async function filterMovies() {
+    ensureFilterDefaults();
     const typeEl = document.querySelector('.movie-type .selected');
     const yearEl = document.querySelector('.movie-year .selected');
     const rateEl = document.querySelector('.movie-rate .selected');

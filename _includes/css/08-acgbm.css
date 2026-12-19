@@ -3,12 +3,15 @@
    ========================================================================== */
 
 .acgbm-stats {
+  position: relative;
+  isolation: isolate;
   margin: 0 0 56px 0;
   font-family: var(--font-ui);
   color: var(--text-color);
-  --acgbm-grid: #e4e2dd;
-  --acgbm-baseline: #c8c4bc;
-  --acgbm-track: #eae8e3;
+  --acgbm-card-bg: #fdfcfa;
+  --acgbm-grid: #e2dfd9;
+  --acgbm-baseline: #c2bdb4;
+  --acgbm-track: #ece9e2;
   --acgbm-avg-stroke: #8c877f;
   --acgbm-star-bg: #e2dfd9;
   --acgbm-excluded-bar: #cfcbc3;
@@ -19,15 +22,16 @@
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 16px;
-  margin-bottom: 14px;
+  gap: 10px 16px;
+  margin-bottom: 0;
 }
 
 .acgbm-stats-heading {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: 6px 12px;
+  padding-bottom: 10px;
 }
 
 .acgbm-stats h2 {
@@ -35,48 +39,119 @@
 }
 
 .acgbm-stats-sub {
+  font-family: var(--font-typewriter), var(--font-ui);
   font-size: 12.5px;
   color: var(--ink-subtle);
   font-variant-numeric: tabular-nums;
 }
 
+/* 活页档案卡顶部索引耳 Tab */
 .acgbm-stats-tabs {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  align-items: flex-end;
+  gap: 3px;
+  position: relative;
+  margin-left: auto;
+  margin-bottom: -1px;
 }
 
 .acgbm-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 6px 12px 7px;
   border: 1px solid transparent;
-  border-radius: 3px;
-  background: transparent;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: rgba(26, 22, 17, 0.025);
   color: var(--ink-muted);
   font-family: var(--font-ui);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 12.5px;
+  line-height: 1.35;
   cursor: pointer;
   transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
+.acgbm-tab[data-scope="book"] {
+  --acgbm-tab-accent: var(--ink-book);
+}
+
+.acgbm-tab[data-scope="movie"] {
+  --acgbm-tab-accent: var(--ink-movie);
+}
+
+.acgbm-tab[data-scope="game"] {
+  --acgbm-tab-accent: var(--ink-game);
+}
+
 .acgbm-tab:hover {
   color: var(--ink-strong);
-  background-color: var(--bg-surface-hover);
+  background-color: rgba(26, 22, 17, 0.05);
 }
 
 .acgbm-tab.is-active {
   color: var(--ink-strong);
   font-weight: 600;
-  background-color: var(--bg-surface);
-  border-color: var(--border-default);
+  padding-bottom: 8px;
+  background-color: var(--acgbm-card-bg);
+  border-color: var(--border-subtle);
+  box-shadow: inset 0 2px 0 var(--acgbm-tab-accent, var(--color-red));
+}
+
+/* 遮盖卡片顶边 1px 边框，不提升父级 stacking context 以便阴影沉入卡片背后 */
+.acgbm-tab.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background-color: var(--acgbm-card-bg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 激活索引耳与卡片主体共处底层 z-index: -1 投射连续阴影，不裁切且由不透明纸面自然遮挡 */
+.acgbm-tab.is-active::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: 0.5px;
+  border-radius: inherit;
+  box-shadow: 4px 4px 6px rgba(6, 6, 6, 0.24);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .acgbm-tab:focus-visible {
   outline: 2px solid var(--color-red);
   outline-offset: 2px;
+}
+
+.acgbm-stats-body {
+  position: relative;
+  background-color: var(--acgbm-card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  padding: 20px 24px 16px;
+}
+
+.acgbm-stats-body::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 4px 4px 6px rgba(6, 6, 6, 0.24);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 激活索引耳与卡片顶角齐平时取消该角圆角，让外边框直线贯通无缺口 */
+.acgbm-stats:has(.acgbm-tab:last-child.is-active) .acgbm-stats-body {
+  border-top-right-radius: 0;
 }
 
 .acgbm-dot {
@@ -100,22 +175,33 @@
 }
 
 .acgbm-stats-loading {
-  padding: 44px 0;
+  padding: 36px 0;
   text-align: center;
+  font-family: var(--font-typewriter), var(--font-ui);
   font-size: 13px;
   color: var(--ink-subtle);
-  border-top: 1.5px solid var(--rule-heavy);
-  border-bottom: 1px solid var(--border-default);
 }
 
-/* KPI 指标带（The Economist / FT 印刷体信息图风格） */
+/* 宋版上粗下细双栏线 + 打字机数字 KPI 指标带 */
 .acgbm-kpi-strip {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1.5px solid var(--rule-heavy);
+  border-top: 2px solid var(--rule-heavy);
   border-bottom: 1px solid var(--border-default);
-  padding: 16px 0 15px;
+  padding: 18px 0 14px;
   gap: 12px 0;
+}
+
+.acgbm-kpi-strip::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--border-strong);
+  pointer-events: none;
 }
 
 .acgbm-kpi-item {
@@ -136,9 +222,11 @@
 }
 
 .acgbm-kpi-value {
-  font-size: 24px;
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 25px;
   line-height: 1.15;
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--ink-strong);
   font-variant-numeric: tabular-nums;
 }
@@ -321,16 +409,18 @@
 }
 
 .acgbm-axis-tick {
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 10px;
   fill: var(--ink-subtle);
   font-variant-numeric: tabular-nums;
 }
 
 .acgbm-avg-label {
+  font-family: var(--font-typewriter), var(--font-ui);
   font-size: 10px;
   fill: var(--ink-muted);
   paint-order: stroke;
-  stroke: var(--bg-page);
+  stroke: var(--acgbm-card-bg);
   stroke-width: 3.5px;
   stroke-linejoin: round;
   font-variant-numeric: tabular-nums;
@@ -375,6 +465,7 @@
 }
 
 .acgbm-bar-val {
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 10.5px;
   font-weight: 600;
   fill: var(--ink-heading);
@@ -408,6 +499,7 @@
 }
 
 .acgbm-x-label {
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 10.5px;
   fill: var(--ink-subtle);
   opacity: 0;
@@ -472,6 +564,7 @@
 }
 
 .acgbm-star-num {
+  font-family: var(--font-typewriter), 'Lato', serif;
   fill: var(--ink-heading);
   font-weight: 600;
 }
@@ -482,6 +575,7 @@
 }
 
 .acgbm-rating-count {
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 11.5px;
   font-weight: 600;
   fill: var(--ink-heading);
@@ -489,6 +583,7 @@
 }
 
 .acgbm-rating-pct {
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 11px;
   fill: var(--ink-subtle);
   font-variant-numeric: tabular-nums;
@@ -614,10 +709,27 @@
 }
 
 .acgbm-compare-val {
+  font-family: var(--font-typewriter), 'Lato', serif;
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-strong);
   text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 档案卡底部打字机落款栏（与想法明信片底栏遥相呼应） */
+.acgbm-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 14px;
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  opacity: 0.72;
   font-variant-numeric: tabular-nums;
 }
 
@@ -742,9 +854,11 @@
 }
 
 .movie-status {
+  font-family: var(--font-typewriter), var(--font-ui);
   font-size: 0.85em;
   color: var(--ink-muted);
-  margin: 12px 0 18px 0;
+  margin: 14px 0 18px 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .movie-cover-fallback {
@@ -807,10 +921,84 @@
   content: "";
 }
 
+/* FULL LIST 档案目录索引筛选条（与日志排序、想法摘要统一采用朱砂红斜杠语法） */
+.movie-filters {
+  margin: 16px 0 8px;
+  border-top: 1px solid var(--border-default);
+}
+
 .movie-rate,
 .movie-year,
 .movie-type {
-  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 4px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.movie-type a,
+.movie-year a,
+.movie-rate a {
+  border-bottom: none;
+  font-family: var(--font-typewriter), var(--font-ui);
+  font-size: 15.5px;
+  line-height: 1.7;
+  padding: 1px 0;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.16s ease;
+}
+
+.movie-type a::before,
+.movie-year a::before,
+.movie-rate a::before,
+.movie-type a::after,
+.movie-year a::after,
+.movie-rate a::after {
+  content: "/";
+  color: currentColor;
+  opacity: 0;
+  transition: opacity 0.16s ease, color 0.16s ease;
+}
+
+.movie-type a::before,
+.movie-year a::before,
+.movie-rate a::before {
+  margin-right: 2px;
+}
+
+.movie-type a::after,
+.movie-year a::after,
+.movie-rate a::after {
+  margin-left: 2px;
+}
+
+.movie-type a:hover,
+.movie-year a:hover,
+.movie-rate a:hover,
+.movie-type a:focus-visible,
+.movie-year a:focus-visible,
+.movie-rate a:focus-visible {
+  border-bottom: none;
+  color: var(--ink-strong);
+}
+
+.movie-type a:hover::before,
+.movie-year a:hover::before,
+.movie-rate a:hover::before,
+.movie-type a:hover::after,
+.movie-year a:hover::after,
+.movie-rate a:hover::after,
+.movie-type a:focus-visible::before,
+.movie-year a:focus-visible::before,
+.movie-rate a:focus-visible::before,
+.movie-type a:focus-visible::after,
+.movie-year a:focus-visible::after,
+.movie-rate a:focus-visible::after {
+  opacity: 1;
 }
 
 .movie-rate .selected,
@@ -822,9 +1010,45 @@
   color: var(--color-red);
 }
 
+.movie-type a.selected::before,
+.movie-year a.selected::before,
+.movie-rate a.selected::before,
+.movie-type a.selected::after,
+.movie-year a.selected::after,
+.movie-rate a.selected::after {
+  opacity: 1;
+  color: var(--color-red);
+}
+
 @media only screen and (max-width: 700px) {
   .acgbm-stats {
     margin-bottom: 42px;
+  }
+
+  .acgbm-stats-heading {
+    padding-bottom: 4px;
+  }
+
+  .acgbm-stats-tabs {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .acgbm-stats:has(.acgbm-tab:last-child.is-active) .acgbm-stats-body {
+    border-top-right-radius: 2px;
+  }
+
+  .acgbm-stats:has(.acgbm-tab:first-child.is-active) .acgbm-stats-body {
+    border-top-left-radius: 0;
+  }
+
+  .acgbm-tab {
+    padding: 6px 10px 7px;
+    font-size: 12px;
+  }
+
+  .acgbm-stats-body {
+    padding: 16px 14px 14px;
   }
 
   .acgbm-kpi-strip {
@@ -843,23 +1067,50 @@
 
   .acgbm-lower-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 0;
   }
 
   .acgbm-summary-panel {
-    padding-left: 0;
-    padding-top: 18px;
-    border-left: none;
-    border-top: 1px solid var(--border-subtle);
+    display: none;
   }
 }
 
-/* ACGBM SVG 坐标网格暗色变量 */
+/* ACGBM 深夜暗暖棉纸卡片质感与 SVG 坐标暗色变量 */
 html[data-theme="dark"] .acgbm-stats {
-  --acgbm-grid: #2e2c29;
-  --acgbm-baseline: #4e4a45;
-  --acgbm-track: #2a2826;
-  --acgbm-avg-stroke: #747068;
-  --acgbm-star-bg: #34322f;
-  --acgbm-excluded-bar: #44413c;
+  --acgbm-card-bg: #292724;
+  --acgbm-grid: #34312d;
+  --acgbm-baseline: #534e48;
+  --acgbm-track: #22201d;
+  --acgbm-avg-stroke: #7a756c;
+  --acgbm-star-bg: #36332f;
+  --acgbm-excluded-bar: #47433e;
+}
+
+html[data-theme="dark"] .acgbm-tab {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html[data-theme="dark"] .acgbm-tab:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme="dark"] .acgbm-tab.is-active {
+  background-color: var(--acgbm-card-bg);
+  border-color: rgba(255, 248, 236, 0.06);
+}
+
+html[data-theme="dark"] .acgbm-tab.is-active::after {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme="dark"] .acgbm-stats-body {
+  border-color: rgba(255, 248, 236, 0.06);
+  background-image:
+    linear-gradient(160deg, rgba(255, 248, 236, 0.03) 0%, transparent 55%, rgba(0, 0, 0, 0.08) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 160px 160px;
+}
+
+html[data-theme="dark"] .acgbm-stats-body::after {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
 }
