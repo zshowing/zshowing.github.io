@@ -850,6 +850,7 @@ dialog.photo-lightbox::backdrop {
 .project-important .project-title::after {
   content: "→";
   opacity: 0;
+  flex-shrink: 0;
   font-family: sans-serif;
   font-size: 0.7em;
   transition: all 0.4s ease-out;
@@ -866,6 +867,17 @@ dialog.photo-lightbox::backdrop {
   opacity: 1;
   transition: all 0.4s ease-in-out;
   color: var(--color-red);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .project-important .project-title::after {
+    opacity: 0.78;
+    color: var(--color-red);
+  }
+
+  .project-important .project-title:active::after {
+    opacity: 1;
+  }
 }
 
 .project-type {

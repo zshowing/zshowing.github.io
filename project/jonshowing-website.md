@@ -1,5 +1,5 @@
 ---
-title: 个人网站
+title: 个人网站「Jon.Observer」
 cover: jonshowing-website
 datedesc: 2016年，2023年，2026年
 date: 2023-03-01
