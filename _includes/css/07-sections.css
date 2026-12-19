@@ -1701,16 +1701,6 @@ a.footer-stat:hover .footer-stat-num {
     margin-top: 0;
   }
 
-  .thought-description {
-    font-size: 0.9em;
-    padding-bottom: 10px;
-  }
-
-  .thought-description::before,
-  .thought-description::after {
-    font-size: 1.2em;
-  }
-
   .thought-content h3 {
     margin-top: 2.3em;
   }
@@ -1791,6 +1781,70 @@ a.footer-stat:hover .footer-stat-num {
 @media (hover: none) {
   .photo-lightbox-hint {
     display: none;
+  }
+}
+
+/* 触屏与小屏下的想法列表：统一两行对齐、常显朱砂红箭头、整条归档可点击 */
+@media (max-width: 700px), (hover: none), (pointer: coarse) {
+  .single-thought {
+    position: relative;
+    padding: 13px 8px;
+    margin: 0 -8px;
+    border-bottom: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    transition: background-color 0.16s ease;
+  }
+
+  .single-thought:last-of-type {
+    border-bottom: none;
+  }
+
+  .single-thought:active {
+    background-color: var(--bg-surface-hover);
+  }
+
+  .thought-title {
+    display: block;
+    line-height: 1.5;
+  }
+
+  .thought-title a {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--ink-strong);
+    font-weight: 500;
+    background-image: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .thought-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .thought-title a::before {
+    display: none;
+  }
+
+  .thought-description {
+    display: block;
+    margin-left: 0;
+    padding: 4px 0 0;
+    font-size: 0.9em;
+    line-height: 1.65;
+  }
+
+  .thought-description::before,
+  .thought-description::after {
+    font-size: 1.08em;
+    opacity: 0.68;
+  }
+}
+
+@media (hover: hover) and (max-width: 700px) {
+  .single-thought:hover {
+    background-color: var(--bg-surface-hover);
   }
 }
 
