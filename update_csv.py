@@ -7,6 +7,8 @@ import pandas as pd
 import pytz
 import requests
 from PIL import Image
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 IMAGE_BASE_DIR = './assets/acg-covers'
 SAVE_PATHS = {
@@ -35,6 +37,20 @@ headers = {
 }
 
 loadtypes = ['movie', 'book', 'game']
+REQUEST_TIMEOUT = (10, 30)
+
+RETRY_STRATEGY = Retry(
+    total=4,
+    connect=4,
+    read=4,
+    status=4,
+    backoff_factor=1,
+    status_forcelist=(408, 429, 500, 502, 503, 504),
+    allowed_methods=frozenset(['GET']),
+    respect_retry_after_header=True,
+)
+HTTP_SESSION = requests.Session()
+HTTP_SESSION.mount('https://', HTTPAdapter(max_retries=RETRY_STRATEGY))
 
 
 def read_latest_data(csv_file):
@@ -61,7 +77,7 @@ def download_and_convert_image(url, title, searchtype):
 
     try:
         print(f"  -> 正在下载封面: {title}...")
-        response = requests.get(url, headers=headers, timeout=20)
+        response = HTTP_SESSION.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
 
         img = Image.open(io.BytesIO(response.content))
@@ -99,7 +115,7 @@ def read_website_data(latest_data, searchtype):
             f"https://m.douban.com/rexxar/api/v2/user/1413857/interests"
             f"?type={searchtype}&status=done&start={index}&count=50&ck={DOUBAN_CK}&for_mobile=1"
         )
-        response = requests.get(url, headers=headers, timeout=20)
+        response = HTTP_SESSION.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
         result = response.json()
 
