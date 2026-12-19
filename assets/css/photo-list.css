@@ -1,0 +1,8 @@
+---
+---
+{%- capture css_raw -%}
+{% include css/part-title-handwriting.css %}
+{% include css/07-photo.css %}
+{% include css/part-card-lighting.css %}
+{%- endcapture -%}
+{%- include minify-css.liquid css=css_raw -%}

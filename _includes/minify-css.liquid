@@ -1,0 +1,13 @@
+{%- assign _css_parts = include.css | split: '/*' -%}
+{%- capture _css_nc -%}
+{{- _css_parts[0] -}}
+{%- for _p in _css_parts offset: 1 -%}
+  {%- assign _after = _p | split: '*/' -%}
+  {{- ' ' -}}
+  {%- for _s in _after offset: 1 -%}
+    {{- _s -}}
+  {%- endfor -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign _css_min = _css_nc | normalize_whitespace | replace: ' {', '{' | replace: '{ ', '{' | replace: ' }', '}' | replace: '} ', '}' | replace: '; ', ';' | replace: ' ;', ';' | replace: ': ', ':' | replace: ', ', ',' | replace: ';}', '}' -%}
+{{- _css_min -}}

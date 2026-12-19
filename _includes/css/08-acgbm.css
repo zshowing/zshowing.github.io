@@ -853,3 +853,13 @@
     border-top: 1px solid var(--border-subtle);
   }
 }
+
+/* ACGBM SVG 坐标网格暗色变量 */
+html[data-theme="dark"] .acgbm-stats {
+  --acgbm-grid: #2e2c29;
+  --acgbm-baseline: #4e4a45;
+  --acgbm-track: #2a2826;
+  --acgbm-avg-stroke: #747068;
+  --acgbm-star-bg: #34322f;
+  --acgbm-excluded-bar: #44413c;
+}

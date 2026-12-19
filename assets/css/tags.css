@@ -1,0 +1,7 @@
+---
+---
+{%- capture css_raw -%}
+{% include css/06-blog-list.css %}
+{% include css/06-tags.css %}
+{%- endcapture -%}
+{%- include minify-css.liquid css=css_raw -%}

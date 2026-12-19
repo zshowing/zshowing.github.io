@@ -1,0 +1,119 @@
+/* ==========================================================================
+   12a · Reduced Motion（全站统一减弱动效降级，覆盖后续页面级样式）
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .reading-progress-bar {
+    transition: none !important;
+  }
+
+  .link-preview-popover {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .post a[href^="http"]::after,
+  .thought-content a[href^="http"]::after,
+  .project-content a[href^="http"]::after,
+  .main-text > p a[href^="http"]::after,
+  .colophon-page a[href^="http"]::after,
+  .photolist-wrapper a[href^="http"]::after {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .image-slider-track,
+  .postcard-stage,
+  .postcard-photo-layer,
+  .postcard-caption,
+  .postcard-controls,
+  .postcard-ctrl-btn,
+  .post-sort .post-sort-toggle,
+  .post-toc-sticky,
+  .post-toc-link,
+  .post-toc-chevron,
+  .post-toc-fab,
+  .back-to-top,
+  .back-to-top svg,
+  .post-nav-item,
+  .post-nav-arrow,
+  .post-nav-title,
+  dialog.photo-lightbox,
+  .photo-lightbox-img,
+  .photo-list img.is-lightbox-trigger,
+  .post img.is-lightbox-trigger,
+  .thought-content img.is-lightbox-trigger,
+  .project-content img.is-lightbox-trigger,
+  .acgbm-tab,
+  .acgbm-col-bg,
+  .acgbm-bar-seg,
+  .acgbm-bar-val,
+  .acgbm-x-label,
+  .acgbm-rating-row,
+  .acgbm-rating-row-bg,
+  .acgbm-compare-row,
+  .nav-icon-btn,
+  .site-search-dialog,
+  .site-search-wander,
+  .notfound-action,
+  .comic-bubble,
+  .comic-sparks,
+  .heading-anchor,
+  .like-btn,
+  .like-heart-svg,
+  .like-sparks i,
+  .home-pulse-row,
+  .home-pulse-arrow,
+  .home-pulse-threads,
+  .title-handwriting-fallback,
+  .title-handwriting-art img,
+  .img-progress-ring,
+  .img-progress-svg,
+  .img-progress-arc,
+  .tp-message-col,
+  .tp-code-box,
+  .tp-addr-val,
+  .tp-source-arrow,
+  .tp-clipped-photo,
+  .tp-clipped-frame,
+  .tp-clipped-img,
+  .thought-content h3:target,
+  .thought-content h3.is-hash-target,
+  .thought-content h3::before,
+  .thought-content h3::after,
+  html.theme-transition,
+  html.theme-transition body,
+  html.theme-transition .content-wrapper {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .title-handwriting-fallback {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .title-handwriting-art img {
+    transform: none !important;
+  }
+
+  .photo .photo-cover-link,
+  .photo-list .photo-item-card,
+  .project-single-image {
+    transform: none !important;
+    transition: box-shadow 0.2s ease !important;
+  }
+
+  .photo .photo-cover-link::after,
+  .photo-list .photo-item-card::after,
+  .project-single-image::after {
+    display: none !important;
+  }
+}

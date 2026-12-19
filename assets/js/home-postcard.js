@@ -534,9 +534,13 @@
     }
   }
 
+  let initialized = false;
+
   function initHomePostcard() {
+    if (initialized) return;
     const photoEl = document.getElementById('photo');
     if (!photoEl) return;
+    initialized = true;
 
     const { images } = getPhotoData();
     playlist = buildPlaylist(images);
@@ -560,4 +564,10 @@
   }
 
   window.initHomePostcard = initHomePostcard;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHomePostcard, { once: true });
+  } else {
+    initHomePostcard();
+  }
 })();

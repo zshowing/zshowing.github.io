@@ -1,0 +1,282 @@
+/* ==========================================================================
+   07d · Project Showcase & Detail（作品展示列表与详情页）
+   ========================================================================== */
+
+.project-list {
+  padding-top: 15px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.project-important {
+  padding-bottom: 10px;
+}
+
+.project-normal {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0;
+  justify-content: space-around;
+  padding-top: 20px;
+}
+
+.project-single-normal {
+  width: 400px;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 20px;
+  margin-bottom: 10px;
+}
+
+.project-single-normal .project-title {
+  text-align: center;
+  font-size: 1em;
+}
+
+.project-single-important {
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  display: flex;
+  align-items: flex-start;
+  padding: 15px 20px;
+}
+
+.project-single-important .project-single-image {
+  flex: 0 0 400px;
+  width: 400px;
+  max-width: 100%;
+}
+
+.project-single-important .project-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-single-normal::after {
+  content: "";
+  flex: auto;
+}
+
+.project-list picture {
+  display: block;
+}
+
+.project-list img {
+  width: 350px;
+  max-width: 100%;
+  height: auto;
+  transition: all 0.4s ease-out;
+  display: block;
+  margin: 0 auto;
+}
+
+.project-list a {
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.project-single-image .project-thumbnail {
+  position: relative;
+  display: block;
+}
+
+.project-list a:hover img {
+  opacity: 0.94;
+}
+
+.project-single-image {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  padding: 10px 25px;
+  --card-bevel: var(--paper-bevel);
+  box-shadow: var(--paper-bevel), var(--shadow-paper);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
+  max-width: 450px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.project-single-important:hover .project-single-image:not(.is-light-tracking),
+.project-single-normal:hover .project-single-image:not(.is-light-tracking) {
+  box-shadow: var(--paper-bevel), var(--shadow-paper-hover);
+}
+
+.project-normal::after {
+  content: "";
+  flex: auto;
+  max-width: 420px;
+  min-width: min(400px, 100%);
+}
+
+.project-meta {
+  padding-left: 60px;
+}
+
+.project-date {
+  font-size: 0.7em;
+  font-family: var(--font-typewriter), serif;
+  color: var(--ink-muted);
+  padding-right: 10px;
+}
+
+.project-important .project-title {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.project-normal .project-title a {
+  background-image: linear-gradient(var(--link-color), var(--link-color));
+  background-position: 0 bottom;
+  background-size: 0 5%;
+  background-repeat: no-repeat;
+  transition: background-size 300ms ease-out;
+}
+
+.project-title {
+  font-size: 1.2em;
+  color: var(--link-color);
+  margin-top: 20px;
+  padding-bottom: 7px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.project-important .project-title {
+  justify-content: flex-start;
+}
+
+.project-important .project-title::after {
+  content: "→";
+  opacity: 0;
+  flex-shrink: 0;
+  font-family: sans-serif;
+  font-size: 0.7em;
+  transition: all 0.4s ease-out;
+  padding-right: 5px;
+  margin-left: 5px;
+}
+
+.project-title a:hover {
+  color: var(--link-hover-color);
+  background-size: 100% 5%;
+}
+
+.project-title:hover::after {
+  opacity: 1;
+  transition: all 0.4s ease-in-out;
+  color: var(--color-red);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .project-important .project-title::after {
+    opacity: 0.78;
+    color: var(--color-red);
+  }
+
+  .project-important .project-title:active::after {
+    opacity: 1;
+  }
+}
+
+.project-type {
+  display: inline-block;
+  font-family: var(--font-typewriter), serif;
+  font-size: 0.9em;
+  margin-bottom: 3px;
+}
+
+.project-type::before {
+  content: "/";
+  color: var(--color-red);
+  font-size: 1.2em;
+  margin-right: 2px;
+}
+
+.project-type::after {
+  content: "/";
+  color: var(--color-red);
+  font-size: 1.2em;
+  margin-left: 2px;
+  margin-right: 5px;
+}
+
+.project-description {
+  font-size: 1em;
+  font-family: var(--font-typewriter), serif;
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  padding-top: 5px;
+}
+
+.project-detail-date {
+  margin-bottom: 50px;
+  margin-top: -10px;
+}
+
+.project-detail-date::before {
+  content: "▍";
+  margin-right: 3px;
+  color: var(--color-red);
+}
+
+/* 深夜暗暖棉纸底框 + 微纸质纤维杂质纹理 */
+html[data-theme="dark"] .project-single-image {
+  background-color: #292724;
+  background-image:
+    linear-gradient(160deg, rgba(255, 248, 236, 0.035) 0%, transparent 55%, rgba(0, 0, 0, 0.09) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.075'/%3E%3Ccircle cx='24' cy='38' r='0.9' fill='%23efe7da' opacity='0.11'/%3E%3Ccircle cx='112' cy='22' r='0.7' fill='%230c0b0a' opacity='0.22'/%3E%3Ccircle cx='78' cy='96' r='1' fill='%23e8dfd0' opacity='0.09'/%3E%3Ccircle cx='141' cy='128' r='0.8' fill='%230c0b0a' opacity='0.2'/%3E%3Ccircle cx='46' cy='142' r='0.7' fill='%23efe7da' opacity='0.1'/%3E%3Cpath d='M92 64l5 2' stroke='%23e8dfd0' stroke-width='0.6' stroke-linecap='round' opacity='0.09'/%3E%3Cpath d='M32 108l4-2' stroke='%230c0b0a' stroke-width='0.6' stroke-linecap='round' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 160px 160px;
+  border: 1px solid rgba(255, 248, 236, 0.05);
+  box-shadow: var(--paper-bevel), var(--shadow-paper);
+}
+
+@media only screen and (max-width: 900px) {
+  .project-single-important {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-single-important .project-single-image {
+    flex: none;
+    width: min(400px, 100%);
+  }
+
+  .project-meta {
+    margin: 20px 40px 0 40px;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .project-meta {
+    margin: 20px 15px 0 15px;
+    padding: 0;
+  }
+
+  .project-single-important {
+    padding: 0;
+    margin-bottom: 40px;
+  }
+
+  .project-important {
+    padding-bottom: 0;
+  }
+
+  .project-single-normal {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .project-normal::after {
+    min-width: 0;
+  }
+
+  .project-list img {
+    max-width: 100%;
+  }
+}

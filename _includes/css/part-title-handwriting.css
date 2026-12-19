@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Shared · Title Handwriting（摄影 / 项目页手写大标题与加载淡入）
+   ========================================================================== */
+
+.title-handwriting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 40px;
+}
+
+.title-handwriting-stage {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  margin: 0;
+  width: 200px;
+  max-width: 100%;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.title-handwriting-fallback {
+  grid-area: 1 / 1;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 5vw, 28px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  white-space: nowrap;
+  color: var(--ink-strong);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.title-handwriting-art {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+}
+
+.title-handwriting img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+html.js .title-handwriting:not(.is-loaded) .title-handwriting-fallback {
+  opacity: 0.88;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+html.js .title-handwriting:not(.is-loaded) .title-handwriting-art img {
+  opacity: 0;
+  transform: scale(1.015);
+}
+
+html.js .title-handwriting.is-loaded .title-handwriting-fallback {
+  opacity: 0;
+  transform: scale(0.97);
+  filter: blur(2px);
+  transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+}
+
+html.js .title-handwriting.is-loaded .title-handwriting-art img {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.42s var(--ease-out-expo), transform 0.42s var(--ease-out-expo);
+}
+
+html.js .title-handwriting.is-instant .title-handwriting-fallback {
+  transition: none;
+  transform: none;
+  filter: none;
+}
+
+html.js .title-handwriting.is-instant .title-handwriting-art img {
+  transition: none;
+  transform: none;
+}
+
+.title-handwriting > span,
+.title-handwriting-slash {
+  color: var(--color-red);
+  font-size: 3em;
+  font-family: var(--font-typewriter), serif;
+  font-weight: 100;
+  padding: 0 5px;
+  position: relative;
+  bottom: 5px;
+}
+
+html[data-theme="dark"] .title-handwriting img {
+  filter: invert(0.88);
+}
+
+@media only screen and (max-width: 700px) {
+  .title-handwriting-stage {
+    width: min(200px, 42vw);
+  }
+
+  .title-handwriting img {
+    max-width: 100%;
+  }
+}

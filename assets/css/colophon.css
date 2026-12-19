@@ -1,0 +1,6 @@
+---
+---
+{%- capture css_raw -%}
+{% include css/09-colophon.css %}
+{%- endcapture -%}
+{%- include minify-css.liquid css=css_raw -%}

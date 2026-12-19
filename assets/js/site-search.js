@@ -181,8 +181,10 @@
   }
 
   function initSiteSearch() {
+    if (window.__siteSearchReady) return;
     const triggerBtn = document.getElementById('search-toggle');
     if (!triggerBtn) return;
+    window.__siteSearchReady = true;
 
     const baseUrl = triggerBtn.dataset.baseurl || '';
     const isApple = isApplePlatform();

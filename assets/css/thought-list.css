@@ -1,0 +1,8 @@
+---
+---
+{%- capture css_raw -%}
+{% include css/04-postcard-frame.css %}
+{% include css/04-postcard-thought.css %}
+{% include css/07-thought.css %}
+{%- endcapture -%}
+{%- include minify-css.liquid css=css_raw -%}

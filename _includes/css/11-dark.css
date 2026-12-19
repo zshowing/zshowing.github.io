@@ -1,12 +1,6 @@
 /* ==========================================================================
-   11 · Targeted Dark Mode Overrides（仅保留无法由全局语义 Token 自动覆盖的特化样式）
+   11 · Core Dark Mode Overrides（全站核心暗色特化：行内代码、图片降亮与黑幕）
    ========================================================================== */
-
-/* 正文微调、内联代码与图片夜间降亮 */
-html[data-theme="dark"] .post {
-  --text-color: #dedad2;
-  --blockquote-color: #a39d94;
-}
 
 html[data-theme="dark"] p code,
 html[data-theme="dark"] li code {
@@ -40,11 +34,6 @@ html[data-theme="dark"] .main-text .image-slider img {
   box-shadow: none;
 }
 
-html[data-theme="dark"] .sns img {
-  box-shadow: none;
-  filter: brightness(1.15);
-}
-
 /* 黑幕涂黑夜间斜纹版（悬停无红框） */
 html[data-theme="dark"] .shady {
   background-color: #3d3934;
@@ -69,103 +58,4 @@ html[data-theme="dark"] .shady.is-revealed {
   background-image: none;
   color: #f2eee6;
   box-shadow: none;
-}
-
-/* 日志 3D 飞行卡片与博文轮播暗底对比 */
-html[data-theme="dark"] #all-posts .single-post.is-flying::before {
-  background: rgba(38, 36, 34, 0.96);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-}
-
-html[data-theme="dark"] #all-posts .single-post.is-flying::after {
-  background: rgba(0, 0, 0, 0.52);
-}
-
-html[data-theme="dark"] .image-slider-btn {
-  color: rgba(255, 255, 255, 0.72);
-  background: rgba(36, 34, 32, 0.72);
-}
-
-html[data-theme="dark"] .image-slider-btn:hover {
-  color: #fff;
-  background: rgba(52, 49, 46, 0.9);
-}
-
-html[data-theme="dark"] .image-slider-dot::before {
-  background-color: rgba(255, 255, 255, 0.25);
-}
-
-html[data-theme="dark"] .image-slider-dot:hover::before {
-  background-color: rgba(255, 255, 255, 0.55);
-}
-
-html[data-theme="dark"] .post-toc-sticky {
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
-}
-
-html[data-theme="dark"] .post-toc-dialog {
-  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.6);
-}
-
-/* 摄影 / 项目卡片夜间环境漫反射与实时投影 */
-html[data-theme="dark"] .photo .photo-cover-link::after,
-html[data-theme="dark"] .photo-list .photo-item-card::after,
-html[data-theme="dark"] .project-single-image::after {
-  background: linear-gradient(
-    var(--sheen-angle, 135deg),
-    rgba(255, 248, 236, 0.055) 0%,
-    rgba(255, 248, 236, 0.015) 36%,
-    transparent 58%,
-    rgba(0, 0, 0, 0.12) 100%
-  );
-}
-
-html[data-theme="dark"] .photo .photo-cover-link.is-light-tracking,
-html[data-theme="dark"] .photo-list .photo-item-card.is-light-tracking,
-html[data-theme="dark"] .project-single-image.is-light-tracking {
-  box-shadow:
-    var(--card-bevel, 0 0 0 1px rgba(255, 248, 236, 0.06)),
-    calc(var(--sx, 0.45) * 2.6px) calc(var(--sy, 0.65) * 2.8px) 5px rgba(0, 0, 0, 0.56),
-    calc(var(--sx, 0.45) * 8px) calc(var(--sy, 0.65) * 10px) 20px -2px rgba(0, 0, 0, 0.54),
-    calc(var(--sx, 0.45) * 15px) calc(var(--sy, 0.65) * 20px) 40px -8px rgba(0, 0, 0, 0.60);
-}
-
-/* 404 漫画分镜气泡深夜配色 */
-html[data-theme="dark"] .comic-dialogue {
-  --comic-bg: #262421;
-  --comic-ink: #cfc9be;
-  --comic-shadow: rgba(207, 201, 190, 0.22);
-  --comic-dots: rgba(235, 228, 216, 0.1);
-}
-
-html[data-theme="dark"] .comic-bubble-body .comic-line {
-  color: #eae6de;
-}
-
-html[data-theme="dark"] .comic-bubble-body .comic-line-muted {
-  color: #bcb6ac;
-}
-
-/* 标签云暗底提亮 */
-html[data-theme="dark"] ul.tag-cloud a {
-  color: #e27868;
-}
-
-html[data-theme="dark"] ul.tag-cloud a:hover,
-html[data-theme="dark"] ul.tag-cloud a:hover::after {
-  color: #f08e7e;
-}
-
-html[data-theme="dark"] ul.tag-cloud a::after {
-  color: #9e655c;
-}
-
-/* ACGBM SVG 坐标网格暗色变量 */
-html[data-theme="dark"] .acgbm-stats {
-  --acgbm-grid: #2e2c29;
-  --acgbm-baseline: #4e4a45;
-  --acgbm-track: #2a2826;
-  --acgbm-avg-stroke: #747068;
-  --acgbm-star-bg: #34322f;
-  --acgbm-excluded-bar: #44413c;
 }

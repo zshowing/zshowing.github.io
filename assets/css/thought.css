@@ -1,0 +1,10 @@
+---
+---
+{%- capture css_raw -%}
+{% include css/07-thought.css %}
+{% include css/part-likes.css %}
+{% include css/part-post-nav.css %}
+{% include css/part-lightbox.css %}
+{% include css/part-image-slider.css %}
+{%- endcapture -%}
+{%- include minify-css.liquid css=css_raw -%}

@@ -1,14 +1,11 @@
 ---
 ---
+{%- capture css_raw -%}
 {% include css/01-tokens.css %}
 {% include css/02-base.css %}
 {% include css/03-nav.css %}
-{% include css/04-postcard.css %}
 {% include css/05-prose.css %}
-{% include css/06-blog.css %}
-{% include css/07-sections.css %}
-{% include css/08-acgbm.css %}
-{% include css/09-colophon.css %}
-{% include css/10-search.css %}
 {% include css/11-dark.css %}
-{% include css/12-print.css %}
+{% include css/12-reduced-motion.css %}
+{%- endcapture -%}
+{%- include minify-css.liquid css=css_raw -%}

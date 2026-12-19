@@ -23,6 +23,10 @@ layout: null
     {% assign chars_formatted = ',' | append: chars_formatted %}
   {% endif %}
 {% endfor %}
+{% include js/utils.js %}
+{% include js/theme.js %}
+{% include js/nav-menu.js %}
+{% include js/search-loader.js %}
 (function() {
   'use strict';
   function applyCount() {
@@ -30,7 +34,7 @@ layout: null
     if (el) el.textContent = {{ chars_formatted | jsonify }};
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyCount);
+    document.addEventListener('DOMContentLoaded', applyCount, { once: true });
   } else {
     applyCount();
   }
