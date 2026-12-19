@@ -21,11 +21,15 @@ layout: null
     {% assign date_label = h_open | split: '>' | last | strip_html | normalize_whitespace | strip %}
     {% assign body_html = h_parts[1] | split: '<h2' | first %}
     {% assign img_src = "" %}
+    {% assign img_dim = nil %}
     {% if body_html contains '<img' %}
       {% assign after_img = body_html | split: '<img' %}
       {% assign first_img_tag = after_img[1] | split: '>' | first %}
       {% if first_img_tag contains 'src="' %}
         {% assign img_src = first_img_tag | split: 'src="' | last | split: '"' | first | strip %}
+        {% if img_src != "" %}
+          {% assign img_dim = site.data.thought_dims[img_src] %}
+        {% endif %}
       {% endif %}
     {% endif %}
     {% assign body_text = body_html | replace: '</p>', '§BR§' | replace: '<br />', '§BR§' | replace: '<br/>', '§BR§' | replace: '<br>', '§BR§' | replace: '</blockquote>', '§BR§' | replace: '</li>', '§BR§' | strip_html | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&nbsp;', ' ' | replace: '&amp;', '&' %}
@@ -47,7 +51,7 @@ layout: null
         {% assign final_text = joined | truncate: 320, "…" %}
         {% assign is_truncated = 1 %}
       {% endif %}
-{% if has_item %},{% endif %}{% assign has_item = true %}[{{ p_idx }},{{ date_label | jsonify }},{{ anchor_id | jsonify }},{{ final_text | jsonify }},{{ img_src | jsonify }},{{ is_truncated }}]
+{% if has_item %},{% endif %}{% assign has_item = true %}[{{ p_idx }},{{ date_label | jsonify }},{{ anchor_id | jsonify }},{{ final_text | jsonify }},{{ img_src | jsonify }},{{ is_truncated }}{% if img_dim %},{{ img_dim[0] }},{{ img_dim[1] }}{% endif %}]
     {% endif %}
   {% endif %}
 {% endfor %}

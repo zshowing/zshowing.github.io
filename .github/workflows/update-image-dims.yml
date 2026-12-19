@@ -1,0 +1,35 @@
+name: Update Image Dimensions
+
+on:
+  push:
+    paths:
+      - 'assets/photos/**'
+      - 'assets/projects/**'
+      - 'assets/media/**'
+      - 'thought/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update_image_dims:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update image dimension tables
+        run: python3 update_image_dims.py
+
+      - name: Commit results
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add _data/photo_dims.json _data/project_dims.json _data/thought_dims.json
+          git diff --cached --quiet || (git commit -m "chore: update image dimensions" && git push origin)

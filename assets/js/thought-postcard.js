@@ -1,10 +1,12 @@
 (function() {
   'use strict';
 
-  const STORAGE_KEY = 'jon_thought_moments_v3';
+  const STORAGE_KEY = 'jon_thought_moments_v4';
   const EMPTY_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const AUTO_INTERVAL_MS = 15000;
   const SWAP_FADE_MS = 180;
+  const LOADER_DELAY_MS = 120;
+  const PRELOAD_DELAY_MS = 600;
 
   let periods = [];
   let items = [];
@@ -16,6 +18,21 @@
   let isInViewport = true;
   let changeTimer = null;
   let swapTimer = null;
+  let loaderTimer = null;
+  let preloadTimer = null;
+  const preloadedUrls = new Set();
+
+  function makePlaceholderSvg(w, h) {
+    return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'/%3E`;
+  }
+
+  function shouldPreloadImages() {
+    const conn = navigator.connection;
+    if (conn && (conn.saveData || /(^|-)2g$/i.test(conn.effectiveType || ''))) {
+      return false;
+    }
+    return true;
+  }
 
   function buildPlaylist(count) {
     const order = Array.from({ length: count }, (_, i) => i);
@@ -144,6 +161,8 @@
     if (Array.isArray(raw)) {
       const p = periods[raw[0]] || ['', '', '/thought/'];
       const img = typeof raw[4] === 'string' ? raw[4] : '';
+      const w = Number(raw[6]) > 0 ? Number(raw[6]) : 0;
+      const h = Number(raw[7]) > 0 ? Number(raw[7]) : 0;
       return {
         y: p[0],
         p: p[1],
@@ -152,6 +171,8 @@
         a: raw[2] || '',
         t: raw[3] || '',
         img,
+        w,
+        h,
         i: Boolean(img || raw[4]),
         m: Boolean(raw[5])
       };
@@ -204,7 +225,62 @@
     const addrArchiveEl = document.getElementById('tp-addr-archive');
     const counterEl = document.getElementById('tp-counter');
     const clippedWrapEl = document.getElementById('tp-clipped-photo');
+    const clippedStageEl = document.getElementById('tp-clipped-stage');
     const clippedImgEl = document.getElementById('tp-clipped-img');
+
+    const loaderRing = (clippedStageEl && typeof createProgressRing === 'function')
+      ? createProgressRing({ className: 'is-compact tp-clipped-loader', showPercent: false })
+      : null;
+    if (loaderRing && clippedStageEl) {
+      clippedStageEl.appendChild(loaderRing.el);
+    }
+
+    function hidePhotoLoader() {
+      clearTimeout(loaderTimer);
+      loaderTimer = null;
+      if (clippedWrapEl) clippedWrapEl.classList.remove('is-photo-loading');
+      if (loaderRing) {
+        loaderRing.el.classList.remove('is-ring-visible', 'is-ring-active');
+        loaderRing.reset();
+      }
+    }
+
+    function schedulePhotoLoader(token) {
+      hidePhotoLoader();
+      if (!clippedWrapEl || !loaderRing) return;
+      clippedWrapEl.classList.add('is-photo-loading');
+      loaderRing.el.classList.add('is-ring-active');
+      loaderTimer = setTimeout(() => {
+        loaderTimer = null;
+        if (token === photoToken && clippedWrapEl.classList.contains('is-photo-loading')) {
+          loaderRing.el.classList.add('is-ring-visible');
+        }
+      }, LOADER_DELAY_MS);
+    }
+
+    function schedulePreloadUpcoming(pos) {
+      clearTimeout(preloadTimer);
+      preloadTimer = null;
+      if (!shouldPreloadImages() || playlist.length <= 1) return;
+      preloadTimer = setTimeout(() => {
+        preloadTimer = null;
+        // 向前看最多 4 条，预热下一张即将出场的配图（已预加载则跳过）
+        const lookahead = Math.min(4, playlist.length - 1);
+        for (let step = 1; step <= lookahead; step++) {
+          const nextItem = expandItem(items[playlist[wrapPos(pos + step, playlist.length)]]);
+          if (nextItem && nextItem.img) {
+            if (!preloadedUrls.has(nextItem.img)) {
+              preloadedUrls.add(nextItem.img);
+              const pre = new Image();
+              pre.decoding = 'async';
+              if ('fetchPriority' in pre) pre.fetchPriority = 'low';
+              pre.src = nextItem.img;
+            }
+            break;
+          }
+        }
+      }, PRELOAD_DELAY_MS);
+    }
 
     bindProximityFade(cardEl, controlsEl);
 
@@ -212,26 +288,53 @@
       if (!clippedWrapEl || !clippedImgEl) return;
       const token = ++photoToken;
       const imgSrc = item && item.img ? item.img : '';
+      const hasDims = Boolean(item && item.w > 0 && item.h > 0);
+      hidePhotoLoader();
 
       if (!imgSrc) {
         clippedWrapEl.hidden = true;
         clippedWrapEl.classList.remove('is-photo-loaded');
         postcardEl.classList.remove('has-clipped-photo');
+        clippedImgEl.removeAttribute('width');
+        clippedImgEl.removeAttribute('height');
         clippedImgEl.src = EMPTY_GIF;
         return;
       }
 
       clippedWrapEl.href = targetUrl;
-      clippedWrapEl.hidden = false;
       clippedWrapEl.classList.remove('is-photo-loaded');
-      postcardEl.classList.add('has-clipped-photo');
       clippedImgEl.alt = item.d ? `${item.p} · ${item.d} 配图` : '想法配图';
+
+      if (hasDims) {
+        clippedImgEl.width = item.w;
+        clippedImgEl.height = item.h;
+        clippedImgEl.src = makePlaceholderSvg(item.w, item.h);
+        clippedWrapEl.hidden = false;
+        postcardEl.classList.add('has-clipped-photo');
+        schedulePhotoLoader(token);
+      } else {
+        // 尚未收录尺寸的新增图片：优雅降级为加载完成后再整体淡入，避免塌缩成 1×1 白块
+        clippedImgEl.removeAttribute('width');
+        clippedImgEl.removeAttribute('height');
+        clippedWrapEl.hidden = true;
+        postcardEl.classList.remove('has-clipped-photo');
+      }
 
       const loader = new Image();
       loader.decoding = 'async';
+      let committed = false;
       const commit = () => {
-        if (token !== photoToken) return;
+        if (committed || token !== photoToken) return;
+        committed = true;
+        preloadedUrls.add(imgSrc);
+        hidePhotoLoader();
+        if (!hasDims && loader.naturalWidth > 0 && loader.naturalHeight > 0) {
+          clippedImgEl.width = loader.naturalWidth;
+          clippedImgEl.height = loader.naturalHeight;
+        }
         clippedImgEl.src = imgSrc;
+        clippedWrapEl.hidden = false;
+        postcardEl.classList.add('has-clipped-photo');
         requestAnimationFrame(() => {
           if (token === photoToken) clippedWrapEl.classList.add('is-photo-loaded');
         });
@@ -245,6 +348,7 @@
       };
       loader.onerror = () => {
         if (token !== photoToken) return;
+        hidePhotoLoader();
         clippedWrapEl.hidden = true;
         postcardEl.classList.remove('has-clipped-photo');
       };
@@ -297,6 +401,7 @@
         postcardEl.classList.remove('is-swapping');
         postcardEl.classList.add('is-ready');
         scheduleNext(showPosition);
+        schedulePreloadUpcoming(currentPos);
         return;
       }
 
@@ -308,6 +413,7 @@
           postcardEl.classList.add('is-ready');
         });
         scheduleNext(showPosition);
+        schedulePreloadUpcoming(currentPos);
       }, SWAP_FADE_MS);
     }
 
