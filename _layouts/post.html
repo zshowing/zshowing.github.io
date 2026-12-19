@@ -56,7 +56,20 @@ comments: true
 <div id="container" class="post-layout"{% if page.toc == false %} data-toc="false"{% endif %}>
   <div id="content">
     <div class="post">
-      {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
+      {%- assign _post_html = content | replace: '<img ', '<img loading="lazy" decoding="async" ' | strip -%}
+      {%- assign _post_tail4 = _post_html | slice: -4, 4 -%}
+      {%- if _post_tail4 == '</p>' -%}
+        {%- assign _last_p = _post_html | replace: '<p>', '<!--P_OPEN--><p>' | replace: '<p ', '<!--P_OPEN--><p ' | split: '<!--P_OPEN-->' | last -%}
+        {%- unless _last_p contains '<img' or _last_p contains '<iframe' or _last_p contains '<video' -%}
+          {%- assign _last_p_text = _last_p | strip_html | remove: '&#8203;' | remove: '​' | strip -%}
+          {%- assign _last_char = _last_p_text | slice: -1, 1 -%}
+          {%- if _last_p_text != '' and _last_char != ':' and _last_char != '：' -%}
+            {%- assign _body_len = _post_html.size | minus: 4 -%}
+            {%- assign _post_html = _post_html | slice: 0, _body_len | append: '&#8288;<span class="post-end-glyph" aria-hidden="true"></span></p>' -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+      {{ _post_html }}
     </div>
   </div>
 </div>

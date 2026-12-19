@@ -13,12 +13,17 @@ p {
   hanging-punctuation: allow-end;
 }
 
+/* 实体书居中菱花三点分隔符（自动适配日夜与打印） */
 hr {
-  background-image: repeating-linear-gradient(0deg, var(--border-default), var(--border-default) 4px, transparent 4px, transparent 8px);
   border: 0;
-  height: 2px;
-  margin: 40px auto;
-  width: 50%;
+  width: 120px;
+  max-width: 60%;
+  height: 12px;
+  margin: 44px auto;
+  background-color: var(--ink-subtle);
+  opacity: 0.72;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='0.9' stroke-linecap='round' opacity='0.48' d='M6 6h36M78 6h36'/%3E%3Ccircle cx='49' cy='6' r='1.15' fill='%23000' opacity='0.65'/%3E%3Ccircle cx='71' cy='6' r='1.15' fill='%23000' opacity='0.65'/%3E%3Cpath fill='%23000' d='M60 1.4Q60.9 5.1 64.6 6Q60.9 6.9 60 10.6Q59.1 6.9 55.4 6Q59.1 5.1 60 1.4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='0.9' stroke-linecap='round' opacity='0.48' d='M6 6h36M78 6h36'/%3E%3Ccircle cx='49' cy='6' r='1.15' fill='%23000' opacity='0.65'/%3E%3Ccircle cx='71' cy='6' r='1.15' fill='%23000' opacity='0.65'/%3E%3Cpath fill='%23000' d='M60 1.4Q60.9 5.1 64.6 6Q60.9 6.9 60 10.6Q59.1 6.9 55.4 6Q59.1 5.1 60 1.4Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .highlighter-rouge .highlight pre.highlight {
@@ -37,16 +42,48 @@ code {
   font-size: 13px !important;
 }
 
+/* 实体书引录段：极淡暖纸微衬 + 宋版外粗内细双竖线 + 浅朱砂弯引号角标 */
 blockquote {
-  border-left: 4px solid var(--border-default);
-  margin: 1.45em 0 1.45em 0.6em;
-  padding: 0.25em 0 0.25em 1.5em;
+  position: relative;
+  margin: 1.65em 0;
+  padding: 14px 22px 14px 36px;
+  background-color: var(--bg-surface);
+  border-left: 2px solid var(--color-red-border);
+  box-shadow: inset 2px 0 0 var(--bg-surface), inset 3px 0 0 var(--border-default);
+  border-radius: 0 3px 3px 0;
   color: var(--blockquote-color);
   font-family: var(--font-serif);
   font-size: 17px;
   line-height: 1.8;
   text-autospace: normal;
   hanging-punctuation: allow-end;
+}
+
+blockquote::before {
+  content: "\201C";
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-red);
+  opacity: 0.22;
+  pointer-events: none;
+  user-select: none;
+}
+
+blockquote blockquote {
+  margin: 1em 0;
+  padding: 6px 0 6px 16px;
+  background-color: transparent;
+  border-left: 2px solid var(--border-default);
+  box-shadow: none;
+  border-radius: 0;
+}
+
+blockquote blockquote::before {
+  content: none;
 }
 
 blockquote p,
@@ -488,8 +525,18 @@ strong {
   }
 
   blockquote {
-    margin-left: 0;
-    padding-left: 1.2em;
+    margin: 1.45em 0;
+    padding: 12px 16px 12px 30px;
+  }
+
+  blockquote::before {
+    top: 9px;
+    left: 9px;
+    font-size: 24px;
+  }
+
+  blockquote blockquote {
+    padding: 4px 0 4px 12px;
   }
 }
 
@@ -501,6 +548,6 @@ strong {
   }
 
   hr {
-    margin: 30px auto;
+    margin: 34px auto;
   }
 }

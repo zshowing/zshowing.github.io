@@ -119,10 +119,34 @@
     display: none;
   }
 
+  hr,
+  html[data-theme="dark"] hr {
+    background-color: #666 !important;
+    opacity: 1 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   blockquote,
   html[data-theme="dark"] blockquote {
-    border-left-color: #999 !important;
+    background: #fafafa !important;
+    border-left-color: #888 !important;
+    box-shadow: inset 2px 0 0 #fafafa, inset 3px 0 0 #ccc !important;
     color: #444 !important;
+  }
+
+  blockquote::before,
+  html[data-theme="dark"] blockquote::before {
+    color: #777 !important;
+    opacity: 0.35 !important;
+  }
+
+  .post-end-glyph {
+    background-color: #c24130 !important;
+    border-left-color: #c24130 !important;
+    opacity: 0.9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   pre,
