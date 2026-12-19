@@ -343,15 +343,15 @@
   font-weight: 300;
   display: inline-block;
   padding: 42px 62px;
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  transition: box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-paper-subtle);
+  transition: border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .post-series:hover {
-  background-color: var(--bg-surface);
-  border-color: transparent;
-  box-shadow: var(--shadow-paper-hover);
+  border-color: var(--border-default);
 }
 
 .post-series ul {
