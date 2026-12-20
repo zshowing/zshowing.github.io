@@ -10,6 +10,7 @@
   }
 
   html.vt-detail-enter .post > *,
+  html.vt-detail-enter .thought-content > :not(h1),
   html.vt-detail-enter .post-toc-inline,
   html.vt-detail-enter .post-toc-title,
   html.vt-detail-enter .post-toc-item,
@@ -20,6 +21,7 @@
   html.vt-detail-enter .giscus-wrapper,
   html.vt-detail-enter .footer,
   html.vt-detail-reveal .post > *,
+  html.vt-detail-reveal .thought-content > :not(h1),
   html.vt-detail-reveal .post-toc-inline,
   html.vt-detail-reveal .post-toc-title,
   html.vt-detail-reveal .post-toc-item,

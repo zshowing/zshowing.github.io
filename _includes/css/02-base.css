@@ -258,6 +258,7 @@ html.vt-detail-enter::view-transition-new(vt-meta) {
 
 /* 转场快照期间先隐藏正文与目录，避免标题起飞时正文提前露脸 */
 html.vt-detail-enter .post > *,
+html.vt-detail-enter .thought-content > :not(h1),
 html.vt-detail-enter .post-toc-inline,
 html.vt-detail-enter .post-toc-title,
 html.vt-detail-enter .post-toc-item,
@@ -272,6 +273,7 @@ html.vt-detail-enter .footer {
 
 /* 标题落位后逐段错峰自下而上缓动浮现 */
 html.vt-detail-reveal .post > *,
+html.vt-detail-reveal .thought-content > :not(h1),
 html.vt-detail-reveal .post-toc-inline,
 html.vt-detail-reveal .post-tags,
 html.vt-detail-reveal .post-series-container,
@@ -283,16 +285,26 @@ html.vt-detail-reveal .footer {
 }
 
 html.vt-detail-reveal .post-toc-inline { animation-delay: 0ms; }
-html.vt-detail-reveal .post > :nth-child(1) { animation-delay: 0ms; }
-html.vt-detail-reveal .post > :nth-child(2) { animation-delay: 45ms; }
-html.vt-detail-reveal .post > :nth-child(3) { animation-delay: 90ms; }
-html.vt-detail-reveal .post > :nth-child(4) { animation-delay: 135ms; }
-html.vt-detail-reveal .post > :nth-child(5) { animation-delay: 180ms; }
-html.vt-detail-reveal .post > :nth-child(6) { animation-delay: 225ms; }
-html.vt-detail-reveal .post > :nth-child(7) { animation-delay: 270ms; }
-html.vt-detail-reveal .post > :nth-child(8) { animation-delay: 315ms; }
-html.vt-detail-reveal .post > :nth-child(9) { animation-delay: 360ms; }
-html.vt-detail-reveal .post > :nth-child(n+10) { animation-delay: 400ms; }
+html.vt-detail-reveal .post > :nth-child(1),
+html.vt-detail-reveal .thought-content > :nth-child(2) { animation-delay: 0ms; }
+html.vt-detail-reveal .post > :nth-child(2),
+html.vt-detail-reveal .thought-content > :nth-child(3) { animation-delay: 45ms; }
+html.vt-detail-reveal .post > :nth-child(3),
+html.vt-detail-reveal .thought-content > :nth-child(4) { animation-delay: 90ms; }
+html.vt-detail-reveal .post > :nth-child(4),
+html.vt-detail-reveal .thought-content > :nth-child(5) { animation-delay: 135ms; }
+html.vt-detail-reveal .post > :nth-child(5),
+html.vt-detail-reveal .thought-content > :nth-child(6) { animation-delay: 180ms; }
+html.vt-detail-reveal .post > :nth-child(6),
+html.vt-detail-reveal .thought-content > :nth-child(7) { animation-delay: 225ms; }
+html.vt-detail-reveal .post > :nth-child(7),
+html.vt-detail-reveal .thought-content > :nth-child(8) { animation-delay: 270ms; }
+html.vt-detail-reveal .post > :nth-child(8),
+html.vt-detail-reveal .thought-content > :nth-child(9) { animation-delay: 315ms; }
+html.vt-detail-reveal .post > :nth-child(9),
+html.vt-detail-reveal .thought-content > :nth-child(10) { animation-delay: 360ms; }
+html.vt-detail-reveal .post > :nth-child(n+10),
+html.vt-detail-reveal .thought-content > :nth-child(n+11) { animation-delay: 400ms; }
 
 html.vt-detail-reveal .post-tags,
 html.vt-detail-reveal .post-series-container,
@@ -321,7 +333,9 @@ html.vt-detail-reveal .post-toc-item:nth-child(n+9) { animation-delay: 250ms; }
 
 @media only screen and (max-width: 700px) {
   html.vt-detail-enter .post > :nth-child(n+6),
-  html.vt-detail-reveal .post > :nth-child(n+6) {
+  html.vt-detail-reveal .post > :nth-child(n+6),
+  html.vt-detail-enter .thought-content > :nth-child(n+7),
+  html.vt-detail-reveal .thought-content > :nth-child(n+7) {
     opacity: 1;
     animation: none;
   }

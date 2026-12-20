@@ -587,10 +587,10 @@
   });
 
   // ============================================================================
-  // 同文档软路由（Mini ClientRouter）：先针对日志列表 ↔ 日志详情 / 上下篇启用
+  // 同文档软路由（Mini ClientRouter）：针对日志与日常想法列表 ↔ 详情 / 上下篇启用
   // 悬停预取 HTML + 样式 + 脚本 → 点击零等待在同文档内 document.startViewTransition()
   // ============================================================================
-  (function initBlogSpaRouter() {
+  (function initSectionSpaRouter() {
     const supportsSpa = typeof document.startViewTransition === 'function'
       && typeof window.DOMParser === 'function'
       && typeof window.fetch === 'function'
@@ -600,7 +600,7 @@
     if (!supportsSpa) return;
 
     const ASSET_FILE_RE = /\.(json|xml|txt|rss|pdf|zip|png|jpe?g|webp|gif|svg|css|js|ico)$/i;
-    const PAGE_CSS_RE = /\/assets\/css\/(blog-list|post|code)\.css(?:\?|$)/;
+    const PAGE_CSS_RE = /\/assets\/css\/(blog-list|post|code|thought-list|thought)\.css(?:\?|$)/;
     const MAX_HTML_CACHE = 24;
     const HOVER_PREFETCH_MS = 60;
 
@@ -608,6 +608,7 @@
     const cssLoadMap = new Map();
     const scriptLoadMap = new Map();
     const scrollByKey = new Map();
+    const preloadedRoutes = new Set();
 
     let currentHref = window.location.href;
     let currentPath = normalizePath(currentHref);
@@ -615,18 +616,19 @@
     let activeTransition = null;
     let activeRevealTimer = 0;
     let activeGiscusTimer = 0;
-    let parkedPostcardEl = null;
+    let parkedBlogPostcardEl = null;
+    let parkedThoughtPostcardEl = null;
     let navToken = 0;
-    let postAssetsPreloaded = false;
-    let listAssetsPreloaded = false;
     let hoverTimer = null;
     let pendingHoverHref = '';
 
-    function isBlogSpaRoute(route) {
-      return route === 'blog-list' || route === 'post';
+    function getSpaSection(route) {
+      if (route === 'blog-list' || route === 'post') return 'blog';
+      if (route === 'thought-list' || route === 'thought-detail') return 'thought';
+      return '';
     }
 
-    function parseEligibleBlogUrl(rawHref) {
+    function parseEligibleSpaUrl(rawHref, expectedSection) {
       if (!rawHref) return null;
       let u;
       try {
@@ -638,8 +640,10 @@
       if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
       if (ASSET_FILE_RE.test(u.pathname)) return null;
       const route = classifyRoute(normalizePath(u.href));
-      if (!isBlogSpaRoute(route)) return null;
-      return { url: u, path: normalizePath(u.href), route };
+      const section = getSpaSection(route);
+      if (!section) return null;
+      if (expectedSection && section !== expectedSection) return null;
+      return { url: u, path: normalizePath(u.href), route, section };
     }
 
     function getAssetQuery() {
@@ -786,7 +790,7 @@
       }
       if (route === 'blog-list') {
         const tasks = [ensureScript('/assets/js/post-headers.js' + q)];
-        if (!parkedPostcardEl && !document.getElementById('image-container')) {
+        if (!parkedBlogPostcardEl && !document.getElementById('image-container')) {
           tasks.push(
             ensureScript('/assets/js/data/home-photos.js' + q)
               .then(() => ensureScript('/assets/js/home-postcard.js' + q))
@@ -794,20 +798,36 @@
         }
         return Promise.all(tasks);
       }
+      if (route === 'thought-detail') {
+        return Promise.all([
+          ensureScript('/assets/js/image-slider.js' + q),
+          ensureScript('/assets/js/content-media.js' + q),
+          ensureScript('/assets/js/post-likes.js' + q)
+        ]);
+      }
+      if (route === 'thought-list') {
+        if (!parkedThoughtPostcardEl && !document.getElementById('thought-postcard-card')) {
+          return ensureScript('/assets/js/thought-postcard.js' + q);
+        }
+        return Promise.resolve();
+      }
       return Promise.resolve();
     }
 
     function preloadForRoute(route) {
+      if (preloadedRoutes.has(route)) return;
       const q = getAssetQuery();
-      if (route === 'post' && !postAssetsPreloaded) {
-        postAssetsPreloaded = true;
-        ensurePageCss('/assets/css/post.css' + q).catch(() => {});
-        ensureRouteScripts('post').catch(() => {});
-      } else if (route === 'blog-list' && !listAssetsPreloaded) {
-        listAssetsPreloaded = true;
-        ensurePageCss('/assets/css/blog-list.css' + q).catch(() => {});
-        ensureRouteScripts('blog-list').catch(() => {});
-      }
+      const cssByRoute = {
+        'post': '/assets/css/post.css',
+        'blog-list': '/assets/css/blog-list.css',
+        'thought-detail': '/assets/css/thought.css',
+        'thought-list': '/assets/css/thought-list.css'
+      };
+      const cssPath = cssByRoute[route];
+      if (!cssPath) return;
+      preloadedRoutes.add(route);
+      ensurePageCss(cssPath + q).catch(() => {});
+      ensureRouteScripts(route).catch(() => {});
     }
 
     function preparePageStylesheets(newDoc) {
@@ -835,7 +855,8 @@
       });
     }
 
-    function teardownCurrentBlogPage() {
+    function teardownCurrentPage() {
+      if (typeof window.releaseHashAnchorLock === 'function') window.releaseHashAnchorLock();
       if (typeof window.hideLinkPreview === 'function') window.hideLinkPreview();
       if (typeof window.destroyPostToc === 'function') window.destroyPostToc();
       if (typeof window.destroyPostHeaders === 'function') window.destroyPostHeaders();
@@ -925,10 +946,13 @@
       }
     }
 
-    function tagOutgoingBlogElements(tracker, fromRoute, toRoute, toPath, isPopstate) {
+    function tagOutgoingElements(tracker, fromRoute, toRoute, toPath, opts, targetUrl) {
       let hasTitle = false;
       let hasDate = false;
       let hasDesc = false;
+      const isPopstate = Boolean(opts && opts.isPopstate);
+      const hasHash = Boolean(targetUrl && targetUrl.hash && targetUrl.hash.length > 1);
+      const fromThoughtCard = Boolean(opts && opts.clickedEl && opts.clickedEl.closest && opts.clickedEl.closest('#thought-postcard-card'));
 
       if (fromRoute === 'blog-list' && toRoute === 'post') {
         const link = findLinkByPath('.single-post .title a[href]', toPath);
@@ -969,13 +993,28 @@
           hasTitle = tracker.tag(findPostTitleTarget(), 'vt-title');
           hasDate = tracker.tag(findPostDateTarget(), 'vt-date');
         }
+      } else if (fromRoute === 'thought-list' && toRoute === 'thought-detail') {
+        if (!hasHash && !fromThoughtCard) {
+          hasTitle = tracker.tag(findThoughtTitleByPath(toPath), 'vt-title');
+        }
+      } else if (fromRoute === 'thought-detail' && toRoute === 'thought-list') {
+        hasTitle = tracker.tag(findDetailHeadingTarget(), 'vt-title');
+      } else if (fromRoute === 'thought-detail' && toRoute === 'thought-detail') {
+        if (!isPopstate) {
+          const navLink = findLinkByPath('.post-nav a[href]', toPath);
+          if (navLink) {
+            hasTitle = tracker.tag(navLink.querySelector('.post-nav-title') || navLink, 'vt-title');
+          }
+        } else {
+          hasTitle = tracker.tag(findDetailHeadingTarget(), 'vt-title');
+        }
       }
 
       const hasNav = (hasTitle || hasDate || hasDesc) ? tracker.tag(findTopNavIfSeated(), 'vt-nav') : false;
       return { hasTitle, hasDate, hasDesc, hasNav };
     }
 
-    function tagIncomingBlogElements(tracker, fromRoute, toRoute, fromPath, flags) {
+    function tagIncomingElements(tracker, fromRoute, toRoute, fromPath, flags) {
       let isDetailEnter = false;
 
       if (toRoute === 'post') {
@@ -1003,6 +1042,15 @@
             }
           }
         }
+      } else if (toRoute === 'thought-detail') {
+        const matchedTitle = flags.hasTitle && tracker.tag(findDetailHeadingTarget(), 'vt-title');
+        if (matchedTitle) {
+          isDetailEnter = true;
+        }
+      } else if (fromRoute === 'thought-detail' && toRoute === 'thought-list') {
+        if (flags.hasTitle) {
+          tracker.tag(findThoughtTitleByPath(fromPath), 'vt-title');
+        }
       }
 
       if (isDetailEnter || flags.hasNav) {
@@ -1012,7 +1060,7 @@
       return isDetailEnter;
     }
 
-    async function navigateBlogSpa(targetInfo, options) {
+    async function navigateSpa(targetInfo, options) {
       const opts = options || {};
       const token = ++navToken;
       const fromRoute = classifyRoute(currentPath);
@@ -1020,6 +1068,7 @@
       const toRoute = targetInfo.route;
       const toPath = targetInfo.path;
       const targetUrl = targetInfo.url;
+      const hasGiscus = toRoute === 'post' || toRoute === 'thought-detail';
 
       const rootEl = document.documentElement;
       clearTimeout(activeRevealTimer);
@@ -1076,33 +1125,58 @@
 
       const outTracker = makeTagTracker();
       const inTracker = makeTagTracker();
-      const flags = tagOutgoingBlogElements(outTracker, fromRoute, toRoute, toPath, Boolean(opts.isPopstate));
+      const flags = tagOutgoingElements(outTracker, fromRoute, toRoute, toPath, opts, targetUrl);
       let isDetailEnter = false;
 
       const performSwap = () => {
         outTracker.cleanup();
-        teardownCurrentBlogPage();
+        teardownCurrentPage();
         applyStyles();
 
-        const curPostcard = document.getElementById('image-container');
-        const newPostcard = newDoc.getElementById('image-container');
-        if (!newPostcard && curPostcard) {
+        // 同步博客照片明信片（#image-container）
+        const curBlogPostcard = document.getElementById('image-container');
+        const newBlogPostcard = newDoc.getElementById('image-container');
+        if (!newBlogPostcard && curBlogPostcard) {
           if (typeof window.suspendHomePostcard === 'function') {
             window.suspendHomePostcard();
           }
-          parkedPostcardEl = curPostcard;
-          curPostcard.remove();
-        } else if (newPostcard && !curPostcard && mainEl.parentNode) {
-          if (parkedPostcardEl) {
-            mainEl.parentNode.insertBefore(parkedPostcardEl, mainEl);
-            parkedPostcardEl = null;
+          parkedBlogPostcardEl = curBlogPostcard;
+          curBlogPostcard.remove();
+        } else if (newBlogPostcard && !curBlogPostcard && mainEl.parentNode) {
+          if (parkedBlogPostcardEl) {
+            mainEl.parentNode.insertBefore(parkedBlogPostcardEl, mainEl);
+            parkedBlogPostcardEl = null;
             if (typeof window.resumeHomePostcard === 'function') {
               window.resumeHomePostcard();
             }
           } else {
-            mainEl.parentNode.insertBefore(document.importNode(newPostcard, true), mainEl);
+            mainEl.parentNode.insertBefore(document.importNode(newBlogPostcard, true), mainEl);
             if (typeof window.initHomePostcard === 'function') {
               window.initHomePostcard();
+            }
+          }
+        }
+
+        // 同步想法文字明信片（#thought-postcard-card）
+        const curThoughtPostcard = document.getElementById('thought-postcard-card');
+        const newThoughtPostcard = newDoc.getElementById('thought-postcard-card');
+        if (!newThoughtPostcard && curThoughtPostcard) {
+          if (typeof window.suspendThoughtPostcard === 'function') {
+            window.suspendThoughtPostcard();
+          }
+          parkedThoughtPostcardEl = curThoughtPostcard;
+          curThoughtPostcard.remove();
+        } else if (newThoughtPostcard && !curThoughtPostcard && mainEl.parentNode) {
+          if (parkedThoughtPostcardEl) {
+            mainEl.parentNode.insertBefore(parkedThoughtPostcardEl, mainEl);
+            parkedThoughtPostcardEl = null;
+            if (typeof window.resumeThoughtPostcard === 'function') {
+              window.resumeThoughtPostcard();
+            }
+          } else {
+            mainEl.parentNode.insertBefore(document.importNode(newThoughtPostcard, true), mainEl);
+            if (typeof window.initThoughtPostcard === 'function') {
+              window.initThoughtPostcard();
             }
           }
         }
@@ -1124,7 +1198,9 @@
         currentPath = normalizePath(currentHref);
         currentPageKey = window.location.pathname + window.location.search;
 
-        if (typeof window.reinitBlogPage === 'function') {
+        if (typeof window.reinitSpaPage === 'function') {
+          window.reinitSpaPage(toRoute);
+        } else if (typeof window.reinitBlogPage === 'function') {
           window.reinitBlogPage(toRoute);
         }
 
@@ -1136,7 +1212,11 @@
           try { hashId = decodeURIComponent(hashId); } catch (e) {}
           const hashEl = document.getElementById(hashId);
           if (hashEl) {
-            hashEl.scrollIntoView({ behavior: 'auto' });
+            if (toRoute !== 'blog-list' && typeof window.lockHashAnchorScroll === 'function') {
+              window.lockHashAnchorScroll();
+            } else {
+              hashEl.scrollIntoView({ behavior: 'auto' });
+            }
           } else {
             window.scrollTo(0, 0);
           }
@@ -1151,7 +1231,7 @@
           window.dispatchEvent(new Event('scroll'));
         }
 
-        isDetailEnter = tagIncomingBlogElements(inTracker, fromRoute, toRoute, fromPath, flags);
+        isDetailEnter = tagIncomingElements(inTracker, fromRoute, toRoute, fromPath, flags);
         if (isDetailEnter && !prefersReducedMotion()) {
           rootEl.classList.add('vt-detail-enter');
         }
@@ -1160,7 +1240,7 @@
       if (prefersReducedMotion()) {
         performSwap();
         inTracker.cleanup();
-        if (toRoute === 'post') mountGiscusInPage();
+        if (hasGiscus) mountGiscusInPage();
         trackVirtualPageView();
         return;
       }
@@ -1184,7 +1264,7 @@
           rootEl.classList.remove('vt-detail-enter');
         }
 
-        if (toRoute === 'post') {
+        if (hasGiscus) {
           activeGiscusTimer = setTimeout(mountGiscusInPage, isDetailEnter ? 380 : 80);
         }
         trackVirtualPageView();
@@ -1197,9 +1277,9 @@
     function warmLink(anchor) {
       if (!anchor || anchor.hasAttribute('download') || anchor.hasAttribute('data-no-prefetch')) return;
       if (anchor.target && anchor.target !== '_self') return;
-      const currentRoute = classifyRoute(currentPath);
-      if (!isBlogSpaRoute(currentRoute)) return;
-      const target = parseEligibleBlogUrl(anchor.href);
+      const currentSection = getSpaSection(classifyRoute(currentPath));
+      if (!currentSection) return;
+      const target = parseEligibleSpaUrl(anchor.href, currentSection);
       if (!target) return;
       if (target.url.pathname === window.location.pathname && target.url.search === window.location.search) return;
       preloadForRoute(target.route);
@@ -1248,7 +1328,7 @@
       if (anchor) warmLink(anchor);
     }, { passive: true });
 
-    // 拦截日志列表 ↔ 日志详情 / 上下篇的同源点击，走同文档 startViewTransition
+    // 拦截日志 / 想法同分区内的列表 ↔ 详情 / 上下篇点击，走同文档 startViewTransition
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented) return;
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -1256,10 +1336,10 @@
       if (!anchor || anchor.hasAttribute('download')) return;
       if (anchor.target && anchor.target !== '_self') return;
 
-      const currentRoute = classifyRoute(currentPath);
-      if (!isBlogSpaRoute(currentRoute)) return;
+      const currentSection = getSpaSection(classifyRoute(currentPath));
+      if (!currentSection) return;
 
-      const target = parseEligibleBlogUrl(anchor.href);
+      const target = parseEligibleSpaUrl(anchor.href, currentSection);
       if (!target) return;
 
       // 同页仅 hash 变化交给原生锚点/分类逻辑处理
@@ -1270,7 +1350,7 @@
       e.preventDefault();
       lastClickedEl = anchor;
       lastClickTime = Date.now();
-      navigateBlogSpa(target, { isPopstate: false });
+      navigateSpa(target, { isPopstate: false, clickedEl: anchor });
     });
 
     // 持续记录当前页滚动位置，供后退瞬时精准落位
@@ -1284,9 +1364,9 @@
       const nextKey = window.location.pathname + window.location.search;
       if (nextKey === currentPageKey) return;
 
-      const fromRoute = classifyRoute(currentPath);
-      const target = parseEligibleBlogUrl(window.location.href);
-      if (!isBlogSpaRoute(fromRoute) || !target) {
+      const fromSection = getSpaSection(classifyRoute(currentPath));
+      const target = parseEligibleSpaUrl(window.location.href, fromSection);
+      if (!fromSection || !target) {
         window.location.reload();
         return;
       }
@@ -1295,7 +1375,7 @@
         ? e.state.scrollY
         : (scrollByKey.get(nextKey) || 0);
 
-      navigateBlogSpa(target, { isPopstate: true, restoreScrollY: restoreY });
+      navigateSpa(target, { isPopstate: true, restoreScrollY: restoreY });
     });
 
     window.addEventListener('pagehide', () => {
@@ -1314,7 +1394,7 @@
         if (l.sheet) l.dataset.vtCssLoaded = '1';
       });
       const route = classifyRoute(currentPath);
-      if (!isBlogSpaRoute(route)) return;
+      if (!getSpaSection(route)) return;
 
       try {
         const prevState = (window.history.state && typeof window.history.state === 'object')
@@ -1327,12 +1407,19 @@
       } catch (e) {}
 
       const warmOpposite = () => {
+        const q = getAssetQuery();
         if (route === 'blog-list') {
-          ensurePageCss('/assets/css/post.css' + getAssetQuery()).catch(() => {});
+          ensurePageCss('/assets/css/post.css' + q).catch(() => {});
         } else if (route === 'post') {
           preloadForRoute('blog-list');
-          const blogUrl = parseEligibleBlogUrl('/blog/');
+          const blogUrl = parseEligibleSpaUrl('/blog/', 'blog');
           if (blogUrl) fetchBlogHtml(blogUrl.url).catch(() => {});
+        } else if (route === 'thought-list') {
+          ensurePageCss('/assets/css/thought.css' + q).catch(() => {});
+        } else if (route === 'thought-detail') {
+          preloadForRoute('thought-list');
+          const thoughtUrl = parseEligibleSpaUrl('/thought/', 'thought');
+          if (thoughtUrl) fetchBlogHtml(thoughtUrl.url).catch(() => {});
         }
       };
 

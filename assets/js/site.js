@@ -827,6 +827,14 @@ function initHashAnchorScroll() {
     target.classList.add('is-hash-target');
   }
 
+  window.lockHashAnchorScroll = lockToHashTarget;
+  window.releaseHashAnchorLock = () => {
+    if (typeof releaseCurrentLock === 'function') {
+      releaseCurrentLock();
+      releaseCurrentLock = null;
+    }
+  };
+
   lockToHashTarget();
   window.addEventListener('hashchange', lockToHashTarget);
 }
@@ -881,12 +889,12 @@ function syncReadingProgressBar(needsBar) {
   }
 }
 
-function reinitBlogPage(route) {
+function reinitSpaPage(route) {
   if (typeof window.hideLinkPreview === 'function') {
     window.hideLinkPreview();
   }
 
-  syncReadingProgressBar(route === 'post');
+  syncReadingProgressBar(route === 'post' || route === 'thought-detail');
   initImageLoadIndicators();
   initLatinBlockquotes();
   initHeadingAnchors();
@@ -912,12 +920,22 @@ function reinitBlogPage(route) {
     }
   }
 
+  if (route === 'thought-detail') {
+    if (typeof window.fullScreenImages === 'function' && document.querySelector('.thought-content')) {
+      window.fullScreenImages('.thought-content');
+    }
+    if (typeof window.initPostLikes === 'function') {
+      window.initPostLikes();
+    }
+  }
+
   if (typeof window.syncBackToTop === 'function') {
     window.syncBackToTop();
   }
 }
 
-window.reinitBlogPage = reinitBlogPage;
+window.reinitSpaPage = reinitSpaPage;
+window.reinitBlogPage = reinitSpaPage;
 
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {

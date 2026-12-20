@@ -20,6 +20,8 @@
   let swapTimer = null;
   let loaderTimer = null;
   let preloadTimer = null;
+  let initialized = false;
+  let activeRenderFn = null;
   const preloadedUrls = new Set();
 
   function makePlaceholderSvg(w, h) {
@@ -101,8 +103,9 @@
 
   function scheduleNext(renderFn) {
     clearTimeout(changeTimer);
-    if (isPaused || isHovering || !isInViewport || document.hidden || playlist.length <= 1) return;
+    if (isPaused || isHovering || !isInViewport || document.hidden || !document.getElementById('thought-postcard-card') || playlist.length <= 1) return;
     changeTimer = setTimeout(() => {
+      if (isPaused || isHovering || !isInViewport || document.hidden || !document.getElementById('thought-postcard-card')) return;
       renderFn(currentPos + 1, { immediate: false });
     }, AUTO_INTERVAL_MS);
   }
@@ -203,9 +206,11 @@
   }
 
   function initThoughtPostcard() {
+    if (initialized) return;
     const cardEl = document.getElementById('thought-postcard-card');
     const postcardEl = document.getElementById('thought-postcard');
     if (!cardEl || !postcardEl) return;
+    initialized = true;
 
     const endpoint = cardEl.dataset.endpoint || '/thought/moments.json';
     const controlsEl = document.getElementById('thought-postcard-controls');
@@ -261,9 +266,10 @@
     function schedulePreloadUpcoming(pos) {
       clearTimeout(preloadTimer);
       preloadTimer = null;
-      if (!shouldPreloadImages() || playlist.length <= 1) return;
+      if (!shouldPreloadImages() || document.hidden || !document.getElementById('thought-postcard-card') || playlist.length <= 1) return;
       preloadTimer = setTimeout(() => {
         preloadTimer = null;
+        if (document.hidden || !document.getElementById('thought-postcard-card')) return;
         // 向前看最多 4 条，预热下一张即将出场的配图（已预加载则跳过）
         const lookahead = Math.min(4, playlist.length - 1);
         for (let step = 1; step <= lookahead; step++) {
@@ -417,6 +423,8 @@
       }, SWAP_FADE_MS);
     }
 
+    activeRenderFn = showPosition;
+
     function mountPayload(payload) {
       if (!payload || !Array.isArray(payload.periods) || !Array.isArray(payload.items) || !payload.items.length) return;
       periods = payload.periods;
@@ -471,7 +479,7 @@
         const entry = entries[0];
         if (!entry) return;
         isInViewport = entry.isIntersecting;
-        if (!isInViewport) {
+        if (!isInViewport || !document.getElementById('thought-postcard-card')) {
           clearTimeout(changeTimer);
         } else {
           scheduleNext(showPosition);
@@ -481,8 +489,9 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
+      if (document.hidden || !document.getElementById('thought-postcard-card')) {
         clearTimeout(changeTimer);
+        clearTimeout(preloadTimer);
       } else {
         scheduleNext(showPosition);
       }
@@ -506,6 +515,40 @@
         postcardEl.classList.add('is-ready');
       });
   }
+
+  function suspendThoughtPostcard() {
+    clearTimeout(changeTimer);
+    clearTimeout(swapTimer);
+    clearTimeout(preloadTimer);
+    clearTimeout(loaderTimer);
+    changeTimer = null;
+    swapTimer = null;
+    preloadTimer = null;
+    loaderTimer = null;
+    isHovering = false;
+    const postcardEl = document.getElementById('thought-postcard');
+    if (postcardEl) {
+      postcardEl.classList.remove('is-swapping');
+    }
+    const controlsEl = document.getElementById('thought-postcard-controls');
+    if (controlsEl) {
+      controlsEl.classList.remove('is-tracking');
+      controlsEl.style.setProperty('--ctrl-proximity', '0');
+    }
+  }
+
+  function resumeThoughtPostcard() {
+    if (!initialized || !document.getElementById('thought-postcard-card')) return;
+    isHovering = false;
+    isInViewport = true;
+    if (typeof activeRenderFn === 'function') {
+      scheduleNext(activeRenderFn);
+    }
+  }
+
+  window.initThoughtPostcard = initThoughtPostcard;
+  window.suspendThoughtPostcard = suspendThoughtPostcard;
+  window.resumeThoughtPostcard = resumeThoughtPostcard;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initThoughtPostcard, { once: true });
