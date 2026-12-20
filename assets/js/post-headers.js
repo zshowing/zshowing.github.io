@@ -31,8 +31,20 @@
 
   const flightEase = makeCubicBezier(0.36, 0.0, 0.26, 1.0);
   const FLIGHT_STEPS = 24;
+  let sharedPostsCache = null;
+  let sharedFetchPromise = null;
+  let activeCleanup = null;
+
+  function destroyPostHeaders() {
+    if (typeof activeCleanup === 'function') {
+      const fn = activeCleanup;
+      activeCleanup = null;
+      fn();
+    }
+  }
 
   function registerPostHeaders() {
+    destroyPostHeaders();
     const dateBtn = document.getElementById('sort-btn-date');
     const categoryBtn = document.getElementById('sort-btn-category');
     const sortBar = document.querySelector('.post-sort');
@@ -45,8 +57,6 @@
     const baseUrl = allPosts.dataset.baseurl || '';
     const HYSTERESIS_RATIO = 1.08;
     let currentView = 'date';
-    let postsCache = null;
-    let fetchPromise = null;
     let switchToken = 0;
     let activeAnimations = [];
     let sections = [];
@@ -263,22 +273,22 @@
     }
 
     function fetchPosts() {
-      if (postsCache) return Promise.resolve(postsCache);
-      if (fetchPromise) return fetchPromise;
-      fetchPromise = fetch(`${baseUrl}/blog/posts.json`)
+      if (sharedPostsCache) return Promise.resolve(sharedPostsCache);
+      if (sharedFetchPromise) return sharedFetchPromise;
+      sharedFetchPromise = fetch(`${baseUrl}/blog/posts.json`)
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
         })
         .then((data) => {
-          postsCache = data;
+          sharedPostsCache = data;
           return data;
         })
         .catch((err) => {
-          fetchPromise = null;
+          sharedFetchPromise = null;
           throw err;
         });
-      return fetchPromise;
+      return sharedFetchPromise;
     }
 
     function prefetchPostsOnIdle() {
@@ -653,7 +663,7 @@
       if (!keepHash) {
         url.hash = '';
       }
-      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
     }
 
     function scrollToListTop() {
@@ -666,11 +676,61 @@
       }
     }
 
-    async function switchView(targetView, options) {
+    function applySwitchedPosts(posts, targetView, opts, token, canFlip) {
+      if (token !== switchToken) return;
+
+      const firstRects = canFlip ? captureFirstRects() : null;
+      const prevHeight = allPosts.offsetHeight;
+
+      cancelActiveAnimations();
+
+      if (canFlip) {
+        allPosts.style.minHeight = prevHeight + 'px';
+      }
+
+      const nextContent = targetView === 'category'
+        ? buildCategoryView(posts)
+        : buildDateView(posts);
+
+      allPosts.textContent = '';
+      allPosts.appendChild(nextContent);
+      currentView = targetView;
+      clearAnchorLock();
+      rebuildSections();
+      updateTabStates();
+
+      if (!opts.skipUrlUpdate) {
+        updateUrl(targetView, Boolean(opts.scrollToId));
+      }
+
+      if (opts.scrollToId) {
+        allPosts.style.minHeight = '';
+        scrollToAnchor(opts.scrollToId, Boolean(opts.skipAnimation));
+        updateSectionLabel(false);
+        return;
+      }
+
+      if (opts.scrollToTop !== false) {
+        const topOfPosts = Math.max(0, getOffsetTop(allPosts) - 60);
+        if (window.scrollY > topOfPosts + 120) {
+          window.scrollTo({ top: topOfPosts, behavior: 'auto' });
+        }
+      }
+
+      updateSectionLabel(false);
+
+      if (canFlip && firstRects && firstRects.size > 0) {
+        playFlipAnimation(firstRects, token);
+      } else {
+        allPosts.style.minHeight = '';
+      }
+    }
+
+    function switchView(targetView, options) {
       const opts = options || {};
       if (targetView === currentView && !opts.force) {
         if (opts.scrollToId) {
-          scrollToAnchor(opts.scrollToId);
+          scrollToAnchor(opts.scrollToId, Boolean(opts.skipAnimation));
         } else if (opts.scrollToTop !== false) {
           scrollToListTop();
         }
@@ -682,71 +742,31 @@
         && !prefersReducedMotion()
         && typeof Element.prototype.animate === 'function';
 
-      try {
-        const posts = await fetchPosts();
-        if (token !== switchToken) return;
-
-        const firstRects = canFlip ? captureFirstRects() : null;
-        const prevHeight = allPosts.offsetHeight;
-
-        cancelActiveAnimations();
-
-        if (canFlip) {
-          allPosts.style.minHeight = prevHeight + 'px';
-        }
-
-        const nextContent = targetView === 'category'
-          ? buildCategoryView(posts)
-          : buildDateView(posts);
-
-        allPosts.textContent = '';
-        allPosts.appendChild(nextContent);
-        currentView = targetView;
-        clearAnchorLock();
-        rebuildSections();
-        updateTabStates();
-
-        if (!opts.skipUrlUpdate) {
-          updateUrl(targetView, Boolean(opts.scrollToId));
-        }
-
-        if (opts.scrollToId) {
-          allPosts.style.minHeight = '';
-          scrollToAnchor(opts.scrollToId);
-          updateSectionLabel(false);
-          return;
-        }
-
-        if (opts.scrollToTop !== false) {
-          const topOfPosts = Math.max(0, getOffsetTop(allPosts) - 60);
-          if (window.scrollY > topOfPosts + 120) {
-            window.scrollTo({ top: topOfPosts, behavior: 'auto' });
-          }
-        }
-
-        updateSectionLabel(false);
-
-        if (canFlip && firstRects && firstRects.size > 0) {
-          playFlipAnimation(firstRects, token);
-        } else {
-          allPosts.style.minHeight = '';
-        }
-      } catch (err) {
-        console.error('Failed to switch blog view:', err);
-        cancelActiveAnimations();
-        allPosts.style.minHeight = '';
-        updateTabStates();
-        updateSectionLabel(false);
+      if (sharedPostsCache) {
+        applySwitchedPosts(sharedPostsCache, targetView, opts, token, canFlip);
+        return;
       }
+
+      fetchPosts()
+        .then((posts) => {
+          applySwitchedPosts(posts, targetView, opts, token, canFlip);
+        })
+        .catch((err) => {
+          console.error('Failed to switch blog view:', err);
+          cancelActiveAnimations();
+          allPosts.style.minHeight = '';
+          updateTabStates();
+          updateSectionLabel(false);
+        });
     }
 
-    function scrollToAnchor(id) {
+    function scrollToAnchor(id, instant) {
       if (!id) return;
       const target = document.getElementById(id);
       if (!target) return;
       lockAnchorSection(id);
-      target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-      setTimeout(() => updateSectionLabel(false), 350);
+      target.scrollIntoView({ behavior: (instant || prefersReducedMotion()) ? 'auto' : 'smooth' });
+      setTimeout(() => updateSectionLabel(false), instant ? 60 : 350);
     }
 
     function decodeHash() {
@@ -780,7 +800,7 @@
     dateBtn.addEventListener('click', () => switchView('date'));
     categoryBtn.addEventListener('click', () => switchView('category'));
 
-    window.addEventListener('hashchange', () => {
+    const onHashChange = () => {
       const hash = decodeHash();
       if (!hash) return;
       if (hash === 'sort-by-date') {
@@ -790,12 +810,32 @@
       } else if (!document.getElementById(hash)) {
         switchView('category', { scrollToId: hash, skipUrlUpdate: true });
       }
-    });
+    };
 
+    window.addEventListener('hashchange', onHashChange);
     window.addEventListener('wheel', clearAnchorLock, { passive: true });
     window.addEventListener('touchmove', clearAnchorLock, { passive: true });
     window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
     window.addEventListener('resize', scheduleSectionUpdate, { passive: true });
+
+    activeCleanup = () => {
+      switchToken++;
+      cancelActiveAnimations();
+      clearAnchorLock();
+      if (scrollRafId) {
+        cancelAnimationFrame(scrollRafId);
+        scrollRafId = 0;
+      }
+      if (activeLabelAnim) {
+        try { activeLabelAnim.cancel(); } catch (e) {}
+        activeLabelAnim = null;
+      }
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('wheel', clearAnchorLock);
+      window.removeEventListener('touchmove', clearAnchorLock);
+      window.removeEventListener('scroll', scheduleSectionUpdate);
+      window.removeEventListener('resize', scheduleSectionUpdate);
+    };
 
     rebuildSections();
     updateTabStates();
@@ -805,4 +845,5 @@
   }
 
   window.registerPostHeaders = registerPostHeaders;
+  window.destroyPostHeaders = destroyPostHeaders;
 })();

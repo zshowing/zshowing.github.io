@@ -8,6 +8,14 @@
   const IMAGE_EXT_RE = /\.(jpe?g|png|gif|webp|avif|bmp|svg)(?:[?#].*)?$/i;
   const RAW_FILENAME_RE = /\.(jpe?g|png|gif|webp|avif|bmp|svg)$/i;
   const HASH_LIKE_RE = /^[a-z0-9_-]{14,}$/i;
+  const activeCleanups = [];
+
+  function destroyContentMedia() {
+    while (activeCleanups.length) {
+      const fn = activeCleanups.pop();
+      try { fn(); } catch (e) {}
+    }
+  }
 
   function isEligibleImage(img) {
     if (!img || !img.getAttribute('src')) return false;
@@ -388,7 +396,17 @@
         }
       }
     }, { passive: true });
+    activeCleanups.push(() => {
+      if (activeAbort) {
+        try { activeAbort.abort(); } catch (e) {}
+        activeAbort = null;
+      }
+      releaseActiveBlob();
+      try { if (dialog.open) dialog.close(); } catch (e) {}
+      dialog.remove();
+    });
   }
 
   window.fullScreenImages = fullScreenImages;
+  window.destroyContentMedia = destroyContentMedia;
 })();

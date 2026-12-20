@@ -2,6 +2,14 @@
   'use strict';
 
   const STORAGE_KEY = 'jon_likes_v1';
+  const activeObservers = [];
+
+  function destroyPostLikes() {
+    while (activeObservers.length) {
+      const obs = activeObservers.pop();
+      try { obs.disconnect(); } catch (e) {}
+    }
+  }
 
   function normalizeSlug(raw) {
     if (!raw) return '';
@@ -36,6 +44,7 @@
   }
 
   function initLikeWidget(widget) {
+    if (!widget || widget.dataset.likeInit === '1') return;
     const btn = widget.querySelector('.like-btn');
     const labelEl = widget.querySelector('.like-label');
     const countEl = widget.querySelector('.like-count');
@@ -44,6 +53,7 @@
     const slug = normalizeSlug(widget.dataset.likeSlug || window.location.pathname);
     const endpoint = widget.dataset.likeEndpoint || 'https://api.jon.observer/likes';
     if (!slug) return;
+    widget.dataset.likeInit = '1';
 
     let liked = Boolean(readLocalLikes()[slug]);
     let serverCount = null;
@@ -166,6 +176,7 @@
         { rootMargin: '260px 0px' }
       );
       observer.observe(widget);
+      activeObservers.push(observer);
     } else {
       fetchCount();
     }
@@ -174,6 +185,9 @@
   function initPostLikes() {
     document.querySelectorAll('.like-widget').forEach(initLikeWidget);
   }
+
+  window.initPostLikes = initPostLikes;
+  window.destroyPostLikes = destroyPostLikes;
 
   function startPostLikes() {
     if (document.readyState === 'loading') {

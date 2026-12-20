@@ -3,6 +3,14 @@
 
   const PREV_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>';
   const NEXT_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>';
+  const sliderCleanups = [];
+
+  function destroyAllSliders() {
+    while (sliderCleanups.length) {
+      const fn = sliderCleanups.pop();
+      try { fn(); } catch (e) {}
+    }
+  }
 
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -164,20 +172,29 @@
       }
     });
 
+    let ro = null;
     if (typeof ResizeObserver === 'function') {
-      const ro = new ResizeObserver(() => {
+      ro = new ResizeObserver(() => {
         updateHeight();
       });
       slides.forEach((slide) => ro.observe(slide));
     }
 
-    window.addEventListener('resize', () => {
+    const onResize = () => {
       updateHeight();
       track.scrollTo({
         left: currentIndex * track.clientWidth,
         behavior: 'auto'
       });
-    }, { passive: true });
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    sliderCleanups.push(() => {
+      clearTimeout(programmaticTimer);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', onResize);
+    });
 
     updateUI();
     updateHeight();
@@ -186,6 +203,9 @@
   function initAllSliders() {
     document.querySelectorAll('.image-slider').forEach(initSlider);
   }
+
+  window.initAllSliders = initAllSliders;
+  window.destroyAllSliders = destroyAllSliders;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initAllSliders);

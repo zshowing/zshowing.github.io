@@ -1,14 +1,20 @@
+let scrollPercentBound = false;
+
 function registerScrollPercent() {
-  const readingProgressBar = document.querySelector('.reading-progress-bar');
+  if (scrollPercentBound) return;
   const contentWrapper = document.querySelector('.content-wrapper');
-  if (!readingProgressBar || !contentWrapper) return;
+  if (!contentWrapper) return;
 
   // 支持 CSS 原生 Scroll-Driven Animation 时完全交给合成线程驱动，0 JS 滚动开销
   if (window.CSS && typeof window.CSS.supports === 'function' && window.CSS.supports('animation-timeline', 'scroll()')) {
+    scrollPercentBound = true;
     return;
   }
 
+  scrollPercentBound = true;
   const handleScroll = throttle(() => {
+    const readingProgressBar = document.querySelector('.reading-progress-bar');
+    if (!readingProgressBar) return;
     const docHeight = contentWrapper.offsetHeight;
     const winHeight = window.innerHeight;
     const contentVisibilityHeight = docHeight > winHeight
@@ -91,7 +97,7 @@ function initHeadingAnchors() {
       e.preventDefault();
       if (window.history && typeof window.history.replaceState === 'function') {
         try {
-          window.history.replaceState(null, '', encodedHash);
+          window.history.replaceState(window.history.state, '', encodedHash);
         } catch (err) {
           // ignore history restrictions
         }
@@ -135,6 +141,7 @@ function initBackToTop() {
   const handleScroll = throttle(updateVisibility, CONFIG.SCROLL_THROTTLE);
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('resize', handleScroll, { passive: true });
+  window.syncBackToTop = updateVisibility;
   updateVisibility();
 
   btn.addEventListener('click', () => {
@@ -159,7 +166,7 @@ function initHoverPrefetch() {
   }
 
   const MAX_PREFETCH = 16;
-  const HOVER_DELAY_MS = 140;
+  const HOVER_DELAY_MS = 65;
   const EXCLUDED_PATH = /^\/(assets\/|feed\.|search\.json|preview\.json|sitemap\.xml|robots\.txt)/i;
   const prefetched = new Set();
   const supportsLinkPrefetch = (() => {
@@ -597,6 +604,7 @@ function initLinkPreviews() {
   window.addEventListener('scroll', () => hidePreview(true), { passive: true });
   window.addEventListener('pointerdown', () => hidePreview(true), { passive: true });
   window.addEventListener('pageswap', () => hidePreview(true));
+  window.hideLinkPreview = () => hidePreview(true);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') hidePreview(true);
   });
@@ -841,6 +849,76 @@ function initLatinBlockquotes() {
   });
 }
 
+function initShadyToggles() {
+  document.querySelectorAll('.shady').forEach((el) => {
+    if (el.dataset.shadyInit === '1') return;
+    el.dataset.shadyInit = '1';
+    if (!el.hasAttribute('tabindex')) {
+      el.setAttribute('tabindex', '0');
+    }
+    el.addEventListener('click', () => {
+      el.classList.toggle('is-revealed');
+    });
+  });
+}
+
+function syncReadingProgressBar(needsBar) {
+  let bar = document.querySelector('.reading-progress-bar');
+  if (needsBar) {
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'reading-progress-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    const hasScrollTimeline = window.CSS
+      && typeof window.CSS.supports === 'function'
+      && window.CSS.supports('animation-timeline', 'scroll()');
+    bar.style.width = hasScrollTimeline ? '' : '0%';
+    registerScrollPercent();
+  } else if (bar) {
+    bar.remove();
+  }
+}
+
+function reinitBlogPage(route) {
+  if (typeof window.hideLinkPreview === 'function') {
+    window.hideLinkPreview();
+  }
+
+  syncReadingProgressBar(route === 'post');
+  initImageLoadIndicators();
+  initLatinBlockquotes();
+  initHeadingAnchors();
+  initShadyToggles();
+
+  if (typeof window.initAllSliders === 'function') {
+    window.initAllSliders();
+  }
+
+  if (route === 'blog-list' && typeof window.registerPostHeaders === 'function' && document.getElementById('all-posts')) {
+    window.registerPostHeaders();
+  }
+
+  if (route === 'post') {
+    if (typeof window.initPostToc === 'function' && document.querySelector('.post-layout .post')) {
+      window.initPostToc();
+    }
+    if (typeof window.fullScreenImages === 'function' && document.querySelector('.post')) {
+      window.fullScreenImages('.post');
+    }
+    if (typeof window.initPostLikes === 'function') {
+      window.initPostLikes();
+    }
+  }
+
+  if (typeof window.syncBackToTop === 'function') {
+    window.syncBackToTop();
+  }
+}
+
+window.reinitBlogPage = reinitBlogPage;
+
 function initSite() {
   if (typeof window.initHomePostcard === 'function' && document.getElementById('photo')) {
     window.initHomePostcard();
@@ -886,14 +964,7 @@ function initSite() {
     window.initMoviesPage();
   }
 
-  document.querySelectorAll('.shady').forEach((el) => {
-    if (!el.hasAttribute('tabindex')) {
-      el.setAttribute('tabindex', '0');
-    }
-    el.addEventListener('click', () => {
-      el.classList.toggle('is-revealed');
-    });
-  });
+  initShadyToggles();
 }
 
 if (document.readyState === 'loading') {

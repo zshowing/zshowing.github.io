@@ -140,10 +140,10 @@
 
   function schedulePreload(nextPos, extraPos, isInitial) {
     clearTimeout(preloadTimeout);
-    if (document.hidden || playlist.length <= 1) return;
+    if (document.hidden || !document.getElementById('image-container') || playlist.length <= 1) return;
     const delay = isInitial ? PRELOAD_DELAY_MS : 600;
     preloadTimeout = setTimeout(() => {
-      if (document.hidden) return;
+      if (document.hidden || !document.getElementById('image-container')) return;
       preloadAt(nextPos);
       if (typeof extraPos === 'number') {
         preloadAt(extraPos);
@@ -153,8 +153,9 @@
 
   function scheduleNext() {
     clearTimeout(changeTimeout);
-    if (isPaused || document.hidden || playlist.length <= 1) return;
+    if (isPaused || document.hidden || !document.getElementById('image-container') || playlist.length <= 1) return;
     changeTimeout = setTimeout(() => {
+      if (isPaused || document.hidden || !document.getElementById('image-container')) return;
       showPosition(currentPos + 1, { manual: false });
     }, CONFIG.CHANGE_INTERVAL);
   }
@@ -554,7 +555,7 @@
     }, 150), { passive: true });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
+      if (document.hidden || !document.getElementById('image-container')) {
         clearTimeout(changeTimeout);
         clearTimeout(preloadTimeout);
       } else {
@@ -563,7 +564,22 @@
     });
   }
 
+  function suspendHomePostcard() {
+    clearTimeout(changeTimeout);
+    clearTimeout(preloadTimeout);
+  }
+
+  function resumeHomePostcard() {
+    if (!initialized || !document.getElementById('image-container')) return;
+    updateStageHeight();
+    if (!isPaused && !document.hidden) {
+      scheduleNext();
+    }
+  }
+
   window.initHomePostcard = initHomePostcard;
+  window.suspendHomePostcard = suspendHomePostcard;
+  window.resumeHomePostcard = resumeHomePostcard;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initHomePostcard, { once: true });

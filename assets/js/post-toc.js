@@ -8,6 +8,16 @@
   const CHEVRON_SVG = '<svg class="post-toc-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>';
   const CLOSE_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>';
 
+  let activeCleanup = null;
+
+  function destroyPostToc() {
+    if (typeof activeCleanup === 'function') {
+      const fn = activeCleanup;
+      activeCleanup = null;
+      fn();
+    }
+  }
+
   function ensureHeadingIds(headings) {
     const usedIds = new Set();
     document.querySelectorAll('[id]').forEach((el) => {
@@ -61,6 +71,7 @@
   }
 
   function initPostToc() {
+    destroyPostToc();
     const layoutEl = document.querySelector('.post-layout');
     if (!layoutEl || layoutEl.dataset.toc === 'false') return;
 
@@ -142,7 +153,7 @@
       item.el.scrollIntoView({ behavior, block: 'start' });
 
       try {
-        history.replaceState(null, '', `#${encodeURIComponent(item.id)}`);
+        history.replaceState(history.state, '', `#${encodeURIComponent(item.id)}`);
       } catch (e) {
         // ignore history errors on file://
       }
@@ -286,9 +297,26 @@
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
     window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
 
+    activeCleanup = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      window.removeEventListener('scroll', scheduleScrollUpdate);
+      window.removeEventListener('resize', scheduleScrollUpdate);
+      if (dialogEl) {
+        try { if (dialogEl.open) dialogEl.close(); } catch (e) {}
+        dialogEl.remove();
+      }
+      if (fabTrigger) fabTrigger.remove();
+      if (railAside) railAside.remove();
+      if (inlineDetails) inlineDetails.remove();
+    };
+
     // 初始化高亮状态
     computeActiveHeading();
   }
 
   window.initPostToc = initPostToc;
+  window.destroyPostToc = destroyPostToc;
 })();

@@ -9,6 +9,31 @@
     animation: none !important;
   }
 
+  html.vt-detail-enter .post > *,
+  html.vt-detail-enter .post-toc-inline,
+  html.vt-detail-enter .post-toc-title,
+  html.vt-detail-enter .post-toc-item,
+  html.vt-detail-enter .post-tags,
+  html.vt-detail-enter .post-series-container,
+  html.vt-detail-enter .like-widget,
+  html.vt-detail-enter .post-nav,
+  html.vt-detail-enter .giscus-wrapper,
+  html.vt-detail-enter .footer,
+  html.vt-detail-reveal .post > *,
+  html.vt-detail-reveal .post-toc-inline,
+  html.vt-detail-reveal .post-toc-title,
+  html.vt-detail-reveal .post-toc-item,
+  html.vt-detail-reveal .post-tags,
+  html.vt-detail-reveal .post-series-container,
+  html.vt-detail-reveal .like-widget,
+  html.vt-detail-reveal .post-nav,
+  html.vt-detail-reveal .giscus-wrapper,
+  html.vt-detail-reveal .footer {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
   .reading-progress-bar {
     transition: none !important;
   }
