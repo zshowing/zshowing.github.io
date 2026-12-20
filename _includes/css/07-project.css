@@ -3,60 +3,65 @@
    ========================================================================== */
 
 .project-list {
-  padding-top: 15px;
-  max-width: 1000px;
+  padding-top: 12px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
 .project-important {
-  padding-bottom: 10px;
+  padding-bottom: 4px;
 }
 
 .project-normal {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0;
-  justify-content: space-around;
-  padding-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 44px;
+  padding: 24px 20px 0;
+  box-sizing: border-box;
 }
 
 .project-single-normal {
-  width: 400px;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: 15px 20px;
-  margin-bottom: 10px;
 }
 
 .project-single-normal .project-title {
   text-align: center;
   font-size: 1em;
+  margin-top: 16px;
+  margin-bottom: 0;
+  padding-bottom: 4px;
 }
 
 .project-single-important {
-  max-width: 800px;
-  margin: 0 auto 40px auto;
+  max-width: 860px;
+  margin: 0 auto 48px;
   display: flex;
   align-items: flex-start;
-  padding: 15px 20px;
+  gap: clamp(32px, 5vw, 56px);
+  padding: 12px 20px;
+  box-sizing: border-box;
+}
+
+.project-single-important:last-child {
+  margin-bottom: 12px;
 }
 
 .project-single-important .project-single-image {
   flex: 0 0 400px;
   width: 400px;
   max-width: 100%;
+  margin: 0;
 }
 
 .project-single-important .project-meta {
   flex: 1;
   min-width: 0;
-}
-
-.project-single-normal::after {
-  content: "";
-  flex: auto;
+  padding: 0;
+  margin: 0;
 }
 
 .project-list picture {
@@ -64,12 +69,11 @@
 }
 
 .project-list img {
-  width: 350px;
+  width: 100%;
   max-width: 100%;
   height: auto;
-  transition: all 0.4s ease-out;
+  transition: opacity 0.3s ease-out;
   display: block;
-  margin: 0 auto;
 }
 
 .project-list a {
@@ -89,15 +93,18 @@
 .project-single-image {
   position: relative;
   overflow: hidden;
+  width: 100%;
   background-color: #ffffff;
-  padding: 10px 25px;
+  padding: 14px 20px 10px;
   --card-bevel: var(--paper-bevel);
   box-shadow: var(--paper-bevel), var(--shadow-paper);
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
-  max-width: 450px;
   box-sizing: border-box;
-  margin: 0 auto;
+}
+
+.project-single-normal .project-single-image {
+  padding: 14px 18px;
 }
 
 .project-single-important:hover .project-single-image:not(.is-light-tracking),
@@ -105,26 +112,18 @@
   box-shadow: var(--paper-bevel), var(--shadow-paper-hover);
 }
 
-.project-normal::after {
-  content: "";
-  flex: auto;
-  max-width: 420px;
-  min-width: min(400px, 100%);
-}
-
-.project-meta {
-  padding-left: 60px;
-}
-
 .project-date {
+  display: block;
+  margin-top: 8px;
   font-size: 0.7em;
   font-family: var(--font-typewriter), serif;
   color: var(--ink-muted);
-  padding-right: 10px;
 }
 
 .project-important .project-title {
   border-bottom: 1px solid var(--border-default);
+  justify-content: flex-start;
+  margin-top: 12px;
 }
 
 .project-normal .project-title a {
@@ -144,10 +143,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.project-important .project-title {
-  justify-content: flex-start;
 }
 
 .project-important .project-title::after {
@@ -236,47 +231,59 @@ html[data-theme="dark"] .project-single-image {
   box-shadow: var(--paper-bevel), var(--shadow-paper);
 }
 
+/* ≤ 900px：重点项目收束为图文同宽单栏居中（520px 上限），图框与文字左右齐边、700px 无跳变 */
 @media only screen and (max-width: 900px) {
   .project-single-important {
     flex-direction: column;
     align-items: stretch;
+    gap: 18px;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto 48px;
+    padding: 0;
   }
 
   .project-single-important .project-single-image {
     flex: none;
-    width: min(400px, 100%);
+    width: 100%;
   }
 
-  .project-meta {
-    margin: 20px 40px 0 40px;
+  .project-important .project-title {
+    margin-top: 0;
+  }
+
+  .project-normal {
+    gap: 32px 28px;
+    padding: 20px 0 0;
   }
 }
 
+/* ≤ 700px：次级作品网格同步收束为单栏，与上方重点项目共享同一 520px 版心列宽 */
 @media only screen and (max-width: 700px) {
-  .project-meta {
-    margin: 20px 15px 0 15px;
-    padding: 0;
-  }
-
   .project-single-important {
-    padding: 0;
-    margin-bottom: 40px;
+    gap: 16px;
+    margin-bottom: 42px;
   }
 
-  .project-important {
-    padding-bottom: 0;
+  .project-normal {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    gap: 36px;
+    padding: 16px 0 0;
+  }
+}
+
+/* ≤ 500px：小屏微收拍立得白边，给作品画面留足展示面积 */
+@media only screen and (max-width: 500px) {
+  .project-single-image {
+    padding: 10px 14px 8px;
   }
 
-  .project-single-normal {
-    width: 100%;
-    padding: 0 10px;
+  .project-single-normal .project-single-image {
+    padding: 10px 14px;
   }
 
-  .project-normal::after {
-    min-width: 0;
-  }
-
-  .project-list img {
-    max-width: 100%;
+  .project-description {
+    font-size: 0.95em;
   }
 }
