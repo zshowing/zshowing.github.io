@@ -2,6 +2,15 @@
    08 · ACGBM Infographic, SVG Charts & Archive（全语义 Token 自动适配日夜）
    ========================================================================== */
 
+/* 与 Photo / Project（40px）顶部节奏对齐，消除 wrapper + .main-text 叠出的 80px 过宽留白 */
+#main-content.wrapper {
+  margin-top: 40px;
+}
+
+#main-content.wrapper > .main-text {
+  margin-top: 0;
+}
+
 .acgbm-stats {
   position: relative;
   isolation: isolate;
@@ -1175,6 +1184,14 @@
 }
 
 @media only screen and (max-width: 700px) {
+  #main-content.wrapper {
+    margin-top: 28px;
+  }
+
+  #main-content.wrapper > .main-text {
+    margin-top: 0;
+  }
+
   .acgbm-stats {
     margin-bottom: 42px;
   }
