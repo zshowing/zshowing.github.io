@@ -9,6 +9,7 @@
   font-family: var(--font-ui);
   color: var(--text-color);
   --acgbm-card-bg: #fdfcfa;
+  --acgbm-drawer-bg: #f6f4ef;
   --acgbm-grid: #e2dfd9;
   --acgbm-baseline: #c2bdb4;
   --acgbm-track: #ece9e2;
@@ -136,7 +137,7 @@
   background-color: var(--acgbm-card-bg);
   border: 1px solid var(--border-subtle);
   border-radius: 2px;
-  padding: 20px 24px 16px;
+  padding: 20px 24px 0;
 }
 
 .acgbm-stats-body::after {
@@ -175,7 +176,7 @@
 }
 
 .acgbm-stats-loading {
-  padding: 36px 0;
+  padding: 36px 0 52px;
   text-align: center;
   font-family: var(--font-typewriter), var(--font-ui);
   font-size: 13px;
@@ -237,6 +238,146 @@
   color: var(--ink-subtle);
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
+}
+
+/* 上层主卡底边触发栏 + 下层微缩进「内抽副卡」（独立缩进轮廓 + 上卡压边阴影 + 平滑抽拉） */
+.acgbm-details-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% + 48px);
+  margin: 0 -24px;
+  padding: 11px 24px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  border-radius: 0 0 2px 2px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.acgbm-details-toggle:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: -2px;
+}
+
+.acgbm-details-chevron {
+  display: block;
+  flex-shrink: 0;
+  color: var(--ink-subtle);
+}
+
+@media (hover: hover) {
+  .acgbm-details-toggle:hover {
+    background-color: var(--bg-surface-hover);
+    color: var(--ink-strong);
+  }
+
+  .acgbm-details-toggle:hover .acgbm-details-chevron {
+    color: var(--color-red);
+  }
+}
+
+.acgbm-details-toggle:active {
+  background-color: var(--bg-surface-hover);
+  color: var(--ink-strong);
+}
+
+.acgbm-details-toggle:active .acgbm-details-chevron {
+  color: var(--color-red);
+}
+
+.acgbm-details-hint {
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-subtle);
+}
+
+.acgbm-details-toggle[aria-expanded="false"] .acgbm-details-label-open {
+  display: none;
+}
+
+.acgbm-details-toggle[aria-expanded="true"] .acgbm-details-label-closed,
+.acgbm-details-toggle[aria-expanded="true"] .acgbm-details-hint {
+  display: none;
+}
+
+.acgbm-details-toggle[aria-expanded="true"] .acgbm-details-chevron {
+  transform: rotate(180deg);
+  color: var(--color-red);
+}
+
+.acgbm-drawer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0 -22px;
+}
+
+.acgbm-drawer-wrap.is-open {
+  grid-template-rows: 1fr;
+  margin-bottom: -22px;
+}
+
+.acgbm-drawer-clip {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 22px;
+  visibility: hidden;
+}
+
+.acgbm-drawer-wrap.is-open .acgbm-drawer-clip {
+  visibility: visible;
+}
+
+.acgbm-drawer-card {
+  position: relative;
+  margin: 0 12px 22px;
+  padding: 0 22px 16px;
+  background-color: var(--acgbm-drawer-bg);
+  border: 1px solid var(--border-subtle);
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+  box-shadow:
+    inset 0 1px 2px rgba(26, 22, 17, 0.11),
+    inset 0 9px 12px -6px rgba(26, 22, 17, 0.22),
+    3px 4px 6px rgba(6, 6, 6, 0.18);
+  --acgbm-track: #e6e2da;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .acgbm-drawer-wrap {
+    transition: grid-template-rows 0.38s var(--ease-out-expo), margin-bottom 0.38s var(--ease-out-expo);
+  }
+
+  .acgbm-drawer-clip {
+    transition: visibility 0s linear 0.38s;
+  }
+
+  .acgbm-drawer-wrap.is-open .acgbm-drawer-clip {
+    transition: visibility 0s linear 0s;
+  }
+
+  .acgbm-drawer-card {
+    transform: translateY(-16px);
+    opacity: 0;
+    transition: transform 0.38s var(--ease-out-expo), opacity 0.24s ease;
+  }
+
+  .acgbm-drawer-wrap.is-open .acgbm-drawer-card {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .acgbm-details-chevron {
+    transition: transform 0.24s var(--ease-out-expo), color 0.16s ease;
+  }
 }
 
 /* 面板与内联实时读数栏 */
@@ -420,7 +561,7 @@
   font-size: 10px;
   fill: var(--ink-muted);
   paint-order: stroke;
-  stroke: var(--acgbm-card-bg);
+  stroke: var(--acgbm-drawer-bg, var(--acgbm-card-bg));
   stroke-width: 3.5px;
   stroke-linejoin: round;
   font-variant-numeric: tabular-nums;
@@ -1061,7 +1202,30 @@
   }
 
   .acgbm-stats-body {
-    padding: 16px 14px 14px;
+    padding: 16px 14px 0;
+  }
+
+  .acgbm-details-toggle {
+    width: calc(100% + 28px);
+    margin: 0 -14px;
+    padding: 12px 14px;
+  }
+
+  .acgbm-drawer-wrap {
+    margin: 0 -14px;
+  }
+
+  .acgbm-drawer-wrap.is-open {
+    margin-bottom: -18px;
+  }
+
+  .acgbm-drawer-clip {
+    padding: 0 14px;
+  }
+
+  .acgbm-drawer-card {
+    margin: 0 8px 18px;
+    padding: 0 14px 14px;
   }
 
   .acgbm-kpi-strip {
@@ -1091,6 +1255,7 @@
 /* ACGBM 深夜暗暖棉纸卡片质感与 SVG 坐标暗色变量 */
 html[data-theme="dark"] .acgbm-stats {
   --acgbm-card-bg: #292724;
+  --acgbm-drawer-bg: #23211e;
   --acgbm-paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.06'/%3E%3C/svg%3E");
   --acgbm-grid: #34312d;
   --acgbm-baseline: #534e48;
@@ -1134,10 +1299,25 @@ html[data-theme="dark"] .acgbm-tab.is-active::after {
 html[data-theme="dark"] .acgbm-stats-body {
   border-color: rgba(255, 248, 236, 0.06);
   background-image:
-    linear-gradient(180deg, rgba(255, 248, 236, 0.03) 0%, transparent 55%, rgba(0, 0, 0, 0.08) 100%),
+    linear-gradient(180deg, rgba(255, 248, 236, 0.03) 0%, transparent 140px),
     var(--acgbm-paper-noise);
   background-size: 100% 100%, 160px 160px;
   background-position: 0 0, left top;
+}
+
+html[data-theme="dark"] .acgbm-drawer-card {
+  border-color: rgba(255, 248, 236, 0.06);
+  background-color: var(--acgbm-drawer-bg);
+  background-image: var(--acgbm-paper-noise);
+  background-size: 160px 160px;
+  background-position: left top;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.56),
+    inset 0 12px 16px -6px rgba(0, 0, 0, 0.66),
+    0 10px 24px rgba(0, 0, 0, 0.46);
+  --acgbm-track: #1b1917;
+  --acgbm-grid: #302d29;
+  --acgbm-star-bg: #322f2b;
 }
 
 html[data-theme="dark"] .acgbm-stats-body::after {

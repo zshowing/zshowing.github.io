@@ -1076,11 +1076,11 @@
     lowerGrid.appendChild(buildSummaryColumn(agg, ratingStats, state.scope, onSelectScope));
   }
 
-  function renderDashboard(bodyEl, agg, state, onSelectScope, onJumpFilter) {
+  function renderDashboard(section, bodyEl, drawerWrap, agg, state, onSelectScope, onJumpFilter) {
     const trendStats = getTrendStats(agg, state.scope);
     bodyEl.textContent = '';
 
-    // 1. 顶部 KPI 指标带
+    // 1. 上层主卡：顶部 KPI 指标带 + 压口展开/收起按钮
     const kpiStrip = document.createElement('div');
     kpiStrip.className = 'acgbm-kpi-strip';
 
@@ -1114,15 +1114,58 @@
     kpis.forEach((k) => {
       const item = document.createElement('div');
       item.className = 'acgbm-kpi-item';
+      const labelTitle = (hasExcluded && k.label.endsWith('*'))
+        ? ' title="2009 年为刚使用豆瓣时一次性补标的历史条目，不计入峰值与年均统计"'
+        : '';
       item.innerHTML =
-        `<div class="acgbm-kpi-label">${k.label}</div>` +
+        `<div class="acgbm-kpi-label"${labelTitle}>${k.label}</div>` +
         `<div class="acgbm-kpi-value">${k.value}</div>` +
         `<div class="acgbm-kpi-sub">${k.sub}</div>`;
       kpiStrip.appendChild(item);
     });
     bodyEl.appendChild(kpiStrip);
 
-    // 2. 历年趋势图区 + 下半评分分布区联动
+    // 1b. 上层主卡底边触发栏（控制下方微缩进内抽副卡）
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'acgbm-details-toggle';
+    toggleBtn.setAttribute('aria-expanded', String(state.detailsOpen));
+    toggleBtn.setAttribute('aria-controls', drawerWrap.id);
+    toggleBtn.innerHTML =
+      '<svg class="acgbm-details-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false">' +
+        '<path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/>' +
+      '</svg>' +
+      '<span class="acgbm-details-label acgbm-details-label-closed">展开详细统计</span>' +
+      '<span class="acgbm-details-label acgbm-details-label-open">收起详细统计</span>' +
+      '<span class="acgbm-details-hint" aria-hidden="true">· 历年趋势与评分分布</span>';
+    toggleBtn.addEventListener('click', () => {
+      state.detailsOpen = !state.detailsOpen;
+      section.classList.toggle('is-drawer-open', state.detailsOpen);
+      toggleBtn.setAttribute('aria-expanded', String(state.detailsOpen));
+      drawerWrap.classList.toggle('is-open', state.detailsOpen);
+      drawerWrap.inert = !state.detailsOpen;
+    });
+    bodyEl.appendChild(toggleBtn);
+
+    // 2. 下层内抽副卡（独立缩进纸卡，从主卡底边滑出）
+    let clipEl = drawerWrap.querySelector('.acgbm-drawer-clip');
+    let drawerCard = drawerWrap.querySelector('.acgbm-drawer-card');
+    if (!clipEl || !drawerCard) {
+      drawerWrap.textContent = '';
+      clipEl = document.createElement('div');
+      clipEl.className = 'acgbm-drawer-clip';
+      drawerCard = document.createElement('div');
+      drawerCard.className = 'acgbm-drawer-card';
+      clipEl.appendChild(drawerCard);
+      drawerWrap.appendChild(clipEl);
+    }
+    drawerCard.textContent = '';
+
+    section.classList.toggle('is-drawer-open', state.detailsOpen);
+    drawerWrap.classList.toggle('is-open', state.detailsOpen);
+    drawerWrap.inert = !state.detailsOpen;
+
+    // 2a. 历年趋势图区 + 下半评分分布区联动
     const trendPanel = document.createElement('div');
     trendPanel.className = 'acgbm-panel acgbm-trend-panel';
 
@@ -1201,10 +1244,10 @@
       trendNote.textContent = `* 2009 年为刚使用豆瓣时一次性标注了太多历史条目（共 ${formatInt(trendStats.excludedTotal)} 条），故标灰且不计入峰值与年均统计。`;
       trendPanel.appendChild(trendNote);
     }
-    bodyEl.appendChild(trendPanel);
+    drawerCard.appendChild(trendPanel);
 
     renderLowerSection(lowerGrid, agg, state, onSelectScope, handleClearYear, onJumpFilter);
-    bodyEl.appendChild(lowerGrid);
+    drawerCard.appendChild(lowerGrid);
 
     const cardFoot = document.createElement('div');
     cardFoot.className = 'acgbm-card-foot';
@@ -1214,7 +1257,7 @@
     cardFoot.innerHTML =
       `<span>${footTag} · ${trendStats.spanStart}–${trendStats.spanEnd}</span>` +
       `<span>${formatInt(trendStats.total)} ENTRIES</span>`;
-    bodyEl.appendChild(cardFoot);
+    drawerCard.appendChild(cardFoot);
   }
 
   async function initAcgbmStats() {
@@ -1239,11 +1282,21 @@
         subEl.textContent = `${agg.globalMinYear}–${agg.globalMaxYear} · 共 ${formatInt(agg.grandTotal)} 条豆瓣标记`;
       }
 
+      let drawerWrap = document.getElementById('acgbm-stats-drawer');
+      if (!drawerWrap) {
+        drawerWrap = document.createElement('div');
+        drawerWrap.id = 'acgbm-stats-drawer';
+        drawerWrap.className = 'acgbm-drawer-wrap';
+        drawerWrap.inert = true;
+        section.appendChild(drawerWrap);
+      }
+
       const tabs = Array.from(section.querySelectorAll('.acgbm-tab'));
       const state = {
         scope: 'all',
         pinnedYear: null,
-        pinnedSeries: null
+        pinnedSeries: null,
+        detailsOpen: false
       };
 
       function selectScope(scope) {
@@ -1256,7 +1309,7 @@
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
-        renderDashboard(bodyEl, agg, state, selectScope, applyFilter);
+        renderDashboard(section, bodyEl, drawerWrap, agg, state, selectScope, applyFilter);
       }
 
       tabs.forEach((btn) => {
@@ -1265,7 +1318,7 @@
         });
       });
 
-      renderDashboard(bodyEl, agg, state, selectScope, applyFilter);
+      renderDashboard(section, bodyEl, drawerWrap, agg, state, selectScope, applyFilter);
     } catch (err) {
       console.error('Failed to render ACGBM stats:', err);
       bodyEl.innerHTML = '<div class="acgbm-stats-loading">统计数据加载失败，请刷新重试。</div>';

@@ -32,7 +32,7 @@ kramdown:
 title: Jon Showing
 description: "Jon Showing 的个人网站，记录摄影、日志、项目、日常想法与书影游。"
 social_image: /assets/pics/default.jpg
-asset_version: "20261221a"
+asset_version: "20261221e"
 author:
   name: Jon Showing
   email: zshowing@gmail.com
