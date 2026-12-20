@@ -803,11 +803,24 @@
 }
 
 .expand-all-button {
-  font-size: 0.5em;
+  display: inline-block;
+  position: relative;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
   border-bottom: 1px solid var(--border-strong);
   padding-bottom: 3px;
   cursor: pointer;
   color: var(--ink-muted);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+@media (pointer: coarse) {
+  .expand-all-button::after {
+    content: "";
+    position: absolute;
+    inset: -8px -10px;
+  }
 }
 
 .expand-all-button:hover {
