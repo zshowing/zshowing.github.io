@@ -1078,6 +1078,7 @@
 /* ACGBM 深夜暗暖棉纸卡片质感与 SVG 坐标暗色变量 */
 html[data-theme="dark"] .acgbm-stats {
   --acgbm-card-bg: #292724;
+  --acgbm-paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.06'/%3E%3C/svg%3E");
   --acgbm-grid: #34312d;
   --acgbm-baseline: #534e48;
   --acgbm-track: #22201d;
@@ -1096,7 +1097,21 @@ html[data-theme="dark"] .acgbm-tab:hover {
 
 html[data-theme="dark"] .acgbm-tab.is-active {
   background-color: var(--acgbm-card-bg);
+  background-image:
+    linear-gradient(180deg, rgba(255, 248, 236, 0.03) 0%, rgba(255, 248, 236, 0.03) 100%),
+    var(--acgbm-paper-noise);
+  background-size: 100% 100%, 160px 160px;
+  background-position: 0 0, left bottom;
   border-color: rgba(255, 248, 236, 0.06);
+}
+
+html[data-theme="dark"] .acgbm-tab.is-active::before {
+  background-color: var(--acgbm-card-bg);
+  background-image:
+    linear-gradient(180deg, rgba(255, 248, 236, 0.03) 0%, rgba(255, 248, 236, 0.03) 100%),
+    var(--acgbm-paper-noise);
+  background-size: 100% 100%, 160px 160px;
+  background-position: 0 0, left bottom;
 }
 
 html[data-theme="dark"] .acgbm-tab.is-active::after {
@@ -1106,9 +1121,10 @@ html[data-theme="dark"] .acgbm-tab.is-active::after {
 html[data-theme="dark"] .acgbm-stats-body {
   border-color: rgba(255, 248, 236, 0.06);
   background-image:
-    linear-gradient(160deg, rgba(255, 248, 236, 0.03) 0%, transparent 55%, rgba(0, 0, 0, 0.08) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.06'/%3E%3C/svg%3E");
+    linear-gradient(180deg, rgba(255, 248, 236, 0.03) 0%, transparent 55%, rgba(0, 0, 0, 0.08) 100%),
+    var(--acgbm-paper-noise);
   background-size: 100% 100%, 160px 160px;
+  background-position: 0 0, left top;
 }
 
 html[data-theme="dark"] .acgbm-stats-body::after {

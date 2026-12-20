@@ -409,7 +409,7 @@
           .concat(games.map((item) => Object.assign({ _type: 'game' }, item)))
           .sort((a, b) => (b.d || '').localeCompare(a.d || ''));
       }
-      if (requestId !== activeRequestId) return;
+      if (requestId !== activeRequestId) return false;
 
       const targetRate = rate ? Number(rate) : null;
       const filtered = allItems.filter((item) => {
@@ -419,14 +419,30 @@
       });
 
       renderItems(container, statusEl, filtered, type);
+      return true;
     } catch (err) {
-      if (requestId !== activeRequestId) return;
+      if (requestId !== activeRequestId) return false;
       console.error('Failed to load ACGBM data:', err);
       if (statusEl) statusEl.textContent = '数据加载失败，请稍后重试。';
+      return false;
     }
   }
 
-  function applyFilter(options) {
+  function scrollToListTitleIfAbove() {
+    const listSection = document.querySelector('.movies-list');
+    if (!listSection) return;
+    const titleEl = listSection.querySelector('h2') || listSection;
+    const topMargin = parseFloat(window.getComputedStyle(listSection).scrollMarginTop) || 0;
+    const rectTop = titleEl.getBoundingClientRect().top;
+    if (rectTop <= topMargin + 2) return;
+    const targetY = Math.max(0, window.scrollY + rectTop - topMargin);
+    window.scrollTo({
+      top: Math.round(targetY),
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+    });
+  }
+
+  async function applyFilter(options) {
     const opts = options || {};
     const shouldScroll = opts.scroll !== false;
     const listSection = document.querySelector('.movies-list');
@@ -445,12 +461,9 @@
     if (opts.year !== undefined) selectInGroup('.movie-year', opts.year);
     if (opts.rate !== undefined) selectInGroup('.movie-rate', opts.rate);
 
-    filterMovies();
-    if (shouldScroll) {
-      listSection.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'start'
-      });
+    const completed = await filterMovies();
+    if (shouldScroll && completed) {
+      scrollToListTitleIfAbove();
     }
   }
 
@@ -471,7 +484,9 @@
             group.querySelectorAll('a.selected').forEach((el) => el.classList.remove('selected'));
           }
           link.classList.add('selected');
-          filterMovies();
+          filterMovies().then((completed) => {
+            if (completed) scrollToListTitleIfAbove();
+          });
         });
       });
     }

@@ -70,6 +70,16 @@
     return { ul, links };
   }
 
+  function getCleanHeadingText(heading) {
+    if (!heading) return '';
+    if (!heading.querySelector('.heading-anchor')) {
+      return (heading.textContent || '').trim();
+    }
+    const clone = heading.cloneNode(true);
+    clone.querySelectorAll('.heading-anchor').forEach((node) => node.remove());
+    return (clone.textContent || '').trim();
+  }
+
   function initPostToc() {
     destroyPostToc();
     const layoutEl = document.querySelector('.post-layout');
@@ -79,7 +89,7 @@
     if (!postEl) return;
 
     const rawHeadings = Array.from(postEl.querySelectorAll('h2, h3')).filter(
-      (h) => h.textContent && h.textContent.trim().length > 0
+      (h) => getCleanHeadingText(h).length > 0
     );
 
     if (rawHeadings.length < MIN_HEADINGS) return;
@@ -92,7 +102,7 @@
     const items = rawHeadings.map((h, i) => ({
       el: h,
       id: h.id,
-      text: h.textContent.trim(),
+      text: getCleanHeadingText(h),
       depth: Math.min(1, levels[i] - minLevel)
     }));
 

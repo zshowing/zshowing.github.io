@@ -897,7 +897,6 @@ function reinitSpaPage(route) {
   syncReadingProgressBar(route === 'post' || route === 'thought-detail');
   initImageLoadIndicators();
   initLatinBlockquotes();
-  initHeadingAnchors();
   initShadyToggles();
 
   if (typeof window.initAllSliders === 'function') {
@@ -928,6 +927,8 @@ function reinitSpaPage(route) {
       window.initPostLikes();
     }
   }
+
+  initHeadingAnchors();
 
   if (typeof window.syncBackToTop === 'function') {
     window.syncBackToTop();

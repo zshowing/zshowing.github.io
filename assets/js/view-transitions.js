@@ -5,10 +5,63 @@
   const HANDOFF_MAX_AGE = 2500;
   let lastClickedEl = null;
   let lastClickTime = 0;
+  let edgeTouchOrigin = null;
+  let lastTouchBackGestureTs = 0;
 
   function prefersReducedMotion() {
     return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
+
+  function isCoarseTouchDevice() {
+    if (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+      return true;
+    }
+    return Boolean(
+      navigator.maxTouchPoints > 0
+      && window.matchMedia
+      && window.matchMedia('(pointer: coarse)').matches
+    );
+  }
+
+  function isRecentEdgeSwipe() {
+    return lastTouchBackGestureTs > 0 && (Date.now() - lastTouchBackGestureTs) <= 1500;
+  }
+
+  document.addEventListener('touchstart', (e) => {
+    const t = e.touches && e.touches[0];
+    if (!t || (e.touches && e.touches.length > 1)) {
+      edgeTouchOrigin = null;
+      return;
+    }
+    const vw = window.innerWidth || document.documentElement.clientWidth || 0;
+    if (t.clientX <= 48 || (vw > 0 && t.clientX >= vw - 48)) {
+      edgeTouchOrigin = { x: t.clientX, y: t.clientY, ts: Date.now() };
+    } else {
+      edgeTouchOrigin = null;
+    }
+  }, { passive: true, capture: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!edgeTouchOrigin) return;
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    const dx = Math.abs(t.clientX - edgeTouchOrigin.x);
+    const dy = Math.abs(t.clientY - edgeTouchOrigin.y);
+    if (dx >= 12 && dx > dy) {
+      lastTouchBackGestureTs = Date.now();
+    }
+  }, { passive: true, capture: true });
+
+  document.addEventListener('touchcancel', () => {
+    if (edgeTouchOrigin || isCoarseTouchDevice()) {
+      lastTouchBackGestureTs = Date.now();
+    }
+    edgeTouchOrigin = null;
+  }, { passive: true, capture: true });
+
+  document.addEventListener('touchend', () => {
+    edgeTouchOrigin = null;
+  }, { passive: true, capture: true });
 
   function normalizePath(urlStr) {
     try {
@@ -245,6 +298,14 @@
     if (!e.viewTransition || prefersReducedMotion()) return;
     if (e.activation && e.activation.navigationType === 'reload') return;
 
+    const isTraverse = Boolean(
+      (e.activation && e.activation.navigationType === 'traverse')
+      || (!e.activation && !getFreshClickedAnchor(''))
+    );
+    if (isTraverse && (isCoarseTouchDevice() || isRecentEdgeSwipe())) {
+      return;
+    }
+
     const fromPath = (e.activation && e.activation.from)
       ? normalizePath(e.activation.from.url)
       : normalizePath(window.location.href);
@@ -426,6 +487,10 @@
 
     const activation = window.navigation && window.navigation.activation ? window.navigation.activation : null;
     if (activation && activation.navigationType === 'reload') return;
+    if (activation && activation.navigationType === 'traverse' && (isCoarseTouchDevice() || isRecentEdgeSwipe())) {
+      try { sessionStorage.removeItem(HANDOFF_KEY); } catch (err) {}
+      return;
+    }
 
     const toPath = (activation && activation.entry)
       ? normalizePath(activation.entry.url)
@@ -1125,7 +1190,11 @@
 
       const outTracker = makeTagTracker();
       const inTracker = makeTagTracker();
-      const flags = tagOutgoingElements(outTracker, fromRoute, toRoute, toPath, opts, targetUrl);
+      const skipSharedReturn = Boolean(opts.skipSharedReturn);
+      const skipTransition = Boolean(opts.skipTransition) || prefersReducedMotion();
+      const flags = skipSharedReturn
+        ? { hasTitle: false, hasDate: false, hasDesc: false, hasNav: false }
+        : tagOutgoingElements(outTracker, fromRoute, toRoute, toPath, opts, targetUrl);
       let isDetailEnter = false;
 
       const performSwap = () => {
@@ -1231,13 +1300,17 @@
           window.dispatchEvent(new Event('scroll'));
         }
 
-        isDetailEnter = tagIncomingElements(inTracker, fromRoute, toRoute, fromPath, flags);
-        if (isDetailEnter && !prefersReducedMotion()) {
-          rootEl.classList.add('vt-detail-enter');
+        if (skipSharedReturn) {
+          isDetailEnter = false;
+        } else {
+          isDetailEnter = tagIncomingElements(inTracker, fromRoute, toRoute, fromPath, flags);
+          if (isDetailEnter && !skipTransition) {
+            rootEl.classList.add('vt-detail-enter');
+          }
         }
       };
 
-      if (prefersReducedMotion()) {
+      if (skipTransition) {
         performSwap();
         inTracker.cleanup();
         if (hasGiscus) mountGiscusInPage();
@@ -1375,7 +1448,21 @@
         ? e.state.scrollY
         : (scrollByKey.get(nextKey) || 0);
 
-      navigateSpa(target, { isPopstate: true, restoreScrollY: restoreY });
+      // 触屏手势返回或浏览器已执行原生滑屏过渡（hasUAVisualTransition）时，去掉标题飞回列表原位的反向动画
+      const hasUaTransition = Boolean(e && e.hasUAVisualTransition);
+      const edgeSwipe = isRecentEdgeSwipe();
+      const touchDevice = isCoarseTouchDevice();
+      const supportsUaFlag = Boolean(e && 'hasUAVisualTransition' in e);
+      const skipTransition = hasUaTransition || edgeSwipe || (touchDevice && !supportsUaFlag);
+      const skipSharedReturn = skipTransition || touchDevice;
+      lastTouchBackGestureTs = 0;
+
+      navigateSpa(target, {
+        isPopstate: true,
+        restoreScrollY: restoreY,
+        skipTransition,
+        skipSharedReturn
+      });
     });
 
     window.addEventListener('pagehide', () => {
