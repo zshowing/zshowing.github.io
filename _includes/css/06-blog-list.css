@@ -44,7 +44,11 @@
   position: sticky;
   top: 0;
   left: 0;
+  z-index: 20;
   height: 48px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  background-color: var(--bg-page);
   display: flex;
   justify-content: right;
   align-items: center;
@@ -217,29 +221,33 @@
   transition: all 0.4s ease-out;
 }
 
-.single-post .title:hover ~ .description::before {
-  opacity: 1;
-  transition: all 0.4s ease-in-out;
-  color: var(--color-red);
+@media (hover: hover) {
+  .single-post .title:hover ~ .description::before {
+    opacity: 1;
+    transition: all 0.4s ease-in-out;
+    color: var(--color-red);
+  }
+
+  .single-post:hover > .description {
+    color: var(--ink-heading);
+  }
 }
 
-.single-post:hover > .description {
-  color: var(--ink-heading);
-}
+@media (hover: hover) and (min-width: 701px) {
+  .single-post:hover > .desc-in-category {
+    margin: 0 0 5px 73px !important;
+  }
 
-.single-post:hover > .desc-in-category {
-  margin: 0 0 5px 73px !important;
-}
+  .single-post:hover > .title-in-category {
+    margin-left: 0;
+  }
 
-.single-post:hover > .title-in-category {
-  margin-left: 0;
-}
-
-.single-post:hover > .date::after {
-  opacity: 1;
-  transition: all 0.4s ease-in-out;
-  color: var(--ink-subtle);
-  content: attr(day) !important;
+  .single-post:hover > .date::after {
+    opacity: 1;
+    transition: all 0.4s ease-in-out;
+    color: var(--ink-subtle);
+    content: attr(day) !important;
+  }
 }
 
 .post-group-title {
@@ -264,9 +272,70 @@ html[data-theme="dark"] #all-posts .single-post.is-flying::after {
 }
 
 @media only screen and (max-width: 700px) {
-  .single-post {
+  .post-sort {
+    margin: 0;
     padding: 0;
-    margin-bottom: 10px;
+  }
+
+  #all-posts {
+    padding: 0;
+  }
+
+  #all-posts ul {
+    padding-left: 0;
+    margin: 0;
+  }
+
+  .post-group-title {
+    margin: 32px 0 12px 0;
+    font-size: 1.35em;
+  }
+
+  #all-posts > div > .post-group-title:first-child {
+    margin-top: 12px;
+  }
+
+  .single-post {
+    padding: 6px 0;
+    margin: 0 0 6px;
+  }
+
+  #all-posts .single-post {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 4px;
+    align-items: baseline;
+  }
+
+  #all-posts #sort-by-category .single-post {
+    grid-template-columns: 54px minmax(0, 1fr);
+  }
+
+  #all-posts .single-post .date {
+    grid-column: 1;
+    grid-row: 1;
+    margin-right: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #all-posts .single-post .date::after {
+    display: none;
+  }
+
+  #all-posts .single-post .title {
+    grid-column: 2;
+    grid-row: 1;
+    display: block;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  #all-posts .single-post .title-in-category {
+    margin-left: 0;
   }
 
   .single-post .title {
@@ -274,13 +343,20 @@ html[data-theme="dark"] #all-posts .single-post.is-flying::after {
   }
 
   .single-post .description {
-    font-size: 0.8em;
-    line-height: 1.5;
-    margin-top: 5px !important;
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 4px;
   }
 
-  .post-group-title {
-    margin-top: 20px !important;
+  #all-posts #sort-by-date .single-post .description,
+  #all-posts #sort-by-category .single-post .description {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  #all-posts .single-post .description::before {
+    display: none;
   }
 }
 
