@@ -6,8 +6,54 @@
   {%- else -%}
     {%- assign sec_html = '<h2' | append: sec -%}
   {%- endif -%}
-  {%- assign active_month = "" -%}
   {%- assign h3_parts = sec_html | split: '<h3' -%}
+
+  {%- comment -%}第一遍：统计当前小节内各明确日期（排除「某日」）的出现次数，供同日多条自动加「第一」「第二」{%- endcomment -%}
+  {%- assign day_keys_bag = "" -%}
+  {%- for part in h3_parts offset: 1 -%}
+    {%- if part contains '</h3>' -%}
+      {%- assign h_head = part | split: '</h3>' | first -%}
+      {%- assign h_attrs = h_head | split: '>' | first -%}
+      {%- assign h_prefix = h_attrs | append: '>' -%}
+      {%- assign h_inner = h_head | remove_first: h_prefix -%}
+      {%- assign date_section = h_inner -%}
+      {%- if h_inner contains '<span class="source">' -%}
+        {%- assign date_section = h_inner | split: '<span class="source">' | first -%}
+      {%- endif -%}
+      {%- assign date_tok = "" -%}
+      {%- assign raw_tokens = date_section | strip_html | strip | split: ' ' -%}
+      {%- for tok in raw_tokens -%}
+        {%- assign t = tok | strip -%}
+        {%- if t != "" -%}
+          {%- assign date_tok = t -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign norm = date_tok | replace: '年', '-' | replace: '月', '-' | replace: '.', '-' | remove: '日' -%}
+      {%- assign d_parts = norm | split: '-' -%}
+      {%- assign m_str = "" -%}
+      {%- assign d_str = "" -%}
+      {%- if d_parts.size == 2 -%}
+        {%- assign m_str = d_parts[0] -%}
+        {%- assign d_str = d_parts[1] -%}
+      {%- elsif d_parts.size == 3 and d_parts[0].size == 4 -%}
+        {%- assign m_str = d_parts[1] -%}
+        {%- assign d_str = d_parts[2] -%}
+      {%- endif -%}
+      {%- assign m_num = m_str | plus: 0 -%}
+      {%- if m_num >= 1 and m_num <= 12 and d_str != "" and d_str != "某" -%}
+        {%- assign d_num = d_str | plus: 0 -%}
+        {%- if d_num >= 1 and d_num <= 31 -%}
+          {%- assign day_key = "|" | append: m_num | append: "-" | append: d_num | append: "|" -%}
+          {%- assign day_keys_bag = day_keys_bag | append: day_key -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign day_keys_sentinel = day_keys_bag | append: "END" -%}
+
+  {%- assign active_month = "" -%}
+  {%- assign seen_keys_bag = "" -%}
 {{ h3_parts[0] }}
   {%- for part in h3_parts offset: 1 -%}
     {%- if part contains '</h3>' -%}
@@ -61,6 +107,7 @@
       {%- endif -%}
 
       {%- assign m_num = m_str | plus: 0 -%}
+      {%- assign d_num = 0 -%}
       {%- assign d_zh = "" -%}
       {%- if d_str == "某" -%}
         {%- assign d_zh = "某" -%}
@@ -74,6 +121,18 @@
       {%- if m_num >= 1 and m_num <= 12 and d_zh != "" -%}
         {%- assign m_zh = zh_nums[m_num] -%}
         {%- assign m_label = m_zh | append: '月' -%}
+        {%- assign ord_zh = "" -%}
+        {%- if d_num >= 1 -%}
+          {%- assign day_key = "|" | append: m_num | append: "-" | append: d_num | append: "|" -%}
+          {%- assign total_for_day = day_keys_sentinel | split: day_key | size | minus: 1 -%}
+          {%- if total_for_day > 1 -%}
+            {%- assign seen_keys_bag = seen_keys_bag | append: day_key -%}
+            {%- assign ord_num = seen_keys_bag | append: "END" | split: day_key | size | minus: 1 -%}
+            {%- if ord_num >= 1 and ord_num <= 31 -%}
+              {%- assign ord_zh = "第" | append: zh_nums[ord_num] -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
         {%- assign is_month_first = false -%}
         {%- if m_label != active_month -%}
           {%- if active_month != "" -%}</div></section>{%- endif -%}
@@ -81,7 +140,7 @@
           {%- assign active_month = m_label -%}
           {%- assign is_month_first = true -%}
         {%- endif -%}
-<h3{{ h_attrs }}><span class="thought-date-main">{%- if is_month_first -%}<span class="thought-date-month-inline">{{ m_label }}</span>{%- endif -%}<span class="thought-date-text">{{ d_zh }}日</span><span class="thought-date-stop" aria-hidden="true"></span></span>{%- if time_tok != "" -%}<span class="thought-date-time">{{ time_tok }}</span>{%- endif -%}{{ source_html }}</h3>{{ h_after }}
+<h3{{ h_attrs }}><span class="thought-date-main">{%- if is_month_first -%}<span class="thought-date-month-inline">{{ m_label }}</span>{%- endif -%}<span class="thought-date-text">{{ d_zh }}日{%- if ord_zh != "" -%}<span class="thought-date-ord">{{ ord_zh }}</span>{%- endif -%}</span><span class="thought-date-stop" aria-hidden="true"></span></span>{%- if time_tok != "" -%}<span class="thought-date-time">{{ time_tok }}</span>{%- endif -%}{{ source_html }}</h3>{{ h_after }}
       {%- else -%}
         {%- if active_month != "" -%}</div></section>{%- assign active_month = "" -%}{%- endif -%}
 <h3{{ h_attrs }}>{{ h_inner }}</h3>{{ h_after }}
