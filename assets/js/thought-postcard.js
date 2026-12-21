@@ -1,7 +1,14 @@
 (function() {
   'use strict';
 
-  const STORAGE_KEY = 'jon_thought_moments_v4';
+  const STORAGE_KEY = 'jon_thought_moments_v6';
+  const MOBILE_POSTCARD_MQ = '(max-width: 760px)';
+  const DESKTOP_MAX_CHARS = 300;
+  const DESKTOP_MAX_LINES = 12;
+  const DESKTOP_LINE_COLS = 28;
+  const MOBILE_MAX_CHARS = 150;
+  const MOBILE_MAX_LINES = 7;
+  const MOBILE_LINE_COLS = 20;
   const EMPTY_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const AUTO_INTERVAL_MS = 15000;
   const SWAP_FADE_MS = 180;
@@ -9,9 +16,12 @@
   const PRELOAD_DELAY_MS = 600;
 
   let periods = [];
+  let allItems = [];
   let items = [];
   let playlist = [];
   let currentPos = 0;
+  let currentRawItem = null;
+  let lastIsMobile = null;
   let photoToken = 0;
   let isPaused = false;
   let isHovering = false;
@@ -22,7 +32,44 @@
   let preloadTimer = null;
   let initialized = false;
   let activeRenderFn = null;
+  let activeSyncViewportFn = null;
   const preloadedUrls = new Set();
+
+  function isMobileViewport() {
+    return typeof window.matchMedia === 'function'
+      ? window.matchMedia(MOBILE_POSTCARD_MQ).matches
+      : window.innerWidth <= 760;
+  }
+
+  function estimateVisualLines(text, cols) {
+    const lines = String(text || '').split('\n');
+    let total = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      let width = 0;
+      for (let j = 0; j < ln.length; j++) {
+        width += ln.charCodeAt(j) <= 0x7f ? 0.55 : 1;
+      }
+      total += Math.max(1, Math.ceil(width / cols));
+    }
+    return total;
+  }
+
+  function filterItemsForViewport(sourceItems, mobile) {
+    if (!Array.isArray(sourceItems) || !sourceItems.length) return [];
+    const maxChars = mobile ? MOBILE_MAX_CHARS : DESKTOP_MAX_CHARS;
+    const maxLines = mobile ? MOBILE_MAX_LINES : DESKTOP_MAX_LINES;
+    const lineCols = mobile ? MOBILE_LINE_COLS : DESKTOP_LINE_COLS;
+    const filtered = [];
+    for (let i = 0; i < sourceItems.length; i++) {
+      const raw = sourceItems[i];
+      const text = Array.isArray(raw) ? (raw[3] || '') : (raw && raw.t ? raw.t : '');
+      if (text.length <= maxChars && estimateVisualLines(text, lineCols) <= maxLines) {
+        filtered.push(raw);
+      }
+    }
+    return filtered.length ? filtered : sourceItems;
+  }
 
   function makePlaceholderSvg(w, h) {
     return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'/%3E`;
@@ -398,8 +445,10 @@
 
       currentPos = wrapPos(pos, playlist.length);
       const origIndex = playlist[currentPos];
-      const item = expandItem(items[origIndex]);
+      const rawItem = items[origIndex];
+      const item = expandItem(rawItem);
       if (!item) return;
+      currentRawItem = rawItem;
       const immediate = Boolean(options && options.immediate) || (typeof prefersReducedMotion === 'function' && prefersReducedMotion());
 
       if (immediate) {
@@ -425,13 +474,57 @@
 
     activeRenderFn = showPosition;
 
+    function syncViewportPool(forceReset) {
+      if (!allItems.length) return;
+      const mobile = isMobileViewport();
+      if (!forceReset && mobile === lastIsMobile) return;
+      lastIsMobile = mobile;
+
+      const nextItems = filterItemsForViewport(allItems, mobile);
+      items = nextItems;
+      playlist = buildPlaylist(items.length);
+
+      const keepIdx = (!forceReset && currentRawItem) ? items.indexOf(currentRawItem) : -1;
+      if (keepIdx !== -1) {
+        const posInPlaylist = playlist.indexOf(keepIdx);
+        if (posInPlaylist > 0) {
+          playlist[posInPlaylist] = playlist[0];
+          playlist[0] = keepIdx;
+        }
+        currentPos = 0;
+        if (counterEl) {
+          const displayNo = String(items.length - keepIdx).padStart(4, '0');
+          counterEl.textContent = `#${displayNo} / ${items.length}`;
+        }
+        schedulePreloadUpcoming(0);
+        return;
+      }
+
+      currentPos = 0;
+      showPosition(0, { immediate: true });
+    }
+
+    activeSyncViewportFn = syncViewportPool;
+
+    if (typeof window.matchMedia === 'function') {
+      const mobileMq = window.matchMedia(MOBILE_POSTCARD_MQ);
+      const handleViewportChange = () => {
+        if (!allItems.length || !document.getElementById('thought-postcard-card')) return;
+        syncViewportPool(false);
+      };
+      if (typeof mobileMq.addEventListener === 'function') {
+        mobileMq.addEventListener('change', handleViewportChange);
+      } else if (typeof mobileMq.addListener === 'function') {
+        mobileMq.addListener(handleViewportChange);
+      }
+    }
+
     function mountPayload(payload) {
       if (!payload || !Array.isArray(payload.periods) || !Array.isArray(payload.items) || !payload.items.length) return;
       periods = payload.periods;
-      items = payload.items;
-      playlist = buildPlaylist(items.length);
-      currentPos = 0;
-      showPosition(0, { immediate: true });
+      allItems = payload.items;
+      currentRawItem = null;
+      syncViewportPool(true);
     }
 
     if (prevBtn) {
@@ -541,6 +634,9 @@
     if (!initialized || !document.getElementById('thought-postcard-card')) return;
     isHovering = false;
     isInViewport = true;
+    if (typeof activeSyncViewportFn === 'function') {
+      activeSyncViewportFn(false);
+    }
     if (typeof activeRenderFn === 'function') {
       scheduleNext(activeRenderFn);
     }
