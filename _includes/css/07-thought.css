@@ -45,7 +45,7 @@
 
 .thought-description {
   display: inline-block;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   font-family: var(--font-typewriter), serif;
   font-weight: 300;
   margin-left: 10px;
