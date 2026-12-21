@@ -40,9 +40,7 @@ comments: true
     <span class="post-reading-meta"><span class="post-meta-sep" aria-hidden="true">|</span> 共 <span class="post-meta-num">{{ pchars_formatted }}</span> 字 · 阅读约 <span class="post-meta-num">{{ read_minutes }}</span> 分钟</span>
   {% endif %}
   {% if page.description %}
-  <div class="post-desc">
-    <span class="vt-desc-text">{{ page.description }}</span>
-  </div>
+  <div class="post-desc"><span class="vt-desc-text">{{ page.description }}</span></div>
   {% endif %}
 </div>
 <div id="container" class="post-layout"{% if page.toc == false %} data-toc="false"{% endif %}>

@@ -4,10 +4,13 @@
 
 .post-title {
   font-family: var(--font-ui);
-  font-weight: normal;
-  font-size: 1.5em;
+  font-weight: 400;
+  font-size: clamp(24px, 20px + 1.2vw, 32px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 16px 0 14px;
   text-align: center;
-  color: var(--text-color);
+  color: var(--ink-heading);
 }
 
 .post {
@@ -17,6 +20,20 @@
   text-align: justify;
   text-justify: inter-ideograph;
   word-wrap: break-word;
+}
+
+.post h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-heading);
+}
+
+.post h3 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-heading);
 }
 
 html[data-theme="dark"] .post {
@@ -53,13 +70,59 @@ html[data-theme="dark"] .post {
   font-variant-numeric: tabular-nums;
 }
 
+/* 篇首提要：呼应全站 photo-date / 分类切换的朱砂斜杠母题，随行自然起讫 */
 .post-desc {
-  font-size: 0.875em;
-  margin-top: 2px;
-  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  max-width: 34em;
+  margin: 16px auto 52px;
+  color: var(--ink-secondary);
   font-family: var(--font-serif);
   text-align: center;
-  margin-bottom: 60px;
+  text-autospace: normal;
+  hanging-punctuation: allow-end;
+}
+
+.post-desc::before,
+.post-desc::after {
+  content: "/";
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 1.14em;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-red);
+  opacity: 0.76;
+  position: relative;
+  top: 0.04em;
+}
+
+.post-desc::before {
+  margin-right: 0.55em;
+}
+
+.post-desc::after {
+  margin-left: 0.55em;
+}
+
+@keyframes vt-post-desc-slash-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.76;
+  }
+}
+
+/* 转场期间 desc 正在飞入时先隐去前后朱砂斜杠，待 desc 落位后再淡入 */
+html.vt-detail-enter .post-desc::before,
+html.vt-detail-enter .post-desc::after {
+  opacity: 0;
+}
+
+html.vt-detail-reveal .post-desc::before,
+html.vt-detail-reveal .post-desc::after {
+  animation: vt-post-desc-slash-in 0.36s ease-out 30ms both;
 }
 
 /* 刊物句末朱砂终止符（仿乐谱终止线：左细右粗双竖条，底边紧贴中文字符基线） */
@@ -502,6 +565,32 @@ html[data-theme="dark"] .post-toc-dialog {
 }
 
 @media only screen and (max-width: 700px) {
+  .post-title {
+    margin: 12px 0 12px;
+  }
+
+  .post h2 {
+    font-size: 20px;
+  }
+
+  .post h3 {
+    font-size: 18px;
+  }
+
+  .post-desc {
+    font-size: 14.5px;
+    line-height: 1.8;
+    margin: 14px auto 38px;
+  }
+
+  .post-desc::before {
+    margin-right: 0.45em;
+  }
+
+  .post-desc::after {
+    margin-left: 0.45em;
+  }
+
   .post-series {
     padding: 30px 50px 30px 42px;
   }

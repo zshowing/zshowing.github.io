@@ -89,6 +89,16 @@
     color: #555 !important;
   }
 
+  .post-desc::before,
+  .post-desc::after,
+  html[data-theme="dark"] .post-desc::before,
+  html[data-theme="dark"] .post-desc::after {
+    color: #b53a2a !important;
+    opacity: 0.85 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   .main-text a,
   .photolist-wrapper a,
   html[data-theme="dark"] .main-text a,

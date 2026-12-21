@@ -36,6 +36,14 @@
     transform: none !important;
   }
 
+  html.vt-detail-enter .post-desc::before,
+  html.vt-detail-enter .post-desc::after,
+  html.vt-detail-reveal .post-desc::before,
+  html.vt-detail-reveal .post-desc::after {
+    opacity: 0.76 !important;
+    animation: none !important;
+  }
+
   .reading-progress-bar {
     transition: none !important;
   }

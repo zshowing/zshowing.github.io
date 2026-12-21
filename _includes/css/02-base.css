@@ -208,7 +208,6 @@ html.vt-detail-enter::view-transition-new(vt-meta) {
 .vt-tag-name,
 .vt-date-text,
 .single-post .description .vt-desc-text,
-.post-desc .vt-desc-text,
 .photo .photo-description .vt-desc-text {
   display: inline-block;
 }
