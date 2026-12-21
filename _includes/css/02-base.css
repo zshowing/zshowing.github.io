@@ -251,6 +251,20 @@ html.vt-detail-enter::view-transition-new(vt-meta) {
   animation: vt-shared-in 0.24s cubic-bezier(0.76, 0, 0.24, 1) both;
 }
 
+/* 日期转场右缘锚定 + 按真实字高裁剪展开：如 03-16 / 2023-03-16 飞入时向左自然扩充为「发布于 2023-03-16」，不把文字压扁缩放 */
+::view-transition-image-pair(vt-date) {
+  overflow: clip;
+}
+
+::view-transition-old(vt-date),
+::view-transition-new(vt-date) {
+  width: auto;
+  height: 100%;
+  left: auto;
+  right: 0;
+  object-fit: contain;
+}
+
 ::view-transition-group(vt-photo-cover) {
   z-index: 4;
   animation-duration: 0.4s;

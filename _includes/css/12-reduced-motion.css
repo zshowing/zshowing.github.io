@@ -30,6 +30,8 @@
   html.vt-detail-reveal .like-widget,
   html.vt-detail-reveal .post-nav,
   html.vt-detail-reveal .giscus-wrapper,
+  html.vt-detail-enter .post-meta-fade,
+  html.vt-detail-reveal .post-meta-fade,
   html.vt-detail-reveal .footer {
     opacity: 1 !important;
     animation: none !important;

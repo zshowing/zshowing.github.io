@@ -201,8 +201,13 @@
     return document.querySelector('.post-meta .post-date .vt-date-text') || document.querySelector('.post-meta .post-date');
   }
 
-  function findPostDescTarget() {
-    return document.querySelector('.post-meta .post-desc .vt-desc-text') || document.querySelector('.post-meta .post-desc');
+  function tagPostDetailDesc(tracker) {
+    return tagTextOrFallback(
+      tracker,
+      document.querySelector('.post-meta .post-desc .vt-desc-text'),
+      document.querySelector('.post-meta .post-desc'),
+      'vt-desc'
+    );
   }
 
   function findTagHeadingTarget() {
@@ -269,6 +274,18 @@
       return tracker.tag(fallbackEl, name);
     }
     return false;
+  }
+
+  // 博客/想法列表标题：单行紧贴链接盒；小屏折行时若外层标题容器已是块盒（如移动端双列 Grid），回退到块盒照常飞入
+  function tagBlogListTitle(tracker, link) {
+    if (!link) return false;
+    return tagTextOrFallback(tracker, link, link.closest('.title'), 'vt-title');
+  }
+
+  function tagThoughtListTitle(tracker, targetPath) {
+    const primary = findThoughtTitleByPath(targetPath);
+    if (!primary) return false;
+    return tagTextOrFallback(tracker, primary, primary.closest('.thought-title'), 'vt-title');
   }
 
   function makeTagTracker() {
@@ -370,7 +387,7 @@
           const link = findLinkByPath('.single-post .title a[href]', toPath);
           if (link) {
             const row = link.closest('.single-post');
-            hasTitle = tracker.tag(link, 'vt-title');
+            hasTitle = tagBlogListTitle(tracker, link);
             if (row) {
               hasDate = tracker.tag(row.querySelector('.date'), 'vt-date');
               hasDesc = tagTextOrFallback(
@@ -402,7 +419,7 @@
       } else {
         hasTitle = tracker.tag(findPostTitleTarget(), 'vt-title');
         hasDate = tracker.tag(findPostDateTarget(), 'vt-date');
-        hasDesc = tracker.tag(findPostDescTarget(), 'vt-desc');
+        hasDesc = tagPostDetailDesc(tracker);
       }
     }
     // 3. 日志详情 -> 另一篇日志（上下篇导航 / 系列文章卡片：标题 + 日期）
@@ -471,7 +488,7 @@
     }
     // 8. 日常想法列表 -> 日常想法详情
     else if (fromRoute === 'thought-list' && toRoute === 'thought-detail') {
-      hasTitle = tracker.tag(findThoughtTitleByPath(toPath), 'vt-title');
+      hasTitle = tagThoughtListTitle(tracker, toPath);
     }
     // 9. 日常想法详情 -> 另一篇日常想法（文末上一篇/下一篇导航）
     else if (fromRoute === 'thought-detail' && toRoute === 'thought-detail') {
@@ -539,7 +556,7 @@
       } else {
         const matchedTitle = handoff.hasTitle && tracker.tag(findPostTitleTarget(), 'vt-title');
         const matchedDate = handoff.hasDate && tracker.tag(findPostDateTarget(), 'vt-date');
-        const matchedDesc = handoff.hasDesc && tracker.tag(findPostDescTarget(), 'vt-desc');
+        const matchedDesc = handoff.hasDesc && tagPostDetailDesc(tracker);
         if (matchedTitle || matchedDate || matchedDesc) {
           isDetailEnter = true;
           tracker.tag(document.querySelector('.post-meta'), 'vt-meta');
@@ -559,7 +576,7 @@
       const link = findLinkByPath('.single-post .title a[href]', fromPath);
       if (link) {
         const row = link.closest('.single-post');
-        if (handoff.hasTitle) tracker.tag(link, 'vt-title');
+        if (handoff.hasTitle) tagBlogListTitle(tracker, link);
         if (row) {
           if (handoff.hasDate) tracker.tag(row.querySelector('.date'), 'vt-date');
           if (handoff.hasDesc) {
@@ -642,7 +659,7 @@
     }
     // 日常想法详情 -> 日常想法列表
     else if (fromRoute === 'thought-detail' && toRoute === 'thought-list' && handoff.hasTitle) {
-      tracker.tag(findThoughtTitleByPath(fromPath), 'vt-title');
+      tagThoughtListTitle(tracker, fromPath);
     }
 
     if (isDetailEnter || handoff.hasNav) {
@@ -1046,7 +1063,7 @@
         const link = findLinkByPath('.single-post .title a[href]', toPath);
         if (link) {
           const row = link.closest('.single-post');
-          hasTitle = tracker.tag(link, 'vt-title');
+          hasTitle = tagBlogListTitle(tracker, link);
           if (row) {
             hasDate = tracker.tag(row.querySelector('.date'), 'vt-date');
             hasDesc = tagTextOrFallback(
@@ -1060,7 +1077,7 @@
       } else if (fromRoute === 'post' && toRoute === 'blog-list') {
         hasTitle = tracker.tag(findPostTitleTarget(), 'vt-title');
         hasDate = tracker.tag(findPostDateTarget(), 'vt-date');
-        hasDesc = tracker.tag(findPostDescTarget(), 'vt-desc');
+        hasDesc = tagPostDetailDesc(tracker);
       } else if (fromRoute === 'post' && toRoute === 'post') {
         if (!isPopstate) {
           const navLink = findLinkByPath('.post-nav a[href]', toPath);
@@ -1083,7 +1100,7 @@
         }
       } else if (fromRoute === 'thought-list' && toRoute === 'thought-detail') {
         if (!hasHash && !fromThoughtCard) {
-          hasTitle = tracker.tag(findThoughtTitleByPath(toPath), 'vt-title');
+          hasTitle = tagThoughtListTitle(tracker, toPath);
         }
       } else if (fromRoute === 'thought-detail' && toRoute === 'thought-list') {
         hasTitle = tracker.tag(findDetailHeadingTarget(), 'vt-title');
@@ -1108,7 +1125,7 @@
       if (toRoute === 'post') {
         const matchedTitle = flags.hasTitle && tracker.tag(findPostTitleTarget(), 'vt-title');
         const matchedDate = flags.hasDate && tracker.tag(findPostDateTarget(), 'vt-date');
-        const matchedDesc = flags.hasDesc && tracker.tag(findPostDescTarget(), 'vt-desc');
+        const matchedDesc = flags.hasDesc && tagPostDetailDesc(tracker);
         if (matchedTitle || matchedDate || matchedDesc) {
           isDetailEnter = true;
           tracker.tag(document.querySelector('.post-meta'), 'vt-meta');
@@ -1117,7 +1134,7 @@
         const link = findLinkByPath('.single-post .title a[href]', fromPath);
         if (link) {
           const row = link.closest('.single-post');
-          if (flags.hasTitle) tracker.tag(link, 'vt-title');
+          if (flags.hasTitle) tagBlogListTitle(tracker, link);
           if (row) {
             if (flags.hasDate) tracker.tag(row.querySelector('.date'), 'vt-date');
             if (flags.hasDesc) {
@@ -1137,7 +1154,7 @@
         }
       } else if (fromRoute === 'thought-detail' && toRoute === 'thought-list') {
         if (flags.hasTitle) {
-          tracker.tag(findThoughtTitleByPath(fromPath), 'vt-title');
+          tagThoughtListTitle(tracker, fromPath);
         }
       }
 

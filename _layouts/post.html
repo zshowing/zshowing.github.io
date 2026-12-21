@@ -4,7 +4,7 @@ comments: true
 ---
 <h1 class="post-title"><span>{%- if page.titlehtml -%}{{ page.titlehtml }}{%- else -%}{{ page.title }}{%- endif -%}</span></h1>
 <div class="post-meta">
-  <span class="post-date">发布于 <span class="vt-date-text">{{ page.date | date: "%Y-%m-%d" }}</span></span>
+  <span class="post-date"><span class="vt-date-text">发布于 {{ page.date | date: "%Y-%m-%d" }}</span></span>
   {% assign display_cates = "" | split: "" %}
   {% for cate in page.categories %}
     {% if cate != 'blog' %}
@@ -12,10 +12,10 @@ comments: true
     {% endif %}
   {% endfor %}
   {% if display_cates.size > 0 %}
-    <span class="post-meta-sep" aria-hidden="true">|</span> <span class="post-category">分类于</span>
+    <span class="post-meta-fade"><span class="post-meta-sep" aria-hidden="true">|</span> <span class="post-category">分类于</span>
     {% for cate in display_cates %}
       <a href="{{ site.baseurl }}/blog/#{{ cate }}">{{ cate }}</a>
-    {% endfor %}
+    {% endfor %}</span>
   {% endif %}
   {% assign post_char_count = content | strip_html | normalize_whitespace | remove: ' ' | size %}
   {% assign post_img_parts = content | split: '<img ' %}
@@ -37,7 +37,7 @@ comments: true
         {% assign pchars_formatted = ',' | append: pchars_formatted %}
       {% endif %}
     {% endfor %}
-    <span class="post-reading-meta"><span class="post-meta-sep" aria-hidden="true">|</span> 共 <span class="post-meta-num">{{ pchars_formatted }}</span> 字 · 阅读约 <span class="post-meta-num">{{ read_minutes }}</span> 分钟</span>
+    <span class="post-reading-meta post-meta-fade"><span class="post-meta-sep" aria-hidden="true">|</span> 共 <span class="post-meta-num">{{ pchars_formatted }}</span> 字 · 阅读约 <span class="post-meta-num">{{ read_minutes }}</span> 分钟</span>
   {% endif %}
   {% if page.description %}
   <div class="post-desc"><span class="vt-desc-text">{{ page.description }}</span></div>

@@ -114,10 +114,15 @@ html[data-theme="dark"] .post {
   }
 }
 
-/* 转场期间 desc 正在飞入时先隐去前后朱砂斜杠，待 desc 落位后再淡入 */
+/* 转场期间标题/日期/提要正在飞入时先隐去元信息修饰文案与前后朱砂斜杠，待落位后再同步淡入 */
+html.vt-detail-enter .post-meta-fade,
 html.vt-detail-enter .post-desc::before,
 html.vt-detail-enter .post-desc::after {
   opacity: 0;
+}
+
+html.vt-detail-reveal .post-meta-fade {
+  animation: vt-fade-in 0.36s ease-out 30ms both;
 }
 
 html.vt-detail-reveal .post-desc::before,
