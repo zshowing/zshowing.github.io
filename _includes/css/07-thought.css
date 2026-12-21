@@ -152,6 +152,23 @@
   margin-left: 6px;
 }
 
+/* 触屏阅读日常想法时默认隐去短日期旁的 # 锚点，避免视觉噪点；定位高亮或复制时再显现 */
+@media (hover: none) {
+  .thought-content h3 > .heading-anchor {
+    opacity: 0;
+  }
+
+  .thought-content h3:target > .heading-anchor,
+  .thought-content h3.is-hash-target > .heading-anchor,
+  .thought-content h3:focus-within > .heading-anchor {
+    opacity: 0.65;
+  }
+
+  .thought-content h3 > .heading-anchor.is-copied {
+    opacity: 1;
+  }
+}
+
 @media only screen and (max-width: 700px) {
   .thought-content h3 {
     margin-top: 2.3em;

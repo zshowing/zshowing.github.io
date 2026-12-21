@@ -10,6 +10,7 @@ html {
 body {
   background-color: var(--bg-page);
   color: var(--text-color);
+  font-family: var(--font-ui);
   margin: 0;
   width: 100%;
   overflow-x: clip;
@@ -64,6 +65,14 @@ html.theme-transition .post-toc-inline {
 /* 仅对页面主标题启用均衡换行防单字孤行；中文正文禁用 text-wrap: pretty（避免 Safari 对 CJK 强行缩短行宽） */
 h1 {
   text-wrap: balance;
+}
+
+/* 统一未显式覆写的详情页主标题活字气质（零权重 :where 不覆盖页面专属标题类） */
+:where(h1:not(.title-handwriting-stage)) {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-heading);
 }
 
 ::selection {
@@ -627,6 +636,13 @@ body:has(.photoset-wrapper) .back-to-top {
   color: var(--ink-subtle);
 }
 
+.footer-stats-group {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 10px;
+}
+
 .footer-stat {
   display: inline-flex;
   align-items: baseline;
@@ -717,13 +733,22 @@ a.footer-stat:hover .footer-stat-num {
     margin: 28px auto 40px;
   }
 
+  .photolist-wrapper {
+    margin: 28px auto 40px;
+  }
+
   .main-text {
-    margin: 30px 10px;
+    margin: 28px 0;
   }
 
   .content-wrapper {
-    padding-left: 35px;
-    padding-right: 35px;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  :where(h1:not(.title-handwriting-stage)) {
+    font-size: clamp(23px, 6.2vw, 27px);
+    line-height: 1.35;
   }
 }
 
@@ -733,8 +758,18 @@ a.footer-stat:hover .footer-stat-num {
   }
 
   .footer-stats {
+    flex-direction: column;
+    align-items: center;
     font-size: 0.88em;
+    gap: 3px;
+  }
+
+  .footer-stats-group {
     gap: 4px 8px;
+  }
+
+  .footer-stat-sep-mid {
+    display: none;
   }
 }
 

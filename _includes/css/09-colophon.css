@@ -23,7 +23,7 @@
 .colophon-title {
   margin: 0 0 14px;
   font-family: var(--font-ui);
-  font-size: 2em;
+  font-size: clamp(24px, 6.4vw, 32px);
   font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--ink-heading);
