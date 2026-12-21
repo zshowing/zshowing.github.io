@@ -231,12 +231,35 @@
     return rect.top >= -2 && rect.bottom <= window.innerHeight ? nav : null;
   }
 
+  function clearDetailRevealMarks() {
+    const marked = document.querySelectorAll('.vt-offscreen');
+    for (let i = 0; i < marked.length; i++) {
+      marked[i].classList.remove('vt-offscreen');
+    }
+  }
+
+  function prepareDetailEnter(rootEl) {
+    clearDetailRevealMarks();
+    const viewportH = window.innerHeight || document.documentElement.clientHeight || 900;
+    const cutoffY = viewportH + 60;
+    const blocks = document.querySelectorAll('.post > *, .thought-content > :not(h1)');
+    for (let i = 0; i < blocks.length; i++) {
+      const rect = blocks[i].getBoundingClientRect();
+      if (rect.top > cutoffY || rect.bottom < -60) {
+        blocks[i].classList.add('vt-offscreen');
+      }
+    }
+    rootEl.classList.remove('vt-detail-reveal');
+    rootEl.classList.add('vt-detail-enter');
+  }
+
   function startPostReveal(rootEl) {
     rootEl.classList.remove('vt-detail-enter');
     rootEl.classList.add('vt-detail-reveal');
     return setTimeout(() => {
       rootEl.classList.remove('vt-detail-reveal');
-    }, 950);
+      clearDetailRevealMarks();
+    }, 1000);
   }
 
   // 优先紧贴文本 span；若为多行折断 inline span（如带引号伪元素的长相册简介），自动回退到容器块盒
@@ -628,8 +651,7 @@
 
     if (isDetailEnter) {
       const rootEl = document.documentElement;
-      rootEl.classList.remove('vt-detail-reveal');
-      rootEl.classList.add('vt-detail-enter');
+      prepareDetailEnter(rootEl);
       let revealed = false;
       let revealCleanupTimer = 0;
       const runReveal = () => {
@@ -645,6 +667,7 @@
         clearTimeout(failsafeTimer);
         clearTimeout(revealCleanupTimer);
         rootEl.classList.remove('vt-detail-enter', 'vt-detail-reveal');
+        clearDetailRevealMarks();
       }, { once: true });
     } else {
       e.viewTransition.finished.finally(tracker.cleanup);
@@ -1183,6 +1206,7 @@
         activeTransition = null;
       }
       rootEl.classList.remove('vt-detail-enter', 'vt-detail-reveal');
+      clearDetailRevealMarks();
 
       if (typeof window.hideLinkPreview === 'function') {
         window.hideLinkPreview();
@@ -1305,7 +1329,7 @@
         } else {
           isDetailEnter = tagIncomingElements(inTracker, fromRoute, toRoute, fromPath, flags);
           if (isDetailEnter && !skipTransition) {
-            rootEl.classList.add('vt-detail-enter');
+            prepareDetailEnter(rootEl);
           }
         }
       };
@@ -1335,6 +1359,7 @@
           activeRevealTimer = startPostReveal(rootEl);
         } else {
           rootEl.classList.remove('vt-detail-enter');
+          clearDetailRevealMarks();
         }
 
         if (hasGiscus) {
@@ -1469,6 +1494,7 @@
       clearTimeout(activeRevealTimer);
       clearTimeout(activeGiscusTimer);
       document.documentElement.classList.remove('vt-detail-enter', 'vt-detail-reveal');
+      clearDetailRevealMarks();
       if ('scrollRestoration' in window.history) {
         try { window.history.scrollRestoration = 'auto'; } catch (e) {}
       }

@@ -312,8 +312,14 @@ html.vt-detail-reveal .post > :nth-child(8),
 html.vt-detail-reveal .thought-content > :nth-child(9) { animation-delay: 315ms; }
 html.vt-detail-reveal .post > :nth-child(9),
 html.vt-detail-reveal .thought-content > :nth-child(10) { animation-delay: 360ms; }
-html.vt-detail-reveal .post > :nth-child(n+10),
-html.vt-detail-reveal .thought-content > :nth-child(n+11) { animation-delay: 400ms; }
+html.vt-detail-reveal .post > :nth-child(10),
+html.vt-detail-reveal .thought-content > :nth-child(11) { animation-delay: 390ms; }
+html.vt-detail-reveal .post > :nth-child(11),
+html.vt-detail-reveal .thought-content > :nth-child(12) { animation-delay: 415ms; }
+html.vt-detail-reveal .post > :nth-child(12),
+html.vt-detail-reveal .thought-content > :nth-child(13) { animation-delay: 440ms; }
+html.vt-detail-reveal .post > :nth-child(n+13),
+html.vt-detail-reveal .thought-content > :nth-child(n+14) { animation-delay: 465ms; }
 
 html.vt-detail-reveal .post-tags,
 html.vt-detail-reveal .post-series-container,
@@ -340,14 +346,13 @@ html.vt-detail-reveal .post-toc-item:nth-child(7) { animation-delay: 200ms; }
 html.vt-detail-reveal .post-toc-item:nth-child(8) { animation-delay: 225ms; }
 html.vt-detail-reveal .post-toc-item:nth-child(n+9) { animation-delay: 250ms; }
 
-@media only screen and (max-width: 700px) {
-  html.vt-detail-enter .post > :nth-child(n+6),
-  html.vt-detail-reveal .post > :nth-child(n+6),
-  html.vt-detail-enter .thought-content > :nth-child(n+7),
-  html.vt-detail-reveal .thought-content > :nth-child(n+7) {
-    opacity: 1;
-    animation: none;
-  }
+/* 视口外的正文块跳过首屏错峰入场，避免固定索引在移动短段页截断首屏动画 */
+html.vt-detail-enter .post > .vt-offscreen,
+html.vt-detail-reveal .post > .vt-offscreen,
+html.vt-detail-enter .thought-content > .vt-offscreen,
+html.vt-detail-reveal .thought-content > .vt-offscreen {
+  opacity: 1;
+  animation: none;
 }
 
 /* 顶部阅读进度条（支持 CSS Scroll-Driven Animation 时零 JS 合成线程驱动） */
