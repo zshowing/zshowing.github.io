@@ -10,8 +10,6 @@ html[data-theme="dark"] li code {
   padding: 1px 5px;
 }
 
-html[data-theme="dark"] .post img,
-html[data-theme="dark"] .thought-content img,
 html[data-theme="dark"] .main-text img,
 html[data-theme="dark"] .photo-list img,
 html[data-theme="dark"] .photolist-wrapper img {
@@ -20,7 +18,6 @@ html[data-theme="dark"] .photolist-wrapper img {
   transition: filter 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-html[data-theme="dark"] .post img:hover,
 html[data-theme="dark"] .photo-list img:hover,
 html[data-theme="dark"] .photo img:hover {
   filter: brightness(1);

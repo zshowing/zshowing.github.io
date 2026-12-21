@@ -235,9 +235,45 @@
     width: auto !important;
     height: auto !important;
     box-shadow: none !important;
+    outline: 0.5pt solid #ccc !important;
+    outline-offset: -0.5pt !important;
     filter: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .prose-img-mat,
+  .post figure.fig-mat .mat-stage,
+  .thought-content figure.fig-mat .mat-stage {
+    background: #f6f5f2 !important;
+    box-shadow: none !important;
+    border: 0.5pt solid #e2dfd8 !important;
+    padding: 12pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .post figure,
+  .thought-content figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .post figcaption:not(:has(img)),
+  .thought-content figcaption:not(:has(img)),
+  html[data-theme="dark"] .post figcaption:not(:has(img)),
+  html[data-theme="dark"] .thought-content figcaption:not(:has(img)) {
+    border-left: 1.5pt solid #b53a2a !important;
+    color: #444 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .post figcaption .figcaption-credit,
+  .thought-content figcaption .figcaption-credit {
+    color: #666 !important;
   }
 
   .photo-list .photo-item-card,

@@ -710,6 +710,12 @@ function initImageLoadIndicators() {
     const attrW = Number(img.getAttribute('width')) || 0;
     if (attrW > 0 && attrW < 80) return;
 
+    const mat = img.closest('.prose-img-mat');
+    if (mat) {
+      attachLoader(mat, img);
+      return;
+    }
+
     const targetNode = img.parentElement && img.parentElement.tagName === 'PICTURE' ? img.parentElement : img;
     if (!targetNode.parentNode) return;
     const frame = document.createElement('span');

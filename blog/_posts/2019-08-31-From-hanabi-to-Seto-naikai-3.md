@@ -44,12 +44,12 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 
 <figure>
 <img src="https://img.jon.observer/archive/4c4fde713ae3235e.jpg">
-<figcaption>认真记录女优握手会时间的大爷 7.31 / 东京·秋叶原</figcaption>
+<figcaption>认真记录女优握手会时间的大爷<br>7.31 / 东京·秋叶原</figcaption>
 </figure>
 
 <figure>
 <img src="https://img.jon.observer/archive/812775b2177fb2a9.jpg">
-<figcaption>星巴克工厂店 8.2 / 东京·目黑川</figcaption>
+<figcaption>星巴克工厂店<br>8.2 / 东京·目黑川</figcaption>
 </figure>
 
 <figure>
@@ -64,17 +64,17 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 
 <figure>
 <img src="https://img.jon.observer/archive/479a56f8ed36187a.jpg">
-<figcaption>来旅游的第三天紧急在优衣库买了一顶渔夫帽，事实证明非常管用。除了遮阳之外，更可以立刻马上直接提升自身的着装搭配水平，与其他游客拉开差距。 8.3 / 银座</figcaption>
+<figcaption>来旅游的第三天紧急在优衣库买了一顶渔夫帽，事实证明非常管用。除了遮阳之外，更可以立刻马上直接提升自身的着装搭配水平，与其他游客拉开差距。<br>8.3 / 银座</figcaption>
 </figure>
 
 <figure>
 <img src="https://img.jon.observer/archive/34f0d70802a663d7.jpg">
-<figcaption>《三体》很火。 7.29 / 东京·神保町</figcaption>
+<figcaption>《三体》很火。<br>7.29 / 东京·神保町</figcaption>
 </figure>
 
 <figure>
 <img src="https://img.jon.observer/archive/9f6fc3e0da6ca9d6.jpg">
-<figcaption>从楼群中漏过的一缕阳光。 8.3 / 东京·涉谷十字路口</figcaption>
+<figcaption>从楼群中漏过的一缕阳光。<br>8.3 / 东京·涉谷十字路口</figcaption>
 </figure>
 
 ### 神保町书店街
@@ -104,21 +104,25 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 不同于标准化的连锁酒店，每一间青旅都带有自己的一点气质。
 有些会把一楼用作咖啡厅或者酒吧对外营业，有些会放上Wii供房客打游戏，有些会提供超大的公共休息区……
 
-![dDouB.jpg](https://img.jon.observer/archive/c47dda3ceddfba3d.jpg)
-东京浅草的一家青旅的一楼。我没住在这里，只是进去吃了个早餐。
-7.29 / 东京浅草藏前
+<figure>
+<img src="https://img.jon.observer/archive/c47dda3ceddfba3d.jpg">
+<figcaption>东京浅草的一家青旅的一楼。我没住在这里，只是进去吃了个早餐。<br>7.29 / 东京浅草藏前</figcaption>
+</figure>
 
-![d4Qxj.jpg](https://img.jon.observer/archive/d4db25bbebd82aa3.jpg)
-东京浅草MyCUBE by MyStays，超级舒服的公共休息区。
-7.31 / 东京，MyStays胶囊酒店
+<figure>
+<img src="https://img.jon.observer/archive/d4db25bbebd82aa3.jpg">
+<figcaption>东京浅草MyCUBE by MyStays，超级舒服的公共休息区。<br>7.31 / 东京，MyStays胶囊酒店</figcaption>
+</figure>
 
-![dDaLg.jpg](https://img.jon.observer/archive/dd04493e9c2c1057.jpg)
-东京两国Anne Hostel，一群在玩Wii的欧美住客。
-8.2 / 东京，两国
+<figure>
+<img src="https://img.jon.observer/archive/dd04493e9c2c1057.jpg">
+<figcaption>东京两国Anne Hostel，一群在玩Wii的欧美住客。<br>8.2 / 东京，两国</figcaption>
+</figure>
 
-![dD5zs.jpg](https://img.jon.observer/archive/1df507daefee5ee2.jpg)
-高松WeBase，11点熄大灯后的公共休息区一角。
-8.21 / 高松WeBase酒店
+<figure>
+<img src="https://img.jon.observer/archive/1df507daefee5ee2.jpg">
+<figcaption>高松WeBase，11点熄大灯后的公共休息区一角。<br>8.21 / 高松WeBase酒店</figcaption>
+</figure>
 
 让我感到神奇的是下面这点：
 在这些档次相近（每晚价格在1600到3900日元之间）的形形色色的旅馆中间，就有那么几家气质迥然不同，好像有一种特殊的气场一样，让你待起来莫名的舒服与安心。
@@ -168,66 +172,83 @@ description: 2019年夏从东京到广岛的旅行记录第三篇：之间的一
 
 以下的图片就是"In Between"的一些见闻。
 
-![dDkcC.jpg](https://img.jon.observer/archive/8c1d3157474bb745.jpg)
-镰仓的日落（海对面能看到富士山）
-8.5 / 镰仓，江之岛
+<figure>
+<img src="https://img.jon.observer/archive/8c1d3157474bb745.jpg">
+<figcaption>镰仓的日落（海对面能看到富士山）<br>8.5 / 镰仓，江之岛</figcaption>
+</figure>
 
-![dHFVF.jpg](https://img.jon.observer/archive/58c318836c89e4ed.jpg)
-在盂兰盆节限定的小吃摊点买完食物后在河畔享用的人们
-8.12 / 冈山，冈山城天守附近
+<figure>
+<img src="https://img.jon.observer/archive/58c318836c89e4ed.jpg">
+<figcaption>在盂兰盆节限定的小吃摊点买完食物后在河畔享用的人们<br>8.12 / 冈山，冈山城天守附近</figcaption>
+</figure>
 
 在旁边还有来进行live演唱的艺术家，还挺好听的，尤其在夏天的蝉鸣之下，很有感觉：
 <iframe frameborder="0" src="https://v.qq.com/txp/iframe/player.html?vid=c3503wawspz" allowFullScreen="true"></iframe>
 
-![dH1Qb.jpg](https://img.jon.observer/archive/d6fb20045a3e1938.jpg)
-特别《降临》。
-8.9 / 名古屋
+<figure>
+<img src="https://img.jon.observer/archive/d6fb20045a3e1938.jpg">
+<figcaption>特别《降临》。<br>8.9 / 名古屋</figcaption>
+</figure>
 
-![dHeig.jpg](https://img.jon.observer/archive/8069969427d1d7e2.jpg)
-8.6 / MOA美术馆
+<figure>
+<img src="https://img.jon.observer/archive/8069969427d1d7e2.jpg">
+<figcaption>8.6 / MOA美术馆</figcaption>
+</figure>
 
-![dHr4B.jpg](https://img.jon.observer/archive/2abbaf5f832a693a.jpg)
-8.10 / Miho美术馆
+<figure>
+<img src="https://img.jon.observer/archive/2abbaf5f832a693a.jpg">
+<figcaption>8.10 / Miho美术馆</figcaption>
+</figure>
 
 （这俩美术馆有种莫名的CP感）
 
-![dHr4B.jpg](https://img.jon.observer/archive/3312d4f324e71d81.jpg)
-（藤子·F·不二雄）先生の右手 vs 我の右手
-7.30 / 川崎市 藤子·F·不二雄纪念馆
+<figure>
+<img src="https://img.jon.observer/archive/3312d4f324e71d81.jpg">
+<figcaption>（藤子·F·不二雄）先生の右手 vs 我の右手<br>7.30 / 川崎市 藤子·F·不二雄纪念馆</figcaption>
+</figure>
 
-![dHZbK.jpg](https://img.jon.observer/archive/c844fd89973379c7.jpg)
-Clouds, framed.
-8.8 / 彦根
+<figure>
+<img src="https://img.jon.observer/archive/c844fd89973379c7.jpg">
+<figcaption>Clouds, framed.<br>8.8 / 彦根</figcaption>
+</figure>
 
-![dHyVS.jpg](https://img.jon.observer/archive/2325fbc903612d14.jpg)
-天天从这往下看确实容易造成「天下布武」的错觉。
-（织田信长在岐阜城提出「天下布武」）
-8.8 / 岐阜城
+<figure>
+<img src="https://img.jon.observer/archive/2325fbc903612d14.jpg">
+<figcaption>天天从这往下看确实容易造成「天下布武」的错觉。<br>（织田信长在岐阜城提出「天下布武」）<br>8.8 / 岐阜城</figcaption>
+</figure>
 
-![dHyVS.jpg](https://img.jon.observer/archive/8fd0631843406c6a.jpg)
-其实此处的「中国」指日本的中国地区
-8.23 / 广岛
+<figure>
+<img src="https://img.jon.observer/archive/8fd0631843406c6a.jpg">
+<figcaption>其实此处的「中国」指日本的中国地区<br>8.23 / 广岛</figcaption>
+</figure>
 
-![dLPBD.jpg](https://img.jon.observer/archive/f46fa46405c5f70c.jpg)
-8.5 / 小田原
+<figure>
+<img src="https://img.jon.observer/archive/f46fa46405c5f70c.jpg">
+<figcaption>8.5 / 小田原</figcaption>
+</figure>
 
-![dEDyp.jpg](https://img.jon.observer/archive/ef5633023c225806.jpg)
-回送 = Dead Head
-8.11 / 大阪
+<figure>
+<img src="https://img.jon.observer/archive/ef5633023c225806.jpg">
+<figcaption>回送 = Dead Head<br>8.11 / 大阪</figcaption>
+</figure>
 
-![dEDyp.jpg](https://img.jon.observer/archive/e3984a9dcaf62ed1.jpg)
+<figure>
+<img src="https://img.jon.observer/archive/e3984a9dcaf62ed1.jpg">
+<figcaption>7.28 / 东京</figcaption>
+</figure>
+
 有关这张，我后来写道：
 > 不是很出彩的一张，甚至在相册里一不留神就会忽视掉，但当时一回头看到这个场景时感受到的难以言说的柔和与静谧感一直印在记忆中。
 > 有时会可惜每次类似的场景中都只有我自己，以我的记忆力指不定哪天就忘了（有很多事情绝对已经忘了）。不过……也许要不是只有我一个人，我对环境的感受力也不会全程开到最大，也就观察不到很多对别人来说无关紧要的瞬间。
 
-7.28 / 东京
-
 在途中临时下车也要去滨松市找一家鳗鱼饭吃：
+<figure>
 <div class="image-slider">
 	<img src="https://img.jon.observer/archive/5922c742eba0cf65.jpg" alt="dYFe1.jpg" border="0">
 	<img src="https://img.jon.observer/archive/6d4ef28921d879d6.jpg" alt="dYhEI.jpg" border="0">
 </div>
-8.7 / 滨松
+<figcaption>8.7 / 滨松</figcaption>
+</figure>
 
 以下是素质三连：
 

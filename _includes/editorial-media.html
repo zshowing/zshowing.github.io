@@ -1,0 +1,110 @@
+{%- comment -%}
+  Blog 与 Thought 正文媒体统一排版管线（纯 Liquid 4.0，兼容 GitHub Pages Jekyll 3.10）：
+  1. 自动将历史带百分比窄宽（width="XX%"，非 100% 且不在 HTML 注释内）的 <img> 装裱进全栏宽暖灰画廊底衬 .prose-img-mat；
+  2. 为 <figcaption> 内的多行「说明<br>日期 / 地点」、单行「说明 / 时间地点」、「日期 / 地点」或「说明（图 / 作者）」自动切分层级，配合 Monocle 朱砂红左竖线图注。
+{%- endcomment -%}
+{%- assign _img_parts = include.html | split: '<img ' -%}
+{%- capture _mat_html -%}{{ _img_parts[0] }}{%- for _part in _img_parts offset: 1 -%}
+  {%- assign _img_end = _part | split: '>' | first -%}
+  {%- assign _img_prefix = _img_end | append: '>' -%}
+  {%- assign _img_rest = _part | remove_first: _img_prefix -%}
+  {%- assign _prev_chunk = _img_parts[forloop.index0] -%}
+  {%- assign _in_comment = false -%}
+  {%- if _prev_chunk contains '<!--' -%}
+    {%- assign _after_c = _prev_chunk | split: '<!--' | last -%}
+    {%- unless _after_c contains '-->' -%}
+      {%- assign _in_comment = true -%}
+    {%- endunless -%}
+  {%- endif -%}
+  {%- assign _wrap_mat = false -%}
+  {%- if _in_comment == false and _img_end contains 'width="' and _img_end contains '%"' -%}
+    {%- assign _w_val = _img_end | split: 'width="' | last | split: '"' | first | strip -%}
+    {%- if _w_val contains '%' and _w_val != '100%' -%}
+      {%- assign _wrap_mat = true -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if _wrap_mat -%}<span class="prose-img-mat"><img {{ _img_end }}></span>{{ _img_rest }}{%- else -%}<img {{ _img_end }}>{{ _img_rest }}{%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+
+{%- if _mat_html contains '<figcaption' -%}
+  {%- assign _cap_parts = _mat_html | split: '<figcaption' -%}
+{{ _cap_parts[0] }}
+  {%- for _cpart in _cap_parts offset: 1 -%}
+    {%- if _cpart contains '</figcaption>' -%}
+      {%- assign _csplit = _cpart | split: '</figcaption>' -%}
+      {%- assign _chead = _csplit[0] -%}
+      {%- assign _cafter = _csplit[1] -%}
+      {%- assign _cattrs = _chead | split: '>' | first -%}
+      {%- assign _cprefix = _cattrs | append: '>' -%}
+      {%- assign _cinner = _chead | remove_first: _cprefix | strip -%}
+      {%- assign _cinner_br = _cinner | replace: '<br />', '<br>' | replace: '<br/>', '<br>' -%}
+      {%- if _cinner contains '<img' or _cinner contains 'class="figcaption-credit"' or _cinner contains 'class="credit"' or _cinner contains 'class="figcaption-meta-line"' -%}
+<figcaption{{ _cattrs }}>{{ _cinner }}</figcaption>{{ _cafter }}
+      {%- elsif _cinner_br contains '<br>' -%}
+        {%- assign _br_parts = _cinner_br | split: '<br>' -%}
+        {%- assign _first_line = _br_parts | first | strip -%}
+        {%- assign _last_line = _br_parts | last | strip -%}
+        {%- assign _first_is_meta = false -%}
+        {%- if _first_line contains ' / ' -%}
+          {%- assign _first_is_meta = true -%}
+        {%- endif -%}
+        {%- if _first_is_meta -%}
+          {%- capture _crest -%}{%- for _bp in _br_parts offset: 1 -%}{%- unless forloop.first -%}<br>{%- endunless -%}{{ _bp | strip }}{%- endfor -%}{%- endcapture -%}
+          {%- assign _ms = _first_line | split: ' / ' -%}
+          {%- assign _mleft = _ms[0] | strip -%}
+          {%- assign _mright = _first_line | remove_first: _mleft | remove_first: ' / ' | strip -%}
+<figcaption{{ _cattrs }}><span class="figcaption-meta-line is-eyebrow">{{ _mleft }} <span class="figcaption-sep" aria-hidden="true">/</span> {{ _mright }}</span> <span class="figcaption-main">{{ _crest }}</span></figcaption>{{ _cafter }}
+        {%- else -%}
+          {%- assign _main_count = _br_parts.size | minus: 1 -%}
+          {%- capture _cmain -%}{%- for _bp in _br_parts limit: _main_count -%}{%- unless forloop.first -%}<br>{%- endunless -%}{{ _bp | strip }}{%- endfor -%}{%- endcapture -%}
+          {%- if _last_line contains ' / ' -%}
+            {%- assign _ms = _last_line | split: ' / ' -%}
+            {%- assign _mleft = _ms[0] | strip -%}
+            {%- assign _mright = _last_line | remove_first: _mleft | remove_first: ' / ' | strip -%}
+<figcaption{{ _cattrs }}><span class="figcaption-main">{{ _cmain }}</span> <span class="figcaption-meta-line">{{ _mleft }} <span class="figcaption-sep" aria-hidden="true">/</span> {{ _mright }}</span></figcaption>{{ _cafter }}
+          {%- else -%}
+<figcaption{{ _cattrs }}><span class="figcaption-main">{{ _cmain }}</span> <span class="figcaption-meta-line">{{ _last_line }}</span></figcaption>{{ _cafter }}
+          {%- endif -%}
+        {%- endif -%}
+      {%- elsif _cinner contains '（图 / ' -%}
+        {%- assign _ps = _cinner | split: '（图 / ' -%}
+        {%- assign _cmain = _ps[0] | strip -%}
+        {%- assign _ctail = _ps[1] | strip -%}
+        {%- assign _last_ch = _ctail | slice: -1, 1 -%}
+        {%- if _last_ch == '）' -%}
+          {%- assign _ctail_len = _ctail.size | minus: 1 -%}
+          {%- assign _ctail = _ctail | slice: 0, _ctail_len | strip -%}
+        {%- endif -%}
+<figcaption{{ _cattrs }}><span class="figcaption-main">{{ _cmain }}</span> <span class="figcaption-credit">图 / {{ _ctail }}</span></figcaption>{{ _cafter }}
+      {%- elsif _cinner contains ' / ' -%}
+        {%- assign _ss = _cinner | split: ' / ' -%}
+        {%- assign _cmain = _ss[0] | strip -%}
+        {%- assign _cmeta = _cinner | remove_first: _cmain | remove_first: ' / ' | strip -%}
+        {%- assign _is_date_pair = false -%}
+        {%- if _cmain.size <= 5 -%}
+          {%- assign _is_date_pair = true -%}
+        {%- elsif _cmain contains '年' and _cmain.size <= 11 -%}
+          {%- assign _is_date_pair = true -%}
+        {%- elsif _cmain contains ':' and _cmain.size <= 20 -%}
+          {%- assign _is_date_pair = true -%}
+        {%- endif -%}
+        {%- if _is_date_pair -%}
+<figcaption{{ _cattrs }}><span class="figcaption-main">{{ _cmain }}</span> <span class="figcaption-sep" aria-hidden="true">/</span> <span class="figcaption-main">{{ _cmeta }}</span></figcaption>{{ _cafter }}
+        {%- else -%}
+<figcaption{{ _cattrs }}><span class="figcaption-main">{{ _cmain }}</span> <span class="figcaption-sep" aria-hidden="true">/</span> <span class="figcaption-credit">{{ _cmeta }}</span></figcaption>{{ _cafter }}
+        {%- endif -%}
+      {%- elsif _cinner contains '）/ ' -%}
+        {%- assign _ss = _cinner | split: '）/ ' -%}
+        {%- assign _cmain = _ss[0] | strip | append: '）' -%}
+        {%- assign _cmeta = _ss[1] | strip -%}
+<figcaption{{ _cattrs }}><span class="figcaption-main">{{ _cmain }}</span> <span class="figcaption-sep" aria-hidden="true">/</span> <span class="figcaption-credit">{{ _cmeta }}</span></figcaption>{{ _cafter }}
+      {%- else -%}
+<figcaption{{ _cattrs }}>{{ _cinner }}</figcaption>{{ _cafter }}
+      {%- endif -%}
+    {%- else -%}
+<figcaption{{ _cpart }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+{{ _mat_html }}
+{%- endif -%}

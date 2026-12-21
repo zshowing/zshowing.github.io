@@ -7,7 +7,8 @@ category: thought
 <div class="thought-content">
 	<h1><span class="vt-heading-text">{{ page.title }}</span></h1>
 	{% assign thought_body_html = content | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
-	{% include thought-content.html html=thought_body_html %}
+	{% capture thought_media_html %}{% include editorial-media.html html=thought_body_html %}{% endcapture %}
+	{% include thought-content.html html=thought_media_html %}
 </div>
 
 {% include like-button.html %}

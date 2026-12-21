@@ -523,9 +523,17 @@ html[data-theme="dark"] .reading-progress-bar {
   margin: 25px auto;
 }
 
+.post .prose-img-frame {
+  margin: 36px auto;
+}
+
+.thought-content .prose-img-frame {
+  margin: 28px auto 30px;
+}
+
 .prose-img-frame.is-img-loading {
   min-height: 180px;
-  border-radius: var(--radius-sm);
+  border-radius: 2px;
   background-color: var(--bg-surface-muted);
 }
 
