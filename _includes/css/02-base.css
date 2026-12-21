@@ -280,7 +280,9 @@ html.vt-detail-enter::view-transition-new(vt-meta) {
 
 /* 转场快照期间先隐藏正文与目录，避免标题起飞时正文提前露脸 */
 html.vt-detail-enter .post > *,
-html.vt-detail-enter .thought-content > :not(h1),
+html.vt-detail-enter .thought-content > :not(h1):not(.thought-month-group),
+html.vt-detail-enter .thought-content .thought-month-sticky,
+html.vt-detail-enter .thought-content .thought-month-entries > *,
 html.vt-detail-enter .post-toc-inline,
 html.vt-detail-enter .post-toc-title,
 html.vt-detail-enter .post-toc-item,
@@ -295,7 +297,9 @@ html.vt-detail-enter .footer {
 
 /* 标题落位后逐段错峰自下而上缓动浮现 */
 html.vt-detail-reveal .post > *,
-html.vt-detail-reveal .thought-content > :not(h1),
+html.vt-detail-reveal .thought-content > :not(h1):not(.thought-month-group),
+html.vt-detail-reveal .thought-content .thought-month-sticky,
+html.vt-detail-reveal .thought-content .thought-month-entries > *,
 html.vt-detail-reveal .post-toc-inline,
 html.vt-detail-reveal .post-tags,
 html.vt-detail-reveal .post-series-container,
@@ -306,33 +310,26 @@ html.vt-detail-reveal .footer {
   animation: vt-block-rise 0.48s cubic-bezier(0.165, 0.84, 0.44, 1) both;
 }
 
+html.vt-detail-reveal .thought-content > :not(h1):not(.thought-month-group),
+html.vt-detail-reveal .thought-content .thought-month-sticky,
+html.vt-detail-reveal .thought-content .thought-month-entries > * {
+  animation-delay: var(--vt-delay, 0ms);
+}
+
 html.vt-detail-reveal .post-toc-inline { animation-delay: 0ms; }
-html.vt-detail-reveal .post > :nth-child(1),
-html.vt-detail-reveal .thought-content > :nth-child(2) { animation-delay: 0ms; }
-html.vt-detail-reveal .post > :nth-child(2),
-html.vt-detail-reveal .thought-content > :nth-child(3) { animation-delay: 45ms; }
-html.vt-detail-reveal .post > :nth-child(3),
-html.vt-detail-reveal .thought-content > :nth-child(4) { animation-delay: 90ms; }
-html.vt-detail-reveal .post > :nth-child(4),
-html.vt-detail-reveal .thought-content > :nth-child(5) { animation-delay: 135ms; }
-html.vt-detail-reveal .post > :nth-child(5),
-html.vt-detail-reveal .thought-content > :nth-child(6) { animation-delay: 180ms; }
-html.vt-detail-reveal .post > :nth-child(6),
-html.vt-detail-reveal .thought-content > :nth-child(7) { animation-delay: 225ms; }
-html.vt-detail-reveal .post > :nth-child(7),
-html.vt-detail-reveal .thought-content > :nth-child(8) { animation-delay: 270ms; }
-html.vt-detail-reveal .post > :nth-child(8),
-html.vt-detail-reveal .thought-content > :nth-child(9) { animation-delay: 315ms; }
-html.vt-detail-reveal .post > :nth-child(9),
-html.vt-detail-reveal .thought-content > :nth-child(10) { animation-delay: 360ms; }
-html.vt-detail-reveal .post > :nth-child(10),
-html.vt-detail-reveal .thought-content > :nth-child(11) { animation-delay: 390ms; }
-html.vt-detail-reveal .post > :nth-child(11),
-html.vt-detail-reveal .thought-content > :nth-child(12) { animation-delay: 415ms; }
-html.vt-detail-reveal .post > :nth-child(12),
-html.vt-detail-reveal .thought-content > :nth-child(13) { animation-delay: 440ms; }
-html.vt-detail-reveal .post > :nth-child(n+13),
-html.vt-detail-reveal .thought-content > :nth-child(n+14) { animation-delay: 465ms; }
+html.vt-detail-reveal .post > :nth-child(1) { animation-delay: 0ms; }
+html.vt-detail-reveal .post > :nth-child(2) { animation-delay: 45ms; }
+html.vt-detail-reveal .post > :nth-child(3) { animation-delay: 90ms; }
+html.vt-detail-reveal .post > :nth-child(4) { animation-delay: 135ms; }
+html.vt-detail-reveal .post > :nth-child(5) { animation-delay: 180ms; }
+html.vt-detail-reveal .post > :nth-child(6) { animation-delay: 225ms; }
+html.vt-detail-reveal .post > :nth-child(7) { animation-delay: 270ms; }
+html.vt-detail-reveal .post > :nth-child(8) { animation-delay: 315ms; }
+html.vt-detail-reveal .post > :nth-child(9) { animation-delay: 360ms; }
+html.vt-detail-reveal .post > :nth-child(10) { animation-delay: 390ms; }
+html.vt-detail-reveal .post > :nth-child(11) { animation-delay: 415ms; }
+html.vt-detail-reveal .post > :nth-child(12) { animation-delay: 440ms; }
+html.vt-detail-reveal .post > :nth-child(n+13) { animation-delay: 465ms; }
 
 html.vt-detail-reveal .post-tags,
 html.vt-detail-reveal .post-series-container,
@@ -362,8 +359,12 @@ html.vt-detail-reveal .post-toc-item:nth-child(n+9) { animation-delay: 250ms; }
 /* 视口外的正文块跳过首屏错峰入场，避免固定索引在移动短段页截断首屏动画 */
 html.vt-detail-enter .post > .vt-offscreen,
 html.vt-detail-reveal .post > .vt-offscreen,
-html.vt-detail-enter .thought-content > .vt-offscreen,
-html.vt-detail-reveal .thought-content > .vt-offscreen {
+html.vt-detail-enter .thought-content > :not(h1):not(.thought-month-group).vt-offscreen,
+html.vt-detail-reveal .thought-content > :not(h1):not(.thought-month-group).vt-offscreen,
+html.vt-detail-enter .thought-content .thought-month-sticky.vt-offscreen,
+html.vt-detail-reveal .thought-content .thought-month-sticky.vt-offscreen,
+html.vt-detail-enter .thought-content .thought-month-entries > .vt-offscreen,
+html.vt-detail-reveal .thought-content .thought-month-entries > .vt-offscreen {
   opacity: 1;
   animation: none;
 }

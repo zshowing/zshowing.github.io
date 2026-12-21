@@ -236,10 +236,15 @@
     return rect.top >= -2 && rect.bottom <= window.innerHeight ? nav : null;
   }
 
+  const DETAIL_BLOCK_SELECTOR =
+    '.post > *, .thought-content > :not(h1):not(.thought-month-group), .thought-content .thought-month-sticky, .thought-content .thought-month-entries > *';
+
   function clearDetailRevealMarks() {
-    const marked = document.querySelectorAll('.vt-offscreen');
+    const marked = document.querySelectorAll('.vt-offscreen, [data-vt-delay]');
     for (let i = 0; i < marked.length; i++) {
       marked[i].classList.remove('vt-offscreen');
+      marked[i].removeAttribute('data-vt-delay');
+      marked[i].style.removeProperty('--vt-delay');
     }
   }
 
@@ -247,11 +252,22 @@
     clearDetailRevealMarks();
     const viewportH = window.innerHeight || document.documentElement.clientHeight || 900;
     const cutoffY = viewportH + 60;
-    const blocks = document.querySelectorAll('.post > *, .thought-content > :not(h1)');
+    const blocks = document.querySelectorAll(DETAIL_BLOCK_SELECTOR);
+    let thoughtIdx = 0;
     for (let i = 0; i < blocks.length; i++) {
-      const rect = blocks[i].getBoundingClientRect();
-      if (rect.top > cutoffY || rect.bottom < -60) {
-        blocks[i].classList.add('vt-offscreen');
+      const el = blocks[i];
+      const rect = el.getBoundingClientRect();
+      if ((rect.width === 0 && rect.height === 0) || rect.top > cutoffY || rect.bottom < -60) {
+        el.classList.add('vt-offscreen');
+      } else if (el.closest('.thought-content')) {
+        // 左侧吸顶月份与当月首日标题共享同一延迟，避免入场瞬间错位
+        const isStickyMonth = el.classList.contains('thought-month-sticky');
+        const delayMs = thoughtIdx <= 8
+          ? thoughtIdx * 45
+          : 360 + Math.min(thoughtIdx - 8, 4) * 25;
+        el.style.setProperty('--vt-delay', `${delayMs}ms`);
+        el.setAttribute('data-vt-delay', '1');
+        if (!isStickyMonth) thoughtIdx++;
       }
     }
     rootEl.classList.remove('vt-detail-reveal');

@@ -10,7 +10,9 @@
   }
 
   html.vt-detail-enter .post > *,
-  html.vt-detail-enter .thought-content > :not(h1),
+  html.vt-detail-enter .thought-content > :not(h1):not(.thought-month-group),
+  html.vt-detail-enter .thought-content .thought-month-sticky,
+  html.vt-detail-enter .thought-content .thought-month-entries > *,
   html.vt-detail-enter .post-toc-inline,
   html.vt-detail-enter .post-toc-title,
   html.vt-detail-enter .post-toc-item,
@@ -21,7 +23,9 @@
   html.vt-detail-enter .giscus-wrapper,
   html.vt-detail-enter .footer,
   html.vt-detail-reveal .post > *,
-  html.vt-detail-reveal .thought-content > :not(h1),
+  html.vt-detail-reveal .thought-content > :not(h1):not(.thought-month-group),
+  html.vt-detail-reveal .thought-content .thought-month-sticky,
+  html.vt-detail-reveal .thought-content .thought-month-entries > *,
   html.vt-detail-reveal .post-toc-inline,
   html.vt-detail-reveal .post-toc-title,
   html.vt-detail-reveal .post-toc-item,
@@ -127,8 +131,7 @@
   .tp-clipped-img,
   .thought-content h3:target,
   .thought-content h3.is-hash-target,
-  .thought-content h3::before,
-  .thought-content h3::after,
+  .thought-date-stop,
   html.theme-transition,
   html.theme-transition body,
   html.theme-transition .content-wrapper {

@@ -3,10 +3,14 @@
    ========================================================================== */
 
 .thought-content .source {
+  margin-left: 10px;
+  padding-left: 0;
   font-family: var(--font-ui);
-  font-size: 0.8em;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
   color: var(--ink-subtle);
-  padding-left: 0.85em;
 }
 
 .thought-title {
@@ -58,33 +62,183 @@
   font-size: 1.5em;
 }
 
+.thought-content {
+  --thought-date-size: 50px;
+  --thought-date-ink: #aea89f;
+  --thought-date-stop-stroke: 2.4px;
+}
+
+html[data-theme="dark"] .thought-content {
+  --thought-date-ink: #625d56;
+}
+
 .thought-content h1 {
   font-family: var(--font-ui);
   font-weight: 400;
 }
 
-.thought-content h3 {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 2.6em;
-  margin-bottom: 0.55em;
-  margin-left: 0;
-  padding: 2px 6px 2px 0;
-  font-family: var(--font-typewriter), var(--font-ui);
-  font-weight: 400;
-  font-size: 0.92em;
-  line-height: 1.5;
-  letter-spacing: 0.03em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-secondary);
+.thought-content h2 {
+  margin-top: 3.1em;
+  margin-bottom: 0.85em;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: clamp(22px, 20px + 0.5vw, 25px);
+  line-height: 1.4;
+  color: var(--ink-heading);
   scroll-margin-top: 28px;
 }
 
-.thought-content h1 + h3 {
-  margin-top: 1.4em;
+.thought-content h1 + h2 {
+  margin-top: 1.6em;
+}
+
+/* 按月分组：padding-bottom + margin-top = 76px 保持跨月与月内节奏一致，同时让下月滚上来时紧贴 20px 顺滑顶掉上月 */
+.thought-month-group {
+  position: relative;
+  margin-top: 20px;
+  padding-bottom: 56px;
+}
+
+.thought-content > h1 + .thought-month-group,
+.thought-content > h2 + .thought-month-group {
+  margin-top: 44px;
+}
+
+.thought-month-group:last-child {
+  padding-bottom: 0;
+}
+
+/* 宽屏月份外挂在 700px 正文左栏外，与当月首日标题精确齐平基线，滚动时原生 sticky 吸顶 */
+.thought-month-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(100% + 0.16em);
+  font-size: var(--thought-date-size);
+  pointer-events: none;
+  user-select: none;
+}
+
+.thought-month-sticky {
+  position: sticky;
+  top: 28px;
+  padding: 2px 0 4px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  color: var(--thought-date-ink);
+  white-space: nowrap;
+  text-align: right;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+.thought-month-entries {
+  min-width: 0;
+}
+
+.thought-month-entries > :last-child {
+  margin-bottom: 0;
+}
+
+.thought-content h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 76px;
+  margin-bottom: 18px;
+  margin-left: 0;
+  padding: 2px 6px 4px 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--thought-date-size);
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  color: var(--thought-date-ink);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  scroll-margin-top: 28px;
+}
+
+.thought-month-entries > h3:first-child {
+  margin-top: 0;
+}
+
+.main-text .thought-content h3::before,
+.thought-content h3::before {
+  content: none;
+  display: none;
+}
+
+.thought-content h1 + h3,
+.thought-content h2 + h3 {
+  margin-top: 44px;
+}
+
+.thought-date-main {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+
+/* 桌面端月份已外挂左栏，行内月份视觉隐去但保留给读屏与文本复制；小屏 M2 自动显现 */
+.thought-date-month-inline {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.thought-date-text {
+  color: inherit;
+}
+
+/* 印章式叠印朱砂空心句号：以字身 1em 为唯一基准，inset shadow 保留亚像素清晰线宽，叠压于「日」字右竖与底角形成清晰相交 */
+.thought-date-stop {
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 0.56em;
+  height: 0.56em;
+  margin-left: -0.43em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--thought-date-stop-stroke) rgba(210, 73, 54, 0.72);
+  vertical-align: baseline;
+  position: relative;
+  top: 0.3em;
+  mix-blend-mode: multiply;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="dark"] .thought-date-stop {
+  box-shadow: inset 0 0 0 var(--thought-date-stop-stroke) rgba(224, 100, 82, 0.68);
+  mix-blend-mode: screen;
+}
+
+.thought-date-time {
+  margin-left: 16px;
+  font-family: var(--font-typewriter), var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+}
+
+.thought-content h3:hover .thought-date-stop,
+.thought-content h3:focus-within .thought-date-stop,
+.thought-content h3:target .thought-date-stop,
+.thought-content h3.is-hash-target .thought-date-stop {
+  box-shadow: inset 0 0 0 var(--thought-date-stop-stroke) var(--color-red);
 }
 
 .thought-content h3:target,
@@ -103,53 +257,15 @@
   }
 }
 
-.thought-content h3::before {
-  content: "";
-  display: inline-block;
-  flex-shrink: 0;
-  width: 0;
-  height: 0;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 5.5px solid var(--color-red);
-  margin-right: 9px;
-  margin-left: -14.5px;
-  opacity: 0.78;
-  transition: opacity 0.18s ease, transform 0.18s var(--ease-out-expo);
-}
-
-.thought-content h3:hover::before,
-.thought-content h3:focus-within::before,
-.thought-content h3:target::before,
-.thought-content h3.is-hash-target::before {
-  opacity: 1;
-  transform: translateX(1px);
-}
-
-/* 日期后极轻渐隐短尾线（不贯穿全栏，兼顾短条目密集时的呼吸感与视觉分组） */
-.thought-content h3::after {
-  content: "";
-  order: 1;
-  width: 68px;
-  min-width: 24px;
-  flex: 0 1 68px;
-  height: 1px;
-  margin-left: 12px;
-  background: linear-gradient(to right, var(--border-strong) 0%, transparent 100%);
-  opacity: 0.72;
-  transition: opacity 0.2s ease, background 0.2s ease;
-}
-
-.thought-content h3:target::after,
-.thought-content h3.is-hash-target::after {
-  background: linear-gradient(to right, var(--color-red-border) 0%, transparent 100%);
-  opacity: 1;
-}
-
 .thought-content h3 > .heading-anchor {
-  order: 2;
   flex-shrink: 0;
-  margin-left: 6px;
+  margin-left: 12px;
+  font-size: 13.5px;
+  letter-spacing: 0;
+}
+
+.thought-content h3 > .heading-anchor.is-copied {
+  font-size: 12px;
 }
 
 /* 触屏阅读日常想法时默认隐去短日期旁的 # 锚点，避免视觉噪点；定位高亮或复制时再显现 */
@@ -169,20 +285,79 @@
   }
 }
 
-@media only screen and (max-width: 700px) {
+/* 中等桌面与平板（761–1119px）：切入文内两栏 Grid 保留左月吸顶与顶掉物理感，避免三字月份「十二月」贴出屏外 */
+@media only screen and (max-width: 1119px) and (min-width: 761px) {
+  .thought-content {
+    --thought-date-size: clamp(36px, 4.4vw, 46px);
+    --thought-date-stop-stroke: 2.2px;
+  }
+
+  .thought-month-group {
+    display: grid;
+    grid-template-columns: calc(var(--thought-date-size) * 3.25) minmax(0, 1fr);
+    column-gap: calc(var(--thought-date-size) * 0.16);
+    align-items: stretch;
+  }
+
+  .thought-month-rail {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    right: auto;
+  }
+}
+
+/* 移动端 M2（<= 760px）：不占顶部吸顶栏，每月首条同行完整显示「某月某日○」，同月后续仅显「某日○」 */
+@media only screen and (max-width: 760px) {
+  .thought-content {
+    --thought-date-size: clamp(32px, 9.2vw, 42px);
+    --thought-date-stop-stroke: 2px;
+  }
+
+  .thought-month-group {
+    margin-top: 56px;
+    padding-bottom: 0;
+  }
+
+  .thought-content > h1 + .thought-month-group,
+  .thought-content > h2 + .thought-month-group {
+    margin-top: 32px;
+  }
+
+  .thought-month-rail {
+    display: none;
+  }
+
+  .thought-date-month-inline {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
   .thought-content h3 {
-    margin-top: 2.3em;
+    margin-top: 56px;
+    margin-bottom: 14px;
   }
 
-  .thought-content h3::before {
-    margin-left: 0;
-    margin-right: 8px;
+  .thought-month-entries > h3:first-child {
+    margin-top: 0;
   }
 
-  .thought-content h3::after {
-    width: 48px;
-    flex-basis: 48px;
-    margin-left: 10px;
+  .thought-content h1 + h3,
+  .thought-content h2 + h3 {
+    margin-top: 32px;
+  }
+
+  .thought-date-time {
+    margin-left: 12px;
+    font-size: 12px;
+  }
+
+  .thought-content .source {
+    margin-left: 8px;
+    font-size: 11.5px;
   }
 }
 

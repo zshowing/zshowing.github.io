@@ -477,11 +477,35 @@ h3:focus-within > .heading-anchor,
   text-autospace: normal;
 }
 
+/* 长文阅读区统一墨色与原生抗锯齿（避免 macOS 桌面 Chrome 宋体 antialiased 发淡） */
+.thought-content,
+.project-content {
+  --text-color: #222;
+  --blockquote-color: #555;
+  color: var(--text-color);
+}
+
+html[data-theme="dark"] .thought-content,
+html[data-theme="dark"] .project-content {
+  --text-color: #dedad2;
+  --blockquote-color: #a39d94;
+}
+
 .main-text .post p,
 .main-text .post li,
 .main-text .post blockquote,
 .main-text .post blockquote p,
-.main-text .post blockquote li {
+.main-text .post blockquote li,
+.main-text .thought-content p,
+.main-text .thought-content li,
+.main-text .thought-content blockquote,
+.main-text .thought-content blockquote p,
+.main-text .thought-content blockquote li,
+.main-text .project-content p,
+.main-text .project-content li,
+.main-text .project-content blockquote,
+.main-text .project-content blockquote p,
+.main-text .project-content blockquote li {
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
 }

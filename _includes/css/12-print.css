@@ -171,6 +171,48 @@
     print-color-adjust: exact;
   }
 
+  .thought-month-group {
+    display: block !important;
+    margin-top: 22pt !important;
+    padding-bottom: 0 !important;
+  }
+
+  .thought-month-rail {
+    display: none !important;
+  }
+
+  .thought-date-month-inline {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    clip-path: none !important;
+  }
+
+  .thought-content h3,
+  html[data-theme="dark"] .thought-content h3 {
+    color: #777 !important;
+    font-size: 20pt !important;
+    margin-top: 20pt !important;
+  }
+
+  .thought-month-entries > h3:first-child {
+    margin-top: 0 !important;
+  }
+
+  .thought-date-stop {
+    box-shadow: none !important;
+    border: 1.5pt solid rgba(181, 58, 42, 0.85) !important;
+    mix-blend-mode: multiply !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .thought-date-time,
+  .thought-content .source {
+    color: #666 !important;
+  }
+
   pre,
   html[data-theme="dark"] pre {
     background: #f7f7f7 !important;
