@@ -381,6 +381,7 @@
 
     const fromRoute = classifyRoute(fromPath);
     const toRoute = toPath ? classifyRoute(toPath) : 'unknown';
+
     const tracker = makeTagTracker();
     let hasTitle = false;
     let hasDate = false;
@@ -455,41 +456,7 @@
         }
       }
     }
-    // 4. 摄影集列表 -> 摄影集详情（封面图 + 标题 + 日期 + 简介）
-    else if (fromRoute === 'photo-list' && toRoute === 'photo-detail') {
-      const grid = findPhotoGridByPath(toPath);
-      if (grid) {
-        hasCover = tracker.tag(grid.querySelector('img'), 'vt-photo-cover');
-        hasTitle = tracker.tag(grid.querySelector('.photo-title a'), 'vt-title');
-        hasDate = tracker.tag(
-          grid.querySelector('.photo-date .vt-date-text') || grid.querySelector('.photo-date'),
-          'vt-date'
-        );
-        hasDesc = tagTextOrFallback(
-          tracker,
-          grid.querySelector('.photo-description .vt-desc-text'),
-          grid.querySelector('.photo-description'),
-          'vt-desc'
-        );
-      }
-    }
-    // 5. 摄影集详情 -> 摄影集列表（含 Safari 18.x 浏览器后退）
-    else if (fromRoute === 'photo-detail' && (toRoute === 'photo-list' || toRoute === 'unknown')) {
-      hasCover = tracker.tag(findFirstPhotoTarget(), 'vt-photo-cover');
-      hasTitle = tracker.tag(findDetailHeadingTarget(), 'vt-title');
-      hasDate = tracker.tag(
-        document.querySelector('.photolist-wrapper .photo-date .vt-date-text') ||
-        document.querySelector('.photolist-wrapper .photo-date'),
-        'vt-date'
-      );
-      hasDesc = tagTextOrFallback(
-        tracker,
-        document.querySelector('.photolist-wrapper .photo-description .vt-desc-text'),
-        document.querySelector('.photolist-wrapper .photo-description'),
-        'vt-desc'
-      );
-    }
-    // 6. 项目列表 -> 项目详情（标题 + 重点项目日期）
+    // 4. 项目列表 -> 项目详情（标题 + 重点项目日期）
     else if (fromRoute === 'project-list' && toRoute === 'project-detail') {
       const card = findProjectCardByPath(toPath);
       if (card) {
@@ -612,48 +579,6 @@
       if (homePostLink) {
         if (handoff.hasTitle) tracker.tag(homePostLink.querySelector('.vt-home-title') || homePostLink, 'vt-title');
         if (handoff.hasDate) tracker.tag(homePostLink.querySelector('.vt-date-text'), 'vt-date');
-      }
-    }
-    // 摄影集列表 -> 摄影集详情
-    else if (fromRoute === 'photo-list' && toRoute === 'photo-detail') {
-      if (handoff.hasCover) tracker.tag(findFirstPhotoTarget(), 'vt-photo-cover');
-      if (handoff.hasTitle) tracker.tag(findDetailHeadingTarget(), 'vt-title');
-      if (handoff.hasDate) {
-        tracker.tag(
-          document.querySelector('.photolist-wrapper .photo-date .vt-date-text') ||
-          document.querySelector('.photolist-wrapper .photo-date'),
-          'vt-date'
-        );
-      }
-      if (handoff.hasDesc) {
-        tagTextOrFallback(
-          tracker,
-          document.querySelector('.photolist-wrapper .photo-description .vt-desc-text'),
-          document.querySelector('.photolist-wrapper .photo-description'),
-          'vt-desc'
-        );
-      }
-    }
-    // 摄影集详情 -> 摄影集列表
-    else if (fromRoute === 'photo-detail' && toRoute === 'photo-list') {
-      const grid = findPhotoGridByPath(fromPath);
-      if (grid) {
-        if (handoff.hasCover) tracker.tag(grid.querySelector('img'), 'vt-photo-cover');
-        if (handoff.hasTitle) tracker.tag(grid.querySelector('.photo-title a'), 'vt-title');
-        if (handoff.hasDate) {
-          tracker.tag(
-            grid.querySelector('.photo-date .vt-date-text') || grid.querySelector('.photo-date'),
-            'vt-date'
-          );
-        }
-        if (handoff.hasDesc) {
-          tagTextOrFallback(
-            tracker,
-            grid.querySelector('.photo-description .vt-desc-text'),
-            grid.querySelector('.photo-description'),
-            'vt-desc'
-          );
-        }
       }
     }
     // 项目列表 -> 项目详情

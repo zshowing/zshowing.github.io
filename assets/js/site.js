@@ -268,14 +268,16 @@ function initHoverPrefetch() {
 
 function initDynamicCardLighting() {
   const cards = Array.from(
-    document.querySelectorAll('.photo .photo-cover-link, .photo-list .photo-item-card, .project-single-image')
+    document.querySelectorAll('.photo .photo-cover-link, .photo .photo-hero-card, .photo-list .photo-item-card, .project-single-image')
   );
   if (!cards.length) return;
   if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) return;
   if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   cards.forEach((card) => {
-    const maxTilt = card.classList.contains('photo-item-card') ? 1.1 : 1.6;
+    const maxTilt = card.classList.contains('photo-hero-card')
+      ? 0.9
+      : (card.classList.contains('photo-item-card') ? 1.1 : 1.6);
     let rafId = 0;
     let lastX = 0;
     let lastY = 0;
@@ -990,6 +992,182 @@ function initSite() {
   }
 
   initShadyToggles();
+  initPhotoHeroCarousel();
+}
+
+function initPhotoHeroCarousel() {
+  const stages = Array.from(document.querySelectorAll('.photo-hero-media[data-hero-size]'));
+  if (!stages.length) return;
+  if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) return;
+
+  const STEP_MS = 5000;
+  const controllers = [];
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  stages.forEach((stage) => {
+    if (stage.dataset.heroInit === '1') return;
+    const total = Number(stage.dataset.heroSize) || 0;
+    const setName = stage.dataset.heroSet || '';
+    if (total <= 1 || !setName) return;
+
+    const rawIndices = (stage.dataset.heroIndices || '')
+      .split(',')
+      .map((v) => Number(v.trim()))
+      .filter((n) => Number.isFinite(n) && n >= 1 && n <= total);
+    const pool = rawIndices.length > 1
+      ? rawIndices
+      : Array.from({ length: total }, (_, i) => i + 1);
+    if (pool.length <= 1) return;
+
+    stage.dataset.heroInit = '1';
+    const baseUrl = stage.dataset.heroBaseurl || '';
+    const basePic = stage.querySelector('.photo-hero-layer.is-base');
+    const baseSource = basePic ? basePic.querySelector('source') : null;
+    const baseImg = basePic ? basePic.querySelector('img') : null;
+    const nextImg = stage.querySelector('.photo-hero-next');
+    if (!baseImg || !nextImg) return;
+
+    let currentIndex = pool[0];
+    let deck = [];
+    let fadeTimer = null;
+    let isTransitioning = false;
+    let token = 0;
+
+    const ctrl = {
+      stage,
+      inViewport: true,
+      cancel() {
+        clearTimeout(fadeTimer);
+        fadeTimer = null;
+        token += 1;
+        nextImg.classList.remove('is-fading');
+        isTransitioning = false;
+      },
+      advance() {
+        if (isTransitioning || document.hidden || !ctrl.inViewport) return false;
+        isTransitioning = true;
+        const myToken = ++token;
+        if (!deck.length) {
+          deck = shuffle(pool.filter((n) => n !== currentIndex));
+        }
+        const nextIdx = deck.pop();
+        const prefix = `${baseUrl}/assets/photos/${setName}/${setName}-${nextIdx}`;
+        const urls = { webp: `${prefix}.webp`, jpg: `${prefix}.jpg` };
+
+        const probe = new Image();
+        let triedFallback = false;
+        const finishLoad = (src) => {
+          const applyFade = () => {
+            if (myToken !== token) return;
+            nextImg.classList.remove('is-fading');
+            nextImg.src = src;
+            void nextImg.offsetWidth;
+            nextImg.classList.add('is-fading');
+
+            fadeTimer = setTimeout(() => {
+              if (myToken !== token) return;
+              if (baseSource) baseSource.srcset = urls.webp;
+              baseImg.src = urls.jpg;
+              currentIndex = nextIdx;
+              requestAnimationFrame(() => {
+                nextImg.classList.remove('is-fading');
+                isTransitioning = false;
+              });
+            }, 920);
+          };
+          if (typeof probe.decode === 'function') {
+            probe.decode().catch(() => {}).then(applyFade);
+          } else {
+            applyFade();
+          }
+        };
+
+        probe.onload = () => finishLoad(probe.currentSrc || probe.src);
+        probe.onerror = () => {
+          if (!triedFallback) {
+            triedFallback = true;
+            probe.src = urls.jpg;
+          } else if (myToken === token) {
+            isTransitioning = false;
+          }
+        };
+        probe.src = urls.webp;
+        return true;
+      }
+    };
+
+    deck = shuffle(pool.filter((n) => n !== currentIndex));
+    controllers.push(ctrl);
+  });
+
+  if (!controllers.length) return;
+
+  let turn = 0;
+  let tickTimer = null;
+
+  function anyVisible() {
+    return controllers.some((c) => c.inViewport);
+  }
+
+  function scheduleTick() {
+    clearTimeout(tickTimer);
+    tickTimer = null;
+    if (document.hidden || !anyVisible()) return;
+    tickTimer = setTimeout(runTick, STEP_MS);
+  }
+
+  function runTick() {
+    tickTimer = null;
+    if (document.hidden || !anyVisible()) return;
+
+    const count = controllers.length;
+    for (let i = 0; i < count; i += 1) {
+      const idx = (turn + i) % count;
+      if (controllers[idx].inViewport) {
+        controllers[idx].advance();
+        turn = (idx + 1) % count;
+        break;
+      }
+    }
+    scheduleTick();
+  }
+
+  if (typeof IntersectionObserver === 'function') {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const ctrl = controllers.find((c) => c.stage === entry.target);
+        if (ctrl) ctrl.inViewport = Boolean(entry.isIntersecting);
+      });
+      if (anyVisible() && !document.hidden && !tickTimer) {
+        scheduleTick();
+      } else if (!anyVisible()) {
+        clearTimeout(tickTimer);
+        tickTimer = null;
+      }
+    }, { threshold: 0.1 });
+    controllers.forEach((c) => io.observe(c.stage));
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearTimeout(tickTimer);
+      tickTimer = null;
+      controllers.forEach((c) => c.cancel());
+    } else if (anyVisible()) {
+      scheduleTick();
+    }
+  });
+
+  scheduleTick();
 }
 
 if (document.readyState === 'loading') {

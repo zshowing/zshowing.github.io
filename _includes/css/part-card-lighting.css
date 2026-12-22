@@ -3,6 +3,7 @@
    ========================================================================== */
 
 .photo .photo-cover-link::after,
+.photo .photo-hero-card::after,
 .photo-list .photo-item-card::after,
 .project-single-image::after {
   content: "";
@@ -23,6 +24,7 @@
 }
 
 .photo .photo-cover-link.is-light-tracking,
+.photo .photo-hero-card.is-light-tracking,
 .photo-list .photo-item-card.is-light-tracking,
 .project-single-image.is-light-tracking {
   will-change: transform, box-shadow;
@@ -35,6 +37,7 @@
 }
 
 html[data-theme="dark"] .photo .photo-cover-link::after,
+html[data-theme="dark"] .photo .photo-hero-card::after,
 html[data-theme="dark"] .photo-list .photo-item-card::after,
 html[data-theme="dark"] .project-single-image::after {
   background: linear-gradient(
@@ -47,6 +50,7 @@ html[data-theme="dark"] .project-single-image::after {
 }
 
 html[data-theme="dark"] .photo .photo-cover-link.is-light-tracking,
+html[data-theme="dark"] .photo .photo-hero-card.is-light-tracking,
 html[data-theme="dark"] .photo-list .photo-item-card.is-light-tracking,
 html[data-theme="dark"] .project-single-image.is-light-tracking {
   box-shadow:

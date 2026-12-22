@@ -358,9 +358,36 @@
     }, { passive: true });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPhotoLightbox);
-  } else {
+  function initPhotoViewSwitch() {
+    const listEl = document.querySelector('.photo-list');
+    const btns = Array.from(document.querySelectorAll('.photo-view-btn[data-photo-view]'));
+    if (!listEl || !btns.length) return;
+
+    function setView(view) {
+      const next = view === 'sheet' ? 'sheet' : 'gallery';
+      listEl.dataset.view = next;
+      btns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.photoView === next));
+      });
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.photoView || 'gallery';
+        if (listEl.dataset.view === target) return;
+        setView(target);
+      });
+    });
+  }
+
+  function initPhotoSetPage() {
+    initPhotoViewSwitch();
     initPhotoLightbox();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPhotoSetPage);
+  } else {
+    initPhotoSetPage();
   }
 })();

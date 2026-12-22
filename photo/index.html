@@ -5,44 +5,149 @@ category: photo
 ---
 {% include title-handwriting.html text="我的摄影" name="photo" width=1238 height=698 %}
 
-<div class="photo">
-  {% assign photo_pages = site.pages | where: "layout", "photo_set" %}
-  {% assign reordered_pages = photo_pages | reverse %}
+{%- assign photo_pages = site.pages | where: "layout", "photo_set" -%}
+{%- assign featured_page = nil -%}
+{%- assign crossroads_page = nil -%}
+{%- assign journey_keys = "" -%}
 
-  <div class="photo-column">
-    {% for photo_page in reordered_pages %}
-      {% assign mod = forloop.index | modulo: 2 %}
-      {% if mod == 1 %}
-      {% assign dim_key = photo_page.photos.set | append: '/' | append: photo_page.photos.set | append: '-1' %}
-      {% assign dim = site.data.photo_dims[dim_key] %}
-    <div class="photo-grid" num="{{ photo_page.photos.size }}" name="{{ photo_page.photos.set }}">
-      <a class="photo-cover-link" href="{{ photo_page.url | prepend: site.baseurl }}"><picture><source srcset="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.webp" type="image/webp"><img {% if forloop.index <= 2 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.jpg" alt="{{ photo_page.title | escape }}"></picture></a>
-      <div class="photo-meta">
-        <div class="photo-title"><a href="{{ photo_page.url | prepend: site.baseurl }}">{{ photo_page.title }}</a>{% if photo_page.datedesc != nil %}<span class="photo-date"><span class="vt-date-text">{{ photo_page.datedesc }}</span></span>{% endif %}
-          <div class="photo-number">{{ photo_page.photos.size }}&thinsp;张照片</div>
+{%- for p in photo_pages -%}
+  {%- assign s = p.photos.set -%}
+  {%- if s == "Selected" -%}
+    {%- assign featured_page = p -%}
+  {%- elsif s == "Crossroads" -%}
+    {%- assign crossroads_page = p -%}
+  {%- elsif s == "Beijing" or s == "FigurePhotos" -%}
+    {%- comment -%}Trailing non-dated series{%- endcomment -%}
+  {%- else -%}
+    {%- assign sk = p.date | date: "%Y%m%d" -%}
+    {%- assign entry = sk | append: "::" | append: s -%}
+    {%- if journey_keys == "" -%}
+      {%- assign journey_keys = entry -%}
+    {%- else -%}
+      {%- assign journey_keys = journey_keys | append: "||" | append: entry -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign sorted_journey_keys = journey_keys | split: "||" | sort | reverse -%}
+{%- assign ordered_sets = "" -%}
+{%- for key in sorted_journey_keys -%}
+  {%- assign s_name = key | split: "::" | last -%}
+  {%- if ordered_sets == "" -%}
+    {%- assign ordered_sets = s_name -%}
+  {%- else -%}
+    {%- assign ordered_sets = ordered_sets | append: "||" | append: s_name -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign ordered_sets = ordered_sets | append: "||Beijing||FigurePhotos" | split: "||" -%}
+
+<div class="photo">
+  <section class="photo-section photo-section-featured" aria-label="精选与主题画册">
+    <div class="photo-hero-stack">
+      {% if featured_page %}
+        {% assign f_set = featured_page.photos.set %}
+        {% assign f_size = featured_page.photos.size | plus: 0 %}
+        {% assign f_dim_key = f_set | append: '/' | append: f_set | append: '-1' %}
+        {% assign f_dim = site.data.photo_dims[f_dim_key] %}
+        {% assign f_indices = "" %}
+        {% for idx in (1..f_size) %}
+          {% assign k = f_set | append: '/' | append: f_set | append: '-' | append: idx %}
+          {% assign d = site.data.photo_dims[k] %}
+          {% if d == nil or d[0] >= d[1] %}
+            {% if f_indices == "" %}{% assign f_indices = idx | append: "" %}{% else %}{% assign f_indices = f_indices | append: "," | append: idx %}{% endif %}
+          {% endif %}
+        {% endfor %}
+      <article class="photo-grid photo-hero-card" num="{{ featured_page.photos.size }}" name="{{ f_set }}">
+        <div class="photo-hero-media" data-hero-set="{{ f_set }}" data-hero-size="{{ featured_page.photos.size }}" data-hero-indices="{{ f_indices }}" data-hero-baseurl="{{ site.baseurl }}">
+          <picture class="photo-hero-layer is-base">
+            <source srcset="{{ site.baseurl }}/assets/photos/{{ f_set }}/{{ f_set }}-1.webp" type="image/webp">
+            <img fetchpriority="high" decoding="async"{% if f_dim %} width="{{ f_dim[0] }}" height="{{ f_dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ f_set }}/{{ f_set }}-1.jpg" alt="{{ featured_page.title | escape }}">
+          </picture>
+          <img class="photo-hero-layer photo-hero-next" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
         </div>
-        <div class="photo-description"><span class="vt-desc-text">{{ photo_page.description }}</span></div>
-      </div>
-    </div>
-      {% endif %}
-    {% endfor %}
-  </div>
-  <div class="photo-column">
-    {% for photo_page in reordered_pages %}
-      {% assign mod = forloop.index | modulo: 2 %}
-      {% if mod == 0 %}
-      {% assign dim_key = photo_page.photos.set | append: '/' | append: photo_page.photos.set | append: '-1' %}
-      {% assign dim = site.data.photo_dims[dim_key] %}
-    <div class="photo-grid" num="{{ photo_page.photos.size }}" name="{{ photo_page.photos.set }}">
-      <a class="photo-cover-link" href="{{ photo_page.url | prepend: site.baseurl }}"><picture><source srcset="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.webp" type="image/webp"><img {% if forloop.index <= 2 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ photo_page.photos.set }}/{{ photo_page.photos.set }}-1.jpg" alt="{{ photo_page.title | escape }}"></picture></a>
-      <div class="photo-meta">
-        <div class="photo-title"><a href="{{ photo_page.url | prepend: site.baseurl }}">{{ photo_page.title }}</a>{% if photo_page.datedesc != nil %}<span class="photo-date"><span class="vt-date-text">{{ photo_page.datedesc }}</span></span>{% endif %}
-          <div class="photo-number">{{ photo_page.photos.size }}&thinsp;张照片</div>
+        <div class="photo-meta photo-hero-body">
+          <div class="photo-hero-kicker">卷首精选 <span class="photo-kicker-en" aria-hidden="true">FEATURED</span></div>
+          <h2 class="photo-title"><a class="photo-hero-link" href="{{ featured_page.url | prepend: site.baseurl }}">{{ featured_page.title }}</a></h2>
+          <div class="photo-hero-submeta">
+            {% if featured_page.datedesc != nil %}<span class="photo-date"><span class="vt-date-text">{{ featured_page.datedesc }}</span></span>{% endif %}
+            <span class="photo-number">{{ featured_page.photos.size }}&thinsp;帧</span>
+          </div>
+          {% if featured_page.description and featured_page.description != "" %}
+          <div class="photo-description"><span class="vt-desc-text">{{ featured_page.description }}</span></div>
+          {% endif %}
+          <span class="photo-hero-cta" aria-hidden="true">翻阅画册 <span class="photo-hero-arrow">→</span></span>
         </div>
-        <div class="photo-description"><span class="vt-desc-text">{{ photo_page.description }}</span></div>
-      </div>
-    </div>
+      </article>
       {% endif %}
-    {% endfor %}
-  </div>
+
+      {% if crossroads_page %}
+        {% assign c_set = crossroads_page.photos.set %}
+        {% assign c_size = crossroads_page.photos.size | plus: 0 %}
+        {% assign c_dim_key = c_set | append: '/' | append: c_set | append: '-1' %}
+        {% assign c_dim = site.data.photo_dims[c_dim_key] %}
+        {% assign c_indices = "" %}
+        {% for idx in (1..c_size) %}
+          {% assign k = c_set | append: '/' | append: c_set | append: '-' | append: idx %}
+          {% assign d = site.data.photo_dims[k] %}
+          {% if d == nil or d[0] >= d[1] %}
+            {% if c_indices == "" %}{% assign c_indices = idx | append: "" %}{% else %}{% assign c_indices = c_indices | append: "," | append: idx %}{% endif %}
+          {% endif %}
+        {% endfor %}
+      <article class="photo-grid photo-hero-card" num="{{ crossroads_page.photos.size }}" name="{{ c_set }}">
+        <div class="photo-hero-media" data-hero-set="{{ c_set }}" data-hero-size="{{ crossroads_page.photos.size }}" data-hero-indices="{{ c_indices }}" data-hero-baseurl="{{ site.baseurl }}">
+          <picture class="photo-hero-layer is-base">
+            <source srcset="{{ site.baseurl }}/assets/photos/{{ c_set }}/{{ c_set }}-1.webp" type="image/webp">
+            <img fetchpriority="high" decoding="async"{% if c_dim %} width="{{ c_dim[0] }}" height="{{ c_dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ c_set }}/{{ c_set }}-1.jpg" alt="{{ crossroads_page.title | escape }}">
+          </picture>
+          <img class="photo-hero-layer photo-hero-next" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
+        </div>
+        <div class="photo-meta photo-hero-body">
+          <div class="photo-hero-kicker">主题画册 <span class="photo-kicker-en" aria-hidden="true">SERIES</span></div>
+          <h2 class="photo-title"><a class="photo-hero-link" href="{{ crossroads_page.url | prepend: site.baseurl }}">{{ crossroads_page.title }}</a></h2>
+          <div class="photo-hero-submeta">
+            {% if crossroads_page.datedesc != nil %}<span class="photo-date"><span class="vt-date-text">{{ crossroads_page.datedesc }}</span></span>{% endif %}
+            <span class="photo-number">{{ crossroads_page.photos.size }}&thinsp;帧</span>
+          </div>
+          {% if crossroads_page.description and crossroads_page.description != "" %}
+          <div class="photo-description"><span class="vt-desc-text">{{ crossroads_page.description }}</span></div>
+          {% endif %}
+          <span class="photo-hero-cta" aria-hidden="true">翻阅画册 <span class="photo-hero-arrow">→</span></span>
+        </div>
+      </article>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="photo-section" aria-label="全部相册">
+    <div class="photo-catalog-grid">
+      {% for target_set in ordered_sets %}
+        {% for photo_page in photo_pages %}
+          {% if photo_page.photos.set == target_set %}
+            {% assign dim_key = target_set | append: '/' | append: target_set | append: '-1' %}
+            {% assign dim = site.data.photo_dims[dim_key] %}
+      <article class="photo-grid photo-card" num="{{ photo_page.photos.size }}" name="{{ target_set }}">
+        <a class="photo-cover-link" href="{{ photo_page.url | prepend: site.baseurl }}">
+          <picture>
+            <source srcset="{{ site.baseurl }}/assets/photos/{{ target_set }}/{{ target_set }}-1.webp" type="image/webp">
+            <img loading="lazy" decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ target_set }}/{{ target_set }}-1.jpg" alt="{{ photo_page.title | escape }}">
+          </picture>
+        </a>
+        <div class="photo-meta">
+          <div class="photo-card-head">
+            <h3 class="photo-title"><a href="{{ photo_page.url | prepend: site.baseurl }}">{{ photo_page.title }}</a></h3>
+            <span class="photo-number">{{ photo_page.photos.size }}&thinsp;帧</span>
+          </div>
+          {% if photo_page.datedesc != nil and photo_page.datedesc != "" %}
+          <div class="photo-card-date"><span class="photo-date"><span class="vt-date-text">{{ photo_page.datedesc }}</span></span></div>
+          {% endif %}
+          {% if photo_page.description and photo_page.description != "" %}
+          <div class="photo-description"><span class="vt-desc-text">{{ photo_page.description }}</span></div>
+          {% endif %}
+        </div>
+      </article>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </section>
 </div>

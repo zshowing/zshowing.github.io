@@ -150,6 +150,7 @@
   }
 
   .photo .photo-cover-link,
+  .photo .photo-hero-card,
   .photo-list .photo-item-card,
   .project-single-image {
     transform: none !important;
@@ -157,6 +158,7 @@
   }
 
   .photo .photo-cover-link::after,
+  .photo .photo-hero-card::after,
   .photo-list .photo-item-card::after,
   .project-single-image::after {
     display: none !important;

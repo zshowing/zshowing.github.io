@@ -1,30 +1,135 @@
 ---
 layout: default
 ---
-{% assign num = page.photos.size %}
+{%- assign num = page.photos.size | plus: 0 -%}
+{%- assign cur_set = page.photos.set -%}
+{%- assign foreword_html = content | strip -%}
 
-<h1><span class="vt-heading-text">{{ page.title }}</span></h1>
-{% if page.datedesc %}
-  <div class="photo-date"><span class="vt-date-text">{{ page.datedesc }}</span></div>
-{% endif %}
-{% if page.description %}
-  <div class="photo-description"><span class="vt-desc-text">{{ page.description }}</span></div>
-{% endif %}
-<div>{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
-<div class="photo-list">
+{%- comment -%}构建与 /photo/ 列表页严格一致的相册目录顺序，用于底部上一册/下一册导航（纯 Liquid 4.0）{%- endcomment -%}
+{%- assign all_photo_pages = site.pages | where: "layout", "photo_set" -%}
+{%- assign journey_keys = "" -%}
+{%- for p in all_photo_pages -%}
+  {%- assign ps = p.photos.set -%}
+  {%- unless ps == "Selected" or ps == "Crossroads" or ps == "Beijing" or ps == "FigurePhotos" -%}
+    {%- assign sk = p.date | date: "%Y%m%d" -%}
+    {%- assign entry = sk | append: "::" | append: ps -%}
+    {%- if journey_keys == "" -%}
+      {%- assign journey_keys = entry -%}
+    {%- else -%}
+      {%- assign journey_keys = journey_keys | append: "||" | append: entry -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign sorted_journey_keys = journey_keys | split: "||" | sort | reverse -%}
+{%- assign nav_order_str = "Selected||Crossroads" -%}
+{%- for key in sorted_journey_keys -%}
+  {%- assign s_name = key | split: "::" | last -%}
+  {%- assign nav_order_str = nav_order_str | append: "||" | append: s_name -%}
+{%- endfor -%}
+{%- assign nav_order_str = nav_order_str | append: "||Beijing||FigurePhotos" -%}
+{%- assign nav_order = nav_order_str | split: "||" -%}
+
+{%- assign cur_idx = -1 -%}
+{%- for item_set in nav_order -%}
+  {%- if item_set == cur_set -%}
+    {%- assign cur_idx = forloop.index0 -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign prev_album = nil -%}
+{%- assign next_album = nil -%}
+{%- if cur_idx > 0 -%}
+  {%- assign prev_idx = cur_idx | minus: 1 -%}
+  {%- assign prev_set = nav_order[prev_idx] -%}
+  {%- for p in all_photo_pages -%}
+    {%- if p.photos.set == prev_set -%}{%- assign prev_album = p -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign next_idx = cur_idx | plus: 1 -%}
+{%- if cur_idx >= 0 and next_idx < nav_order.size -%}
+  {%- assign next_set = nav_order[next_idx] -%}
+  {%- for p in all_photo_pages -%}
+    {%- if p.photos.set == next_set -%}{%- assign next_album = p -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<header class="photo-set-header">
+  <h1 class="photo-set-title">{{ page.title }}</h1>
+  <div class="photo-set-meta">
+    {% if page.datedesc and page.datedesc != "" %}
+      <span class="photo-date">{{ page.datedesc }}</span>
+      <span class="photo-set-meta-sep" aria-hidden="true">·</span>
+    {% endif %}
+    <span class="photo-set-count">{{ num }}&thinsp;帧</span>
+  </div>
+  {% if page.description and page.description != "" %}
+    <p class="photo-set-desc">{{ page.description }}</p>
+  {% endif %}
+  {% if foreword_html != "" %}
+    <div class="photo-foreword">{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
+  {% endif %}
+</header>
+
+<div class="photo-set-toolbar">
+  <span class="photo-set-tip">点击照片查看大图</span>
+  <div class="photo-view-switch" role="group" aria-label="相册浏览视图">
+    <button type="button" class="photo-view-btn" data-photo-view="gallery" aria-pressed="true">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="2" y="2.5" width="12" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 12.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>画册</span>
+    </button>
+    <button type="button" class="photo-view-btn" data-photo-view="sheet" aria-pressed="false">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="2" y="2" width="5" height="5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="2" width="5" height="5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="9" width="5" height="5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5" height="5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span>印样</span>
+    </button>
+  </div>
+</div>
+
+<div class="photo-list" data-view="gallery">
   <div class="photo-item">
   {% for i in (1..num) %}
-    {% assign dim_key = page.photos.set | append: '/' | append: page.photos.set | append: '-' | append: i %}
+    {% assign dim_key = cur_set | append: '/' | append: cur_set | append: '-' | append: i %}
     {% assign dim = site.data.photo_dims[dim_key] %}
-    <picture class="photo-item-card">
-      <source srcset="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.webp" type="image/webp">
-      <img {% if i == 1 %}fetchpriority="high"{% elsif i > 2 %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" data-full-src="{{ site.baseurl }}/assets/photos/{{ page.photos.set }}/{{ page.photos.set }}-{{ i }}.jpg" alt="{{ page.title | escape }} - {{ i }}">
-    </picture>
+    {% assign is_portrait = false %}
+    {% if dim and dim[1] > dim[0] %}
+      {% assign is_portrait = true %}
+    {% endif %}
+    {% assign frame_no = i | prepend: "0" | slice: -2, 2 %}
+    {% if i >= 100 %}{% assign frame_no = i %}{% endif %}
+    <figure class="photo-frame{% if is_portrait %} is-portrait{% endif %}">
+      <picture class="photo-item-card">
+        <source srcset="{{ site.baseurl }}/assets/photos/{{ cur_set }}/{{ cur_set }}-{{ i }}.webp" type="image/webp">
+        <img {% if i == 1 %}fetchpriority="high"{% elsif i > 2 %}loading="lazy"{% endif %} decoding="async"{% if dim %} width="{{ dim[0] }}" height="{{ dim[1] }}"{% endif %} src="{{ site.baseurl }}/assets/photos/{{ cur_set }}/{{ cur_set }}-{{ i }}.jpg" data-full-src="{{ site.baseurl }}/assets/photos/{{ cur_set }}/{{ cur_set }}-{{ i }}.jpg" alt="{{ page.title | escape }} - {{ i }}">
+      </picture>
+      <figcaption class="photo-frame-index" aria-hidden="true">{{ frame_no }}</figcaption>
+    </figure>
   {% endfor %}
   </div>
 </div>
+
 {% include like-button.html %}
-<div>
-  <a href="{{ site.baseurl }}/photo/">查看相册列表</a>
+
+<nav class="post-nav photo-set-nav" aria-label="相邻相册导航">
+  {% if prev_album %}
+  <a class="post-nav-item post-nav-prev" href="{{ prev_album.url | prepend: site.baseurl }}">
+    <span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一册 <span class="post-nav-date">{{ prev_album.photos.size }}&thinsp;帧</span></span>
+    <span class="post-nav-title">{{ prev_album.title }}</span>
+  </a>
+  {% else %}
+  <span class="post-nav-placeholder" aria-hidden="true"></span>
+  {% endif %}
+  {% if next_album %}
+  <a class="post-nav-item post-nav-next" href="{{ next_album.url | prepend: site.baseurl }}">
+    <span class="post-nav-label"><span class="post-nav-date">{{ next_album.photos.size }}&thinsp;帧</span> 下一册 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
+    <span class="post-nav-title">{{ next_album.title }}</span>
+  </a>
+  {% else %}
+  <span class="post-nav-placeholder" aria-hidden="true"></span>
+  {% endif %}
+</nav>
+
+<div class="photo-set-return">
+  <a class="photo-set-back" href="{{ site.baseurl }}/photo/"><span class="photo-set-back-arrow" aria-hidden="true">←</span> 返回摄影目录</a>
 </div>
+
 {% include comments-giscus.html %}
