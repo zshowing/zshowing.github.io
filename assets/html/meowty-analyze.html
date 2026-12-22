@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>聊天记录深度分析 · Shuo × meowty</title>
+<title>七万条微信里的两年 · Shuo × meowty 聊天记录复盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;800;900&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.75;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.78;
   overflow-wrap:break-word;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit;min-block-size:max(40px,var(--target-size));min-inline-size:var(--target-size);cursor:pointer;color:inherit}
@@ -35,7 +35,7 @@ a{color:inherit;overflow-wrap:anywhere}
 .wrap{max-width:1080px;margin:0 auto;
   padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
 main.wrap,.hero .wrap{container:page / inline-size}
-h1,h2,h3,.serif{font-family:"Noto Serif SC",serif;line-height:1.3}
+h1,h2,h3,.serif{font-family:"Noto Serif SC",serif;line-height:1.32}
 h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
 p{margin:.6em 0}
@@ -44,16 +44,16 @@ small{color:var(--muted)}
 .hero{padding:clamp(32px,6vw,56px) 0 clamp(24px,4vw,34px);position:relative;overflow:clip}
 .hero::before{content:"";position:absolute;inset:auto -10% -55% auto;width:min(560px,90vw);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,var(--her-soft) 0,var(--him-soft) 55%,transparent 72%);opacity:.75;pointer-events:none}
-.eyebrow{font-size:clamp(.75rem,.7rem + .2vw,.8125rem);letter-spacing:.18em;color:var(--muted);font-weight:700}
-.hero h1{font-size:clamp(1.875rem,1.1rem + 3.4vw,4rem);font-weight:900;margin:14px 0 8px;max-width:13.5em}
+.eyebrow{font-size:clamp(.75rem,.7rem + .2vw,.8125rem);letter-spacing:.12em;color:var(--muted);font-weight:700}
+.hero h1{font-size:clamp(1.85rem,1.1rem + 3.2vw,3.65rem);font-weight:900;margin:14px 0 10px;max-width:15em}
 .hero h1 .rose{color:var(--her)} .hero h1 .teal{color:var(--him)} .hero h1 .amber{color:var(--amber)}
-.lede{font-size:clamp(1rem,.92rem + .45vw,1.2rem);max-width:44em;color:var(--muted)}
+.lede{font-size:clamp(1rem,.92rem + .4vw,1.14rem);max-width:46em;color:var(--muted)}
 .lede b{color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(22px,4vw,34px) 0 8px;position:relative}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-inline-size:0}
 .stat .n{font-family:"Noto Serif SC",serif;font-size:clamp(1.5rem,1.15rem + 1.5vw,2.25rem);font-weight:900;line-height:1.1}
 .stat .t{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
-/* nav: single-row sticky chapter bar with horizontal scroll on narrow screens */
+/* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);border-block:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
@@ -65,8 +65,8 @@ nav a{text-decoration:none;font-size:14px;font-weight:700;padding:8px 10px;borde
 nav a:hover{background:var(--panel2)}
 nav a[aria-current="location"]{background:var(--ink);color:var(--bg)}
 section{padding:clamp(36px,5.5vw,52px) 0 10px;scroll-margin-top:calc(var(--nav-h) + 14px)}
-.kicker{font-size:13px;letter-spacing:.2em;font-weight:900;color:var(--amber)}
-section h2{font-size:clamp(1.5rem,1.15rem + 1.8vw,2.5rem);font-weight:900;margin:8px 0 10px}
+.kicker{font-size:13px;letter-spacing:.12em;font-weight:900;color:var(--amber)}
+section h2{font-size:clamp(1.45rem,1.15rem + 1.65vw,2.35rem);font-weight:900;margin:8px 0 10px}
 .sub{color:var(--muted);max-width:48em}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.8vw,24px);
   box-shadow:var(--shadow);container:card / inline-size;min-inline-size:0}
@@ -74,13 +74,13 @@ section h2{font-size:clamp(1.5rem,1.15rem + 1.8vw,2.5rem);font-weight:900;margin
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .kpi-num{font-size:clamp(1.375rem,1.05rem + 1.5vw,2.125rem);font-weight:900;line-height:1.25}
 .her{color:var(--her)} .him{color:var(--him)}
-.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;padding:3px 10px;border-radius:999px}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.04em;padding:3px 10px;border-radius:999px}
 .tag.her{background:var(--her-soft)} .tag.him{background:var(--him-soft)} .tag.amber{background:var(--amber-soft);color:var(--amber)}
-/* misalignment tabs */
+/* tabs */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
 .tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14.5px}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.mis h3{font-size:clamp(1.25rem,1.05rem + .8vw,1.5rem);margin:4px 0 8px}
+.mis h3{font-size:clamp(1.2rem,1.02rem + .75vw,1.45rem);margin:4px 0 8px}
 .mis .evidence{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;font-size:15px}
 .mis .evidence b{color:var(--amber)}
 /* charts */
@@ -107,12 +107,12 @@ svg text{font-family:"Noto Sans SC",sans-serif;fill:var(--muted)}
 .person{border-radius:20px;padding:clamp(18px,2.8vw,24px);border:1px solid var(--line);min-inline-size:0}
 .person.herbox{background:linear-gradient(160deg,var(--her-soft),var(--panel) 62%)}
 .person.himbox{background:linear-gradient(200deg,var(--him-soft),var(--panel) 62%)}
-.person h3{font-size:clamp(1.25rem,1.05rem + .9vw,1.625rem);margin:8px 0 4px}
+.person h3{font-size:clamp(1.2rem,1.02rem + .8vw,1.55rem);margin:8px 0 4px}
 .person ul{margin:10px 0 0;padding-left:1.2em}
-.person li{margin:.35em 0}
+.person li{margin:.38em 0}
 .vs{align-self:center;justify-self:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:22px;color:var(--amber);
   border:1px solid var(--amber);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:var(--panel)}
-.verdict{margin-top:16px;text-align:center;font-family:"Noto Serif SC",serif;font-size:clamp(1.0625rem,.9rem + .85vw,1.4rem);font-weight:800;
+.verdict{margin-top:16px;text-align:center;font-family:"Noto Serif SC",serif;font-size:clamp(1.02rem,.9rem + .65vw,1.28rem);font-weight:800;
   padding:clamp(16px,2.8vw,22px);border:1px dashed var(--amber);border-radius:20px;background:var(--panel);text-wrap:pretty}
 /* diverging bars */
 .topic{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -156,7 +156,7 @@ details p b{color:var(--ink)}
 .method li{margin:.45em 0}
 .finale{margin:clamp(38px,6vw,56px) 0 clamp(44px,7vw,70px);text-align:center;padding:clamp(30px,5vw,48px) clamp(18px,3.5vw,24px);
   border-radius:24px;color:#f2ece4;background:linear-gradient(150deg,#26313d,#17212b 55%,#3d2530)}
-.finale .big{font-family:"Noto Serif SC",serif;font-size:clamp(1.375rem,1rem + 1.7vw,2.25rem);font-weight:900;line-height:1.55;margin:0 auto;max-width:24em;text-wrap:balance}
+.finale .big{font-family:"Noto Serif SC",serif;font-size:clamp(1.3rem,1rem + 1.5vw,2.05rem);font-weight:900;line-height:1.55;margin:0 auto;max-width:24em;text-wrap:balance}
 .finale p{color:#c4cfd6;max-width:42em;margin:16px auto 0}
 /* blog supplement */
 .chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
@@ -223,43 +223,43 @@ details p b{color:var(--ink)}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <div class="eyebrow">SHUO × MEOWTY · 2019.01.20 — 2021.02.21 · 微信聊天记录与博客/想法存档交叉分析</div>
-  <h1>错位是<span class="rose">底子</span>，<br>双人倦怠是<span class="amber">催化剂</span>，<br>抽离与沉默是<span class="teal">引信</span>，<br>而原生家庭是<span class="amber">底座</span></h1>
-  <p class="lede">这不是一段简单的“不合拍”，也不是真空里的情绪损耗。两人幽默感与夜间陪伴合拍，却在四层结构中一步步耗尽：<b>抗无聊路径与亲密剧本的错位</b>（她靠共同体验与情绪共情充电，他把“极其谈得来/可记录的 sparkle”设成底线）是底子；2020 下半年<b>两人同步撞上职场高压与倦怠</b>，把各自最给不起的需求顶到极致；他的心理抽离其实<b>远早于 9·27</b>（8·19“哈哈”已归零、8·24 反思局部最优、11·03 公开写恋爱场筛选与向外广播），却因下不了决心与回避冲突把问题攒成总爆发；而<b>原生家庭</b>既把关心与压力绑定，也逼出了用“极其谈得来”对抗父母式吵架婚姻的防御性高标准。</p>
+  <div class="eyebrow">Shuo × meowty · 2019.01.20 — 2021.02.21 · 微信聊天记录与博客随笔复盘</div>
+  <h1>七万条微信里的两年：<br>两个<span class="rose">很聊得来</span>的人，<br>是怎么<span class="amber">慢慢走散</span>的</h1>
+  <p class="lede">2019 年 1 月到 2021 年 2 月，Shuo 和前任 meowty 断断续续谈了两年：年初相识热聊、春天闹僵冷却、夏天他辞职去日本独旅后两人复合，直到 2020 年底彻底走散。这页把两人留下的 <b>70,943 条微信聊天记录</b>，和 Shuo 同期公开发表的博客、碎碎念（thought）拼在一起看：两个原本很对胃口的人，一开始就带着不同的相处期待；2020 年下半年两人又<b>同时撞上工作崩盘</b>，而他的心理退缩其实<b>早在 9 月大吵之前就开始了</b>，只是因为下不了决心，一路硬撑到了次年 1 月。</p>
   <div class="stats">
     <div class="stat"><div class="n">70,943</div><div class="t">条消息 · 她 37,850（53.4%）/ 他 33,093（46.6%）</div></div>
-    <div class="stat"><div class="n">599 天</div><div class="t">活跃聊天日 · 最长连续 219 天（2020-06-14 至 2021-01-18）</div></div>
-    <div class="stat"><div class="n">16 秒</div><div class="t">双方中位回复延迟相同；75 分位他甚至长期快于她</div></div>
-    <div class="stat"><div class="n">29%</div><div class="t">消息发生在 22:00–02:00，睡前聊天是全周期的稳定锚点</div></div>
+    <div class="stat"><div class="n">599 天</div><div class="t">聊过的天数 · 最长连续 219 天没断过（2020-06-14 至 2021-01-18）</div></div>
+    <div class="stat"><div class="n">16 秒</div><div class="t">两人回消息的中位时间一样；多数月份里他回得甚至比她快</div></div>
+    <div class="stat"><div class="n">29%</div><div class="t">消息发生在晚上 22:00 到凌晨 2:00，睡前聊天是两年的固定习惯</div></div>
   </div>
-  <p><small>文本 62,825 条（她 34,329 / 他 28,496），另有表情包 3,868、图片 2,864、链接/引用/小程序 815、语音 272、视频 140。所有比率指标均按每千条文本或消息总数归一化重算，并与 2019–2025 博客（《Remember the Pain》《ソウルメイト》《九局下半》《一次AI帮助下的情感复盘运动》）及全量 thought 存档交叉印证。</small></p>
+  <p><small>其中文字 62,825 条（她 34,329 / 他 28,496），另有表情包 3,868、图片 2,864、链接/引用/小程序 815、语音 272、视频 140。所有比例都按每千条文字或总消息数换算，并与 Shuo 2019–2025 年的博客与 thought 随笔互相印证。</small></p>
 </div></header>
 
 <nav aria-label="章节"><div class="wrap">
-  <a href="#conclusion">核心结论</a><a href="#timeline">两年时间线</a><a href="#signals">归一化信号</a>
-  <a href="#intimacy">两种亲密</a><a href="#labor">投入与倦怠</a><a href="#conflict">冲突与抽离</a>
-  <a href="#match">匹配度</a><a href="#lessons">如果重来</a><a href="#blog">复盘对照</a><a href="#thought">实时想法</a><a href="#outlook">反事实展望</a>
+  <a href="#conclusion">先看结论</a><a href="#timeline">两年时间线</a><a href="#signals">换个算法看曲线</a>
+  <a href="#intimacy">两种相处方式</a><a href="#labor">工作崩盘与话题</a><a href="#conflict">吵架与抽离</a>
+  <a href="#match">哪里合拍</a><a href="#lessons">给 Shuo 的七点反思</a><a href="#blog">记忆与原文对照</a><a href="#thought">当年随笔拼图</a><a href="#outlook">如果当时没分手</a>
 </div></nav>
 
 <main class="wrap">
 
 <section id="conclusion">
-  <div class="kicker">01 · 结论先行</div>
-  <h2>四处深层结构张力</h2>
-  <p class="sub">把全量数据做归一化核验，并补回 2019 前史与 2020 下半年两人的现实工作剧变后，这段关系的衰退呈现出比“9·27 单点分水岭”更立体的四层图景。逐项点开查看交叉证据。</p>
-  <div class="tabs" role="group" aria-label="四处张力">
-    <button data-mis="0" aria-pressed="true">一 · 抗无聊路径与剧本不同</button>
-    <button data-mis="1" aria-pressed="false">二 · 双人同步职场倦怠</button>
-    <button data-mis="2" aria-pressed="false">三 · 投入不对称的动态反转</button>
-    <button data-mis="3" aria-pressed="false">四 · 抽离早于爆发，沉默推迟修复</button>
+  <div class="kicker">01 · 先看结论</div>
+  <h2>让这段关系慢慢耗尽的四件事</h2>
+  <p class="sub">把聊天记录按比例重新统计，再补回 2019 年初的前史和 2020 年下半年两个人的工作剧变之后，整个过程比“一次吵架导致分手”清楚得多。点开下面四条看看具体依据。</p>
+  <div class="tabs" role="group" aria-label="四件事">
+    <button data-mis="0" aria-pressed="true">一 · 解闷方式拧着</button>
+    <button data-mis="1" aria-pressed="false">二 · 一起被工作榨干</button>
+    <button data-mis="2" aria-pressed="false">三 · 后期反而是他在硬撑</button>
+    <button data-mis="3" aria-pressed="false">四 · 心凉得比吵架早得多</button>
   </div>
   <div class="card mis" id="misCard"></div>
 </section>
 
 <section id="timeline">
   <div class="kicker">02 · 两年时间线</div>
-  <h2>六阶段：升温、挫败冷却、无压热恋、待业拧巴、双人高压、总爆发</h2>
-  <p class="sub">每月消息量（下：Shuo，上：meowty）。点任意月份查看当月细节（含 6 小时沉默后重启次数与表情包占比）；点阶段按钮高亮对应区间。首尾月份不完整（2019-01 自 20 日起，2021-02 至 21 日止仅 9 条）。</p>
+  <h2>六个阶段：从热聊、闹僵、复合，到工作崩盘和摊牌</h2>
+  <p class="sub">下图是每个月的聊天条数（下：Shuo，上：meowty）。点任意月份看当月数据，点阶段按钮高亮对应区间。头尾两个月不完整（2019 年 1 月从 20 号开始，2021 年 2 月只到 21 号、只有 9 条消息）。</p>
   <div class="card">
     <div class="legend"><span><i class="dot" style="background:var(--him)"></i>Shuo</span><span><i class="dot" style="background:var(--her)"></i>meowty</span></div>
     <div class="chart-hint" aria-hidden="true">← 左右滑动查看完整图表 →</div>
@@ -273,294 +273,292 @@ details p b{color:var(--ink)}
 </section>
 
 <section id="signals">
-  <div class="kicker">03 · 归一化信号</div>
-  <h2>排除消息量干扰后，三条被误读的曲线</h2>
-  <p class="sub">meowty 全程文本消息比 Shuo 多 20.5%（2020-11 甚至多 41%），直接比较绝对条数会严重扭曲结论。下面全部指标均按<b>每千条文本消息（‰）</b>或<b>占总消息比例（%）</b>归一化重算，样本极小月份（2019-06/07、2021-02）断开不连线。你会看到三个反直觉事实：<b>① 2020Q4 她的笑声同样腰斩；② 他的表情包先替代了“哈哈”，8 月后才双双撤退；③ 2020 下半年提问密度更高的反而是他。</b></p>
-  <div class="tabs" role="group" aria-label="归一化指标切换">
-    <button data-metric="laughter" aria-pressed="true">广义笑声率（‰）</button>
+  <div class="kicker">03 · 换个算法看曲线</div>
+  <h2>去掉总消息量的干扰后，三个容易看偏的现象</h2>
+  <p class="sub">全程下来，meowty 的文字消息比 Shuo 多了 20.5%（2020 年 11 月甚至多了 41%），直接比绝对条数很容易被带偏。下面全部换算成<b>每千条文字里的比例（‰）</b>或<b>占总消息的百分比（%）</b>，消息很少的月份（2019-06/07、2021-02）断开不连线。换个算法能看到三个反直觉的事：<b>① 2020 年底她的笑声也掉了一半；② 他上半年是拿表情包代替了“哈哈”，8 月以后才两个人都发不动；③ 2020 年下半年问问题更密的反而是他。</b></p>
+  <div class="tabs" role="group" aria-label="指标切换">
+    <button data-metric="laughter" aria-pressed="true">笑声比例（‰）</button>
     <button data-metric="sticker" aria-pressed="false">表情包占比（%）</button>
     <button data-metric="qmark" aria-pressed="false">显性问号率（‰）</button>
-    <button data-metric="qma" aria-pressed="false">广义提问率（‰）</button>
-    <button data-metric="cat" aria-pressed="false">猫语密度（‰）</button>
-    <button data-metric="len" aria-pressed="false">平均消息长度</button>
+    <button data-metric="qma" aria-pressed="false">全部疑问句（‰）</button>
+    <button data-metric="cat" aria-pressed="false">猫语撒娇（‰）</button>
+    <button data-metric="len" aria-pressed="false">每条平均字数</button>
   </div>
   <div class="card">
     <div class="legend"><span><i class="dot" style="background:var(--him)"></i>Shuo</span><span><i class="dot" style="background:var(--her)"></i>meowty</span><span id="metricUnit" style="color:var(--muted);font-weight:400"></span></div>
     <div class="chart-hint" aria-hidden="true">← 左右滑动查看完整图表 →</div>
-    <div class="chart-scroll" role="region" tabindex="0" aria-label="月度归一化指标双线图（可左右滚动）">
-      <svg class="chart" id="lineChart" viewBox="0 0 960 320" role="img" aria-label="月度归一化指标双线图"></svg>
+    <div class="chart-scroll" role="region" tabindex="0" aria-label="月度指标双线图（可左右滚动）">
+      <svg class="chart" id="lineChart" viewBox="0 0 960 320" role="img" aria-label="月度指标双线图"></svg>
     </div>
     <p id="metricInsight" style="margin-bottom:0"></p>
   </div>
 </section>
 
 <section id="intimacy">
-  <div class="kicker">04 · 两种亲密</div>
-  <h2>不是“谁能忍受无聊”，而是对抗无聊与确认爱的方式不同</h2>
-  <p class="sub">不能把 meowty 扁平化为“安于重复日常的全职关怀型”。她在 2020-10-19 明确自述“我是外向型的，环境越单一越重复越干瘪”，2020-08-08 也主动点出“第一段吸引我的那个一直在创作的你很少见了”。两人都在对抗日常的干瘪，只是走上了不同的充电路径，背后还叠着不同的关系剧本。</p>
+  <div class="kicker">04 · 两种相处方式</div>
+  <h2>两个人都怕无聊，只是充电方式正好不一样</h2>
+  <p class="sub">meowty 并不会安于重复单调的日子。2020 年 10 月 19 日她自己说过：“我是外向型的，环境越单一越重复越干瘪”，8 月 8 日也是她先说“之前吸引我的那个一直在创作的你，很少见了”。两个人都想逃开枯燥日常，只是走了两条不同的路。</p>
   <div class="tabs" role="group" aria-label="视角切换">
     <button data-view="both" aria-pressed="true">并排看</button>
-    <button data-view="her" aria-pressed="false">以她的体验看</button>
-    <button data-view="him" aria-pressed="false">以他的体验看</button>
+    <button data-view="her" aria-pressed="false">站她这边看</button>
+    <button data-view="him" aria-pressed="false">站他这边看</button>
   </div>
   <div class="persp">
     <div class="person herbox">
-      <span class="tag her">MEOWTY</span>
-      <h3>亲密 = 被真诚地关心“这个人”<br>+ 共同体验外部世界</h3>
+      <span class="tag her">meowty</span>
+      <h3>被真诚地关心“这个人”<br>+ 一起出去体验世界</h3>
       <ul>
-        <li>外向充电：靠出去玩、旅行、见朋友对抗单一重复，靠情绪共情与日常惦记确认亲近</li>
-        <li>第一段被他吸引，正是因为“你一直有在创作”；后期她同样感受到了双向的火花衰减</li>
-        <li>对反馈极其敏感：“你问我在干嘛，我有多开心”——需要可见的主动靠近</li>
-        <li>9·27 与国庆沟通后，她并非拒绝他的蓝图，而是先认下“没输入”并认真努力了三个月</li>
-        <li>直到 1 月努力无效，她才推翻诊断：“不是我没有输入，是你不关心”，并一针见血点破他的“打卡式体验”</li>
+        <li>外向充电：靠出门玩、旅行、见朋友对抗重复，靠日常惦记和情绪回应确认亲近</li>
+        <li>最初被他吸引，正是因为“你一直有在创作”；后期她同样感受到了火花在衰减</li>
+        <li>很在意主动靠近：“你问我在干嘛，我有多开心”</li>
+        <li>9 月底和国庆长谈后，她先认下了“没输入”，认认真真努力了三个月</li>
+        <li>直到 1 月努力没用，她才说：“不是我没有输入，是你不关心”，并点破他想要的更像“打卡式体验”</li>
       </ul>
     </div>
     <div class="vs">≠</div>
     <div class="person himbox">
-      <span class="tag him">SHUO</span>
-      <h3>亲密 = 语言机锋与智识共振<br>+ 防御性的高标准剧本</h3>
+      <span class="tag him">Shuo</span>
+      <h3>即兴接梗与观点共鸣<br>+ 父母阴影下的高标准</h3>
       <ul>
-        <li>内向观察：靠新观点、即兴造梗接梗、文化作品共鸣对抗无聊，把“极其谈得来”视为硬底线</li>
-        <li>2019-02-19 坦言：父母与亲戚糟糕的互动阴影，逼出他用“极其谈得来”抵消吵架预期的防御机制</li>
-        <li>夹杂一层“观众视角 / 作品化浪漫”：期待“能记录、分享到网上的 sparkle”（《HIMYM》Tracy 模板）</li>
-        <li>2019-09 重连日记已忧虑 Common Grounds；2020 待业拧巴加上高压新工作，先消耗掉了他自己的创作锋芒</li>
-        <li>后期一边加密设问、强撑发起，一边在心里怀疑“局部最优”、11 月已在 thought 写向外广播，却始终下不了决心</li>
+        <li>内向观察：靠新鲜观点、抛梗接梗和看书看片聊到一起对抗无聊，把“极其谈得来”当成硬底线</li>
+        <li>2019 年 2 月就在随笔里坦白：父母和亲戚糟糕的互动，逼得他用“极其谈得来”来抵消对吵架婚姻的害怕</li>
+        <li>夹杂着一点“观众视角”：期待像美剧《老爸老妈的浪漫史》里那样，“能记录下来发到网上的精彩瞬间”</li>
+        <li>2019 年 9 月刚复合见面那天的日记里，他就在担心共同话题；2020 年待业拧巴加上高压新工作，先磨掉了他自己的创作锋芒</li>
+        <li>后期一边密集提问、硬撑着找话，一边在心里怀疑是不是“止步于局部最优”，11 月已经在随笔里向外广播寻找同频者</li>
       </ul>
     </div>
   </div>
   <div class="verdict" id="viewVerdict"></div>
   <div class="grid3" style="margin-top:16px">
-    <div class="card"><div class="serif kpi-num">“爱你” · 0 次</div><p style="color:var(--muted)">全量 62,825 条文本中真正表达“爱你”为 <b>0 次</b>（唯一子串命中来自 2020-07-05 夸 Filco 键盘的“小可[爱你]是小可怜”误匹配）；“喜欢你”6 次，“想你”45 次且在 2020 下半年跌至他 0 次 / 她 2 次。</p></div>
-    <div class="card"><div class="serif kpi-num">“晚安” · 289 次</div><p style="color:var(--muted)">她 151 次 / 他 138 次，“早安”仅 1 次。睡前仪式（22:00–02:00 占 29%）是全周期的稳定锚点，但亲密几乎全靠频率维持，缺乏直接的言语确认。</p></div>
-    <div class="card"><div class="serif kpi-num">16 秒 · 且他更稳</div><p style="color:var(--muted)">双方中位回复延迟同为 16 秒；75 分位上 Shuo 长期快于她（约 30–46 秒 vs 她 57–113 秒），仅在 2020-10 与 2021-01 明显放缓——他的退后不是“不回消息”式冷暴力。</p></div>
+    <div class="card"><div class="serif kpi-num">“爱你” · 0 次</div><p style="color:var(--muted)">两年 62,825 条文字里，真情表达“爱你”是 <b>0 次</b>（唯一带这两个字的是 2020-07-05 他夸 Filco 键盘的“小可[爱你]是小可怜”）；“喜欢你”6 次，“想你”45 次，到了 2020 年下半年只剩他 0 次 / 她 2 次。</p></div>
+    <div class="card"><div class="serif kpi-num">“晚安” · 289 次</div><p style="color:var(--muted)">她 151 次 / 他 138 次，“早安”只有 1 次。睡前聊天（22:00–02:00 占 29%）一直是固定仪式，但亲密感几乎全靠聊天频率维持，很少直白说出来。</p></div>
+    <div class="card"><div class="serif kpi-num">16 秒 · 而且他更稳</div><p style="color:var(--muted)">两个人回消息的中位时间都是 16 秒；75 分位上 Shuo 长期回得比她快（约 30–46 秒 vs 她 57–113 秒），只有 2020-10 和 2021-01 明显变慢。他的疏远表现出来的不是“故意不回消息”。</p></div>
   </div>
 </section>
 
 <section id="labor">
-  <div class="kicker">05 · 投入反转与外部倦怠</div>
-  <h2>被忽视的外部变量：2020 秋冬是两个人的同步崩盘</h2>
-  <p class="sub">把时间切开、把词频归一化后，原本“她单向付出、他冷漠退后”的静态画面被彻底改写——真正压垮骆驼的，是 2020 年 8 月之后双方同时撞上严重职业倦怠，电量同时见底。</p>
+  <div class="kicker">05 · 工作崩盘与话题</div>
+  <h2>2020 年秋冬，两个人同时被工作榨干了</h2>
+  <p class="sub">把时间切开、按比例换算之后，“她单方面付出、他冷漠退后”的印象站不住脚。真正把裂痕顶爆的，是 2020 年 8 月以后两个人同时撞上了严重的工作高压。</p>
   <div class="grid2">
     <div class="card">
-      <h3 style="margin-top:0">发起对话的阶段反转（沉默 6 小时后重启）</h3>
-      <div class="topic"><div class="topic-head"><span>全周期合计</span><span class="nums"><span class="her">她 422 次</span> · <span class="him">他 345 次</span></span></div>
+      <h3 style="margin-top:0">沉默 6 小时后，谁先开口？</h3>
+      <div class="topic"><div class="topic-head"><span>两年加起来</span><span class="nums"><span class="her">她 422 次</span> · <span class="him">他 345 次</span></span></div>
         <div class="dbar"><div class="l"><i style="width:100%"></i></div><div class="r"><i style="width:81.8%"></i></div></div></div>
-      <div class="topic"><div class="topic-head"><span>2019-12 – 2020-07（她明显主导）</span><span class="nums"><span class="her">她 194 次</span> · <span class="him">他 133 次</span></span></div>
+      <div class="topic"><div class="topic-head"><span>2019-12 – 2020-07（她主动得多）</span><span class="nums"><span class="her">她 194 次</span> · <span class="him">他 133 次</span></span></div>
         <div class="dbar"><div class="l"><i style="width:100%"></i></div><div class="r"><i style="width:68.6%"></i></div></div></div>
-      <div class="topic"><div class="topic-head"><span>2020-08 – 2020-12（趋平，11–12 月他反超）</span><span class="nums"><span class="her">她 96 次</span> · <span class="him">他 88 次</span></span></div>
+      <div class="topic"><div class="topic-head"><span>2020-08 – 2020-12（反而是他追平反超）</span><span class="nums"><span class="her">她 96 次</span> · <span class="him">他 88 次</span></span></div>
         <div class="dbar"><div class="l"><i style="width:100%"></i></div><div class="r"><i style="width:91.7%"></i></div></div></div>
-      <p style="color:var(--muted)">2020-08（20/19）、2020-11（19/15）和 2020-12（20/18）反而是他发起更多，同时他的提问密度冲到全年最高。后期不是他懒得搭话，而是<b>越焦虑越努力“硬撑运转”</b>。</p>
+      <p style="color:var(--muted)">2020 年 8 月（20/19）、11 月（19/15）和 12 月（20/18）反而是他先开口更多，同时提问密度冲到全年最高。后期他越焦虑，越在硬撑着维持对话运转。</p>
 
-      <h3 style="margin-top:20px;margin-bottom:6px">职场倦怠词频飙升（加班 / 辞职 / 离职 / 心累 / 好累）</h3>
+      <h3 style="margin-top:20px;margin-bottom:6px">聊天里喊累、想辞职的次数（加班 / 辞职 / 离职 / 心累 / 好累）</h3>
       <div class="burn-grid">
-        <div class="burn-box"><small>2019-08 – 2020-01<br>他 Gap Year 无压期</small><b><span class="her">她 30</span> / <span class="him">他 13</span></b></div>
+        <div class="burn-box"><small>2019-08 – 2020-01<br>他 Gap Year 轻松期</small><b><span class="her">她 30</span> / <span class="him">他 13</span></b></div>
         <div class="burn-box"><small>2020-02 – 2020-07<br>疫情居家与面试期</small><b><span class="her">她 7</span> / <span class="him">他 7</span></b></div>
-        <div class="burn-box"><small>2020-08 – 2020-12<br>双人同步高压崩盘</small><b><span class="her">她 64</span> / <span class="him">他 42</span></b></div>
+        <div class="burn-box"><small>2020-08 – 2020-12<br>两个人同时工作崩盘</small><b><span class="her">她 64</span> / <span class="him">他 42</span></b></div>
       </div>
-      <p style="color:var(--muted);margin-bottom:0">2020-08-28 他结束一年拧巴的待业，入职极度抵触的加班新公司（10-25 自述“步入恶性循环”，9-15 后停跑三个月，次年 1 月底走解职流程）；同期 10–11 月她也深陷“9924”与团队动荡，密集倾诉“我要辞职 / 心累 / 难过”。<b>她需要港湾兜底，他需要抽离无聊的火花——两个耗竭的人互相索要对方此刻最给不起的电。</b></p>
+      <p style="color:var(--muted);margin-bottom:0">2020 年 8 月 28 日，他结束一年拧巴的待业，进了一家极讨厌的加班公司（10 月底在随笔里说“步入恶性循环”，9 月中旬后停跑三个月，次年 1 月底走解职流程）；几乎同时，10–11 月她也陷进“9924”连轴加班和团队动荡，密集喊“我要辞职”“心累”“难过”。<b>她急需有人兜底哄一哄，他急需点新鲜火花喘口气，两个快没电的人都在向对方要此刻最给不起的东西。</b></p>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">话题场域（每千条文本出现率 ‰，左她右他）</h3>
+      <h3 style="margin-top:0">聊什么话题（每千条文字里占多少 ‰，左她右他）</h3>
       <div id="topics"></div>
-      <p style="color:var(--muted);margin-top:14px"><b>归一化修正了一个常见错觉：</b>用原始条数看似乎“她全是生活、他全是外部世界”；但除以各自文本总量后，<b>吃喝</b>（她 53.8‰ vs 他 55.4‰）与<b>工作</b>（20.5‰ vs 18.7‰）几乎完全持平——他同样高频聊外卖、美食和工作琐事。</p>
-      <p style="color:var(--muted);margin-bottom:0">真正显著拉开的只有<b>猫</b>（她养“黑总”：16.5‰ vs 6.7‰），以及他在<b>电影/书/播客</b>（14.7‰ vs 11.6‰）与<b>旅行</b>（3.9‰ vs 2.6‰）上的适度偏高。矛盾的核心并非“她只聊琐事、他只聊宏大”，而是<b>同样的日常素材，他期待从中提炼出“能令人眼前一亮的观察与机锋”，她期待的是“彼此在乎、情绪共鸣的陪伴”</b>。</p>
+      <p style="color:var(--muted);margin-top:14px"><b>他其实同样高频聊日常：</b>按各自文字总量换算后，<b>吃喝</b>（她 53.8‰ vs 他 55.4‰）和<b>工作</b>（20.5‰ vs 18.7‰）几乎持平——他一样常聊外卖、美食和工作琐事。</p>
+      <p style="color:var(--muted);margin-bottom:0">真正拉开的只有<b>猫</b>（她养了只叫“黑总”的猫：16.5‰ vs 6.7‰），以及他在<b>电影/书/播客</b>（14.7‰ vs 11.6‰）和<b>旅行</b>（3.9‰ vs 2.6‰）上略高一点。分歧在于：<b>面对同样的日常素材，他希望从中聊出眼前一亮的观点和接梗，她希望从中感受到彼此在乎和陪伴。</b></p>
     </div>
   </div>
 </section>
 
 <section id="conflict">
-  <div class="kicker">06 · 冲突与抽离</div>
-  <h2>早于 9·27 的悄然抽离，与被推迟四个月的摊牌</h2>
-  <p class="sub">双方都习惯用幽默稀释尴尬：全记录“生气”23 次多为玩笑，“分手”19 次几乎全是《分手厨房》。但真实时间线并不是“一切平静 → 9·27 突然爆发 → 恐惧压垮一切”，而是贯穿 2019-09 到 2021-01 的四步滑坡——中间夹着 9·27 与国庆东极岛两次真实爆发、一次未兑现的书写承诺，以及双方在高压下的双轨平行。点开每一步。</p>
+  <div class="kicker">06 · 吵架与抽离</div>
+  <h2>9 月大吵之前心就已经在往外撤，摊牌拖了四个月</h2>
+  <p class="sub">两个人平时都爱开玩笑化解尴尬：全记录里的“生气”（23 次）大多是撒娇玩笑，“分手”（19 次）几乎全是聊游戏《分手厨房》。真实的过程是一条从 2019 年 9 月拉到 2021 年 1 月的四步下坡路，中间夹着 9 月 27 日和国庆东极岛两次真爆发。点开每一步看详情。</p>
   <div class="loop" id="loop"></div>
   <div class="card loop-note" id="loopNote"></div>
   <div class="grid2" style="margin-top:16px">
-    <div class="card"><span class="tag her">她的互动特征 · 敏锐监测 + 高修复意愿</span>
-      <p>她对伴侣情绪变化极度敏锐（8-08 就点出“吸引我的那个样子很少见了”），且沟通与修复意愿其实非常高：9·27 痛哭后当晚就发去《亲密关系》一书提议共读、甚至愿意去看心理医生；国庆沟通后，她认下“没输入”并认真努力了三个月。所谓“删微信留电话”并非反复使用的博弈策略，只在 2021-01-16 正式分手时出现过一次（次晚即恢复联络）。最后两次长谈里，她给出的“真诚的兴趣”“打卡式体验”“窄化效应”诊断质量极高。</p></div>
-    <div class="card"><span class="tag him">他的互动特征 · 智识化 + 情绪维稳 + 难下决心</span>
-      <p>原生家庭留下了双重底座：既把“压抑自己维持周围人情绪稳定”刻成了本能，又把“极其谈得来”抬高成抵消吵架预期的硬防线。遇到关系疑虑时，他习惯先理论化（写博客、画金字塔）和内部反刍，而非即时向伴侣摊开；9·27 当晚宁可留在家里“写东西”也不去见难过的她，次日又拖更四个月未发。到 11 月心里已在向外广播寻找同频者，却因“真心投入过太可惜”“下不了决心”继续靠高频与设问硬撑，直到 1-15 爸爸糖事件撕开裂缝。</p></div>
+    <div class="card"><span class="tag her">她在这段关系里的表现</span>
+      <p>她对伴侣情绪变化很敏锐（8 月 8 日就先点出“吸引我的那个样子很少见了”），也很愿意努力修补：9·27 痛哭后当晚就发去《亲密关系》提议一起读，甚至说不行就去看心理医生；国庆沟通后，她认下了“没输入”，认真努力了三个月。所谓的“删微信留电话”只在 2021 年 1 月 16 日正式分手时出现过一次，第二天晚上就恢复了联系。最后两次长谈里，她给出的“真诚的兴趣”“打卡式体验”“窄化效应”三个判断都很准。</p></div>
+    <div class="card"><span class="tag him">他在这段关系里的表现</span>
+      <p>原生家庭在他身上留了两重习惯：一是遇事习惯压住自己、维持身边人情绪稳定；二是把“极其谈得来”当成抵消吵架婚姻的硬防线。遇到疑虑时，他更习惯写博客、画模型、自己在心里琢磨，很少第一时间直接跟伴侣摊开；9·27 当晚他留在家里“写东西”没去见难过的她，长信后来拖了四个月也没发。到 11 月心里已经在向外寻找同频的人，却因为“真心投入过太可惜”“下不了决心”继续靠高频聊天硬撑，直到 1 月 15 日一块没给她带的“爸爸糖”吐司撕开裂缝。</p></div>
   </div>
-  <p><small>以上是对双方互动轨迹与表达模式的实证拆解，非临床诊断；任何单一视角都无法穷尽当事人的完整感受。</small></p>
 </section>
 
 <section id="match">
-  <div class="kicker">07 · 匹配度评估</div>
-  <h2>合拍与错位分层，且高度受外部能量水位影响</h2>
+  <div class="kicker">07 · 哪里合拍</div>
+  <h2>六个维度的合拍程度</h2>
   <div class="card"><div class="match" id="matchMatrix"></div></div>
 </section>
 
 <section id="lessons">
-  <div class="kicker">08 · 如果重来</div>
-  <h2>给 Shuo 的七条修正启示</h2>
-  <p class="sub">剔除事后合理化与 AI 的附和滤镜，直面聊天记录与十年博客谱系里反复出现的真问题。逐条展开。</p>
+  <div class="kicker">08 · 给 Shuo 的七点反思</div>
+  <h2>如果以后再遇到一段认真谈的关系</h2>
+  <p class="sub">抛开事后自我安慰，直面聊天记录和这几年博客里反复出现的七个真问题。逐条点开。</p>
   <div id="lessonList"></div>
 </section>
 
 <section id="blog">
-  <div class="kicker">09 · 博客复盘交叉核验</div>
-  <h2>哪些被数据印证，哪些存在事后记忆偏移</h2>
-  <p class="sub">把 2025-09-15 的博客复盘<a href="https://jon.observer/blog/2025/09/15/an-analyze-aid-by-AI/" target="_blank" rel="noopener">《一次AI帮助下的情感复盘运动》</a>，与离现场更近的<a href="https://jon.observer/blog/2019/04/29/feeling-pain/" target="_blank" rel="noopener">《Remember the Pain》</a>（2019-04）、<a href="https://jon.observer/blog/2020/08/23/soulmate/" target="_blank" rel="noopener">《ソウルメイト》</a>（2020-08）及<a href="https://jon.observer/blog/2021/03/18/the-latter-half-of-the-nineth-round/" target="_blank" rel="noopener">《九局下半》</a>（2021-03）放在一起，再对照原始聊天记录，很多被四年记忆平滑掉的细节立刻显形。点开修正后的三段因果链。</p>
+  <div class="kicker">09 · 记忆与原文对照</div>
+  <h2>四年后的回忆 vs 当年实时写下的记录</h2>
+  <p class="sub">把 Shuo 2025 年 9 月写的复盘<a href="https://jon.observer/blog/2025/09/15/an-analyze-aid-by-AI/" target="_blank" rel="noopener">《一次AI帮助下的情感复盘运动》</a>，和离现场更近的<a href="https://jon.observer/blog/2019/04/29/feeling-pain/" target="_blank" rel="noopener">《Remember the Pain》</a>（2019-04）、<a href="https://jon.observer/blog/2020/08/23/soulmate/" target="_blank" rel="noopener">《ソウルメイト》</a>（2020-08）以及<a href="https://jon.observer/blog/2021/03/18/the-latter-half-of-the-nineth-round/" target="_blank" rel="noopener">《九局下半》</a>（2021-03）放在一起，再对照微信原文，很多被记忆磨平的细节一下子就清楚了。点开下面的三段梳理。</p>
   <div class="chain" id="chain"></div>
   <div class="card loop-note" id="chainNote"></div>
 
   <div class="card" style="margin-top:16px">
-    <h3 style="margin-top:0">“哈哈”次数（季度口径：仅“哈哈”子串）与真实时间线</h3>
-    <div class="legend"><span><i class="dot" style="background:var(--him)"></i>Shuo</span><span><i class="dot" style="background:var(--her)"></i>meowty</span><span style="color:var(--muted);font-weight:400">2019Q2 为冷却断档期（28/26），未列入</span></div>
+    <h3 style="margin-top:0">每个季度发“哈哈”的次数（仅统计“哈哈”二字）</h3>
+    <div class="legend"><span><i class="dot" style="background:var(--him)"></i>Shuo</span><span><i class="dot" style="background:var(--her)"></i>meowty</span><span style="color:var(--muted);font-weight:400">2019Q2 是冷却期（28/26），未画入</span></div>
     <div class="chart-hint is-qchart" aria-hidden="true">← 左右滑动查看全部季度 →</div>
     <div class="chart-scroll" role="region" tabindex="0" aria-label="季度哈哈次数对比图（可左右滚动）">
       <div class="qchart" id="qChart" role="img" aria-label="季度哈哈次数对比图：Shuo 从 2019Q4 的 241 次在 2020Q1 骤降至 44 次，2020Q3 仅 9 次且最后一次在 8 月 19 日，2020Q4 为 0 次"></div>
     </div>
-    <p><b>这里需要修正一个关键因果：</b>他的“哈哈”并不是在 9·27 爆发之后才归零的。数据清晰显示，<b>2020Q1 就已经从 241 次断崖跌到 44 次（-82%）</b>，2020-02 至 08 每月仅剩 3–10 条；他正常语境下<b>最后一次发“哈哈”是 2020-08-19 12:14</b>（早于《ソウルメイト》4 天、早于 9·27 整整 <b>39 天</b>），9 月全月就已经是 0 次。</p>
-    <p style="margin-bottom:0"><small>更完整的两段式解读：2019-12 至 2020-07 是“哈哈减少 + 表情包占比飙升至 11%~18%”的媒介切换期；2020-08 之后才是“哈哈归零 + 表情包同步塌陷（跌至 3.3%）+ 她自己的广义笑声率也从 59.1‰ 腰斩至 27.4‰”的<b>双向情感撤退期</b>。2021-01-25 让你搜“哈哈”时，她其实立刻反问了：“为什么我和别人聊天，哈哈哈的比例就很正常呢？”</small></p>
+    <p>他的“哈哈”早在 9·27 大吵之前就归零了：<b>2020 年第一季度从 241 次掉到 44 次（跌了 82%）</b>，2 到 8 月每月只剩 3–10 条；正常语境下<b>最后一次发“哈哈”是 2020 年 8 月 19 日 12:14</b>（比《ソウルメイト》发文早 4 天、比 9·27 早整整 <b>39 天</b>），9 月整月已经是 0 次。</p>
+    <p style="margin-bottom:0"><small>结合表情包看更完整：2019-12 到 2020-07 是“哈哈变少，但表情包涨到 11%~18%”；2020-08 之后才是“哈哈归零、表情包跌到 3.3%、她的笑声比例也腰斩到 27.4‰”的双双冷却。2021-01-25 他搜“哈哈”给两人看时，她立刻反问了一句：“为什么我和别人聊天，哈哈哈的比例就很正常呢？”</small></p>
   </div>
 
   <div class="grid3" style="margin-top:16px">
-    <div class="card event"><span class="tag amber">事件一 · 9·16 / 9·27 / 十一东极岛</span>
-      <h3>不是单点爆发，而是三连震荡</h3>
+    <div class="card event"><span class="tag amber">9·16 / 9·27 / 国庆东极岛</span>
+      <h3>三连震荡</h3>
       <ul class="mini-tl">
-        <li><b>09-16</b>9·15 生日全天被遗忘（当晚他去跑了 4.21km），次日上午她直呼全名“张硕，我昨天过生日”，他当晚骑车去西单补买礼物</li>
-        <li><b>09-27</b>798 与望京拉面后，下午她在微信提“我们分开吧”，他问“没法 fix 么”并称要翻日记写下来（当晚未去见她，次日拖更四个月未发）；她当晚发去《亲密关系》求共读甚至愿看心理医生</li>
-        <li><b>10 月初</b>国庆东极岛她在海边“哭得像个狗”，随后进行了“十一那次沟通”，约定“一起努力”——接下来三个月她照此认真尝试，而非当时就拒绝了他的框架</li>
+        <li><b>09-16</b>9 月 15 日她生日当天被完全忘了（傍晚他下楼跑了 4.21 公里），第二天上午她约饭被加班拒后才直呼“张硕，我昨天过生日”，他当晚骑车去西单补买了礼物</li>
+        <li><b>09-27</b>在 798 和望京吃完拉面后，下午她在微信提“我们分开吧”，他问“没法 fix 么”并说要翻日记写下来（当晚没去见她，长信拖了四个月也没发）；她当晚发去《亲密关系》求一起读，甚至愿意去看心理医生</li>
+        <li><b>10 月初</b>国庆去东极岛她在海边大哭，之后两人约定“一起努力”——接下来三个月她照着认认真真试了</li>
       </ul>
-      <p style="margin-top:10px">把 9·27 之后简化为“没有修复、只有恐惧掩饰”并不准确；真相是<b>她伸出了极明确的修复手势，而他因内在已动摇、无法兑现那篇迟迟写不出的剖析，把问题再次搁置了三个月</b>。</p></div>
+      <p style="margin-top:10px">她其实伸出了很明确的修复手势，只是他当时心里已经动摇，那篇写不出来的剖析又把问题往后搁置了三个月。</p></div>
 
-    <div class="card event"><span class="tag amber">事件二 · 2021-01-15 爸爸糖</span>
-      <h3>能量配给与情感钝感的双面</h3>
-      <p>2025 年博客补上了他的内在账本：看到爸爸糖记得她爱吃，但想到买了就要跑一趟交付、当天体力不足以“临时加演”，于是决定不买。这解释了他的内在疲惫——<b>但对照 2021-01-15 下午的聊天原文，呈现出的不只是“默默不买”：</b></p>
-      <p style="margin-top:8px">他自己买了红豆味吃，主动发微信说“爸爸糖确实可以 / 红豆的”；她撒娇追问“打你！我的呢！”，他回了一句<b>“在盒马可以买到高仿！”</b>次日她生气说“你这次没带就不要和我说你吃了！”。即使背后确有体力配给，<b>买了自己吃还主动炫耀并推给高仿</b>，在关系表达上已经构成了真实的情感抽离与钝感——两套叙事并存，缺一不可。</p></div>
+    <div class="card event"><span class="tag amber">2021-01-15 · 爸爸糖吐司</span>
+      <h3>太累了没买，和买了还炫耀</h3>
+      <p>2025 年博客补上了他当时的心理账本：看到爸爸糖记得她爱吃，但想到买了还得跑一趟送过去，当天实在没体力，于是决定不买。</p>
+      <p style="margin-top:8px"><b>但翻开 1 月 15 日下午的聊天原文，事情没这么简单：</b>他自己买了红豆味吃，还主动发微信说“爸爸糖确实可以 / 红豆的”；她撒娇追问“打你！我的呢！”，他回了一句<b>“在盒马可以买到高仿！”</b>第二天她生气说：“你这次没带就不要和我说你吃了！”背后也许确实有疲惫，但发出去的这句话已经实实在在伤到了人。</p></div>
 
-    <div class="card event"><span class="tag amber">事件三 · soulmate 的完整弧光</span>
-      <h3>从浪漫开场白到审判词</h3>
+    <div class="card event"><span class="tag amber">soulmate 的前后变化</span>
+      <h3>从开场情话到审判词</h3>
       <ul class="mini-tl">
-        <li><b>2019-02-25</b>追求期他建「听不见电台」，简介写“如果你听到了，我们可能是 Soulmates.”，只告诉了她一个人</li>
-        <li><b>2020-08-08</b>聊天中她先感叹“吸引我的创作着的你很少见了”，他回应“日常对话撑不起你的聪明”“还是有培养 soulmate 的梦想存在的”</li>
-        <li><b>2020-08-23</b>发博客《ソウルメイト》，次日 thought 写结婚是否“止步于局部最优”</li>
-        <li><b>2020-09-27</b>她哭着回敬“我们不是 soulmate”</li>
+        <li><b>2019-02-25</b>追求期他建了个私密播客「听不见电台」，简介写“如果你听到了，我们可能是 Soulmates.”，只告诉了她一个人</li>
+        <li><b>2020-08-08</b>她先感叹“吸引我的创作着的你很少见了”，他回“日常对话撑不起你的聪明”“还是有培养 soulmate 的梦想存在的”</li>
+        <li><b>2020-08-23</b>发了讨论灵魂伴侣的博客《ソウルメイト》，次日就在随笔里问结婚是不是“止步于局部最优”</li>
+        <li><b>2020-09-27</b>她哭着说“我们不是 soulmate”</li>
       </ul>
-      <p style="margin-top:10px">soulmate 并非 2020 年 8 月才突然冒出的框架，而是这段关系从头到尾的浪漫基准线。她 9·27 说出这句话，与其说是“冷静拒绝蓝图”，不如说是<b>看到他密集发博客/想法判分后的绝望应激</b>——所以当晚她仍试图用《亲密关系》挽救，随后又努力了三个月。</p></div>
+      <p style="margin-top:10px">“soulmate”从认识第一个月起就一直是这段关系的暗线。9·27 她说出这句话，更像是看到他密集在公开文字里给关系打分后的绝望反应——所以当晚她还是想靠《亲密关系》挽救一下。</p></div>
   </div>
 
   <div class="grid2" style="margin-top:16px">
-    <div class="card event"><span class="tag him">与 Gemini 报告 &amp; 《九局下半》对照</span>
-      <h3>离现场越近，记忆偏差越小</h3>
-      <p>2025 年 Gemini 报告结论方向虽有重合，但季度统计表系估算编造（如 2019Q1 写成 41 次，实际 293 次），对话也有明显顺着提问者附和的倾向。相比之下，分手仅两个月后写的<b>《九局下半》（2021-03-18）</b>保存了更锐利的一手真相：翻看 2019-09 从日本回来首次再见面的日记时，“早在 2020 年 8 月那篇文章之前一年，就已经在说 Common Grounds 的问题了”；并梳理了 2013–2021 跨越多段关系的同一母题，还贴出《亲密关系》一书的那句注脚：<b>“关系低于自己所期望的，但没有替代关系。”</b></p></div>
-    <div class="card event"><span class="tag her">厘清“共同旅行假设”与“异地联想”</span>
-      <h3>别把两件事混为一谈</h3>
-      <p>前版分析曾把 2021-01-26 凌晨她列的三条假设概括为“异地假设”，进而推导出“连接在文本里滋养、在面对面耗能”。<b>查原文可知这是张冠李戴：</b>1-26 凌晨 01:12–01:15，她讨论的完全是<b>国庆东极岛与元旦敦煌两次共同线下旅行</b>——① 新鲜环境与共同体验；② 她在旅途中更有意思；③ 他在旅途中没了日常压抑（他只认了 1、2）。所谓“异地模式也许能持续”，其实是 Shuo 自己在 2025 年博客文末 PS 看豆瓣帖子后的联想，并非她的原话。</p></div>
+    <div class="card event"><span class="tag him">离现场越近的记录越准</span>
+      <h3>《九局下半》比四年后的回忆更锋利</h3>
+      <p>四年后写的复盘多少带有记忆美化，而且当时用来辅助分析的 AI 对话里，季度“哈哈”统计表其实是估算出来的（比如 2019Q1 写成 41 次，实际是 293 次）。相比之下，分手仅两个月后写的<b>《九局下半》（2021-03-18）</b>真实得多：翻看 2019 年 9 月刚复合见面那天的日记，“早在 2020 年 8 月那篇文章之前一年，就已经在说 Common Grounds 的问题了”；还贴出了《亲密关系》里的那句话：<b>“关系低于自己所期望的，但没有替代关系。”</b></p></div>
+    <div class="card event"><span class="tag her">理清一个常见混淆</span>
+      <h3>她聊的是“一起去旅行”，没提过“异地”</h3>
+      <p>有人读到 2021-01-26 凌晨她列的三条假设，容易误以为她在建议“异地恋”。<b>查原文就能看清：</b>那天凌晨 01:12–01:15，她说的全都是<b>国庆东极岛和元旦敦煌两次一起出门旅行</b>——① 新鲜环境和共同体验；② 她在旅途中更有意思；③ 他在旅途中没了日常压抑（他只认了前两条）。至于“异地模式也许能持续”，其实是 Shuo 2025 年写博客时看了豆瓣帖子后的联想，她从来没这么说过。</p></div>
   </div>
 
-  <div class="verdict">对“反事实窗口”的审慎修正：9·27 之后她其实已经表现出极高的合作诚意（共读书、看咨询师、认真努力三个月），缺的并不是她“不会轻易爆发的保证”。真正让窗口难以打开的，是 8 月起双方同步撞上的职场耗竭、早已启动的心理抽离，以及他内心深处始终不信“原生火花能靠磨合长出来”。</div>
+  <div class="verdict">9·27 之后她其实已经拿出了很大的诚意（提议共读书、看心理医生、认真努力了三个月）。真正让这段关系走不下去的，是 8 月起两个人同时撞上工作耗竭、他的心已经提前开始抽离，而且他骨子里并不相信“火花”能靠磨合长出来。</div>
 </section>
 
 <section id="thought">
-  <div class="kicker">10 · thought 实时存档（2019–2025 全谱系）</div>
-  <h2>补齐 2019 前史与 2020 秋冬：六块决定性的实时拼图</h2>
-  <p class="sub">整合 <a href="https://jon.observer/thought/" target="_blank" rel="noopener">jon.observer/thought/</a> 自 2019 年 2 月至 2025 年底的完整实时存档（补齐此前遗漏的 2019 年卷与 2020-08/10/11 关键条目）。相比数年后的追忆，当年写下的短句没有事后滤镜，最诚实地还原了心理轨迹。</p>
+  <div class="kicker">10 · 当年随笔拼图（2019–2025）</div>
+  <h2>补齐前史与 2020 秋冬：六组实时写下的短句</h2>
+  <p class="sub">整理自 Shuo 的公开随笔 <a href="https://jon.observer/thought/" target="_blank" rel="noopener">jon.observer/thought/</a>（2019 年 2 月至 2025 年底）。比起几年后的追忆，当年随手记下的短句没有滤镜，最能还原当时的真实心态。</p>
 
   <div class="grid2" style="margin-top:20px">
-    <div class="card event"><span class="tag amber">01 · 2019 前史与原生家庭的另一半</span>
-      <h3>“极其谈得来”最初就是防御性防线</h3>
+    <div class="card event"><span class="tag amber">01 · 2019 年初的底色</span>
+      <h3>“极其谈得来”一开始就是防吵架底线</h3>
       <ul class="mini-tl">
         <li><b>2019-02-19</b>“我父母、我家亲戚，以及他们之间的糟糕互动……造成了我找女朋友时标准奇高，我几乎一定要用极其谈得来的相处来抵消对于吵架的预期”</li>
-        <li><b>2019-02-25</b>创建「听不见电台」，简介写“如果你听到了，我们可能是 Soulmates.”</li>
-        <li><b>2019-03-08</b>记下「一会各表」，担忧“Thought it will be Season 9, found it's Season 6”</li>
-        <li><b>2019-04-29</b>《Remember the Pain》自述“最痛的现在……依然没法放松、缺失独立人格、不会聊天”，决心辞职独旅</li>
+        <li><b>2019-02-25</b>建了「听不见电台」，简介写“如果你听到了，我们可能是 Soulmates.”</li>
+        <li><b>2019-03-08</b>写下「一会各表」（同一次约会两人感受不同），感叹“Thought it will be Season 9, found it's Season 6”</li>
+        <li><b>2019-04-29</b>《Remember the Pain》说“最痛的现在……依然没法放松、缺失独立人格、不会聊天”，决定辞职去日本独旅</li>
       </ul>
-      <p style="margin-top:10px">原生家庭的底座有两重：不仅让“关心绑定压力、维稳成生存技能”，更在认识她第一个月就决定了<b>他把“极其谈得来”抬高成对抗父母式婚姻的保险机制</b>。</p></div>
+      <p style="margin-top:10px">原生家庭的影响有两面：既让他遇事习惯压抑自己照顾别人情绪，也在认识第一个月就逼出了“必须极其谈得来，才能防住吵架婚姻”的高标准。</p></div>
 
-    <div class="card event"><span class="tag amber">02 · 2020-08 起的多重动摇与公开判分</span>
-      <h3>9·27 之前，心理撤退已全面展开</h3>
+    <div class="card event"><span class="tag amber">02 · 2020 年 8–9 月</span>
+      <h3>9·27 之前，心理撤退已经开始了</h3>
       <ul class="mini-tl">
-        <li><b>2020-08-03</b>记录朋友与三年女友“没话可说”分手，讨论“培养共同话题或生孩子”</li>
-        <li><b>2020-08-24</b>发完《ソウルメイト》次日，反思“怎么会有人止步于局部最优而不去寻找全局最优呢？”</li>
+        <li><b>2020-08-03</b>记下朋友和三年女友“没话可说”分手，讨论“培养共同话题或生孩子”</li>
+        <li><b>2020-08-24</b>发完《ソウルメイト》第二天，问自己“怎么会有人止步于局部最优而不去寻找全局最优呢？”</li>
         <li><b>2020-09-07</b>写下「Intellectual Counterpart」作为 Soulmate 的现实替代词</li>
-        <li><b>2020-09-16</b>被提醒忘了她生日的当天，发动态称“还是挺希望再有志同道合者一起互相安利东西的……”</li>
-        <li><b>2020-09-25 / 28</b>密集发表亲密关系马斯洛金字塔与“与生活的无聊对抗”</li>
+        <li><b>2020-09-16</b>被提醒忘了她生日的当天，发动态说“还是挺希望再有志同道合者一起互相安利东西的……”</li>
+        <li><b>2020-09-25 / 28</b>密集发表亲密关系金字塔和“与生活的无聊对抗”</li>
       </ul>
-      <p style="margin-top:10px">她一直在读他的博客与想法（1-26 亲口说“我其实看到这段话了”）。当这些文字在 8–9 月密集公开发表时，等于当着她的面不断给关系判分，剧烈放大了她的“被考核感”。</p></div>
+      <p style="margin-top:10px">她一直在读他的博客和随笔（1 月 26 日亲口说“我其实看到这段话了”）。这些文字在 8–9 月接连公开发表，等于当着她的面不停给关系打分，让她越来越觉得像在参加一场考核。</p></div>
 
-    <div class="card event"><span class="tag her">03 · 职场失控与人生恶性循环</span>
-      <h3>被低估的外部重锤</h3>
+    <div class="card event"><span class="tag her">03 · 2020 年秋冬的工作崩盘</span>
+      <h3>被低估的外部打击</h3>
       <ul class="mini-tl">
         <li><b>2020-08-23</b>“又要开始工作了……这次 gap 后面的时间过得还是挺拧巴的”</li>
-        <li><b>2020-08-28 / 29</b>入职新公司即凌晨提代码，第一天看 wiki 吐槽互联网黑话“张力”（后来成了 1-16 摊牌用词）</li>
+        <li><b>2020-08-28 / 29</b>入职新公司即凌晨提代码，第一天看 wiki 吐槽互联网黑话“张力”（后来成了 1-16 摊牌时的用词）</li>
         <li><b>2020-10-25</b>“自从又上班以后一切步入了一个恶性循环：好多问题堆着，赶自己不喜欢的进度，越拖延抵触越重……距离理想生活似乎肉眼可见地变远了。In every way.”</li>
-        <li><b>2020-12-15</b>补日记发现 9·15（恰是她生日）的 4.21km 竟成了“之后三个月的最后一次跑步”</li>
-        <li><b>2021-01-29</b>贴出公司所发解职流程文档——工作与恋爱在同一个月双双终结</li>
+        <li><b>2020-12-15</b>补日记发现 9 月 15 日（正好是她生日）的 4.21 公里，竟成了“之后三个月的最后一次跑步”</li>
+        <li><b>2021-01-29</b>贴出公司发来的解职流程文档——工作和恋爱在同一个月双双结束</li>
       </ul>
-      <p style="margin-top:10px">这五个月是他全面失控的低谷期，恰好与她同期的“9924”职场崩溃完全重叠。</p></div>
+      <p style="margin-top:10px">这五个月是他全面失控的低谷，刚好和她同期的连轴加班和团队动荡撞在了一起。</p></div>
 
-    <div class="card event"><span class="tag him">04 · 分手前已开启的“广播求偶”与对照组</span>
-      <h3>退出其实从 11 月初就已写进潜台词</h3>
+    <div class="card event"><span class="tag him">04 · 分手前两个半月</span>
+      <h3>11 月初就已经在“向外广播”了</h3>
       <ul class="mini-tl">
-        <li><b>2020-11-03</b>（分手前两个半月）写“在恋爱场上……多做一些别人看起来奇怪而不靠谱的事情来筛掉一半的人更好”</li>
-        <li><b>2020-11-03</b>同日写“Be a creator 是一则广告，一份向这个世界发出的广播……让别人认识你或想要认识你”</li>
+        <li><b>2020-11-03</b>写“在恋爱场上……多做一些别人看起来奇怪而不靠谱的事情来筛掉一半的人更好”</li>
+        <li><b>2020-11-03</b>同一天写“Be a creator 是一则广告，一份向这个世界发出的广播……让别人认识你或想要认识你”</li>
         <li><b>2020-11-19</b>“盼望能和接得住自己梗的人聊天想瞎了心了，做梦梦见和于谦老师畅快逗贫”</li>
-        <li><b>2020-12-13 / 24</b>与高中好友视频瞬间接梗，并改写 HIMYM 台词：“我最喜欢的段子还是第一个段子”</li>
+        <li><b>2020-12-13 / 24</b>和高中好友视频瞬间接梗，并改写《老爸老妈的浪漫史》台词：“我最喜欢的段子还是第一个段子”</li>
       </ul>
-      <p style="margin-top:10px">“旅行者一号”广播心态并不是 2021 年分手后才出现的；早在 11 月初关系存续期内，向外寻找同频者的心理切换就已经开始了。</p></div>
+      <p style="margin-top:10px">向外寻找同频者的心态（后来 2021 年他在季刊《旅行者一号》里明确写过“交个朋友吗”），其实早在 11 月初还谈着恋爱的时候就已经萌芽了。</p></div>
 
-    <div class="card event"><span class="tag her">05 · 拆掉闸门与原生家庭的持续压迫</span>
-      <h3>“不伤害别人”与“工具感”的博弈</h3>
+    <div class="card event"><span class="tag her">05 · 摊牌前一周</span>
+      <h3>松开“不能伤人”的那道闸门</h3>
       <ul class="mini-tl">
-        <li><b>2020-08-29</b>记下家人的“关心”是负资产，遇事既要解决还要应对家人指责压力</li>
-        <li><b>2021-01-09</b>摊牌前一周写下“合理表述自己的想法是没错的，即使会对别人造成伤害也不代表你是个坏人。自己的痛苦也是痛苦啊”</li>
+        <li><b>2020-08-29</b>记下家人的“关心”是负资产，遇到事既要解决还要应付家人的指责压力</li>
+        <li><b>2021-01-09</b>摊牌前一周写下：“合理表述自己的想法是没错的，即使会对别人造成伤害也不代表你是个坏人。自己的痛苦也是痛苦啊”</li>
         <li><b>2021-01-18</b>反思前半年“形势大好”只是美好想象首次实现；朋友追问“有没有不管怎么样都可以继续的那一点”</li>
-        <li><b>2024-02-04 / 2025-05-15</b>谈讨厌自己的目的性诞生故事、在父亲那里的工具感、“拒绝不够，必须建构”</li>
+        <li><b>2024-02-04 / 2025-05-15</b>谈到讨厌自己的目的性诞生故事、在父亲那里的工具感，以及“拒绝不够，必须建构”</li>
       </ul>
-      <p style="margin-top:10px">1 月 9 日的自我许可松开了“绝不能让周围人情绪不好”的闸门，一周后关系正式摊牌。</p></div>
+      <p style="margin-top:10px">1 月 9 日这段自我许可，终于松开了“绝不能让别人难受”的闸门，一周后关系正式摊牌。</p></div>
 
-    <div class="card event"><span class="tag him">06 · 跨越五年的回声</span>
-      <h3>蓝图未变，作品化执念依旧清晰</h3>
+    <div class="card event"><span class="tag him">06 · 往后五年的回声</span>
+      <h3>他想要的那种关系，一直没变</h3>
       <ul class="mini-tl">
         <li><b>2021-05-27</b>正式为季刊写代发刊词《旅行者一号》：“交个朋友吗？”</li>
-        <li><b>2021-07-07</b>回看金字塔，写下“有趣很难设计出来，通常是由‘抑制不住’产生的”</li>
-        <li><b>2021-09-10</b>《我家的虚构历史》借受访者口吻写：仪式与习惯不难达成，即时的机锋与现挂才独一无二</li>
-        <li><b>2024-02-01</b>梦到一路聊天，笑称“我的 fetish 是能开心聊天”</li>
-        <li><b>2025-12-20</b>看到朋友夫妇一起辞职读研，仍赞叹 “Part-time lovers, full-time friends”</li>
+        <li><b>2021-07-07</b>回看亲密关系金字塔，写下“有趣很难设计出来，通常是由‘抑制不住’产生的”</li>
+        <li><b>2021-09-10</b>在《我家的虚构历史》里借受访者的口吻写：仪式和习惯不难达成，即时的机锋和现挂才独一无二</li>
+        <li><b>2024-02-01</b>梦到一路开心聊天，笑称“我的 fetish 是能开心聊天”</li>
+        <li><b>2025-12-20</b>看到朋友夫妇一起辞职读研，依然赞叹 “Part-time lovers, full-time friends”</li>
       </ul>
-      <p style="margin-top:10px">五年来亲密蓝图始终如一，变化的是更清楚“设计出来的表演无法替代自发涌动”，也更看清这套蓝图在现实中意味着什么代价。</p></div>
+      <p style="margin-top:10px">五年过去，他心里想要的蓝图几乎没变，只是更明白“设计出来的表演替代不了自发涌出的有趣”。</p></div>
   </div>
 </section>
 
 <section id="outlook">
-  <div class="kicker">11 · 反事实展望</div>
-  <h2>如果强行继续下去，会走向哪里？</h2>
-  <p class="sub">补上分手最后阶段的两条关键线下信息：她说“等工作不忙了可以多培养共同兴趣”，也说“可以包容你折腾自己的事情”——之前他一直以为她必然要求自己找份正经工作，坚持下去就得长期干不喜欢的事，结果并非如此。结合两人的性格底色与 2021–2025 五年轨迹推演：<b>中短期大概率会明显回暖，但中长期（1–3 年）前景依然偏谨慎，大概率会在更高的沉没成本处再次触礁。</b></p>
+  <div class="kicker">11 · 如果当时没分手</div>
+  <h2>假如 2021 年初强行继续，后来会怎么走？</h2>
+  <p class="sub">分手前最后一次线下长谈时，meowty 说了两句很关键的话：<b>“等工作不忙了可以多培养共同兴趣”</b>，也说<b>“可以包容你折腾自己的事情”</b>——在此之前，Shuo 一直以为继续在一起就必须找份正经工作、长期干不喜欢的事，直到分手才发现根本不是这样。结合两人的性格和 2021–2025 年的轨迹来看：<b>短期大概率会明显回暖，但一到三年后前景依然偏谨慎，很可能会在投入更深的地方再次卡住。</b></p>
 
   <div class="grid2" style="margin-top:20px">
-    <div class="card event"><span class="tag him">好消息 · 短期大概率回暖</span>
-      <h3>抽掉“假想军令状”与双人倦怠</h3>
-      <p>2020 年 8 月末他入职那家高压公司，很大程度上是在脑内替她（也替世俗标准）接下了“必须有份 decent job”的军令状，随后五个月把自己彻底榨干。一旦核实她并不强求上班，叠加他 2021 年初离职休整、她熬过团队动荡期，<b>抽掉双人同步职场倦怠之后，两人大概率会迎来半年到一年半的“二次回暖期”</b>——就像 2019 秋冬无压期或元旦敦煌那样，日常陪伴与生活趣味本身并不差。</p></div>
+    <div class="card event"><span class="tag him">短期大概率回暖</span>
+      <h3>卸掉“假想包袱”和工作高压</h3>
+      <p>2020 年 8 月底他进那家加班公司，很大程度上是在自己脑子里替她接下了“必须有份体面工作”的军令状，结果五个月把自己彻底榨干。一旦发现她并不强求上班，加上他 2021 年初离职休整、她熬过团队动荡，<b>抽掉双人工作高压之后，两个人很可能会迎来半年到一年半的回暖期</b>——就像 2019 年秋冬轻松期或元旦去敦煌那样，日常陪伴其实并不差。</p></div>
 
-    <div class="card event"><span class="tag her">真瓶颈 · 两个跨不过的硬坎</span>
-      <h3>共同兴趣 ≠ 实时反馈，包容也有阶段悖论</h3>
-      <p><b>① 共同兴趣改不了“实时反馈的质感”：</b>一起看展、旅行、追剧能增加共同活动，但改不了一个人接收信息与即兴抛梗接梗的底层回路；当她带着“为了达标”的心态去补共同兴趣时，反而会放大她的“被考核感”与他的“刻意感”（2021-07-07 自述：“有趣很难设计，是由抑制不住产生的”）。</p>
-      <p style="margin-top:8px"><b>② 工作狂人格对“折腾”的包容在恋爱期与婚姻期是两回事：</b>恋爱期经济与居住独立，自由创作甚至正是吸引她的闪光点；但进入同居、财务绑定、见家长的现实结算期后，高责任感、强规划的工作狂对伴侣“折腾”的长期包容，往往隐含两个不成文条件之一——要么折腾跑出可见成果与自我掌控感，要么伴侣在后方提供极高密度的<b>全职情绪兜底与生活张罗</b>。悖论在于：她越拼命工作、越包容你折腾，对“回家被热烈惦记”的需求越重，而这恰恰撞在他的原生家庭压力反射与“兼职爱人”蓝图上。</p></div>
+    <div class="card event"><span class="tag her">两个跨不过的硬坎</span>
+      <h3>共同兴趣改不了接梗节奏，包容也有保质期</h3>
+      <p><b>① 共同兴趣改不了平时聊天的质感：</b>一起看展、旅行、追剧能增加共同活动，但改不了一个人日常即兴抛梗接梗的本能反应。如果她带着“为了达标”的心态去培养兴趣，反而会放大她的“被考核感”和他的“刻意感”。</p>
+      <p style="margin-top:8px"><b>② 工作狂的“包容折腾”在恋爱期和婚姻期是两回事：</b>谈恋爱时经济和居住独立，自由创作甚至很吸引她；但进入同居、财务绑定、见家长的阶段后，高责任感、爱拼搏的工作狂很难无限期包容另一半“折腾”——要么折腾出可见成果，要么就在家里提供很高密度的情绪兜底和生活张罗。她越拼命工作、越包容他折腾，回家后就越渴望被热烈惦记，而这恰恰会撞上他最容易觉得有压力的地方。</p></div>
   </div>
 
   <div class="chain" id="outlookChain"></div>
   <div class="card loop-note" id="outlookNote"></div>
 
-  <div class="verdict">比“要不要继续”更有价值的发现：他当年承受最猛烈的五个月痛苦，有相当大一部分根本不是她强加的，而是他在沉默中自己脑补出“好男友应该有的世俗标准”，独自替她执行，最后再把账算到关系头上。就长期契合度而言，强行继续大概率只是推迟分手或换来一段意难平的务实关系；但真正该带去下一段关系的教训是——困住你的很多时候不是伴侣的要求，而是那个从未向对方核实过的“应该”。</div>
+  <div class="verdict">比“要不要继续”更值得记下的发现是：他当年最痛苦的那五个月，有很大一部分根本不是她逼的，而是他在沉默里自己脑补出“好男友应该有的世俗标准”，默默替她执行，最后又把账算到了关系头上。困住人的很多时候不是伴侣的要求，而是那个从未向对方核实过的“应该”。</div>
 </section>
 
 <section id="method">
-  <div class="kicker">附 · 方法、口径修正与局限</div>
-  <h2 style="font-size:clamp(1.375rem,1.1rem + 1vw,1.625rem)">这份分析能证明什么，不能证明什么</h2>
+  <div class="kicker">附 · 关于数据与局限</div>
+  <h2 style="font-size:clamp(1.375rem,1.1rem + 1vw,1.625rem)">数据来源、统计口径与参考文章</h2>
   <ul class="method">
-    <li><b>原始语料</b>：微信导出 JSON 全量 70,943 条（2019-01-20 至 2021-02-21），按时间戳与序列号严格排序；文本 62,825 条（meowty 34,329 / Shuo 28,496），表情包 3,868、图片 2,864、链接/引用/转账等 815、语音 272、视频 140。</li>
-    <li><b>归一化口径（重要修订）</b>：因双方文本量存在 20.5% 差异（2020-11 达 41%），第 03 章所有月度比率指标（广义笑声、显性问号、广义提问、猫语）及第 05 章话题场域均按<b>每千条文本消息（‰）</b>归一化；表情包按<b>占总消息百分比（%）</b>计算。样本总量低于 100 条的月份（2019-06/07、2021-02）在比率折线图中留白断开，防止极小样本拉偏坐标轴。</li>
-    <li><b>关键数据纠偏</b>：① 全量“爱你”实际为 <b>0 次</b>（此前“1 次”系 Filco 键盘段子“小可[爱你]是小可怜”误匹配）；② Shuo 正常语境下最后一次“哈哈”在 <b>2020-08-19</b>，早于 9·27 整整 39 天，且 2020 上半年伴随表情包替代、2020Q4 双方笑声率同步下滑；③ 2021-01-26 她列的三条假设针对的是“共同旅行”，而非“异地模式”。</li>
-    <li><b>跨源交叉印证与线下补充</b>：综合对比了 <a href="https://jon.observer/blog/2019/04/29/feeling-pain/" target="_blank" rel="noopener">《Remember the Pain》</a>（2019-04）、<a href="https://jon.observer/blog/2020/08/23/soulmate/" target="_blank" rel="noopener">《ソウルメイト》</a>（2020-08）、<a href="https://jon.observer/blog/2021/03/18/the-latter-half-of-the-nineth-round/" target="_blank" rel="noopener">《九局下半》</a>（2021-03）、<a href="https://jon.observer/blog/2021/09/10/a-fictional-history-of-my-family/" target="_blank" rel="noopener">《我家的虚构历史》</a>（2021-09）、<a href="https://jon.observer/blog/2025/09/15/an-analyze-aid-by-AI/" target="_blank" rel="noopener">《一次AI帮助下的情感复盘运动》</a>（2025-09）以及 <a href="https://jon.observer/thought/" target="_blank" rel="noopener">jon.observer/thought/</a> 2019–2025 全量实时想法存档；第 11 章另结合当事人补充的分手线下表态（共同兴趣与对“折腾”的包容）进行反事实推演。时间越近的实时文本权重越高，以防事后记忆重构。</li>
-    <li><b>固有局限</b>：线下相处与多次关键电话（如 2019-03-24、9·27 见面、国庆东极岛、1-25 机场快轨）无文字录音；博客与想法存档全系 Shuo 单方视角，因此更须严格以聊天原文保护 meowty 一侧的真实声音。记录止于 2021-02-21 下午星巴克见面，之后发生的一切不在数据范围内。</li>
+    <li><b>原始记录</b>：微信导出 JSON 共 70,943 条（2019-01-20 至 2021-02-21），按时间戳和序列号严格排序；其中文字 62,825 条（meowty 34,329 / Shuo 28,496），表情包 3,868、图片 2,864、链接/引用/转账等 815、语音 272、视频 140。</li>
+    <li><b>换算口径</b>：因为两个人发文字的总量相差 20.5%（2020 年 11 月达 41%），第 03 章所有月度指标和第 05 章话题统计都按<b>每千条文字（‰）</b>换算；表情包按<b>占总消息百分比（%）</b>计算。样本不到 100 条的月份（2019-06/07、2021-02）在折线图里断开留白。</li>
+    <li><b>参考文章</b>：<a href="https://jon.observer/blog/2019/04/29/feeling-pain/" target="_blank" rel="noopener">《Remember the Pain》</a>（2019-04）、<a href="https://jon.observer/blog/2020/08/23/soulmate/" target="_blank" rel="noopener">《ソウルメイト》</a>（2020-08）、<a href="https://jon.observer/blog/2021/03/18/the-latter-half-of-the-nineth-round/" target="_blank" rel="noopener">《九局下半》</a>（2021-03）、<a href="https://jon.observer/blog/2021/09/10/a-fictional-history-of-my-family/" target="_blank" rel="noopener">《我家的虚构历史》</a>（2021-09）、<a href="https://jon.observer/blog/2025/09/15/an-analyze-aid-by-AI/" target="_blank" rel="noopener">《一次AI帮助下的情感复盘运动》</a>（2025-09），以及 <a href="https://jon.observer/thought/" target="_blank" rel="noopener">jon.observer/thought/</a> 2019–2025 随笔存档。另结合分手阶段线下沟通的两条补充信息（培养共同兴趣与包容“折腾”）做第 11 章推演。</li>
+    <li><b>数据边界</b>：线下相处和几次关键电话（比如 2019-03-24、9·27 见面、国庆东极岛、1-25 机场快轨）没有文字记录；博客和随笔全都是 Shuo 单方视角，因此正文尽量多引用 meowty 的微信原话来保持平衡。记录停在 2021 年 2 月 21 日下午星巴克见面，之后的事不在这份数据范围内。</li>
   </ul>
 </section>
 
 <div class="finale">
-  <p class="big">错位是底子，双人倦怠是催化剂，抽离与沉默是引信，而原生家庭是底座。</p>
-  <p>她并非安于枯燥日常，他也不是冷漠无动于衷：只是当两个人都被 2020 秋冬的高压工作榨干时，她需要被在乎与共同体验世界，他需要靠语言机锋对抗无聊与父母式婚姻的阴影。心理的抽离早于 9·27 就已开始，未发出的长信与下不了的决心把可谈的缝隙拖成了死结。</p>
-  <p>记录结束在约咖啡厅的下午——至少在最后几次长谈里，两个人都足够坦诚，也给了彼此足够清醒的镜子。</p>
+  <p class="big">翻完这七万条记录，很难说谁对谁错。</p>
+  <p>她从来不是安于平淡日常的人，他也不是冷漠无动于衷。只是当两个人同时被 2020 年秋冬的高压工作榨干时，她需要被在乎和一起出门看世界，他需要靠即兴接梗抵抗无聊和原生家庭留下的阴影。心里往外撤开始得比 9 月大吵早得多，没发出的长信和下不了的决心，把原本还能早点说开的事拖了整整四个月。</p>
+  <p>记录停在约咖啡厅见面的那个下午——至少在最后几次长谈里，两个人都足够坦诚，也给了彼此一面很清醒的镜子。</p>
 </div>
 
 </main>
@@ -608,20 +606,20 @@ function el(tag,attrs,parent){var n=document.createElementNS("http://www.w3.org/
   for(var k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n}
 function fmt(n){return n.toLocaleString("zh-CN")}
 
-/* ---- 四处张力 ---- */
+/* ---- 四件事 ---- */
 var MIS=[
- {t:"抗无聊路径与亲密剧本不同：体验世界 vs 语言机锋",
-  b:"两人都讨厌枯燥重复，但充电路径相反：meowty 是外向体验型，靠一起出门、旅行、见朋友和对人本身的情绪共情获得能量；Shuo 是内向观察型，靠语言机锋、新鲜观点和“能记录分享到网上的 sparkle”对抗无聊。",
-  e:"<b>交叉证据</b>：2020-10-19 她亲口说“环境越单一越重复越干瘪”，并非享受平淡；2020-08-08 她先指出“第一段吸引我的那个一直在创作的你很少见了”。另一边，他不仅在 2019-02-25 以「听不见电台」的“我们可能是 Soulmates”开场，还在 2021-01-26 坦言期待“能分享到网上的 sparkle”，被她一针见血点破为“打卡式体验”。话题归一化后，两人聊“吃喝”（她 53.8‰ vs 他 55.4‰）与“工作”（20.5‰ vs 18.7‰）几乎无差——分歧不在聊什么，而在如何把日常转化为亲密感。"},
- {t:"外部重锤：2020 下半年的双人同步职业倦怠",
-  b:"最甜的半年（2019-08 至 2020-01）恰逢 Shuo 辞职独旅后的无压 Gap Year；而关系急转直下的 2020-08 至 2021-01，恰逢两人同时陷入高强度职场危机，电量同步见底。",
-  e:"<b>交叉证据</b>：2020-08-28 他结束长达一年“越到后面越拧巴”的待业与刷题面试，入职极度抵触的加班新公司（10-25 thought 记“步入恶性循环”，9-15 后停跑三个月，次年 1-29 走解职流程）；同期 10–11 月她也深陷“9924”加班与团队动荡，密集喊“我要辞职/心累/难过”。聊天中职场倦怠词频从 2020-02~07 的（他 7 / 她 7）飙升至 2020-08~12 的<b>（他 42 / 她 64）</b>。她要情绪兜底，他要抽离现实的火花，两个耗竭的人互相索要对方此刻最给不起的能源。"},
- {t:"投入不对称的动态反转：不是冷漠退场，是高耗能硬撑",
-  b:"静态汇总会制造“她独自撑着对话、他冷漠退后”的假象；把数据拆到月度并归一化后，2020 下半年反而是他发起对话追平甚至反超、显性提问率飙升至她的两倍多。",
-  e:"<b>交叉证据</b>：沉默 6 小时后重启对话，2019-12 至 2020-07 确实是她明显主导（194 vs 133）；但 2020-08（20/19）、11（19/15）、12（20/18）均是他发起更多。2020-11 按每千条文本归一化，他的显性问号率（32.3‰ vs 12.8‰）和广义提问率（92.6‰ vs 65.7‰）均显著高于她，印证了他说的“特地设问问你的观点”。但内心的疑虑与疲惫从不说出口，而 1-15“自己吃红豆爸爸糖却推她去盒马买高仿”的表达又呈现为情感钝感——投入错配，耗竭无声。"},
- {t:"抽离远早于 9·27，沉默与难下决心拖垮了窗口",
-  b:"9·27 不是“本来还能磨合、却突然被恐惧毁掉”的唯一分水岭。早在 2019-09 日记就已记下 Common Grounds，2020 年 8 月起多重心理抽离已全面展开，11 月初更已在公开想法里转向“向外广播”。",
-  e:"<b>交叉证据</b>：他的“哈哈”早在 2020-02 就跌至个位数，最后一次正常“哈哈”在 <b>2020-08-19</b>（早于 9·27 整整 39 天），且 2020Q4 她的笑声率同样腰斩（59.1‰ → 27.4‰）。8-24 他写结婚是否“止步于局部最优”，9-16 忘她生日当天写“希望有志同道合者互相安利”，9-27 她发去《亲密关系》求共读甚至愿看心理医生，国庆东极岛再次痛哭并约定努力；但 11-03 他已在 thought 写“恋爱场筛人/向外广播”。真正拖住他的不是“不敢惹她爆发”，而是“真心投入过太可惜、下不了决心”。"}];
+ {t:"两个人都怕无聊，只是解闷的方式拧着",
+  b:"meowty 外向充电，靠一起出门、旅行、见朋友和被真诚惦记获得能量；Shuo 内向观察，靠即兴接梗、新鲜观点和“能记录下来发到网上的精彩瞬间”对抗无聊。",
+  e:"<b>具体依据</b>：2020 年 10 月 19 日她亲口说“环境越单一越重复越干瘪”，8 月 8 日也是她先说“之前吸引我的那个一直在创作的你很少见了”。另一边，他刚认识一个月就在「听不见电台」简介里写下“我们可能是 Soulmates”，分手夜也坦言期待“能分享到网上的 sparkle”，被她点破像在“打卡一种体验”。其实两人聊“吃喝”（她 53.8‰ vs 他 55.4‰）和“工作”（20.5‰ vs 18.7‰）差不多一样多，差别在于怎么把日常聊出亲近感。"},
+ {t:"2020 年下半年，两个人同时撞上工作崩盘",
+  b:"最甜的半年（2019-08 到 2020-01）刚好赶上 Shuo 辞职独旅后的 Gap Year；急转直下的 2020-08 到 2021-01，则是两个人同时陷进严重的工作高压里。",
+  e:"<b>具体依据</b>：2020 年 8 月 28 日他结束一年越待越拧巴的待业，进了一家极讨厌的加班公司（10 月底在随笔里写“步入恶性循环”，9 月中旬后停跑三个月，次年 1 月底走解职流程）；同期 10–11 月她也陷进“9924”连轴加班和团队动荡，反复喊“我要辞职 / 心累 / 难过”。喊累辞职的词频从上半年的（他 7 / 她 7）飙到了 8–12 月的<b>（他 42 / 她 64）</b>。她需要有人稳稳兜底，他需要新鲜火花透透气——两个没电的人都在向对方要此刻给不起的东西。"},
+ {t:"后期不是他冷漠躲着，而是他在硬撑着找话",
+  b:"只看两年总次数，容易以为是她独自撑着对话、他冷漠退后；按月拆开再换算成比例后，2020 年下半年反而是他先开口追平反超、问问题更密。",
+  e:"<b>具体依据</b>：沉默 6 小时后先开口，2019-12 到 2020-07 确实是她多得多（194 vs 133）；但 2020-08（20/19）、11（19/15）、12（20/18）都是他主动更多。2020 年 11 月按每千条文字算，他的显性问号率（32.3‰ vs 12.8‰）和全部疑问句比例（92.6‰ vs 65.7‰）都明显高于她。只是心里的疲惫和疑虑从不说出口，加上 1 月 15 日“自己吃爸爸糖却叫她去盒马买高仿”这种瞬间，外在看出来依然很伤人。"},
+ {t:"心凉得比 9 月大吵早得多，下不了决心拖了四个月",
+  b:"早在 2019 年 9 月刚复合见面的日记里，他就在担心共同话题；2020 年 8 月起心理退缩已经全面开始，11 月初已经在公开随笔里向外找同频者了。",
+  e:"<b>具体依据</b>：他的“哈哈”从 2020 年 2 月起就跌到了个位数，最后一次正常发“哈哈”在 <b>2020 年 8 月 19 日</b>（比 9·27 大吵早 39 天），年底她的笑声比例也腰斩了（59.1‰ → 27.4‰）。8 月 24 日他在想结婚是不是“止步于局部最优”，9 月 16 日忘了她生日当天还在写“希望有志同道合者互相安利”，9·27 她发《亲密关系》求一起读、国庆哭完又努力了三个月，但 11 月 3 日他已经在随笔里写“恋爱场筛人/向外广播”。真正拖住他的，是“真心投入过太可惜、下不了决心”。"}];
 var misCard=document.getElementById("misCard");
 function showMis(i){var x=MIS[i];
   misCard.innerHTML="<h3>"+x.t+"</h3><p>"+x.b+"</p><p class='evidence'>"+x.e+"</p>";
@@ -632,17 +630,17 @@ showMis(0);
 /* ---- 时间线柱状图 ---- */
 var PHASES=[
  {name:"① 相识与初裂",range:"2019-01 – 03",from:0,to:2,
-  text:"1-20 加好友当晚热聊；2–3 月每月 3,100–3,500 条，他的消息较长（10.9→9.6 字），展示创作欲、寄明信片、查她的人人网。2-19 他在 thought 记下因原生家庭阴影“找女友标准奇高，用极其谈得来抵消吵架预期”；2-25 建「听不见电台」写下“我们可能是 Soulmates.”。3-08 出现「一会各表」，3-24 他问 “are we good now?”，她说“有些事情我们没处理好”，转电话谈。"},
- {name:"② 挫败冷却与独旅",range:"2019-04 – 07",from:3,to:6,
-  text:"并非云淡风轻的“状态不明”：4 月初她委婉冷却，消息骤降至 234 / 132 / 46 / 0 条。4-29 他写下《Remember the Pain》，称经历了“这辈子最痛的现在”，剖析自己“依然没法放松、缺失独立人格、不会聊天”，随后辞职并于 7 月底赴日本长途独旅。"},
- {name:"③ 八月逆转与无压热恋",range:"2019-08 – 2020-01",from:7,to:12,
-  text:"8-05 她问“什么时候回来呀”破冰；8-11 凌晨她说“我想你了，对不起啊”，促成“八月大逆转”。9–12 月每月 4,300–5,962 条（10 月峰值），他正处于无工作压力的 Gap Year，时间与情绪带宽充沛。但《九局下半》揭露，他翻看 9 月回国首次再见面的日记时，其实那时就已在担忧 Common Grounds；12 月起她主导发起对话，他的“哈哈”开始下滑，表情包占比同步走高。"},
- {name:"④ 疫情待业与媒介切换",range:"2020-02 – 07",from:13,to:18,
-  text:"2 月受疫情与春节影响跌至 1,029 条，3–7 月维持在 1,760–3,086 条。这一阶段他的“哈哈”断崖跌至每月 3–10 条，但表情包占比飙升至 11%~18%（她的 2~4 倍），处于“表情包替代打字笑”的媒介切换期。更深的变化在线下：长达一年的待业与反复面试受挫让他觉得后半段 Gap “过得挺拧巴”，创作输出收缩——埋下了 8-08 她感到“吸引我的那个样子很少见了”的伏笔。"},
- {name:"⑤ 双人高压、两次爆发与双向冷却",range:"2020-08 – 12",from:19,to:23,
-  text:"8-03 朋友分手、8-08 两人互诉吸引力变淡、8-19 他发出最后一条正常“哈哈”、8-23 发《ソウルメイト》、8-24 思索“局部最优”、8-28 入职高压新公司。随后三连震荡：9-16 补救被遗忘的生日；9-27 她在微信提“我们分开吧”并递出《亲密关系》求共读，他称要写长文却拖更四个月；国庆东极岛她海边痛哭，“十一沟通”约定一起努力。10–11 月双方同步职场崩盘（她“9924”频喊辞职，他停跑三个月、步入恶性循环）；11-03 他已在 thought 写“恋爱场筛人/向外广播”。11 月消息冲到 5,152 条、他发起与提问率双双反超，但两人笑声率与表情包同步塌陷。"},
- {name:"⑥ 爸爸糖触发与最诚实的收尾",range:"2021-01 – 02",from:24,to:25,
-  text:"1-09 他在 thought 给自己发“合理表达没错”的许可证。1-15 他炫耀自己吃了红豆爸爸糖却回她“盒马可以买高仿”；1-16 触发摊牌，她一次性说“微信我删了，有事打电话”（次晚即发回文章）。1-17/18 她指出“努力了三个月，不是我没输入，是你不关心”，他承认“下不了决心”。1-25/26 机场快轨与深夜长谈最为诚实：她针对“东极岛+敦煌共同旅行”列出三假设，并一针见血点破他的“打卡式浪漫”与“窄化效应”。1-29 他收到公司解职流程；2-21 永辉星巴克见面，记录结束。"}];
+  text:"1 月 20 日加好友当晚热聊；2–3 月每月 3,100–3,500 条，他消息写得更长（10.9→9.6 字），展示创作欲、寄明信片、查她的人人网。2 月 19 日他在随笔里记下原生家庭阴影让他“用极其谈得来抵消对吵架的预期”；2 月 25 日建「听不见电台」写下“我们可能是 Soulmates.”。3 月 8 日记下「一会各表」（同一次约会两人感受不同）；3 月 24 日他问 “are we good now?”，她说“有些事情我们没处理好”，转电话谈后冷却。"},
+ {name:"② 闹僵冷却与独旅",range:"2019-04 – 07",from:3,to:6,
+  text:"4 月初她委婉冷却，消息骤降到 234 / 132 / 46 / 0 条。4 月 29 日他写下《Remember the Pain》，说经历了“这辈子最痛的现在”，反思自己“依然没法放松、缺失独立人格、不会聊天”，随后辞职并在 7 月底独自去日本长途旅行。"},
+ {name:"③ 八月复合与无压热恋",range:"2019-08 – 2020-01",from:7,to:12,
+  text:"8 月 5 日她主动问“什么时候回来呀”破冰；8 月 11 日凌晨发来“我想你了，对不起啊”，两人复合。9–12 月每月 4,300–5,962 条（10 月最高），当时他刚好在无工作压力的 Gap Year，时间和心情都宽裕。不过他在《九局下半》里回忆，翻看 9 月刚复合见面的日记时，其实那时候就已经在担心共同话题了；12 月起她先开口变多，他的“哈哈”开始变少，表情包占比同步涨起来。"},
+ {name:"④ 疫情待业与换表情包",range:"2020-02 – 07",from:13,to:18,
+  text:"2 月受疫情和春节影响降到 1,029 条，3–7 月维持在 1,760–3,086 条。这一阶段他的“哈哈”跌到每月 3–10 条，但表情包占比飙到 11%~18%（是她的 2~4 倍），属于“用表情包替代打字笑”。线下的变化更要紧：长达一年的待业和反复面试受挫让他觉得后半段 Gap “过得挺拧巴”，创作输出收缩——埋下了 8 月 8 日她说“吸引我的那个样子很少见了”的伏笔。"},
+ {name:"⑤ 双人高压、两次爆发",range:"2020-08 – 12",from:19,to:23,
+  text:"8 月 3 日朋友分手、8 月 8 日两人互诉吸引力变淡、8 月 19 日他发出最后一条正常“哈哈”、8 月 23 日发《ソウルメイト》、8 月 24 日想“局部最优”、8 月 28 日入职高压新公司。紧接着三连震荡：9 月 16 日补救被遗忘的生日；9 月 27 日她在微信提“我们分开吧”，当晚又发来《亲密关系》求一起读，他说要写长文却拖了四个月；国庆东极岛她海边痛哭，两人约定一起努力。10–11 月两个人同时陷进工作崩盘（她“9924”频喊辞职，他停跑三个月）；11 月 3 日他已经在随笔里写“恋爱场筛人/向外广播”。11 月消息冲到 5,152 条，他主动发起和提问率都反超了她，但两个人的笑声和表情包一起往下掉。"},
+ {name:"⑥ 爸爸糖与最诚实的收尾",range:"2021-01 – 02",from:24,to:25,
+  text:"1 月 9 日他在随笔里给自己松绑：“合理表述自己的想法没错，即使会伤到别人”。1 月 15 日他自己吃了红豆爸爸糖却回她“盒马可以买高仿”；16 日摊牌分手，她一次性说“微信我删了，有事打电话”（次晚就发回文章恢复了联系）。17–18 日她说“努力了三个月，不是我没输入，是你不关心”，他承认“下不了决心”。25–26 日机场快轨和深夜长谈最坦诚：她聊到东极岛和敦煌两次共同旅行的三假设，并点破他的“打卡式体验”和“窄化效应”。29 日他收到公司解职流程；2 月 21 日下午星巴克见面，记录到此为止。"}];
 var svg=document.getElementById("volChart"),W=960,H=340,L=56,R=12,T=16,B=44,MAX=6000;
 var iw=W-L-R,ih=H-T-B,slot=iw/D.length;
 [0,2000,4000,6000].forEach(function(v){var y=T+ih-ih*v/MAX;
@@ -665,9 +663,9 @@ function selectMonth(i){var d=D[i];
   bars.forEach(function(g,j){g.style.opacity=(j===i)?1:.45});
   detail.innerHTML=
    "<div><small>月份</small><b>"+d.m+"</b></div>"+
-   "<div><small>消息总量（她 / 他）</small><b>"+fmt(d.total)+"（<span class='her'>"+fmt(d.me)+"</span> / <span class='him'>"+fmt(d.u)+"</span>）</b></div>"+
-   "<div><small>6h 重启发起 · 表情包占比</small><b>"+(d.total?"<span class='her'>"+d.i6me+"</span>/<span class='him'>"+d.i6u+"</span> 次 · "+d.stkme+"%/"+d.stku+"%":"—")+"</b></div>"+
-   "<div><small>广义笑声率 她/他 · 夜间占比</small><b>"+(d.total>=100?d.blme+"‰ / "+d.blu+"‰ · "+Math.round(d.night*100)+"%":"样本极小")+"</b></div>";}
+   "<div><small>总消息数（她 / 他）</small><b>"+fmt(d.total)+"（<span class='her'>"+fmt(d.me)+"</span> / <span class='him'>"+fmt(d.u)+"</span>）</b></div>"+
+   "<div><small>6h 后先开口 · 表情包占比</small><b>"+(d.total?"<span class='her'>"+d.i6me+"</span>/<span class='him'>"+d.i6u+"</span> 次 · "+d.stkme+"%/"+d.stku+"%":"—")+"</b></div>"+
+   "<div><small>笑声比例 她/他 · 深夜占比</small><b>"+(d.total>=100?d.blme+"‰ / "+d.blu+"‰ · "+Math.round(d.night*100)+"%":"样本极小")+"</b></div>";}
 var phaseBtns=document.getElementById("phaseBtns"),phaseText=document.getElementById("phaseText");
 PHASES.forEach(function(p,i){var b=document.createElement("button");
   b.innerHTML=p.name+"<br><small>"+p.range+"</small>";b.setAttribute("aria-pressed","false");
@@ -678,20 +676,20 @@ function showPhase(i){var p=PHASES[i];
   phaseText.innerHTML="<h3>"+p.name+" <small>"+p.range+"</small></h3><p>"+p.text+"</p>";}
 selectMonth(22);showPhase(4);
 
-/* ---- 归一化指标双线图 ---- */
+/* ---- 双线图 ---- */
 var METRICS={
- laughter:{u:"blu",me:"blme",unit:"每千条文本中广义笑声标记（哈哈/嘿嘿/😂/[捂脸]）出现率（‰）",
-  insight:"<b>笑声撤退不是单侧的，也不是 9·27 才开始。</b>他的广义笑声率从 2019-09 的 86.9‰ 持续滑落至 2020-02 的 20.1‰、2020-08 的 9.7‰（已接近谷底）；而<b>她的广义笑声率在 2020-10~12 同样腰斩</b>（从 8 月 59.1‰ 跌到 11 月 27.4‰，10-19 她自述“挺久笑不出来了”）。原报告只看绝对条数，错把高聊天量当成了“她笑声始终保持高位”。"},
+ laughter:{u:"blu",me:"blme",unit:"每千条文字里带笑声（哈哈/嘿嘿/😂/[捂脸]）的比例（‰）",
+  insight:"<b>两个人的笑声都在往下掉，而且他比 9·27 早得多就凉了。</b>他的笑声比例从 2019 年 9 月的 86.9‰ 一路掉到 2020 年 2 月的 20.1‰、8 月的 9.7‰；<b>她在 2020 年 10–12 月也直接腰斩</b>（从 8 月 59.1‰ 跌到 11 月 27.4‰，10 月 19 日她自己说“挺久笑不出来了”）。"},
  sticker:{u:"stku",me:"stkme",unit:"表情包占当月全部消息的百分比（%）",
-  insight:"<b>一条揭开两段式机制的关键新曲线。</b>2019-12 至 2020-07，在他打字“哈哈”锐减的同时，他的表情包占比从 1.3%（2019-08）暴涨至 <b>10.4%~17.8%</b>（是她的 2~4 倍），说明 2020 上半年很大一部分是“用表情包替代打字笑”。真正双双撤退发生在 <b>2020-08 之后</b>：他的表情包占比从 7 月的 11.4% 一路跌至 12 月的 3.3%，她也同步从 6.6% 跌至 2.8%。"},
- qmark:{u:"qmu",me:"qmme",unit:"每千条文本中含显性问号（? / ？）的比例（‰）",
-  insight:"<b>归一化后结论直接反转：2020 下半年提问密度更高的反而是他。</b>2020-09 至 12，他的显性问号率冲至 <b>30.4 / 41.5 / 32.3 / 34.6‰</b>，几乎是她（17.9 / 23.8 / 12.8 / 19.2‰）的两倍。这直接印证了他 1-18 的自述：“我经常会主动特地设问问你的观点”——后期他并非懒得搭理，而是在焦虑中高频设问、试图拉出火花。"},
- qma:{u:"qmau",me:"qmame",unit:"每千条文本中含问号或句末疑问语气词（吗/呢/嘛/么）的比例（‰）",
-  insight:"<b>即便放宽到全部中文口语疑问句，趋势依然反转。</b>2019 年确实是她显著高于他（60–93‰ vs 37–42‰）；但从 2020-03 起他的提问率快速爬坡，到 <b>2020-11 达到 92.6‰ vs 她 65.7‰</b>、2020-12 达到 86.6‰ vs 72.5‰。此前报告称“2020-11 她的提问密度高于他（202 vs 145）”，是因为直接画了绝对条数而忽略了她当月文本量多 41%。"},
- cat:{u:"catu",me:"catme",unit:"每千条文本中含猫语（喵 / 呜呜）的比例（‰）",
-  insight:"<b>双方的“可爱撒娇模式”在 2020-08 同步退潮。</b>她的高峰在 2019-11 至 2020-04（22–33‰），他也在 2020-02 至 07 同步升至 14–18‰ 配合呼应；但 <b>2020-08 起他的猫语骤降至 0.5–2.0‰</b>，她的猫语也在 10–12 月腰斩至 6.8–10.8‰。"},
- len:{u:"lenu",me:"lenme",unit:"每条文本消息平均字数（字）",
-  insight:"<b>他的字数呈 U 型曲线：追求期长 → 舒适日常短 → 后期分析解释变长。</b>追求期 10.9 字（2019-02）→ 2020 春夏 6.0–6.3 字的松弛短句 → 2020-08 起回升至 8.0–9.0 字，2021-01 长谈月达 10.2 字。变长不是亲密升温，而是信息铺陈、解释与概念化变多。"} };
+  insight:"<b>2020 年上半年他只是换了种方式笑。</b>2019-12 到 2020-07，他打“哈哈”变少的同时，表情包占比从 1.3% 涨到 <b>10.4%~17.8%</b>（是她的 2~4 倍）。真正双双冷下来是在 <b>2020 年 8 月以后</b>：他的表情包从 7 月的 11.4% 跌到 12 月的 3.3%，她也跟着从 6.6% 跌到 2.8%。"},
+ qmark:{u:"qmu",me:"qmme",unit:"每千条文字里带显性问号（? / ？）的比例（‰）",
+  insight:"<b>2020 年下半年问号更密的反而是他。</b>9 到 12 月，他的问号比例冲到 <b>30.4 / 41.5 / 32.3 / 34.6‰</b>，几乎是她（17.9 / 23.8 / 12.8 / 19.2‰）的两倍——印证了他后来在微信里说的：“我经常会主动特地设问问你的观点”。"},
+ qma:{u:"qmau",me:"qmame",unit:"每千条文字里带问号或句末疑问词（吗/呢/嘛/么）的比例（‰）",
+  insight:"<b>把所有口语疑问句都算上，结果还是他更高。</b>2019 年确实是她远高于他（60–93‰ vs 37–42‰）；但 2020 年 3 月起他一路爬坡，到 <b>11 月达到 92.6‰ vs 她 65.7‰</b>，12 月是 86.6‰ vs 72.5‰。"},
+ cat:{u:"catu",me:"catme",unit:"每千条文字里带猫语（喵 / 呜呜）的比例（‰）",
+  insight:"<b>两个人的撒娇模式在 2020 年 8 月一起退潮。</b>她的高峰在 2019-11 到 2020-04（22–33‰），他也在 2020-02 到 07 配合到 14–18‰；但 <b>8 月起他的猫语掉到 0.5–2.0‰</b>，她在 10–12 月也腰斩到 6.8–10.8‰。"},
+ len:{u:"lenu",me:"lenme",unit:"每条文字消息的平均字数（字）",
+  insight:"<b>他的字数呈 U 型变化：追求期长 → 熟络后变短 → 后期解释变长。</b>追求期 10.9 字（2019-02）→ 2020 春夏 6.0–6.3 字的松弛短句 → 2020 年 8 月起回升到 8.0–9.0 字，2021 年 1 月长谈月达到 10.2 字。变长代表解释和剖析变多，谈不上升温。"} };
 var lineSvg=document.getElementById("lineChart");
 function drawMetric(key){var cfg=METRICS[key];
   document.getElementById("metricUnit").textContent=cfg.unit;
@@ -728,16 +726,16 @@ drawMetric("laughter");
 
 /* ---- 视角切换 ---- */
 var VIEWS={
- both:"两人都厌倦单调，却走在不同路径上：她靠共同体验世界与情绪共情充电，他靠语言机锋与可记录的火花抵抗无聊与原生家庭阴影。2020 秋冬双人同步高压倦怠，让两种需求彻底互相排斥。",
- her:"以她的体验看：我一开始是被创作着、鲜活的你吸引的；后来你淡了、忘了我生日、在博客公开给关系判分；9·27 后我提议看书、看医生、认下“没输入”认真努力了三个月，换来的却是你一边加密设问、一边连爸爸糖都只顾自己吃——我像在参加一场永远不及格的考核。",
- him:"以他的体验看：我从没在回复和陪伴上缺席，后期甚至更频繁地发起对话、设问和安利新东西；但待业拧巴紧接着极度厌恶的高压工作榨干了我，关系又迟迟进不了“互相越来越喜欢”的正向循环。我害怕变成父母那种无话可说的婚姻，又因下不了决心而强撑表演，越撑越虚。"};
+ both:"两个人都讨厌单调重复，只是充电路径正好相反：她靠一起出门看世界和情绪回应，他靠即兴接梗、新鲜观点，再加上一层“防父母式吵架婚姻”的底线。2020 年秋冬两人同时被工作榨干，需求彻底撞车。",
+ her:"站她这边看：我最初是被一直创作、鲜活的你吸引的；后来你淡了、忘了我生日、在公开博客里给关系打分；9·27 之后我提议一起看书、去看心理医生，认下“没输入”认真努力了三个月，换来的却是你一边密集设问、一边连爸爸糖都只顾自己吃——我像在参加一场永远不及格的考核。",
+ him:"站他这边看：我从没在回复和陪伴上缺席，后期甚至更频繁地找她聊天、设问和安利东西；但一年待业拧巴紧接着极讨厌的高压工作榨干了我，关系又迟迟进不了“越来越喜欢”的状态。我害怕滑向父母那种无话可说的婚姻，又因为下不了决心只能硬撑表演，越撑越虚。"};
 var verdict=document.getElementById("viewVerdict");
 function showView(k){verdict.textContent=VIEWS[k];
   document.querySelectorAll("[data-view]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.view===k)});}
 document.querySelectorAll("[data-view]").forEach(function(b){b.onclick=function(){showView(b.dataset.view)}});
 showView("both");
 
-/* ---- 话题场域（每千条文本归一化 ‰） ---- */
+/* ---- 话题 ---- */
 var TOPICS=[
  ["吃喝",53.8,55.4],
  ["身体健康",27.9,24.8],
@@ -753,12 +751,12 @@ TOPICS.forEach(function(t){var div=document.createElement("div");div.className="
    "<div class='r'><i style='width:"+(t[2]/tmax*100)+"%'></i></div></div>";
   topicsEl.appendChild(div);});
 
-/* ---- 冲突与抽离四步 ---- */
+/* ---- 四步滑坡 ---- */
 var LOOP=[
- ["隐性落差浮现","早于 9·27 已显形，双向吸引力变淡","2019-09 首次重连日记他已记下 Common Grounds；2020-08-08 她先提出“吸引我的那个创作着的你很少见了”；8-19 他的“哈哈”归零，8-24 他反思结婚是否“止步于局部最优”，9 月密集在公开想法里构建亲密关系评分体系。"],
- ["两次爆发与错位修复","9·27 与国庆东极岛，她递出方案、他搁置剖析","9-16 忘生日余波未平，9-27 她在微信提“我们分开吧”，他称要翻日记写下来却当晚未去见她、次日拖更四个月；她当晚发去《亲密关系》甚至愿看心理医生。国庆东极岛她海边痛哭后，双方在“十一沟通”中约定一起努力。"],
- ["高压下的双轨平行","她努力三个月，他表面硬撑、内心向外广播","10–11 月两人同步陷入严重职场倦怠。她照着“增加输入”认真努力却感到被考核、10-19“挺久笑不出来了”；他表面保持高聊天量与高频设问，11-03 却已在 thought 写“恋爱场筛人/向外广播”，只是因“太可惜、下不了决心”迟迟不提分手。"],
- ["触发、拆穿与摊牌","1-15 爸爸糖撕开裂缝，1-25/26 最诚实复盘","1-09 他在 thought 拆掉“不能伤人”的心理闸门；1-15 炫耀自己吃了爸爸糖并回“盒马高仿”成了导火索。1-16 正式分手后，1-18 与 1-25/26 两次长谈反而是两年来最坦诚的沟通，双方把所有藏了一年的底牌彻底亮明。"]];
+ ["落差早早就露头","9 月大吵之前，两边吸引力都在变淡","2019 年 9 月刚复合见面日记里他就在担心共同话题；2020 年 8 月 8 日她先提出“吸引我的那个创作着的你很少见了”；8 月 19 日他的“哈哈”归零，8 月 24 日在随笔里想结婚是不是“止步于局部最优”，9 月接连在公开随笔里搭起了关系评分体系。"],
+ ["两次爆发与错位修补","9·27 与国庆东极岛，她递出梯子、他搁置长信","9·16 忘生日风波未平，9·27 她在微信提“我们分开吧”，他称要翻日记写清楚却当晚没去见她，长信拖了四个月没发；她当晚发去《亲密关系》甚至愿去看心理医生。国庆东极岛她海边大哭后，两人约定一起努力。"],
+ ["高压下的双轨并行","她努力三个月，他表面硬撑、心里向外广播","10–11 月两个人同时工作崩盘。她照着“增加输入”认真努力却越发觉得被考核，10 月 19 日说“挺久笑不出来了”；他表面保持高聊天量和密集提问，11 月 3 日却已经在随笔里写“恋爱场筛人/向外广播”，只是因为舍不得、下不了决心迟迟不提分手。"],
+ ["导火索与最诚实的摊牌","一块爸爸糖撕开裂缝，最后两次长谈把底牌摊开","1 月 9 日他在随笔里松开“不能伤人”的闸门；1 月 15 日买了爸爸糖自己吃还炫耀并回“盒马高仿”成了导火索。1 月 16 日分手后，18 日和 25–26 日两次长谈反而是两年里最坦诚的沟通，藏了一年的话全都说开了。"]];
 var loopEl=document.getElementById("loop"),loopNote=document.getElementById("loopNote");
 LOOP.forEach(function(s,i){var b=document.createElement("button");
   b.innerHTML="<span class='step'>"+(i+1)+"</span><b>"+s[0]+"</b><span>"+s[1]+"</span>";
@@ -770,42 +768,42 @@ showLoop(0);
 
 /* ---- 匹配度 ---- */
 var MATCH=[
- ["生活趣味与幽默","高","high","两年高频不倦、吃喝与吐槽节奏极合拍——这是关系能走过两年的地基，也是 2019 秋冬季最闪光的部分。"],
- ["夜间陪伴与响应","高","high","作息同步，22:00–02:00 占全部消息 29%；中位回复延迟同为 16 秒，75 分位上他甚至更稳定。"],
- ["日常 vs 抽离场景适配","中低","low","在无工作高压的 Gap Year 或新鲜共同旅行（如敦煌、天一阁）中状态明显更好；一旦落入高压通勤与枯燥日常，她需情绪兜底、他需智识抽离，矛盾急剧放大（注意：1-26 她谈的是共同旅行，“异地”仅是他 2025 年事后联想）。"],
- ["冲突修复与坦诚时机","中","mid","双方都具备深度沟通能力（2019-03-24、9-27 她递《亲密关系》、2021-01-18/26 长谈），但关键疑虑总被压抑与拖更——等 1 月摊牌时，心气与信任已耗尽。"],
- ["抗无聊路径与关系剧本","中低","low","两人都讨厌单调，但她靠共同体验外部世界与情绪共情充电，他靠语言机锋与可记录的 sparkle 充电，并把“极其谈得来”当作对抗父母式婚姻的硬底线。"],
- ["情感表达与可见关怀","低","low","全记录真正表达“爱你”为 0 次；她需要具体的被惦记与主动靠近，他习惯按“应该状态”执行、把耗竭咽回肚里，连爸爸糖这样的小事都演变成情感钝感的铁证。"]];
+ ["生活趣味与幽默","高","high","两年高频聊不腻，吃喝和吐槽节奏很合拍——这是能走过两年的底子，也是 2019 年秋冬最闪光的部分。"],
+ ["深夜陪伴与回消息","高","high","作息同步，晚上 22:00 到凌晨 2:00 占了全部消息的 29%；中位回复时间都是 16 秒，大部分时候他甚至更稳。"],
+ ["日常 vs 旅行状态","中低","low","在没有工作压力的 Gap Year 或一起出门旅行（敦煌、天一阁）时状态明显好得多；一回到高压通勤和枯燥日常，矛盾就迅速放大。"],
+ ["吵架修补与摊牌时机","中","mid","两个人都具备深度沟通的能力（2019-03-24、9·27 她递《亲密关系》、2021-01 长谈），但关键疑虑总被压住拖延，等 1 月摊开时心气已经耗光了。"],
+ ["解闷方式与关系期待","中低","low","两个人都怕单调，但一个靠出门体验和共情充电，一个靠即兴接梗和“可分享的火花”充电，还带着“必须极其谈得来”的防吵架底线。"],
+ ["情感表达与被惦记感","低","low","两年里真情表达“爱你”是 0 次；她需要看得见的惦记和主动靠近，他习惯按“应该做什么”闷头执行、把疲惫咽回肚里，连一块爸爸糖都演变成了伤人的导火索。"]];
 var mm=document.getElementById("matchMatrix");
 MATCH.forEach(function(r){var row=document.createElement("div");row.className="row";
   row.innerHTML="<div class='name'>"+r[0]+"</div><div class='level "+r[2]+"'>"+r[1]+"</div><div class='desc'>"+r[3]+"</div>";
   mm.appendChild(row);});
 
-/* ---- 启示 ---- */
+/* ---- 七点反思（统一第三人称） ---- */
 var LESSONS=[
- ["区分“真实伴侣”与“能发到网上的作品剧本”",
-  "1-26 她说得很准：“你有点像在打卡一个体验……每次我看到这种分享，觉得的不是对象有多好，而是分享人本身很有意思。”《HIMYM》的 Tracy 乃至《我家的虚构历史》里的绝妙机锋，都是带有<b>观众视角</b>的理想剧本。把真实的人放进“是否持续产出可记录 sparkle”的考核表里，再好的伴侣也会感到窒息。"],
- ["看见“抗无聊路径不同”，别把对方归类为“安于平淡”",
-  "她 10-19 自述外向型、环境单一会干瘪，1-26 也说不能老呆在家里。她并不是缺乏生命力或满足于枯燥重复，只是她通过<b>共同体验外部世界与情绪共情</b>来充电，你通过<b>语言机锋与概念观察</b>来充电。认出对方的充电方式，才不会把差异误判为“没有输入”。"],
- ["先问清楚“我还愿不愿意留下”，再谈“如何避免爆发”",
-  "事后把困局归因于“没拿到不爆发的保证”过于温和了。9·27 当晚她已经主动发去《亲密关系》甚至愿看心理医生，并不缺理性沟通的诚意；真正需要提前直面的，是 8 月“局部最优”和 11 月“向外广播”背后的根本犹疑——<b>如果内心已经不信磨合能长出想要的火花，拖着不提分手才是最大的消耗</b>。"],
- ["别在双人职场倦怠的谷底，用窄化视角给关系判死刑",
-  "2020 秋冬是你们同步被工作榨干的半年（你停跑三个月、次年 1 月解职；她“9924”频喊辞职）。正如她 1-26 提醒你的<b>“窄化效应”</b>：当人被高压困住时，极易把全部痛苦单向归因于亲密关系。未来遇到同类低谷，先区分“生活系统过载”和“伴侣本身不合适”。"],
- ["关心要可见，疲惫要直说，更别用轻佻掩盖抽离",
-  "“能量配给”可以解释为什么不想多跑一趟，但解释不了买了红豆爸爸糖自己吃还主动发消息、被问“我的呢”又回“盒马高仿”。<b>呈现即现实</b>：累到无法照顾时坦诚说出“我这周快撑不住了”，远比在冷感外壳下强行开玩笑更有尊严。"],
- ["直面原生家庭造出的“防御性高标准”",
-  "2019-02-19 你已经自己写破了真相：父母与亲戚的糟糕互动，逼得你“几乎一定要用极其谈得来的相处来抵消对于吵架的预期”。这套防线保护了你不重蹈父母的覆辙，但也让你把任何一点平淡、失语或分歧都当成灾难前兆——<b>把防线当底线，会不断收窄关系的容错率</b>。"],
- ["尊重伴侣的沟通主体性：写好的话要发给当事人，而不是只发到网上",
-  "9·27 你说要写清楚，却拖更四个月没发给她，反倒在 8–11 月把《ソウルメイト》、马斯洛金字塔、恋爱场筛人写在了公开空间。她读得懂、也在认真配合努力——下一次，把你最真实的不安与思考，第一时间直接交给坐在你对面的人。"]];
+ ["分清“真实的伴侣”和“能发到网上的作品剧本”",
+  "1 月 26 日她说得很准：“你有点像在打卡一个体验……每次我看到这种分享，觉得的不是对象有多好，而是分享人本身很有意思。”《老爸老妈的浪漫史》里的 Tracy 乃至《我家的虚构历史》里的绝妙接梗，都是带着<b>观众视角</b>的理想剧本。把活生生的人放进“能不能持续产出精彩瞬间”的考核表里，谁都会觉得窒息。"],
+ ["看清对方解闷的方式不一样，别把差异当成“没输入”",
+  "她 10 月 19 日说自己是外向型、环境单一会干瘪，1 月 26 日也说不能老呆在家里。她其实很有生命力，只是靠<b>一起出门体验世界和情绪共情</b>充电，而 Shuo 靠<b>即兴接梗和聊观点</b>充电。认出对方的充电口，才不会把差异误判成“无聊”。"],
+ ["先问清楚“我还愿不愿意留下”，再谈怎么避免吵架",
+  "事后把困局归因于“没拿到不爆发的保证”太温和了。9·27 当晚她已经发去《亲密关系》甚至愿看心理医生，并不缺诚意；真正该早点面对的，是 8 月“局部最优”和 11 月“向外广播”背后的根本动摇——<b>心里已经不信能磨合出想要的火花时，拖着不提分手才是最大的消耗</b>。"],
+ ["别在两个人工作都崩盘的谷底，给关系判死刑",
+  "2020 年秋冬是两人同时被工作榨干的半年（他停跑三个月、次年 1 月解职；她“9924”频喊辞职）。就像她 1 月 26 日提醒的<b>“窄化效应”</b>：人被高压困住时，很容易把全部痛苦都算到恋爱头上。以后再碰到低谷，先分清是生活太累，还是两个人真的不合适。"],
+ ["关心要让人看得见，累了就直说",
+  "当天没体力跑腿送吐司完全可以理解，但买了红豆爸爸糖自己吃还发微信炫耀、被问“我的呢”又回“盒马高仿”，落在对方眼里就是冷漠。累到照顾不了时直接说一句“这周快撑不住了”，比强行开玩笑体面得多。"],
+ ["直面原生家庭留下的“防吵架底线”",
+  "2019 年 2 月 19 日他自己就写透了：父母和亲戚糟糕的互动，逼得他“几乎一定要用极其谈得来的相处来抵消对于吵架的预期”。这条防线保护了他，但也让任何一点平淡、没话聊或分歧都像灾难前兆，容错率越压越窄。"],
+ ["写好的话发给对面那个人，别只发到网上",
+  "9·27 他说要写清楚，却拖了四个月没发给她，反倒在 8–11 月把《ソウルメイト》、金字塔和恋爱场筛人写在了公开空间。她读得懂，也在认真配合努力——下一次，把最真实的不安直接交给坐在对面的人。"]];
 var ll=document.getElementById("lessonList");
 LESSONS.forEach(function(x,i){var d=document.createElement("details");if(i===0)d.open=true;
   d.innerHTML="<summary>"+(i+1)+". "+x[0]+"</summary><p>"+x[1]+"</p>";ll.appendChild(d);});
 
-/* ---- 复盘对照：修正后的三段因果链 ---- */
+/* ---- 记忆与原文对照：三段梳理 ---- */
 var CHAIN=[
- ["底子：错位路径 + 防御性高标准","抗无聊方式不同，叠加原生家庭逼出的死线","两人并非不合拍，但充能路径相反（外部体验与共情 vs 语言机锋与可记录 sparkle）；更深一层，原生家庭的阴影既让他把关心体验为压力，也逼出他用“极其谈得来”对抗吵架婚姻的防御性高标准。"],
- ["催化剂：2020H2 双人同步职业倦怠","两个电量见底的人，同时要对方最给不起的电","热恋期享用了他 Gap Year 的充裕带宽；2020-08 起他入职极度抵触的高压新公司（停跑三个月、次年 1 月解职），她同步陷入“9924”团队动荡。职场倦怠词频暴涨 6–9 倍，外部失控把原本可磨合的差异彻底放大。"],
- ["引信：早于 9·27 的抽离与延迟摊牌","心里已退出却下不了决心，把窗口拖成死结","8-19“哈哈”即归零，8-24 反思局部最优，11-03 公开写恋爱场筛人与向外广播。9·27 与国庆东极岛她已给出极高修复诚意，但未发出的长信与“怕伤人/下不了决心”的沉默，让表演与双方耗竭一直拖到 2021-01 总爆发。"]];
+ ["底层：解闷方式拧着 + 防吵架高标准","充电路径相反，加上原生家庭逼出的死线","两个人都在对抗无聊，但一个靠出门体验与共情，一个靠即兴接梗与“可晒的火花”；更深一层，原生家庭的阴影既让他把关心体会成压力，也逼出用“极其谈得来”抵消吵架婚姻的高标准。"],
+ ["催化：2020 下半年两个人同时工作崩盘","两个电量见底的人，同时要对方给不起的东西","热恋期享受了他 Gap Year 的宽裕时间；2020 年 8 月起他进了一家极讨厌的加班公司，她同步陷进“9924”和团队动荡，工作倦怠词频暴涨 7.6 倍，外部失控把原本能商量的差异彻底放大。"],
+ ["引信：心早早开始往外撤，摊牌拖了四个月","已经想退出却下不了决心，把窗口拖成死结","8 月 19 日“哈哈”归零，8 月 24 日反思局部最优，11 月 3 日公开写恋爱场筛人与向外广播。9·27 和国庆她都拿出了很大诚意，但没发出的长信和“怕伤人/舍不得”的沉默，让硬撑和消耗一直拖到 2021 年 1 月总爆发。"]];
 var chainEl=document.getElementById("chain"),chainNote=document.getElementById("chainNote");
 CHAIN.forEach(function(s,i){var b=document.createElement("button");
   b.innerHTML="<span class='step'>"+(i+1)+"</span><b>"+s[0]+"</b><span>"+s[1]+"</span>";
@@ -825,14 +823,14 @@ QUARTERS.forEach(function(q){var col=document.createElement("div");col.className
   col.innerHTML="<div class='qbars'>"+bar(q[1],"him")+bar(q[2],"her")+"</div><div class='qlab'>"+q[0]+"</div>";
   qEl.appendChild(col);});
 
-/* ---- 第 11 章：反事实三条路径 ---- */
+/* ---- 第 11 章：三条可能走向（严格第三人称） ---- */
 var OUTLOOK=[
- ["路径 A · 概率最高","回暖 1–2 年 → 同居/婚恋节点二次触礁",
-  "2021 年他离职休整、重拾创作与旅行，两人共同培养一两项爱好，气氛大概率明显缓和。但一两年后两个慢性矛盾会同步浮出水面：<b>① 他的“火花饥渴”并未消失</b>——2021–2025 的 thought 证明他对“开心聊天”“Part-time lovers, full-time friends”的执念五年未减，只要在友情或网络里体验到瞬间接梗，内心的“局部最优遗憾”与“面对着一个人的孤独感”仍会周期性返潮；<b>② 她的“包容期”遭遇现实结算</b>——当进入 30+ 岁同居或谈婚论嫁阶段，若他折腾处于探索起伏期，日常又难给出高密度可见关怀，她善意的包容会慢慢磨损为“我在扛现实、我在张罗关系，却换不到热烈在乎”。结局很可能是在家长深度介入、沉没成本更高时迎来更撕裂的二次分手。"],
- ["路径 B · 中等概率","妥协进入“低预期生活搭子 / 港湾契约”",
-  "双方彻底认清“彼此不是 soulmate”，不再要求对方变成另一个人：他把语言机锋与智识共鸣外包给播客、朋友与社区，她把情绪宣泄部分分流给闺蜜和家人，守着吃喝玩乐的幽默底色与靠谱品格，走入川老师说的“落难扶助、平常过日子”的务实婚姻。客观上，以她的善良、聪明与高沟通素质，这条路在现实层面能过得比多数伴侣体面；<b>但难点全在他自己身上</b>——2019-02-19 他已写明因原生家庭阴影必须用“极其谈得来”抵消吵架预期。如果打心底把这条路看成“止步于局部最优的凑合”，婚后极易陷入“理智知道她很好、感性却觉得人生坍缩”的长期拧巴，而敏锐的她早晚会察觉。"],
- ["路径 C · 概率最低","窄门走通：去剧本化 + 卸下脑内揣测",
-  "要真正走通，必须同时满足三个苛刻条件：<b>① 他主动卸下“可发网上的 sparkle / Tracy 剧本”</b>，承认伴侣不必是最佳捧哏，转而学会接收并回应她的“共同体验式充电”；<b>② 他的“折腾”真正带来正向自我满意</b>（正如《Remember the Pain》所言：放松来源于自信，自信来源于对自己满意），找回 2019 年初吸引她的创作鲜活感，让她的包容从“迁就”变成“欣赏”；<b>③ 把 1-25/26 分手后才有的坦诚变成日常机制</b>，不再出现“以为她逼自己上班、独自硬扛五个月却从未核实”的黑箱。这条门极窄，因为它要求当时的他在 2021 年初就完成到 2025 年仍未完全松动的底层蓝图转向。"]];
+ ["路径 A · 最可能","回暖一两年 → 谈婚论嫁时二次触礁",
+  "2021 年他离职休整、重拾创作和旅行，两个人一起培养一两项爱好，气氛大概率明显缓和。但一两年后两个老毛病会一起冒出来：<b>① 他对“火花”的渴望没消失</b>——2021–2025 的随笔证明他对“开心聊天”和 “Part-time lovers, full-time friends” 的向往一直没减，只要在朋友或网上体验到瞬间接梗，内心的遗憾和孤独感就会返潮；<b>② 她的包容遭遇现实压力</b>——到了同居或谈婚论嫁的阶段，如果他还在自由探索起伏期，平时又给不够高密度关怀，她原本善意的包容很容易慢慢磨损成委屈。结局很可能是家长介入、投入更深时，迎来更疼的一次分手。"],
+ ["路径 B · 中等可能","妥协过成体面但疏离的“生活搭子”",
+  "两个人都认清彼此不是 soulmate，不再指望对方变成另一个人：他把接梗和聊观点分流给播客和朋友，她把情绪倾诉分流给闺蜜和家人，守着吃喝吐槽的默契和靠谱人品，走进很务实的婚姻。以她的善良和聪明，这条路在外人看来会比多数夫妻都体面；<b>但难点全在他自己身上</b>——2019 年初他就写过要用“极其谈得来”抵消对吵架婚姻的害怕。如果打心底觉得这是“凑合”，婚后很容易陷入理智认可、感性憋屈的长期拧巴，而敏锐的她早晚会察觉。"],
+ ["路径 C · 难度最高","窄门走通：放下剧本，不再脑补",
+  "要真正走通，得同时做到三件事：<b>① 他主动放下“能发到网上的精彩瞬间 / Tracy 剧本”</b>，学会接住并回应她那种“一起出门体验”的充电方式；<b>② 他的“折腾”真正带来正向的自我满意</b>（正如《Remember the Pain》里写的：放松来自自信，自信来自对自己满意），找回 2019 年初吸引她的鲜活感，让她的包容变成欣赏；<b>③ 把分手后才有的坦诚变成日常习惯</b>，别再出现“以为她逼自己上班、闷头硬扛五个月却没问过一句”的黑箱。这条门太窄，因为它要求他在 2021 年初就完成连几年后都还没完全松动的转变。"]];
 var oEl=document.getElementById("outlookChain"),oNote=document.getElementById("outlookNote");
 OUTLOOK.forEach(function(s,i){var b=document.createElement("button");
   b.innerHTML="<span class='step'>"+String.fromCharCode(65+i)+"</span><b>"+s[0]+"</b><span>"+s[1]+"</span>";
