@@ -405,4 +405,4 @@ PS. 看豆瓣上卡卡和小古的异地记录，要真是这种异地模式没�
 2026年末，在Meta Muse的帮助下生成了一份信息图网页，研究内容由Gemini Neon补充，也许对于整体的复盘也有所帮助，现附录于此：
 [「错位是底子，双人倦怠是催化剂，抽离与沉默是引信，原生家庭是底座」](/assets/html/meowty-analyze.html)
 
-这里还有一份Neon自己生成的版本：[「双轨失步：两段人生气压与一次早已开始的撤退」](/assets/html/meowty-infographic.html)
+这里还有一份Neon自己生成的版本：[「七万条微信之后：一段两年的恋爱是怎么慢慢耗尽的」](/assets/html/meowty-infographic.html)
