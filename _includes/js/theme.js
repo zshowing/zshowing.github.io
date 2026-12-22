@@ -5,6 +5,8 @@
   const LIGHT_BG = '#f3f3f3';
   const DARK_BG = '#191817';
   let transitionTimer = null;
+  let memoryOverride = null;
+  let lastSystemTheme = null;
 
   function getSystemTheme() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -12,7 +14,7 @@
       : 'light';
   }
 
-  function getSavedTheme() {
+  function readStoredTheme() {
     try {
       const v = localStorage.getItem(STORAGE_KEY);
       return v === 'dark' || v === 'light' ? v : null;
@@ -21,15 +23,26 @@
     }
   }
 
+  function getSavedTheme() {
+    const stored = readStoredTheme();
+    if (stored !== null) {
+      memoryOverride = stored;
+      return stored;
+    }
+    return memoryOverride;
+  }
+
   function saveTheme(theme) {
+    memoryOverride = theme;
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch (e) {
-      // ignore storage errors
+      // ignore storage errors; keep memoryOverride for current session
     }
   }
 
   function clearSavedTheme() {
+    memoryOverride = null;
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (e) {
@@ -77,22 +90,37 @@
     }
 
     root.dataset.theme = theme;
+    const csMeta = document.querySelector('meta[name="color-scheme"]');
+    if (csMeta) {
+      csMeta.content = theme;
+    }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       meta.content = theme === 'dark' ? DARK_BG : LIGHT_BG;
     }
 
+    // 强制 WebKit 立即刷新根节点自定义属性与 color-scheme 样式缓存
+    void root.offsetHeight;
+
     syncButton(document.getElementById('theme-toggle'), theme);
     syncGiscusTheme(theme);
   }
 
+  function resolveThemeFromState() {
+    const override = getSavedTheme();
+    return override || getSystemTheme();
+  }
+
   function initThemeToggle() {
     const btn = document.getElementById('theme-toggle');
-    const systemTheme = getSystemTheme();
-    const saved = getSavedTheme();
+    if (btn && btn.dataset.themeBound === '1') return;
+    if (btn) btn.dataset.themeBound = '1';
+
+    lastSystemTheme = getSystemTheme();
+    memoryOverride = readStoredTheme();
 
     // 若历史保存的主题已经与当前系统一致，自动释放锁定恢复跟随系统
-    if (saved && saved === systemTheme) {
+    if (memoryOverride && memoryOverride === lastSystemTheme) {
       clearSavedTheme();
     }
 
@@ -102,7 +130,9 @@
     if (btn) {
       btn.addEventListener('click', () => {
         const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
-        if (next === getSystemTheme()) {
+        const sys = getSystemTheme();
+        lastSystemTheme = sys;
+        if (next === sys) {
           clearSavedTheme();
         } else {
           saveTheme(next);
@@ -115,13 +145,13 @@
       const mql = window.matchMedia('(prefers-color-scheme: dark)');
       const onSystemChange = (e) => {
         const nextSystem = e.matches ? 'dark' : 'light';
-        const stored = getSavedTheme();
-        if (stored === null) {
+        // 过滤 WebKit/Safari 在 color-scheme 或窗口重算时偶发的同值伪触发
+        if (nextSystem === lastSystemTheme) return;
+        lastSystemTheme = nextSystem;
+        if (getSavedTheme() === null) {
           applyTheme(nextSystem, true);
-        } else if (stored === nextSystem) {
-          // 系统已追上手动覆盖的主题，自动释放锁定以便下次日出/日落继续跟随
-          clearSavedTheme();
-          syncButton(btn, getCurrentTheme());
+        } else {
+          syncButton(document.getElementById('theme-toggle'), getCurrentTheme());
         }
       };
       if (typeof mql.addEventListener === 'function') {
@@ -130,10 +160,33 @@
         mql.addListener(onSystemChange);
       }
     }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key !== STORAGE_KEY) return;
+      memoryOverride = readStoredTheme();
+      const target = resolveThemeFromState();
+      if (target !== getCurrentTheme()) {
+        applyTheme(target, false);
+      } else {
+        syncButton(document.getElementById('theme-toggle'), target);
+      }
+    });
+
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      memoryOverride = readStoredTheme();
+      lastSystemTheme = getSystemTheme();
+      const target = resolveThemeFromState();
+      if (target !== getCurrentTheme()) {
+        applyTheme(target, false);
+      } else {
+        syncButton(document.getElementById('theme-toggle'), target);
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initThemeToggle);
+    document.addEventListener('DOMContentLoaded', initThemeToggle, { once: true });
   } else {
     initThemeToggle();
   }

@@ -3,14 +3,19 @@
 <head>
 	<meta charset="utf-8">
 	<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
 	<meta name="theme-color" content="#f3f3f3">
 	<script>
 	  (function() {
 	    document.documentElement.classList.add('js');
 	    try {
 	      var saved = localStorage.getItem('theme');
+	      if (saved !== 'dark' && saved !== 'light') saved = null;
 	      var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-	      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+	      var theme = dark ? 'dark' : 'light';
+	      document.documentElement.dataset.theme = theme;
+	      var csMeta = document.querySelector('meta[name="color-scheme"]');
+	      if (csMeta) csMeta.content = theme;
 	      var meta = document.querySelector('meta[name="theme-color"]');
 	      if (meta) meta.content = dark ? '#191817' : '#f3f3f3';
 	    } catch (e) {}
