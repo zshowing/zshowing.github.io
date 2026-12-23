@@ -93,10 +93,18 @@ html[data-theme="dark"] .photo {
 .photo .photo-hero-media {
   display: block;
   position: relative;
-  aspect-ratio: 3 / 2;
+  width: 100%;
   overflow: hidden;
   border-radius: 0;
   background-color: var(--bg-surface-muted);
+}
+
+/* 以真实文档流撑开精确 3:2 比例，规避 Safari CSS Grid 下空容器 aspect-ratio 塌陷（宽屏偏矮 / 小屏高度归零消失） */
+.photo .photo-hero-media::before {
+  content: "";
+  display: block;
+  width: 100%;
+  padding-top: 66.666667%;
 }
 
 .photo .photo-hero-layer {
@@ -243,6 +251,7 @@ html[data-theme="dark"] .photo {
   align-items: center;
   justify-content: center;
   position: relative;
+  width: 100%;
   aspect-ratio: 4 / 3;
   padding: clamp(12px, 1.8vw, 20px);
   overflow: hidden;
