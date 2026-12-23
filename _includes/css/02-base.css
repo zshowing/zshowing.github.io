@@ -5,6 +5,8 @@
 html {
   background-color: var(--bg-page);
   scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
