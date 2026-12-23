@@ -10,6 +10,10 @@
   const HASH_LIKE_RE = /^[a-z0-9_-]{14,}$/i;
   const activeCleanups = [];
 
+  function prefersReducedMotionLocal() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
   function destroyContentMedia() {
     while (activeCleanups.length) {
       const fn = activeCleanups.pop();
@@ -117,7 +121,45 @@
     let loadToken = 0;
     let activeAbort = null;
     let activeBlobRevoke = null;
+    let activeZoomAnim = null;
+    let isClosing = false;
     const preloaded = new Set();
+
+    function cancelZoomAnim() {
+      if (activeZoomAnim) {
+        try { activeZoomAnim.cancel(); } catch (e) {}
+        activeZoomAnim = null;
+      }
+      imgEl.style.transform = '';
+      imgEl.style.opacity = '';
+    }
+
+    function computeFittedImageRect(sourceEl, sourceRect) {
+      const frameRect = frameEl.getBoundingClientRect();
+      if (!frameRect.width || !frameRect.height) return null;
+      const ratio = (sourceEl && sourceEl.naturalWidth && sourceEl.naturalHeight)
+        ? (sourceEl.naturalWidth / sourceEl.naturalHeight)
+        : (sourceRect && sourceRect.height ? sourceRect.width / sourceRect.height : 1.5);
+      let targetW = frameRect.width;
+      let targetH = targetW / ratio;
+      if (targetH > frameRect.height) {
+        targetH = frameRect.height;
+        targetW = targetH * ratio;
+      }
+      return {
+        left: frameRect.left + (frameRect.width - targetW) / 2,
+        top: frameRect.top + (frameRect.height - targetH) / 2,
+        width: targetW,
+        height: targetH
+      };
+    }
+
+    function isRectVisible(rect) {
+      if (!rect || rect.width <= 0 || rect.height <= 0) return false;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+      return rect.bottom > 0 && rect.top < vh && rect.right > 0 && rect.left < vw;
+    }
 
     function releaseActiveBlob() {
       if (typeof activeBlobRevoke === 'function') {
@@ -214,39 +256,48 @@
         }
       }
 
-      imgEl.classList.add('is-loading');
-      showSpinner();
+      const previewSrc = source.currentSrc || source.src || '';
+      const alreadyLoaded = Boolean(source.complete && source.naturalWidth > 0 && previewSrc && previewSrc === src);
 
-      if (typeof fetchImageWithProgress === 'function') {
-        fetchImageWithProgress(src, {
-          signal: controller ? controller.signal : undefined,
-          onProgress(ratio) {
-            if (token !== loadToken || !spinnerRing) return;
-            spinnerRing.setProgress(ratio);
-          }
-        })
-          .then((res) => {
-            if (token !== loadToken) {
-              if (res && typeof res.revoke === 'function') res.revoke();
-              return;
-            }
-            if (res && res.blobUrl) {
-              applyImage(res.blobUrl, res.revoke);
-              hideSpinner();
-              requestAnimationFrame(() => {
-                imgEl.classList.remove('is-loading');
-              });
-            } else {
-              loadViaImageElement();
+      if (alreadyLoaded) {
+        hideSpinner();
+        applyImage(src, null);
+        imgEl.classList.remove('is-loading');
+      } else {
+        imgEl.classList.add('is-loading');
+        showSpinner();
+
+        if (typeof fetchImageWithProgress === 'function') {
+          fetchImageWithProgress(src, {
+            signal: controller ? controller.signal : undefined,
+            onProgress(ratio) {
+              if (token !== loadToken || !spinnerRing) return;
+              spinnerRing.setProgress(ratio);
             }
           })
-          .catch((err) => {
-            if (err && err.name === 'AbortError') return;
-            if (token !== loadToken) return;
-            loadViaImageElement();
-          });
-      } else {
-        loadViaImageElement();
+            .then((res) => {
+              if (token !== loadToken) {
+                if (res && typeof res.revoke === 'function') res.revoke();
+                return;
+              }
+              if (res && res.blobUrl) {
+                applyImage(res.blobUrl, res.revoke);
+                hideSpinner();
+                requestAnimationFrame(() => {
+                  imgEl.classList.remove('is-loading');
+                });
+              } else {
+                loadViaImageElement();
+              }
+            })
+            .catch((err) => {
+              if (err && err.name === 'AbortError') return;
+              if (token !== loadToken) return;
+              loadViaImageElement();
+            });
+        } else {
+          loadViaImageElement();
+        }
       }
 
       if (total > 1) {
@@ -258,6 +309,12 @@
     function openForImage(img) {
       const idx = activeImages.indexOf(img);
       if (idx < 0) return;
+
+      cancelZoomAnim();
+      isClosing = false;
+      dialog.classList.remove('is-closing');
+      const sourceRect = img ? img.getBoundingClientRect() : null;
+
       show(idx);
       if (typeof dialog.showModal === 'function') {
         if (!dialog.open) {
@@ -267,9 +324,34 @@
         dialog.setAttribute('open', '');
       }
       document.documentElement.classList.add('lightbox-open');
+
+      if (!prefersReducedMotionLocal() && typeof imgEl.animate === 'function' && isRectVisible(sourceRect)) {
+        const targetRect = computeFittedImageRect(img, sourceRect);
+        if (targetRect && targetRect.width > 0) {
+          const dx = (sourceRect.left + sourceRect.width / 2) - (targetRect.left + targetRect.width / 2);
+          const dy = (sourceRect.top + sourceRect.height / 2) - (targetRect.top + targetRect.height / 2);
+          const scale = Math.max(0.08, Math.min(1, sourceRect.width / targetRect.width));
+          activeZoomAnim = imgEl.animate(
+            [
+              { transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})` },
+              { transform: 'translate3d(0, 0, 0) scale(1)' }
+            ],
+            {
+              duration: 340,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+            }
+          );
+          activeZoomAnim.onfinish = () => {
+            activeZoomAnim = null;
+          };
+        }
+      }
     }
 
-    function closeLightbox() {
+    function finishNativeClose() {
+      isClosing = false;
+      dialog.classList.remove('is-closing');
+      cancelZoomAnim();
       if (dialog.open && typeof dialog.close === 'function') {
         dialog.close();
       } else {
@@ -278,7 +360,58 @@
       }
     }
 
+    function closeLightbox() {
+      if (isClosing) {
+        finishNativeClose();
+        return;
+      }
+      if (!dialog.open || prefersReducedMotionLocal() || typeof imgEl.animate !== 'function') {
+        finishNativeClose();
+        return;
+      }
+
+      isClosing = true;
+      cancelZoomAnim();
+      dialog.classList.add('is-closing');
+
+      const thumb = activeImages[currentIndex];
+      const thumbRect = thumb ? thumb.getBoundingClientRect() : null;
+      const imgRect = imgEl.getBoundingClientRect();
+
+      let keyframes;
+      let duration = 260;
+      let easing = 'cubic-bezier(0.32, 0.72, 0, 1)';
+
+      if (isRectVisible(thumbRect) && imgRect.width > 0 && imgRect.height > 0) {
+        const dx = (thumbRect.left + thumbRect.width / 2) - (imgRect.left + imgRect.width / 2);
+        const dy = (thumbRect.top + thumbRect.height / 2) - (imgRect.top + imgRect.height / 2);
+        const scale = Math.max(0.08, Math.min(1, thumbRect.width / imgRect.width));
+        keyframes = [
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+          { transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`, opacity: 0.92 }
+        ];
+      } else {
+        duration = 210;
+        easing = 'ease-out';
+        keyframes = [
+          { transform: 'scale(1)', opacity: 1 },
+          { transform: 'scale(0.92)', opacity: 0 }
+        ];
+      }
+
+      activeZoomAnim = imgEl.animate(keyframes, { duration, easing, fill: 'forwards' });
+      activeZoomAnim.onfinish = () => {
+        if (isClosing) finishNativeClose();
+      };
+      activeZoomAnim.oncancel = () => {
+        if (isClosing) finishNativeClose();
+      };
+    }
+
     function handleCloseCleanup() {
+      isClosing = false;
+      dialog.classList.remove('is-closing');
+      cancelZoomAnim();
       loadToken += 1;
       if (activeAbort) {
         activeAbort.abort();
@@ -346,6 +479,12 @@
       }
     });
 
+    dialog.addEventListener('cancel', (e) => {
+      if (isClosing || prefersReducedMotionLocal()) return;
+      e.preventDefault();
+      closeLightbox();
+    });
+
     dialog.addEventListener('close', handleCloseCleanup);
 
     dialog.addEventListener('keydown', (e) => {
@@ -397,6 +536,8 @@
       }
     }, { passive: true });
     activeCleanups.push(() => {
+      isClosing = false;
+      cancelZoomAnim();
       if (activeAbort) {
         try { activeAbort.abort(); } catch (e) {}
         activeAbort = null;

@@ -441,20 +441,7 @@
         }
       }
     }
-    // 4. 项目列表 -> 项目详情（标题 + 重点项目日期）
-    else if (fromRoute === 'project-list' && toRoute === 'project-detail') {
-      const card = findProjectCardByPath(toPath);
-      if (card) {
-        hasTitle = tracker.tag(getProjectTitleFromCard(card), 'vt-title');
-        hasDate = tracker.tag(card.querySelector('.project-date .vt-date-text'), 'vt-date');
-      }
-    }
-    // 7. 项目详情 -> 项目列表（含 Safari 18.x 浏览器后退）
-    else if (fromRoute === 'project-detail' && (toRoute === 'project-list' || toRoute === 'unknown')) {
-      hasTitle = tracker.tag(findDetailHeadingTarget(), 'vt-title');
-      hasDate = tracker.tag(document.querySelector('.project-detail-date .vt-date-text'), 'vt-date');
-    }
-    // 8. 日常想法列表 -> 日常想法详情
+    // 4. 日常想法列表 -> 日常想法详情
     else if (fromRoute === 'thought-list' && toRoute === 'thought-detail') {
       hasTitle = tagThoughtListTitle(tracker, toPath);
     }
@@ -566,19 +553,6 @@
         if (handoff.hasDate) tracker.tag(homePostLink.querySelector('.vt-date-text'), 'vt-date');
       }
     }
-    // 项目列表 -> 项目详情
-    else if (fromRoute === 'project-list' && toRoute === 'project-detail') {
-      if (handoff.hasTitle) tracker.tag(findDetailHeadingTarget(), 'vt-title');
-      if (handoff.hasDate) tracker.tag(document.querySelector('.project-detail-date .vt-date-text'), 'vt-date');
-    }
-    // 项目详情 -> 项目列表
-    else if (fromRoute === 'project-detail' && toRoute === 'project-list') {
-      const card = findProjectCardByPath(fromPath);
-      if (card) {
-        if (handoff.hasTitle) tracker.tag(getProjectTitleFromCard(card), 'vt-title');
-        if (handoff.hasDate) tracker.tag(card.querySelector('.project-date .vt-date-text'), 'vt-date');
-      }
-    }
     // 日常想法列表 / 上下篇 -> 日常想法详情
     else if ((fromRoute === 'thought-list' || fromRoute === 'thought-detail') && toRoute === 'thought-detail' && handoff.hasTitle) {
       tracker.tag(findDetailHeadingTarget(), 'vt-title');
@@ -631,7 +605,7 @@
     if (!supportsSpa) return;
 
     const ASSET_FILE_RE = /\.(json|xml|txt|rss|pdf|zip|png|jpe?g|webp|gif|svg|css|js|ico)$/i;
-    const PAGE_CSS_RE = /\/assets\/css\/(blog-list|post|code|thought-list|thought|photo-list|photo-set)\.css(?:\?|$)/;
+    const PAGE_CSS_RE = /\/assets\/css\/(blog-list|post|code|thought-list|thought|photo-list|photo-set|project-list|project)\.css(?:\?|$)/;
     const MAX_HTML_CACHE = 24;
     const HOVER_PREFETCH_MS = 60;
     const PHOTO_VT_CLASSES = [
@@ -652,6 +626,7 @@
     let activeRevealTimer = 0;
     let activeGiscusTimer = 0;
     let activePageCreaseEl = null;
+    let lastTurnSign = 0;
     let parkedBlogPostcardEl = null;
     let parkedThoughtPostcardEl = null;
     let navToken = 0;
@@ -662,15 +637,60 @@
       if (route === 'blog-list' || route === 'post') return 'blog';
       if (route === 'thought-list' || route === 'thought-detail') return 'thought';
       if (route === 'photo-list' || route === 'photo-detail') return 'photo';
+      if (route === 'project-list' || route === 'project-detail') return 'project';
       return '';
     }
 
     function clearPhotoVtClasses(rootEl) {
       PHOTO_VT_CLASSES.forEach((cls) => rootEl.classList.remove(cls));
+      rootEl.style.removeProperty('--vt-turn-clip-from');
+      rootEl.style.removeProperty('--vt-turn-clip-to');
+      rootEl.style.removeProperty('--vt-crease-x-from');
+      rootEl.style.removeProperty('--vt-crease-x-to');
+      rootEl.style.removeProperty('--vt-crease-rot');
       if (activePageCreaseEl && activePageCreaseEl.parentNode) {
         activePageCreaseEl.remove();
       }
       activePageCreaseEl = null;
+    }
+
+    function applyRandomPageTurnGeometry(rootEl) {
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+      const isNarrow = vw < 600;
+      const minDeg = isNarrow ? 4 : 5.5;
+      const maxDeg = isNarrow ? 8.5 : 11.5;
+      const mag = minDeg + Math.random() * (maxDeg - minDeg);
+      const sign = lastTurnSign !== 0 && Math.random() < 0.7
+        ? -lastTurnSign
+        : (Math.random() < 0.5 ? 1 : -1);
+      lastTurnSign = sign;
+      const deg = sign * mag;
+      const rad = (deg * Math.PI) / 180;
+
+      const dxHalf = (vh / 2) * Math.tan(rad);
+      const absDx = Math.abs(dxHalf);
+      const rightEdge = Math.ceil(vw + absDx * 2 + 4);
+
+      const xMidStart = vw + absDx;
+      const xMidEnd = -absDx;
+      const xTop0 = (xMidStart - dxHalf).toFixed(1);
+      const xBot0 = (xMidStart + dxHalf).toFixed(1);
+      const xTop1 = (xMidEnd - dxHalf).toFixed(1);
+      const xBot1 = (xMidEnd + dxHalf).toFixed(1);
+
+      rootEl.style.setProperty(
+        '--vt-turn-clip-from',
+        `polygon(${xTop0}px 0px, ${rightEdge}px 0px, ${rightEdge}px ${vh}px, ${xBot0}px ${vh}px)`
+      );
+      rootEl.style.setProperty(
+        '--vt-turn-clip-to',
+        `polygon(${xTop1}px 0px, ${rightEdge}px 0px, ${rightEdge}px ${vh}px, ${xBot1}px ${vh}px)`
+      );
+      // 折痕中心脊线位于 .vt-page-crease 左侧 73px 处，与 polygon 斜线像素级重合
+      rootEl.style.setProperty('--vt-crease-x-from', `${(xMidStart - 73).toFixed(1)}px`);
+      rootEl.style.setProperty('--vt-crease-x-to', `${(xMidEnd - 73).toFixed(1)}px`);
+      rootEl.style.setProperty('--vt-crease-rot', `${(-deg).toFixed(2)}deg`);
     }
 
     function mountPhotoPageCrease() {
@@ -873,6 +893,13 @@
           ensureScript('/assets/js/post-likes.js' + q)
         ]);
       }
+      if (route === 'project-detail') {
+        return Promise.all([
+          ensureScript('/assets/js/image-slider.js' + q),
+          ensureScript('/assets/js/content-media.js' + q),
+          ensureScript('/assets/js/post-likes.js' + q)
+        ]);
+      }
       return Promise.resolve();
     }
 
@@ -885,7 +912,9 @@
         'thought-detail': '/assets/css/thought.css',
         'thought-list': '/assets/css/thought-list.css',
         'photo-detail': '/assets/css/photo-set.css',
-        'photo-list': '/assets/css/photo-list.css'
+        'photo-list': '/assets/css/photo-list.css',
+        'project-detail': '/assets/css/project.css',
+        'project-list': '/assets/css/project-list.css'
       };
       const cssPath = cssByRoute[route];
       if (!cssPath) return;
@@ -1085,13 +1114,16 @@
     }
 
     function resolvePhotoTurnMode(fromRoute, toRoute, opts) {
-      if (fromRoute === 'photo-list' && toRoute === 'photo-detail') {
+      if ((fromRoute === 'photo-list' && toRoute === 'photo-detail')
+        || (fromRoute === 'project-list' && toRoute === 'project-detail')) {
         return 'turn-forward';
       }
-      if (fromRoute === 'photo-detail' && toRoute === 'photo-list') {
+      if ((fromRoute === 'photo-detail' && toRoute === 'photo-list')
+        || (fromRoute === 'project-detail' && toRoute === 'project-list')) {
         return 'turn-back';
       }
-      if (fromRoute === 'photo-detail' && toRoute === 'photo-detail') {
+      if ((fromRoute === 'photo-detail' && toRoute === 'photo-detail')
+        || (fromRoute === 'project-detail' && toRoute === 'project-detail')) {
         const clickedEl = opts && opts.clickedEl;
         const isPrevClick = Boolean(clickedEl && clickedEl.closest && clickedEl.closest('.post-nav-prev'));
         return (opts && opts.isPopstate) || isPrevClick ? 'turn-back' : 'turn-forward';
@@ -1153,7 +1185,7 @@
       const toRoute = targetInfo.route;
       const toPath = targetInfo.path;
       const targetUrl = targetInfo.url;
-      const hasGiscus = toRoute === 'post' || toRoute === 'thought-detail' || toRoute === 'photo-detail';
+      const hasGiscus = toRoute === 'post' || toRoute === 'thought-detail' || toRoute === 'photo-detail' || toRoute === 'project-detail';
 
       const rootEl = document.documentElement;
       clearTimeout(activeRevealTimer);
@@ -1326,6 +1358,7 @@
 
         if (photoTurnMode) {
           isDetailEnter = false;
+          applyRandomPageTurnGeometry(rootEl);
           mountPhotoPageCrease();
           rootEl.classList.add(photoTurnMode === 'turn-back' ? 'vt-photo-turn-back' : 'vt-photo-turn-forward');
         } else if (skipSharedReturn) {
@@ -1545,6 +1578,12 @@
           preloadForRoute('photo-list');
           const photoUrl = parseEligibleSpaUrl('/photo/', 'photo');
           if (photoUrl) fetchBlogHtml(photoUrl.url).catch(() => {});
+        } else if (route === 'project-list') {
+          preloadForRoute('project-detail');
+        } else if (route === 'project-detail') {
+          preloadForRoute('project-list');
+          const projectUrl = parseEligibleSpaUrl('/project/', 'project');
+          if (projectUrl) fetchBlogHtml(projectUrl.url).catch(() => {});
         }
       };
 

@@ -935,7 +935,7 @@ function reinitSpaPage(route) {
     window.hideLinkPreview();
   }
 
-  syncReadingProgressBar(route === 'post' || route === 'thought-detail' || route === 'photo-detail');
+  syncReadingProgressBar(route === 'post' || route === 'thought-detail' || route === 'photo-detail' || route === 'project-detail');
   initHandwritingTitles();
   initImageLoadIndicators();
   initLatinBlockquotes();
@@ -980,6 +980,20 @@ function reinitSpaPage(route) {
     initLinkPreviews();
     if (typeof window.initPhotoSetPage === 'function') {
       window.initPhotoSetPage();
+    }
+    if (typeof window.initPostLikes === 'function') {
+      window.initPostLikes();
+    }
+  }
+
+  if (route === 'project-list') {
+    initDynamicCardLighting();
+  }
+
+  if (route === 'project-detail') {
+    initLinkPreviews();
+    if (typeof window.fullScreenImages === 'function' && document.querySelector('.project-content')) {
+      window.fullScreenImages('.project-content');
     }
     if (typeof window.initPostLikes === 'function') {
       window.initPostLikes();
