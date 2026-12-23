@@ -12,6 +12,17 @@
     return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
+  function syncLightboxThemeColor(active) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    if (active) {
+      meta.content = '#0c0c0c';
+    } else {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      meta.content = dark ? '#191817' : '#f3f3f3';
+    }
+  }
+
   function destroyPhotoSetPage() {
     if (activeSwitchTransition) {
       try { activeSwitchTransition.skipTransition(); } catch (e) {}
@@ -84,17 +95,87 @@
     let activeAbort = null;
     let activeBlobRevoke = null;
     let activeZoomAnim = null;
+    let activeSlideAnim = null;
+    let activeGhostEl = null;
     let isClosing = false;
     const preloaded = new Set();
     const loadedFull = new Set();
+
+    function clearGhost() {
+      if (activeGhostEl && activeGhostEl.parentNode) {
+        activeGhostEl.remove();
+      }
+      activeGhostEl = null;
+    }
 
     function cancelZoomAnim() {
       if (activeZoomAnim) {
         try { activeZoomAnim.cancel(); } catch (e) {}
         activeZoomAnim = null;
       }
+      if (activeSlideAnim) {
+        try { activeSlideAnim.cancel(); } catch (e) {}
+        activeSlideAnim = null;
+      }
+      clearGhost();
       imgEl.style.transform = '';
       imgEl.style.opacity = '';
+    }
+
+    function spawnOutgoingGhost(dir) {
+      clearGhost();
+      if (!dir || prefersReducedMotionLocal() || typeof imgEl.animate !== 'function') return;
+      const curSrc = imgEl.currentSrc || imgEl.src;
+      if (!curSrc || !imgEl.complete || imgEl.naturalWidth <= 0) return;
+      const fRect = frameEl.getBoundingClientRect();
+      const iRect = imgEl.getBoundingClientRect();
+      if (!iRect.width || !iRect.height) return;
+
+      const ghost = document.createElement('img');
+      ghost.className = 'photo-lightbox-ghost';
+      ghost.src = curSrc;
+      ghost.alt = '';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.style.left = `${(iRect.left - fRect.left).toFixed(1)}px`;
+      ghost.style.top = `${(iRect.top - fRect.top).toFixed(1)}px`;
+      ghost.style.width = `${iRect.width.toFixed(1)}px`;
+      ghost.style.height = `${iRect.height.toFixed(1)}px`;
+      frameEl.appendChild(ghost);
+      activeGhostEl = ghost;
+
+      const shiftOut = -dir * 42;
+      const anim = ghost.animate(
+        [
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+          { transform: `translate3d(${shiftOut}px, 0, 0) scale(0.975)`, opacity: 0 }
+        ],
+        { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      );
+      const removeGhost = () => {
+        if (ghost.parentNode) ghost.remove();
+        if (activeGhostEl === ghost) activeGhostEl = null;
+      };
+      anim.onfinish = removeGhost;
+      anim.oncancel = removeGhost;
+    }
+
+    function animateIncomingSlide(dir) {
+      if (!dir || prefersReducedMotionLocal() || typeof imgEl.animate !== 'function') return;
+      if (activeSlideAnim) {
+        try { activeSlideAnim.cancel(); } catch (e) {}
+        activeSlideAnim = null;
+      }
+      const shiftIn = dir * 48;
+      activeSlideAnim = imgEl.animate(
+        [
+          { transform: `translate3d(${shiftIn}px, 0, 0) scale(0.985)`, opacity: 0 },
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+        ],
+        { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+      activeSlideAnim.onfinish = () => {
+        activeSlideAnim = null;
+      };
     }
 
     function computeFittedImageRect(sourceEl, sourceRect) {
@@ -165,9 +246,16 @@
       loader.src = src;
     }
 
-    function show(index) {
+    function show(index, direction) {
       const total = photos.length;
-      currentIndex = ((index % total) + total) % total;
+      const dir = typeof direction === 'number' ? direction : 0;
+      const nextIndex = ((index % total) + total) % total;
+      if (dir !== 0 && nextIndex === currentIndex && total <= 1) return;
+
+      if (dir !== 0 && dialog.open) {
+        spawnOutgoingGhost(dir);
+      }
+      currentIndex = nextIndex;
 
       const source = photos[currentIndex];
       const previewSrc = getPreviewSrc(source);
@@ -251,11 +339,13 @@
         setStatus('');
         applyImage(fullSrc, null);
         imgEl.classList.remove('is-loading');
+        if (dir !== 0) animateIncomingSlide(dir);
       } else if (hasPreview) {
         // 先 0ms 瞬时呈现已缓存的 WebP 预览，同时流式升级高清原图并实时回报百分比
         hideSpinner();
         applyImage(previewSrc, null);
         imgEl.classList.remove('is-loading');
+        if (dir !== 0) animateIncomingSlide(dir);
         setStatus('正在加载原图…');
 
         loadFullAsset(
@@ -287,12 +377,14 @@
             hideSpinner();
             requestAnimationFrame(() => {
               imgEl.classList.remove('is-loading');
+              if (dir !== 0) animateIncomingSlide(dir);
             });
           },
           () => {
             applyImage(previewSrc || fullSrc, null);
             hideSpinner();
             imgEl.classList.remove('is-loading');
+            if (dir !== 0) animateIncomingSlide(dir);
           }
         );
       }
@@ -317,7 +409,7 @@
       }
       const sourceRect = source ? source.getBoundingClientRect() : null;
 
-      show(index);
+      show(index, 0);
       if (typeof dialog.showModal === 'function') {
         if (!dialog.open) {
           dialog.showModal();
@@ -325,7 +417,9 @@
       } else {
         dialog.setAttribute('open', '');
       }
+      document.documentElement.classList.remove('lightbox-closing');
       document.documentElement.classList.add('lightbox-open');
+      syncLightboxThemeColor(true);
 
       if (!prefersReducedMotionLocal() && typeof imgEl.animate === 'function' && isRectVisible(sourceRect)) {
         const targetRect = computeFittedImageRect(source, sourceRect);
@@ -375,6 +469,8 @@
       isClosing = true;
       cancelZoomAnim();
       dialog.classList.add('is-closing');
+      document.documentElement.classList.add('lightbox-closing');
+      syncLightboxThemeColor(false);
 
       const thumb = photos[currentIndex];
       const thumbRect = thumb ? thumb.getBoundingClientRect() : null;
@@ -422,7 +518,8 @@
       hideSpinner();
       setStatus('');
       releaseActiveBlob();
-      document.documentElement.classList.remove('lightbox-open');
+      document.documentElement.classList.remove('lightbox-open', 'lightbox-closing');
+      syncLightboxThemeColor(false);
       const targetThumb = photos[currentIndex];
       if (targetThumb) {
         targetThumb.scrollIntoView({ block: 'nearest', behavior: 'auto' });
@@ -446,8 +543,8 @@
     });
 
     closeBtn.addEventListener('click', closeLightbox);
-    prevBtn.addEventListener('click', () => show(currentIndex - 1));
-    nextBtn.addEventListener('click', () => show(currentIndex + 1));
+    prevBtn.addEventListener('click', () => show(currentIndex - 1, -1));
+    nextBtn.addEventListener('click', () => show(currentIndex + 1, 1));
 
     // 点击图片及按钮以外的暗色区域关闭灯箱
     dialog.addEventListener('click', (e) => {
@@ -468,19 +565,19 @@
       if (!dialog.open) return;
       if (e.key === 'ArrowLeft' || e.key === 'k' || e.key === 'K') {
         e.preventDefault();
-        show(currentIndex - 1);
+        show(currentIndex - 1, -1);
       } else if (e.key === 'ArrowRight' || e.key === 'j' || e.key === 'J') {
         e.preventDefault();
-        show(currentIndex + 1);
+        show(currentIndex + 1, 1);
       } else if (e.key === ' ' && !(e.target instanceof HTMLButtonElement)) {
         e.preventDefault();
-        show(currentIndex + 1);
+        show(currentIndex + 1, 1);
       } else if (e.key === 'Home') {
         e.preventDefault();
-        show(0);
+        show(0, -1);
       } else if (e.key === 'End') {
         e.preventDefault();
-        show(photos.length - 1);
+        show(photos.length - 1, 1);
       }
     });
 
@@ -506,9 +603,9 @@
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx < 0) {
-          show(currentIndex + 1);
+          show(currentIndex + 1, 1);
         } else {
-          show(currentIndex - 1);
+          show(currentIndex - 1, -1);
         }
       }
     }, { passive: true });
@@ -522,7 +619,8 @@
         activeAbort = null;
       }
       releaseActiveBlob();
-      document.documentElement.classList.remove('lightbox-open');
+      document.documentElement.classList.remove('lightbox-open', 'lightbox-closing');
+      syncLightboxThemeColor(false);
       if (dialog.open && typeof dialog.close === 'function') {
         try { dialog.close(); } catch (e) {}
       }

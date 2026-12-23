@@ -972,11 +972,6 @@ a.footer-stat:hover .footer-stat-num {
 }
 
 @media only screen and (max-width: 700px) {
-  html {
-    width: 100%;
-    overflow: auto;
-  }
-
   .wrapper {
     margin: 30px auto;
   }
