@@ -268,9 +268,10 @@ html.vt-detail-enter::view-transition-new(vt-meta) {
 .vt-page-crease {
   position: fixed;
   top: 0;
-  bottom: 0;
   left: 0;
   width: 112px;
+  height: 100vh;
+  height: 100lvh;
   pointer-events: none;
   z-index: 9998;
   view-transition-name: vt-page-crease;

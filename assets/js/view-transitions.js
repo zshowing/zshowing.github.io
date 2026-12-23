@@ -654,9 +654,10 @@
       activePageCreaseEl = null;
     }
 
-    function applyRandomPageTurnGeometry(rootEl) {
+    function applyRandomPageTurnGeometry(rootEl, creaseEl) {
       const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-      const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+      const creaseH = creaseEl ? creaseEl.getBoundingClientRect().height : 0;
+      const vh = Math.max(window.innerHeight || document.documentElement.clientHeight || 900, creaseH);
       const isNarrow = vw < 600;
       const minDeg = isNarrow ? 4 : 5.5;
       const maxDeg = isNarrow ? 8.5 : 11.5;
@@ -670,7 +671,6 @@
 
       const dxHalf = (vh / 2) * Math.tan(rad);
       const absDx = Math.abs(dxHalf);
-      const rightEdge = Math.ceil(vw + absDx * 2 + 4);
 
       const xMidStart = vw + absDx;
       const xMidEnd = -absDx;
@@ -679,13 +679,14 @@
       const xTop1 = (xMidEnd - dxHalf).toFixed(1);
       const xBot1 = (xMidEnd + dxHalf).toFixed(1);
 
+      // 纵坐标使用 0% / 100% 紧贴快照自身真实高度（兼容 iOS Safari 动态地址栏 lvh/dvh 高度差，底部绝不裁空）
       rootEl.style.setProperty(
         '--vt-turn-clip-from',
-        `polygon(${xTop0}px 0px, ${rightEdge}px 0px, ${rightEdge}px ${vh}px, ${xBot0}px ${vh}px)`
+        `polygon(${xTop0}px 0%, 200% 0%, 200% 100%, ${xBot0}px 100%)`
       );
       rootEl.style.setProperty(
         '--vt-turn-clip-to',
-        `polygon(${xTop1}px 0px, ${rightEdge}px 0px, ${rightEdge}px ${vh}px, ${xBot1}px ${vh}px)`
+        `polygon(${xTop1}px 0%, 200% 0%, 200% 100%, ${xBot1}px 100%)`
       );
       // 折痕中心脊线位于 .vt-page-crease 左侧 73px 处，与 polygon 斜线像素级重合
       rootEl.style.setProperty('--vt-crease-x-from', `${(xMidStart - 73).toFixed(1)}px`);
@@ -702,6 +703,7 @@
       el.setAttribute('aria-hidden', 'true');
       document.body.appendChild(el);
       activePageCreaseEl = el;
+      return el;
     }
 
     function parseEligibleSpaUrl(rawHref, expectedSection) {
@@ -1358,8 +1360,8 @@
 
         if (photoTurnMode) {
           isDetailEnter = false;
-          applyRandomPageTurnGeometry(rootEl);
-          mountPhotoPageCrease();
+          const creaseEl = mountPhotoPageCrease();
+          applyRandomPageTurnGeometry(rootEl, creaseEl);
           rootEl.classList.add(photoTurnMode === 'turn-back' ? 'vt-photo-turn-back' : 'vt-photo-turn-forward');
         } else if (skipSharedReturn) {
           isDetailEnter = false;
