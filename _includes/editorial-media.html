@@ -1,9 +1,14 @@
 {%- comment -%}
   Blog 与 Thought 正文媒体统一排版管线（纯 Liquid 4.0，兼容 GitHub Pages Jekyll 3.10）：
   1. 自动将历史带百分比窄宽（width="XX%"，非 100% 且不在 HTML 注释内）的 <img> 装裱进全栏宽暖灰画廊底衬 .prose-img-mat；
-  2. 为 <figcaption> 内的多行「说明<br>日期 / 地点」、单行「说明 / 时间地点」、「日期 / 地点」或「说明（图 / 作者）」自动切分层级，配合 Monocle 朱砂红左竖线图注。
+  2. 为 <figcaption> 内的多行「说明<br>日期 / 地点」、单行「说明 / 时间地点」、「日期 / 地点」或「说明（图 / 作者）」自动切分层级，配合 Monocle 朱砂红左竖线图注；
+  3. 自动为正文 <table> 包裹可横向滚动的无障碍 .table-container，防止宽表在小屏撑破页面宽度。
 {%- endcomment -%}
-{%- assign _img_parts = include.html | split: '<img ' -%}
+{%- assign _table_html = include.html
+  | replace: '<table>', '<div class="table-container" tabindex="0" role="region" aria-label="数据表格"><table>'
+  | replace: '<table ', '<div class="table-container" tabindex="0" role="region" aria-label="数据表格"><table '
+  | replace: '</table>', '</table></div>' -%}
+{%- assign _img_parts = _table_html | split: '<img ' -%}
 {%- capture _mat_html -%}{{ _img_parts[0] }}{%- for _part in _img_parts offset: 1 -%}
   {%- assign _img_end = _part | split: '>' | first -%}
   {%- assign _img_prefix = _img_end | append: '>' -%}

@@ -702,17 +702,37 @@ html[data-theme="dark"] .project-content {
   -moz-osx-font-smoothing: auto;
 }
 
-/* 表格 */
+/* 表格（自适应横向滚动容器 + 书刊数据表排版，防止小屏撑宽整页） */
 .table-container {
-  overflow: auto;
+  display: block;
+  max-inline-size: 100%;
+  margin: 22px 0 26px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.table-container:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 table {
   border-collapse: collapse;
   border-spacing: 0;
   font-size: 0.875em;
+  line-height: 1.6;
   margin: 0 0 20px 0;
   width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-container table {
+  margin: 0;
 }
 
 tr:nth-of-type(odd) {
@@ -728,15 +748,21 @@ th,
 td {
   font-family: var(--font-serif);
   font-weight: normal;
-  padding: 8px;
+  padding: 8px 10px;
   vertical-align: middle;
   color: var(--text-color);
+  overflow-wrap: break-word;
 }
 
 th,
 td {
   border: 1px solid var(--border-default);
   border-bottom: 3px solid var(--border-default);
+}
+
+thead th {
+  background-color: var(--bg-surface-muted);
+  border-bottom: 2px solid var(--border-strong);
 }
 
 th {
@@ -796,6 +822,21 @@ strong {
 
   .main-text .thought-content img {
     margin: 22px auto 24px;
+  }
+
+  .table-container {
+    margin: 18px 0 22px;
+  }
+
+  .table-container table {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .table-container th,
+  .table-container td {
+    padding: 7px 9px;
+    min-width: 4.5em;
   }
 
   .prose-img-mat,

@@ -6,7 +6,7 @@ category: project
 <h1><span class="vt-heading-text">{{ page.title }}</span></h1>
 <div class="project-detail-date"><span class="vt-date-text">{{ page.datedesc }}</span></div>
 <div class="project-content">
-	{{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' }}
+	{{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' | replace: '<table>', '<div class="table-container" tabindex="0" role="region" aria-label="数据表格"><table>' | replace: '<table ', '<div class="table-container" tabindex="0" role="region" aria-label="数据表格"><table ' | replace: '</table>', '</table></div>' }}
 </div>
 {% include like-button.html %}
 {% include comments-giscus.html %}
