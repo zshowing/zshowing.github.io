@@ -382,6 +382,7 @@ html[data-theme="dark"] .thought-date-stop {
 
   .thought-title {
     display: block;
+    font-size: 1.0625rem;
     line-height: 1.5;
   }
 
@@ -408,7 +409,7 @@ html[data-theme="dark"] .thought-date-stop {
     display: block;
     margin-left: 0;
     padding: 4px 0 0;
-    font-size: 0.9em;
+    font-size: 0.9375rem;
     line-height: 1.65;
   }
 

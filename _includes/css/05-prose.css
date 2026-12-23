@@ -878,15 +878,15 @@ strong {
     font-size: 0.84375rem;
   }
 
-  /* 小屏宋体正文补偿视觉字面偏小：1.125rem (18px) 视觉等效 16.5px 黑体，每行约 19–20 字 */
+  /* 小屏宋体正文与桌面端保持一致（1.0625rem / 17px），视觉等效 16px 黑体，每行约 20–21 字 */
   p,
   .main-text li {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.82;
   }
 
   blockquote {
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.8;
   }
 

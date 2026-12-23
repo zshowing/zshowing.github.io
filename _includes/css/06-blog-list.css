@@ -288,7 +288,7 @@ html[data-theme="dark"] #all-posts .single-post.is-flying::after {
 
   .post-group-title {
     margin: 32px 0 12px 0;
-    font-size: 1.35em;
+    font-size: 1.4rem;
   }
 
   #all-posts > div > .post-group-title:first-child {
@@ -296,27 +296,27 @@ html[data-theme="dark"] #all-posts .single-post.is-flying::after {
   }
 
   .single-post {
-    padding: 6px 0;
+    padding: 7px 0;
     margin: 0 0 6px;
   }
 
   #all-posts .single-post {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 42px minmax(0, 1fr);
     column-gap: 10px;
     row-gap: 4px;
     align-items: baseline;
   }
 
   #all-posts #sort-by-category .single-post {
-    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-columns: 58px minmax(0, 1fr);
   }
 
   #all-posts .single-post .date {
     grid-column: 1;
     grid-row: 1;
     margin-right: 0;
-    font-size: 12.5px;
+    font-size: 0.8125rem;
     line-height: 1.45;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
@@ -330,7 +330,7 @@ html[data-theme="dark"] #all-posts .single-post.is-flying::after {
     grid-column: 2;
     grid-row: 1;
     display: block;
-    font-size: 16px;
+    font-size: 1.0625rem;
     line-height: 1.45;
   }
 
@@ -339,12 +339,12 @@ html[data-theme="dark"] #all-posts .single-post.is-flying::after {
   }
 
   .single-post .title {
-    font-size: 1em;
+    font-size: 1.0625rem;
   }
 
   .single-post .description {
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 0.875rem;
+    line-height: 1.6;
     margin-top: 4px;
   }
 
