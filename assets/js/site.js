@@ -275,6 +275,8 @@ function initDynamicCardLighting() {
   if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   cards.forEach((card) => {
+    if (card.dataset.lightBound === '1') return;
+    card.dataset.lightBound = '1';
     const maxTilt = card.classList.contains('photo-hero-card')
       ? 0.9
       : (card.classList.contains('photo-item-card') ? 1.1 : 1.6);
@@ -334,10 +336,14 @@ function initDynamicCardLighting() {
   });
 }
 
+let linkPreviewsBound = false;
+
 function initLinkPreviews() {
+  if (linkPreviewsBound) return;
   if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const mainEl = document.getElementById('main-content');
   if (!mainEl || (!mainEl.classList.contains('main-text') && !mainEl.classList.contains('photolist-wrapper'))) return;
+  linkPreviewsBound = true;
 
   const SHOW_DELAY_MS = 300;
   const HIDE_DELAY_MS = 90;
@@ -897,12 +903,40 @@ function syncReadingProgressBar(needsBar) {
   }
 }
 
+function initHandwritingTitles() {
+  document.querySelectorAll('[data-handwriting]:not(.is-loaded)').forEach((el) => {
+    const img = el.querySelector('img');
+    if (!img) return;
+    let done = false;
+    function reveal(instant) {
+      if (done) return;
+      done = true;
+      if (instant) {
+        el.classList.add('is-loaded', 'is-instant');
+        return;
+      }
+      const apply = () => requestAnimationFrame(() => el.classList.add('is-loaded'));
+      if (typeof img.decode === 'function') {
+        img.decode().then(apply, apply);
+      } else {
+        apply();
+      }
+    }
+    if (img.complete && img.naturalWidth > 0) {
+      reveal(true);
+    } else {
+      img.addEventListener('load', () => reveal(false), { once: true });
+    }
+  });
+}
+
 function reinitSpaPage(route) {
   if (typeof window.hideLinkPreview === 'function') {
     window.hideLinkPreview();
   }
 
-  syncReadingProgressBar(route === 'post' || route === 'thought-detail');
+  syncReadingProgressBar(route === 'post' || route === 'thought-detail' || route === 'photo-detail');
+  initHandwritingTitles();
   initImageLoadIndicators();
   initLatinBlockquotes();
   initShadyToggles();
@@ -930,6 +964,22 @@ function reinitSpaPage(route) {
   if (route === 'thought-detail') {
     if (typeof window.fullScreenImages === 'function' && document.querySelector('.thought-content')) {
       window.fullScreenImages('.thought-content');
+    }
+    if (typeof window.initPostLikes === 'function') {
+      window.initPostLikes();
+    }
+  }
+
+  if (route === 'photo-list') {
+    initDynamicCardLighting();
+    initPhotoHeroCarousel();
+  }
+
+  if (route === 'photo-detail') {
+    initDynamicCardLighting();
+    initLinkPreviews();
+    if (typeof window.initPhotoSetPage === 'function') {
+      window.initPhotoSetPage();
     }
     if (typeof window.initPostLikes === 'function') {
       window.initPostLikes();
@@ -995,7 +1045,19 @@ function initSite() {
   initPhotoHeroCarousel();
 }
 
+let activePhotoHeroDestroy = null;
+
+function destroyPhotoHeroCarousel() {
+  if (typeof activePhotoHeroDestroy === 'function') {
+    activePhotoHeroDestroy();
+    activePhotoHeroDestroy = null;
+  }
+}
+
+window.destroyPhotoHeroCarousel = destroyPhotoHeroCarousel;
+
 function initPhotoHeroCarousel() {
+  destroyPhotoHeroCarousel();
   const stages = Array.from(document.querySelectorAll('.photo-hero-media[data-hero-size]'));
   if (!stages.length) return;
   if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) return;
@@ -1141,8 +1203,9 @@ function initPhotoHeroCarousel() {
     scheduleTick();
   }
 
+  let io = null;
   if (typeof IntersectionObserver === 'function') {
-    const io = new IntersectionObserver((entries) => {
+    io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const ctrl = controllers.find((c) => c.stage === entry.target);
         if (ctrl) ctrl.inViewport = Boolean(entry.isIntersecting);
@@ -1157,7 +1220,7 @@ function initPhotoHeroCarousel() {
     controllers.forEach((c) => io.observe(c.stage));
   }
 
-  document.addEventListener('visibilitychange', () => {
+  function onVisibilityChange() {
     if (document.hidden) {
       clearTimeout(tickTimer);
       tickTimer = null;
@@ -1165,7 +1228,20 @@ function initPhotoHeroCarousel() {
     } else if (anyVisible()) {
       scheduleTick();
     }
-  });
+  }
+
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
+  activePhotoHeroDestroy = () => {
+    clearTimeout(tickTimer);
+    tickTimer = null;
+    controllers.forEach((c) => c.cancel());
+    if (io) {
+      io.disconnect();
+      io = null;
+    }
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+  };
 
   scheduleTick();
 }

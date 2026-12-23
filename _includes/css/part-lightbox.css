@@ -42,7 +42,7 @@ dialog.photo-lightbox {
   color: #f3f3f3;
   overflow: hidden;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.24s ease;
 }
 
 dialog.photo-lightbox[open] {
@@ -60,6 +60,27 @@ dialog.photo-lightbox[open] {
 dialog.photo-lightbox::backdrop {
   background: rgba(12, 12, 12, 0.92);
   backdrop-filter: blur(4px);
+  opacity: 1;
+  transition: opacity 0.26s ease;
+}
+
+@starting-style {
+  dialog.photo-lightbox[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+dialog.photo-lightbox.is-closing::backdrop {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+dialog.photo-lightbox.is-closing .photo-lightbox-bar,
+dialog.photo-lightbox.is-closing .photo-lightbox-nav,
+dialog.photo-lightbox.is-closing .photo-lightbox-hint,
+dialog.photo-lightbox.is-closing .photo-lightbox-caption {
+  opacity: 0;
+  transition: opacity 0.16s ease;
 }
 
 .photo-lightbox-bar {

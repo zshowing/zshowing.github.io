@@ -152,21 +152,6 @@
     return null;
   }
 
-  function findPhotoGridByPath(targetPath) {
-    const clicked = getFreshClickedAnchor(targetPath);
-    if (clicked) {
-      const grid = clicked.closest('.photo-grid');
-      if (grid) return grid;
-    }
-    const links = document.querySelectorAll('.photo-grid a[href]');
-    for (let i = 0; i < links.length; i++) {
-      if (normalizePath(links[i].href) === targetPath) {
-        return links[i].closest('.photo-grid');
-      }
-    }
-    return null;
-  }
-
   function findProjectCardByPath(targetPath) {
     const clicked = getFreshClickedAnchor(targetPath);
     if (clicked) {
@@ -646,9 +631,13 @@
     if (!supportsSpa) return;
 
     const ASSET_FILE_RE = /\.(json|xml|txt|rss|pdf|zip|png|jpe?g|webp|gif|svg|css|js|ico)$/i;
-    const PAGE_CSS_RE = /\/assets\/css\/(blog-list|post|code|thought-list|thought)\.css(?:\?|$)/;
+    const PAGE_CSS_RE = /\/assets\/css\/(blog-list|post|code|thought-list|thought|photo-list|photo-set)\.css(?:\?|$)/;
     const MAX_HTML_CACHE = 24;
     const HOVER_PREFETCH_MS = 60;
+    const PHOTO_VT_CLASSES = [
+      'vt-photo-turn-forward',
+      'vt-photo-turn-back'
+    ];
 
     const htmlCache = new Map();
     const cssLoadMap = new Map();
@@ -662,6 +651,7 @@
     let activeTransition = null;
     let activeRevealTimer = 0;
     let activeGiscusTimer = 0;
+    let activePageCreaseEl = null;
     let parkedBlogPostcardEl = null;
     let parkedThoughtPostcardEl = null;
     let navToken = 0;
@@ -671,7 +661,27 @@
     function getSpaSection(route) {
       if (route === 'blog-list' || route === 'post') return 'blog';
       if (route === 'thought-list' || route === 'thought-detail') return 'thought';
+      if (route === 'photo-list' || route === 'photo-detail') return 'photo';
       return '';
+    }
+
+    function clearPhotoVtClasses(rootEl) {
+      PHOTO_VT_CLASSES.forEach((cls) => rootEl.classList.remove(cls));
+      if (activePageCreaseEl && activePageCreaseEl.parentNode) {
+        activePageCreaseEl.remove();
+      }
+      activePageCreaseEl = null;
+    }
+
+    function mountPhotoPageCrease() {
+      if (activePageCreaseEl && activePageCreaseEl.parentNode) {
+        activePageCreaseEl.remove();
+      }
+      const el = document.createElement('div');
+      el.className = 'vt-page-crease';
+      el.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(el);
+      activePageCreaseEl = el;
     }
 
     function parseEligibleSpaUrl(rawHref, expectedSection) {
@@ -857,6 +867,12 @@
         }
         return Promise.resolve();
       }
+      if (route === 'photo-detail') {
+        return Promise.all([
+          ensureScript('/assets/js/photo-lightbox.js' + q),
+          ensureScript('/assets/js/post-likes.js' + q)
+        ]);
+      }
       return Promise.resolve();
     }
 
@@ -867,7 +883,9 @@
         'post': '/assets/css/post.css',
         'blog-list': '/assets/css/blog-list.css',
         'thought-detail': '/assets/css/thought.css',
-        'thought-list': '/assets/css/thought-list.css'
+        'thought-list': '/assets/css/thought-list.css',
+        'photo-detail': '/assets/css/photo-set.css',
+        'photo-list': '/assets/css/photo-list.css'
       };
       const cssPath = cssByRoute[route];
       if (!cssPath) return;
@@ -909,6 +927,8 @@
       if (typeof window.destroyContentMedia === 'function') window.destroyContentMedia();
       if (typeof window.destroyAllSliders === 'function') window.destroyAllSliders();
       if (typeof window.destroyPostLikes === 'function') window.destroyPostLikes();
+      if (typeof window.destroyPhotoSetPage === 'function') window.destroyPhotoSetPage();
+      if (typeof window.destroyPhotoHeroCarousel === 'function') window.destroyPhotoHeroCarousel();
 
       const navList = document.getElementById('nav-list');
       const menuBtn = document.getElementById('menu-button');
@@ -996,6 +1016,8 @@
       let hasTitle = false;
       let hasDate = false;
       let hasDesc = false;
+      let hasCover = false;
+      let coverSrc = '';
       const isPopstate = Boolean(opts && opts.isPopstate);
       const hasHash = Boolean(targetUrl && targetUrl.hash && targetUrl.hash.length > 1);
       const fromThoughtCard = Boolean(opts && opts.clickedEl && opts.clickedEl.closest && opts.clickedEl.closest('#thought-postcard-card'));
@@ -1056,8 +1078,25 @@
         }
       }
 
-      const hasNav = (hasTitle || hasDate || hasDesc) ? tracker.tag(findTopNavIfSeated(), 'vt-nav') : false;
+      const hasNav = (hasTitle || hasDate || hasDesc)
+        ? tracker.tag(findTopNavIfSeated(), 'vt-nav')
+        : false;
       return { hasTitle, hasDate, hasDesc, hasNav };
+    }
+
+    function resolvePhotoTurnMode(fromRoute, toRoute, opts) {
+      if (fromRoute === 'photo-list' && toRoute === 'photo-detail') {
+        return 'turn-forward';
+      }
+      if (fromRoute === 'photo-detail' && toRoute === 'photo-list') {
+        return 'turn-back';
+      }
+      if (fromRoute === 'photo-detail' && toRoute === 'photo-detail') {
+        const clickedEl = opts && opts.clickedEl;
+        const isPrevClick = Boolean(clickedEl && clickedEl.closest && clickedEl.closest('.post-nav-prev'));
+        return (opts && opts.isPopstate) || isPrevClick ? 'turn-back' : 'turn-forward';
+      }
+      return '';
     }
 
     function tagIncomingElements(tracker, fromRoute, toRoute, fromPath, flags) {
@@ -1114,7 +1153,7 @@
       const toRoute = targetInfo.route;
       const toPath = targetInfo.path;
       const targetUrl = targetInfo.url;
-      const hasGiscus = toRoute === 'post' || toRoute === 'thought-detail';
+      const hasGiscus = toRoute === 'post' || toRoute === 'thought-detail' || toRoute === 'photo-detail';
 
       const rootEl = document.documentElement;
       clearTimeout(activeRevealTimer);
@@ -1164,6 +1203,7 @@
         activeTransition = null;
       }
       rootEl.classList.remove('vt-detail-enter', 'vt-detail-reveal');
+      clearPhotoVtClasses(rootEl);
       clearDetailRevealMarks();
 
       if (typeof window.hideLinkPreview === 'function') {
@@ -1177,6 +1217,8 @@
       const flags = skipSharedReturn
         ? { hasTitle: false, hasDate: false, hasDesc: false, hasNav: false }
         : tagOutgoingElements(outTracker, fromRoute, toRoute, toPath, opts, targetUrl);
+      const photoTurnMode = !skipTransition ? resolvePhotoTurnMode(fromRoute, toRoute, opts) : '';
+
       let isDetailEnter = false;
 
       const performSwap = () => {
@@ -1282,7 +1324,11 @@
           window.dispatchEvent(new Event('scroll'));
         }
 
-        if (skipSharedReturn) {
+        if (photoTurnMode) {
+          isDetailEnter = false;
+          mountPhotoPageCrease();
+          rootEl.classList.add(photoTurnMode === 'turn-back' ? 'vt-photo-turn-back' : 'vt-photo-turn-forward');
+        } else if (skipSharedReturn) {
           isDetailEnter = false;
         } else {
           isDetailEnter = tagIncomingElements(inTracker, fromRoute, toRoute, fromPath, flags);
@@ -1311,6 +1357,7 @@
         if (activeTransition === vt) activeTransition = null;
         outTracker.cleanup();
         inTracker.cleanup();
+        clearPhotoVtClasses(rootEl);
         if (token !== navToken) return;
 
         if (isDetailEnter) {
@@ -1326,7 +1373,7 @@
         trackVirtualPageView();
       };
 
-      const failsafeTimer = setTimeout(finishReveal, 650);
+      const failsafeTimer = setTimeout(finishReveal, photoTurnMode ? 820 : 650);
       vt.finished.finally(finishReveal);
     }
 
@@ -1452,6 +1499,7 @@
       clearTimeout(activeRevealTimer);
       clearTimeout(activeGiscusTimer);
       document.documentElement.classList.remove('vt-detail-enter', 'vt-detail-reveal');
+      clearPhotoVtClasses(document.documentElement);
       clearDetailRevealMarks();
       if ('scrollRestoration' in window.history) {
         try { window.history.scrollRestoration = 'auto'; } catch (e) {}
@@ -1491,6 +1539,12 @@
           preloadForRoute('thought-list');
           const thoughtUrl = parseEligibleSpaUrl('/thought/', 'thought');
           if (thoughtUrl) fetchBlogHtml(thoughtUrl.url).catch(() => {});
+        } else if (route === 'photo-list') {
+          preloadForRoute('photo-detail');
+        } else if (route === 'photo-detail') {
+          preloadForRoute('photo-list');
+          const photoUrl = parseEligibleSpaUrl('/photo/', 'photo');
+          if (photoUrl) fetchBlogHtml(photoUrl.url).catch(() => {});
         }
       };
 

@@ -264,17 +264,238 @@ html.vt-detail-enter::view-transition-new(vt-meta) {
   object-fit: contain;
 }
 
-::view-transition-group(vt-photo-cover) {
-  z-index: 4;
-  animation-duration: 0.4s;
-  animation-timing-function: cubic-bezier(0.32, 0, 0.2, 1);
+/* 摄影画册拟物转场：Editorial Page Turn（翻页折痕掀开 + 纸张投影扫过） */
+.vt-page-crease {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 112px;
+  pointer-events: none;
+  z-index: 9998;
+  view-transition-name: vt-page-crease;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 18, 13, 0) 0%,
+    rgba(22, 18, 13, 0.05) 36%,
+    rgba(22, 18, 13, 0.16) 62%,
+    rgba(22, 18, 13, 0.25) 65%,
+    rgba(255, 252, 245, 0.62) 66.5%,
+    rgba(22, 18, 13, 0.08) 71%,
+    rgba(22, 18, 13, 0) 100%
+  );
 }
 
-::view-transition-old(vt-photo-cover),
-::view-transition-new(vt-photo-cover) {
+html[data-theme="dark"] .vt-page-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.16) 36%,
+    rgba(0, 0, 0, 0.44) 62%,
+    rgba(0, 0, 0, 0.6) 65%,
+    rgba(255, 248, 236, 0.15) 66.5%,
+    rgba(0, 0, 0, 0.18) 71%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+@keyframes vt-page-under-dim {
+  from {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  to {
+    transform: scale(0.986);
+    filter: brightness(0.93);
+  }
+}
+
+@keyframes vt-page-under-rise {
+  from {
+    transform: scale(0.986);
+    filter: brightness(0.93);
+  }
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes vt-page-sweep-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0%);
+  }
+}
+
+@keyframes vt-page-sweep-out {
+  from {
+    clip-path: inset(0 0 0 0%);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes vt-crease-forward {
+  0% {
+    transform: translateX(calc(100vw - 73px));
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-73px);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-crease-back {
+  0% {
+    transform: translateX(-73px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw - 73px));
+    opacity: 0;
+  }
+}
+
+::view-transition-group(vt-page-crease) {
+  z-index: 6;
+  animation: none;
+}
+
+html.vt-photo-turn-forward::view-transition-old(root) {
+  z-index: 1;
+  animation: vt-page-under-dim 0.56s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  mix-blend-mode: normal;
+}
+
+html.vt-photo-turn-forward::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-page-sweep-in 0.56s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  mix-blend-mode: normal;
+}
+
+html.vt-photo-turn-forward::view-transition-new(vt-page-crease):only-child {
+  animation: vt-crease-forward 0.56s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  mix-blend-mode: normal;
+}
+
+html.vt-photo-turn-back::view-transition-old(root) {
+  z-index: 2;
+  animation: vt-page-sweep-out 0.52s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  mix-blend-mode: normal;
+}
+
+html.vt-photo-turn-back::view-transition-new(root) {
+  z-index: 1;
+  animation: vt-page-under-rise 0.52s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  mix-blend-mode: normal;
+}
+
+html.vt-photo-turn-back::view-transition-new(vt-page-crease):only-child {
+  animation: vt-crease-back 0.52s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  mix-blend-mode: normal;
+}
+
+/* 画册 ↔ 印样切换：视口顶部已加载图原位缩放重排 + 其余新露面照片由下往上错峰浮现 */
+@keyframes vt-sheet-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+::view-transition-group(vt-photo-toolbar) {
+  z-index: 3;
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(vt-sheet-0),
+::view-transition-group(vt-sheet-1),
+::view-transition-group(vt-sheet-2),
+::view-transition-group(vt-sheet-3),
+::view-transition-group(vt-sheet-4),
+::view-transition-group(vt-sheet-5),
+::view-transition-group(vt-sheet-6),
+::view-transition-group(vt-sheet-7),
+::view-transition-group(vt-sheet-8),
+::view-transition-group(vt-sheet-9),
+::view-transition-group(vt-sheet-10),
+::view-transition-group(vt-sheet-11) {
+  z-index: 4;
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(vt-sheet-0), ::view-transition-new(vt-sheet-0),
+::view-transition-old(vt-sheet-1), ::view-transition-new(vt-sheet-1),
+::view-transition-old(vt-sheet-2), ::view-transition-new(vt-sheet-2),
+::view-transition-old(vt-sheet-3), ::view-transition-new(vt-sheet-3),
+::view-transition-old(vt-sheet-4), ::view-transition-new(vt-sheet-4),
+::view-transition-old(vt-sheet-5), ::view-transition-new(vt-sheet-5),
+::view-transition-old(vt-sheet-6), ::view-transition-new(vt-sheet-6),
+::view-transition-old(vt-sheet-7), ::view-transition-new(vt-sheet-7),
+::view-transition-old(vt-sheet-8), ::view-transition-new(vt-sheet-8),
+::view-transition-old(vt-sheet-9), ::view-transition-new(vt-sheet-9),
+::view-transition-old(vt-sheet-10), ::view-transition-new(vt-sheet-10),
+::view-transition-old(vt-sheet-11), ::view-transition-new(vt-sheet-11) {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+::view-transition-group(vt-sheet-rise-0),
+::view-transition-group(vt-sheet-rise-1),
+::view-transition-group(vt-sheet-rise-2),
+::view-transition-group(vt-sheet-rise-3),
+::view-transition-group(vt-sheet-rise-4),
+::view-transition-group(vt-sheet-rise-5),
+::view-transition-group(vt-sheet-rise-6),
+::view-transition-group(vt-sheet-rise-7),
+::view-transition-group(vt-sheet-rise-8),
+::view-transition-group(vt-sheet-rise-9),
+::view-transition-group(vt-sheet-rise-10),
+::view-transition-group(vt-sheet-rise-11) {
+  z-index: 3;
+}
+
+::view-transition-new(vt-sheet-rise-0):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 30ms both; }
+::view-transition-new(vt-sheet-rise-1):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 65ms both; }
+::view-transition-new(vt-sheet-rise-2):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 100ms both; }
+::view-transition-new(vt-sheet-rise-3):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 135ms both; }
+::view-transition-new(vt-sheet-rise-4):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 170ms both; }
+::view-transition-new(vt-sheet-rise-5):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 205ms both; }
+::view-transition-new(vt-sheet-rise-6):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }
+::view-transition-new(vt-sheet-rise-7):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 275ms both; }
+::view-transition-new(vt-sheet-rise-8):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 310ms both; }
+::view-transition-new(vt-sheet-rise-9):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 345ms both; }
+::view-transition-new(vt-sheet-rise-10):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 380ms both; }
+::view-transition-new(vt-sheet-rise-11):only-child { animation: vt-sheet-card-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 415ms both; }
+
+html.vt-sheet-switch::view-transition-old(root),
+html.vt-sheet-switch::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: ease;
 }
 
 /* 转场快照期间先隐藏正文与目录，避免标题起飞时正文提前露脸 */
