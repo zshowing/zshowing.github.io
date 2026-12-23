@@ -233,6 +233,32 @@
     }
   }
 
+  function tagTurnRevealBlocks(toRoute, snapHeight) {
+    const viewportH = Math.max(window.innerHeight || document.documentElement.clientHeight || 900, snapHeight || 0);
+    const cutoffY = viewportH + 120;
+    const selector = toRoute === 'photo-detail'
+      ? '.photo-set-header > *, .photo-set-toolbar, .photo-list .photo-frame, .like-widget, .photo-set-nav, .photo-set-return, .giscus-wrapper, .footer'
+      : '#main-content > h1, .project-detail-date, .project-content > *, .like-widget, .giscus-wrapper, .footer';
+    const blocks = document.querySelectorAll(selector);
+    const tagged = [];
+    const MAX_SLOTS = 10;
+    for (let i = 0; i < blocks.length && tagged.length < MAX_SLOTS; i++) {
+      const el = blocks[i];
+      const rect = el.getBoundingClientRect();
+      if ((rect.width === 0 && rect.height === 0) || rect.top > cutoffY || rect.bottom < -60) {
+        continue;
+      }
+      el.style.viewTransitionName = `vt-turn-blk-${tagged.length}`;
+      tagged.push(el);
+    }
+    return () => {
+      for (let i = 0; i < tagged.length; i++) {
+        tagged[i].style.viewTransitionName = '';
+      }
+      tagged.length = 0;
+    };
+  }
+
   function prepareDetailEnter(rootEl) {
     clearDetailRevealMarks();
     const viewportH = window.innerHeight || document.documentElement.clientHeight || 900;
@@ -626,6 +652,7 @@
     let activeRevealTimer = 0;
     let activeGiscusTimer = 0;
     let activePageCreaseEl = null;
+    let activeTurnBlocksCleanup = null;
     let lastTurnSign = 0;
     let parkedBlogPostcardEl = null;
     let parkedThoughtPostcardEl = null;
@@ -652,6 +679,10 @@
         activePageCreaseEl.remove();
       }
       activePageCreaseEl = null;
+      if (typeof activeTurnBlocksCleanup === 'function') {
+        activeTurnBlocksCleanup();
+        activeTurnBlocksCleanup = null;
+      }
     }
 
     function applyRandomPageTurnGeometry(rootEl, creaseEl) {
@@ -1252,6 +1283,7 @@
         ? { hasTitle: false, hasDate: false, hasDesc: false, hasNav: false }
         : tagOutgoingElements(outTracker, fromRoute, toRoute, toPath, opts, targetUrl);
       const photoTurnMode = !skipTransition ? resolvePhotoTurnMode(fromRoute, toRoute, opts) : '';
+      const wantsTurnReveal = Boolean(photoTurnMode && (toRoute === 'photo-detail' || toRoute === 'project-detail'));
 
       let isDetailEnter = false;
 
@@ -1362,6 +1394,10 @@
           isDetailEnter = false;
           const creaseEl = mountPhotoPageCrease();
           applyRandomPageTurnGeometry(rootEl, creaseEl);
+          if (wantsTurnReveal) {
+            const creaseH = creaseEl ? creaseEl.getBoundingClientRect().height : 0;
+            activeTurnBlocksCleanup = tagTurnRevealBlocks(toRoute, creaseH);
+          }
           rootEl.classList.add(photoTurnMode === 'turn-back' ? 'vt-photo-turn-back' : 'vt-photo-turn-forward');
         } else if (skipSharedReturn) {
           isDetailEnter = false;

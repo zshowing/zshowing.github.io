@@ -383,39 +383,76 @@ html[data-theme="dark"] .vt-page-crease {
   transform-origin: 73px 50%;
 }
 
+@keyframes vt-turn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 html.vt-photo-turn-forward::view-transition-old(root) {
   z-index: 1;
-  animation: vt-page-under-dim 0.56s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  animation: vt-page-under-dim 0.48s cubic-bezier(0.22, 0.84, 0.28, 1) both;
   mix-blend-mode: normal;
 }
 
 html.vt-photo-turn-forward::view-transition-new(root) {
   z-index: 2;
-  animation: vt-page-sweep-in 0.56s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  animation: vt-page-sweep-in 0.48s cubic-bezier(0.22, 0.84, 0.28, 1) both;
   mix-blend-mode: normal;
 }
 
 html.vt-photo-turn-forward::view-transition-new(vt-page-crease):only-child {
-  animation: vt-crease-forward 0.56s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  animation: vt-crease-forward 0.48s cubic-bezier(0.22, 0.84, 0.28, 1) both;
   mix-blend-mode: normal;
 }
 
 html.vt-photo-turn-back::view-transition-old(root) {
   z-index: 2;
-  animation: vt-page-sweep-out 0.52s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  animation: vt-page-sweep-out 0.44s cubic-bezier(0.22, 0.84, 0.28, 1) both;
   mix-blend-mode: normal;
 }
 
 html.vt-photo-turn-back::view-transition-new(root) {
   z-index: 1;
-  animation: vt-page-under-rise 0.52s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  animation: vt-page-under-rise 0.44s cubic-bezier(0.22, 0.84, 0.28, 1) both;
   mix-blend-mode: normal;
 }
 
 html.vt-photo-turn-back::view-transition-new(vt-page-crease):only-child {
-  animation: vt-crease-back 0.52s cubic-bezier(0.24, 0.88, 0.24, 1) both;
+  animation: vt-crease-back 0.44s cubic-bezier(0.22, 0.84, 0.28, 1) both;
   mix-blend-mode: normal;
 }
+
+/* 并行编排：翻页底纸（0.48s）划过途中，新页首屏各块作为独立转场层在折痕后方同步错峰浮现（无先等后显停顿） */
+::view-transition-group(vt-turn-blk-0),
+::view-transition-group(vt-turn-blk-1),
+::view-transition-group(vt-turn-blk-2),
+::view-transition-group(vt-turn-blk-3),
+::view-transition-group(vt-turn-blk-4),
+::view-transition-group(vt-turn-blk-5),
+::view-transition-group(vt-turn-blk-6),
+::view-transition-group(vt-turn-blk-7),
+::view-transition-group(vt-turn-blk-8),
+::view-transition-group(vt-turn-blk-9) {
+  z-index: 3;
+  animation: none;
+}
+
+::view-transition-new(vt-turn-blk-0):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 130ms both; }
+::view-transition-new(vt-turn-blk-1):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 162ms both; }
+::view-transition-new(vt-turn-blk-2):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 194ms both; }
+::view-transition-new(vt-turn-blk-3):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 226ms both; }
+::view-transition-new(vt-turn-blk-4):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 258ms both; }
+::view-transition-new(vt-turn-blk-5):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 290ms both; }
+::view-transition-new(vt-turn-blk-6):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 322ms both; }
+::view-transition-new(vt-turn-blk-7):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 354ms both; }
+::view-transition-new(vt-turn-blk-8):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 386ms both; }
+::view-transition-new(vt-turn-blk-9):only-child { animation: vt-turn-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 418ms both; }
 
 /* 画册 ↔ 印样切换：视口顶部已加载图原位缩放重排 + 其余新露面照片由下往上错峰浮现 */
 @keyframes vt-sheet-card-rise {
