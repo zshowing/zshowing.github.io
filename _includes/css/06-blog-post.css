@@ -8,6 +8,7 @@
   font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2rem);
   line-height: 1.38;
   letter-spacing: -0.01em;
+  text-autospace: normal;
   margin: 16px 0 14px;
   text-align: center;
   color: var(--ink-heading);

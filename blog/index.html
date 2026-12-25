@@ -67,9 +67,9 @@ category: bloglist
           <li id="index-post-{% increment i %}" class="single-post" data-post-url="{{ site.baseurl }}{{ post.url }}">
             <div class="date">{{ post.date | date: "%m-%d" }}</div>
             <div class="title">
-              <a href="{{ site.baseurl }}{{ post.url }}">{%- if post.titlehtml -%}{{ post.titlehtml }}{%- else -%}{{ post.title }}{%- endif -%}</a>
+              <a href="{{ site.baseurl }}{{ post.url }}">{%- if post.titlehtml -%}{{ post.titlehtml }}{%- else -%}{{ post.title | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' }}{%- endif -%}</a>
             </div>
-            <div class="description"><span class="vt-desc-text">{{ post.description }}</span></div>
+            <div class="description"><span class="vt-desc-text">{{ post.description | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' }}</span></div>
           </li>
         {% endfor %}
       </ul>

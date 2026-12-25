@@ -464,6 +464,10 @@
       }
     }
 
+    function stripInlineBr(text) {
+      return String(text || '').replace(/<br\s*\/?>/gi, ' ').replace(/\s{2,}/g, ' ').trim();
+    }
+
     function createPostItem(post, index, isCategoryView) {
       const li = document.createElement('li');
       li.id = `index-post-${index}`;
@@ -480,22 +484,22 @@
       }
 
       const titleWrap = document.createElement('div');
-      titleWrap.className = isCategoryView ? 'title title-in-category' : 'title';
+      titleWrap.className = 'title';
       const link = document.createElement('a');
       link.href = post.url || '#';
       if (post.titlehtml) {
         link.innerHTML = post.titlehtml;
       } else {
-        link.textContent = post.title || '';
+        link.textContent = stripInlineBr(post.title);
       }
       titleWrap.appendChild(link);
 
       const descEl = document.createElement('div');
-      descEl.className = isCategoryView ? 'description desc-in-category' : 'description';
+      descEl.className = 'description';
       if (post.description) {
         const descSpan = document.createElement('span');
         descSpan.className = 'vt-desc-text';
-        descSpan.textContent = post.description;
+        descSpan.textContent = stripInlineBr(post.description);
         descEl.appendChild(descSpan);
       }
 
