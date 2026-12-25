@@ -4,15 +4,62 @@ title: 日志
 category: bloglist
 ---
 
-<div class="post-sort">
-  <button type="button" id="sort-btn-date" class="post-sort-toggle is-active" data-view="date" aria-pressed="true">按时间显示</button>
-  <button type="button" id="sort-btn-category" class="post-sort-toggle" data-view="category" aria-pressed="false">按分类显示</button>
-  <a class="post-sort-tag" href="{{ site.baseurl }}/tag/" title="查看全部标签">标签云</a>
-  <a class="rss-link" href="{{ site.baseurl }}/feed.xml" aria-label="RSS 订阅" title="RSS 订阅"><svg class="icon-rss" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="5.5" cy="18.5" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M4.5 11.5a8 8 0 0 1 8 8M4.5 4.5a15 15 0 0 1 15 15"/></svg></a>
+{% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
+{% assign total_posts = site.posts | size %}
+{% assign latest_year = postsByYear.first.name %}
+{% assign earliest_year = postsByYear.last.name %}
+<div class="post-sort" role="region" aria-label="日志目录书眉">
+  <div class="post-sort-inner">
+    <div class="post-sort-switch" role="group" aria-label="排列方式">
+      <button type="button" id="sort-btn-date" class="post-sort-toggle is-active" data-view="date" aria-pressed="true">编年</button>
+      <span class="post-sort-slash" aria-hidden="true">/</span>
+      <button type="button" id="sort-btn-category" class="post-sort-toggle" data-view="category" aria-pressed="false">分类</button>
+    </div>
+
+    <div class="post-sort-index">
+      <button type="button"
+        id="blog-index-trigger"
+        class="post-index-trigger"
+        popovertarget="blog-index-popover"
+        aria-expanded="false"
+        aria-controls="blog-index-popover"
+        data-default-label="{{ total_posts }} 篇"
+        data-year-span="{{ earliest_year }}–{{ latest_year }}"
+        title="点击展开目录速跳">
+        <span class="post-index-label"><span class="post-index-text">{{ total_posts }} 篇</span></span>
+        <span class="post-index-sub" aria-hidden="true">{{ earliest_year }}–{{ latest_year }}</span>
+        <svg class="post-index-chevron" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true" focusable="false"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="post-sort-utils">
+      <a class="post-sort-tag" href="{{ site.baseurl }}/tag/" title="查看全部标签">标签云</a>
+      <span class="post-sort-dot" aria-hidden="true">·</span>
+      <a class="rss-link" href="{{ site.baseurl }}/feed.xml" aria-label="RSS 订阅" title="RSS 订阅"><svg class="icon-rss" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="5.5" cy="18.5" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M4.5 11.5a8 8 0 0 1 8 8M4.5 4.5a15 15 0 0 1 15 15"/></svg><span class="rss-text">RSS</span></a>
+    </div>
+  </div>
+
+  <div id="blog-index-popover" class="post-jump-popover" popover="auto" aria-label="目录快速跳转">
+    <div class="post-jump-head">
+      <span class="post-jump-heading" id="blog-jump-heading">编年目录</span>
+      <span class="post-jump-meta" id="blog-jump-meta">{{ total_posts }} 篇 · {{ postsByYear | size }} 年</span>
+    </div>
+    <div class="post-jump-grid" id="blog-jump-list" data-mode="date">
+      {% for year in postsByYear %}
+      <button type="button" class="post-jump-item" data-target-id="{{ year.name }}">
+        <span class="post-jump-name">{{ year.name }}</span>
+        <span class="post-jump-count">{{ year.items | size }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="post-jump-foot">
+      <span class="post-jump-hint" aria-hidden="true">Esc 关闭</span>
+      <button type="button" class="post-jump-top" id="blog-jump-top">↑ 卷首</button>
+    </div>
+  </div>
 </div>
 <div id="all-posts" data-baseurl="{{ site.baseurl }}">
   <div id="sort-by-date">
-    {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
     {% for year in postsByYear %}
       <h2 class="post-group-title" id="{{ year.name }}">{{ year.name }}</h2>
       <ul>

@@ -49,13 +49,32 @@
     const categoryBtn = document.getElementById('sort-btn-category');
     const sortBar = document.querySelector('.post-sort');
     const allPosts = document.getElementById('all-posts');
+    const indexTrigger = document.getElementById('blog-index-trigger');
+    const indexLabelEl = indexTrigger ? (indexTrigger.querySelector('.post-index-text') || indexTrigger.querySelector('.post-index-label')) : null;
+    const indexSubEl = indexTrigger ? indexTrigger.querySelector('.post-index-sub') : null;
+    const jumpPopover = document.getElementById('blog-index-popover');
+    const jumpHeading = document.getElementById('blog-jump-heading');
+    const jumpMeta = document.getElementById('blog-jump-meta');
+    const jumpList = document.getElementById('blog-jump-list');
+    const jumpTopBtn = document.getElementById('blog-jump-top');
 
     if (!dateBtn || !categoryBtn || !allPosts) return;
 
-    const buttons = { date: dateBtn, category: categoryBtn };
-    const defaultLabels = { date: '按时间显示', category: '按分类显示' };
+    const defaultLabel = (indexTrigger && indexTrigger.dataset.defaultLabel) || '目录';
+    const yearSpan = (indexTrigger && indexTrigger.dataset.yearSpan) || '';
     const baseUrl = allPosts.dataset.baseurl || '';
     const HYSTERESIS_RATIO = 1.08;
+    const supportsNativePopover = Boolean(
+      jumpPopover
+      && typeof jumpPopover.showPopover === 'function'
+      && Object.hasOwn(HTMLElement.prototype, 'popover')
+    );
+    const supportsAnchorPos = Boolean(
+      window.CSS
+      && typeof window.CSS.supports === 'function'
+      && window.CSS.supports('position-area', 'block-end')
+    );
+
     let currentView = 'date';
     let switchToken = 0;
     let activeAnimations = [];
@@ -64,6 +83,117 @@
     let activeLabelAnim = null;
     let scrollRafId = 0;
     let anchorLock = null;
+    let stickyObserver = null;
+
+    function isJumpOpen() {
+      if (!jumpPopover) return false;
+      if (supportsNativePopover) {
+        try {
+          return jumpPopover.matches(':popover-open');
+        } catch (e) {
+          return false;
+        }
+      }
+      return jumpPopover.classList.contains('is-fallback-open');
+    }
+
+    function positionJumpPopover() {
+      if (!jumpPopover || !indexTrigger || supportsAnchorPos || !isJumpOpen()) return;
+      const rect = indexTrigger.getBoundingClientRect();
+      const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      const popW = jumpPopover.offsetWidth || Math.min(332, vw - 24);
+      const popH = jumpPopover.offsetHeight || 240;
+      const margin = 12;
+      const gap = 15;
+
+      let left = rect.left + rect.width / 2 - popW / 2;
+      if (left + popW > vw - margin) {
+        left = vw - popW - margin;
+      }
+      left = Math.max(margin, left);
+
+      let top = rect.bottom + gap;
+      if (top + popH > vh - margin && rect.top - popH - gap >= margin) {
+        top = rect.top - popH - gap;
+      } else {
+        top = Math.max(margin, Math.min(top, vh - Math.min(popH, vh - margin * 2) - margin));
+      }
+
+      jumpPopover.style.inset = 'auto';
+      jumpPopover.style.margin = '0';
+      jumpPopover.style.left = `${Math.round(left)}px`;
+      jumpPopover.style.top = `${Math.round(top)}px`;
+    }
+
+    function closeJumpPopover() {
+      if (!jumpPopover || !isJumpOpen()) return;
+      if (supportsNativePopover) {
+        try {
+          jumpPopover.hidePopover();
+        } catch (e) {
+          // ignore
+        }
+      } else {
+        jumpPopover.classList.remove('is-fallback-open');
+        if (indexTrigger) indexTrigger.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function syncJumpActiveItem(activeId) {
+      if (!jumpList) return;
+      const items = jumpList.querySelectorAll('.post-jump-item');
+      items.forEach((btn) => {
+        const match = Boolean(activeId) && btn.dataset.targetId === activeId;
+        btn.classList.toggle('is-current', match);
+        if (match) {
+          btn.setAttribute('aria-current', 'true');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function renderJumpMenu() {
+      if (!jumpList) return;
+      const isCategory = currentView === 'category';
+      if (jumpHeading) {
+        jumpHeading.textContent = isCategory ? '分类目录' : '编年目录';
+      }
+      if (jumpMeta) {
+        jumpMeta.textContent = isCategory
+          ? `${sections.length} 个分类`
+          : `${defaultLabel} · ${sections.length} 年`;
+      }
+      jumpList.dataset.mode = currentView;
+
+      const frag = document.createDocumentFragment();
+      sections.forEach((sec) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'post-jump-item';
+        btn.dataset.targetId = sec.id;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'post-jump-name';
+        nameSpan.textContent = sec.label;
+
+        const countSpan = document.createElement('span');
+        countSpan.className = 'post-jump-count';
+        countSpan.textContent = String(sec.count);
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(countSpan);
+        frag.appendChild(btn);
+      });
+
+      jumpList.textContent = '';
+      jumpList.appendChild(frag);
+      const activeId = activeSectionIndex >= 0 && sections[activeSectionIndex]
+        ? sections[activeSectionIndex].id
+        : '';
+      syncJumpActiveItem(activeId);
+    }
 
     function rebuildSections() {
       const headers = Array.from(allPosts.querySelectorAll('.post-group-title'));
@@ -73,11 +203,13 @@
         return {
           id: header.id || '',
           label: (header.textContent || '').trim(),
+          count: list ? list.children.length : 0,
           header,
           list
         };
       });
       activeSectionIndex = -1;
+      renderJumpMenu();
     }
 
     function getOffsetTop(el) {
@@ -113,14 +245,27 @@
       return area;
     }
 
-    function setActiveButtonLabel(activeBtn, nextLabel, animate) {
-      if (activeBtn.textContent === nextLabel) return;
-      activeBtn.textContent = nextLabel;
-      if (animate && !prefersReducedMotion() && typeof activeBtn.animate === 'function') {
+    function setIndexTriggerState(nextState) {
+      if (!indexTrigger || !indexLabelEl) return;
+      const { live, label, sub, animate } = nextState;
+      const changed = indexLabelEl.textContent !== label
+        || indexTrigger.classList.contains('is-section-live') !== Boolean(live);
+
+      indexTrigger.classList.toggle('is-section-live', Boolean(live));
+      indexTrigger.classList.toggle('is-numeric-label', Boolean(live) && /^\d{4}$/.test(label));
+
+      if (indexSubEl && !live) {
+        indexSubEl.textContent = sub || '';
+      }
+
+      if (!changed) return;
+      indexLabelEl.textContent = label;
+
+      if (animate && !prefersReducedMotion() && typeof indexLabelEl.animate === 'function') {
         if (activeLabelAnim) {
           try { activeLabelAnim.cancel(); } catch (e) {}
         }
-        activeLabelAnim = activeBtn.animate(
+        activeLabelAnim = indexLabelEl.animate(
           [
             { opacity: 0.42, transform: 'translateY(3px)' },
             { opacity: 1, transform: 'translateY(0)' }
@@ -166,40 +311,46 @@
       dateBtn.setAttribute('aria-pressed', String(!isCategory));
       categoryBtn.classList.toggle('is-active', isCategory);
       categoryBtn.setAttribute('aria-pressed', String(isCategory));
+    }
 
-      if (isCategory) {
-        dateBtn.textContent = defaultLabels.date;
-      } else {
-        categoryBtn.textContent = defaultLabels.category;
+    function getDefaultSubLabel() {
+      if (currentView === 'category') {
+        return sections.length ? `${sections.length} 类` : '';
       }
+      return yearSpan;
     }
 
     function updateSectionLabel(animate) {
-      const activeBtn = buttons[currentView];
-      const defaultLabel = defaultLabels[currentView];
-
-      if (!sections.length) {
-        activeSectionIndex = -1;
-        setActiveButtonLabel(activeBtn, defaultLabel, false);
-        return;
-      }
-
       const sortRect = sortBar ? sortBar.getBoundingClientRect() : null;
       const isSticky = sortRect
         ? sortRect.top <= 2
         : allPosts.getBoundingClientRect().top <= 0;
 
-      // 吸顶栏尚未吸顶时保持显示默认切换名称（按时间显示 / 按分类显示）
-      if (!isSticky) {
+      if (sortBar) {
+        sortBar.classList.toggle('is-stuck', isSticky);
+      }
+
+      if (!sections.length) {
         activeSectionIndex = -1;
-        setActiveButtonLabel(activeBtn, defaultLabel, Boolean(animate));
+        setIndexTriggerState({ live: false, label: defaultLabel, sub: getDefaultSubLabel(), animate: false });
+        syncJumpActiveItem('');
         return;
       }
 
-      // 刚通过分类锚点跳入时短暂锁定目标分组，避免短分类被相邻长分类瞬间覆盖
+      // 吸顶栏尚未吸顶时显示轻量的目录总览（篇数 · 年份跨度或分类数）
+      if (!isSticky) {
+        activeSectionIndex = -1;
+        setIndexTriggerState({ live: false, label: defaultLabel, sub: getDefaultSubLabel(), animate: Boolean(animate) });
+        syncJumpActiveItem('');
+        return;
+      }
+
+      // 刚通过锚点或速跳选单跳入时短暂锁定目标分组，避免短分组被相邻长分组瞬间覆盖
       if (anchorLock && sections[anchorLock.index]) {
         activeSectionIndex = anchorLock.index;
-        setActiveButtonLabel(activeBtn, sections[anchorLock.index].label || defaultLabel, Boolean(animate));
+        const locked = sections[anchorLock.index];
+        setIndexTriggerState({ live: true, label: locked.label || defaultLabel, sub: '', animate: Boolean(animate) });
+        syncJumpActiveItem(locked.id);
         return;
       }
 
@@ -249,7 +400,9 @@
 
       if (bestIdx >= 0) {
         activeSectionIndex = bestIdx;
-        setActiveButtonLabel(activeBtn, sections[bestIdx].label || defaultLabel, Boolean(animate));
+        const activeSec = sections[bestIdx];
+        setIndexTriggerState({ live: true, label: activeSec.label || defaultLabel, sub: '', animate: Boolean(animate) });
+        syncJumpActiveItem(activeSec.id);
       } else {
         // 极端情况（滚到页脚下方列表已完全离开视口）：保持最后一个已过顶线的分组
         let fallbackIdx = -1;
@@ -259,8 +412,14 @@
           }
         }
         activeSectionIndex = fallbackIdx;
-        const label = fallbackIdx >= 0 ? sections[fallbackIdx].label : defaultLabel;
-        setActiveButtonLabel(activeBtn, label || defaultLabel, Boolean(animate));
+        if (fallbackIdx >= 0 && sections[fallbackIdx]) {
+          const fallbackSec = sections[fallbackIdx];
+          setIndexTriggerState({ live: true, label: fallbackSec.label || defaultLabel, sub: '', animate: Boolean(animate) });
+          syncJumpActiveItem(fallbackSec.id);
+        } else {
+          setIndexTriggerState({ live: false, label: defaultLabel, sub: getDefaultSubLabel(), animate: Boolean(animate) });
+          syncJumpActiveItem('');
+        }
       }
     }
 
@@ -269,6 +428,9 @@
       scrollRafId = requestAnimationFrame(() => {
         scrollRafId = 0;
         updateSectionLabel(true);
+        if (!supportsAnchorPos && isJumpOpen()) {
+          positionJumpPopover();
+        }
       });
     }
 
@@ -797,8 +959,106 @@
       }
     }
 
-    dateBtn.addEventListener('click', () => switchView('date'));
-    categoryBtn.addEventListener('click', () => switchView('category'));
+    const onDateClick = () => {
+      closeJumpPopover();
+      switchView('date');
+    };
+    const onCategoryClick = () => {
+      closeJumpPopover();
+      switchView('category');
+    };
+    dateBtn.addEventListener('click', onDateClick);
+    categoryBtn.addEventListener('click', onCategoryClick);
+
+    const onJumpListClick = (e) => {
+      const item = e.target && e.target.closest ? e.target.closest('.post-jump-item') : null;
+      if (!item) return;
+      const targetId = item.dataset.targetId;
+      closeJumpPopover();
+      if (targetId) {
+        scrollToAnchor(targetId, false);
+      }
+    };
+    if (jumpList) {
+      jumpList.addEventListener('click', onJumpListClick);
+    }
+
+    const onJumpTopClick = () => {
+      closeJumpPopover();
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+      });
+    };
+    if (jumpTopBtn) {
+      jumpTopBtn.addEventListener('click', onJumpTopClick);
+    }
+
+    const onPopoverBeforeToggle = (e) => {
+      if (!indexTrigger) return;
+      const opening = e.newState === 'open';
+      indexTrigger.setAttribute('aria-expanded', String(opening));
+      if (opening && !supportsAnchorPos) {
+        requestAnimationFrame(positionJumpPopover);
+      }
+    };
+
+    const onPopoverToggle = (e) => {
+      if (!indexTrigger) return;
+      const open = e.newState === 'open';
+      indexTrigger.setAttribute('aria-expanded', String(open));
+      if (open && !supportsAnchorPos) {
+        positionJumpPopover();
+      }
+    };
+
+    const onFallbackTriggerClick = (e) => {
+      if (!jumpPopover || !indexTrigger) return;
+      e.preventDefault();
+      const willOpen = !jumpPopover.classList.contains('is-fallback-open');
+      jumpPopover.classList.toggle('is-fallback-open', willOpen);
+      indexTrigger.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) {
+        positionJumpPopover();
+      }
+    };
+
+    const onFallbackOutsideClick = (e) => {
+      if (!isJumpOpen() || !jumpPopover || !indexTrigger) return;
+      if (jumpPopover.contains(e.target) || indexTrigger.contains(e.target)) return;
+      closeJumpPopover();
+    };
+
+    const onFallbackKeydown = (e) => {
+      if (e.key === 'Escape' && isJumpOpen()) {
+        closeJumpPopover();
+        if (indexTrigger) indexTrigger.focus();
+      }
+    };
+
+    if (jumpPopover && supportsNativePopover) {
+      jumpPopover.addEventListener('beforetoggle', onPopoverBeforeToggle);
+      jumpPopover.addEventListener('toggle', onPopoverToggle);
+    } else if (jumpPopover && indexTrigger) {
+      indexTrigger.addEventListener('click', onFallbackTriggerClick);
+      document.addEventListener('click', onFallbackOutsideClick);
+      document.addEventListener('keydown', onFallbackKeydown);
+    }
+
+    if (sortBar && typeof IntersectionObserver === 'function') {
+      stickyObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry) return;
+          const stuck = entry.boundingClientRect.top <= 2 && entry.intersectionRatio < 1;
+          sortBar.classList.toggle('is-stuck', stuck);
+        },
+        {
+          threshold: [1],
+          rootMargin: '-1px 0px 0px 0px'
+        }
+      );
+      stickyObserver.observe(sortBar);
+    }
 
     const onHashChange = () => {
       const hash = decodeHash();
@@ -822,6 +1082,7 @@
       switchToken++;
       cancelActiveAnimations();
       clearAnchorLock();
+      closeJumpPopover();
       if (scrollRafId) {
         cancelAnimationFrame(scrollRafId);
         scrollRafId = 0;
@@ -829,6 +1090,22 @@
       if (activeLabelAnim) {
         try { activeLabelAnim.cancel(); } catch (e) {}
         activeLabelAnim = null;
+      }
+      if (stickyObserver) {
+        stickyObserver.disconnect();
+        stickyObserver = null;
+      }
+      dateBtn.removeEventListener('click', onDateClick);
+      categoryBtn.removeEventListener('click', onCategoryClick);
+      if (jumpList) jumpList.removeEventListener('click', onJumpListClick);
+      if (jumpTopBtn) jumpTopBtn.removeEventListener('click', onJumpTopClick);
+      if (jumpPopover && supportsNativePopover) {
+        jumpPopover.removeEventListener('beforetoggle', onPopoverBeforeToggle);
+        jumpPopover.removeEventListener('toggle', onPopoverToggle);
+      } else if (jumpPopover && indexTrigger) {
+        indexTrigger.removeEventListener('click', onFallbackTriggerClick);
+        document.removeEventListener('click', onFallbackOutsideClick);
+        document.removeEventListener('keydown', onFallbackKeydown);
       }
       window.removeEventListener('hashchange', onHashChange);
       window.removeEventListener('wheel', clearAnchorLock);
