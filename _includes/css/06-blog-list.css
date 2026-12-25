@@ -44,7 +44,7 @@ html:has(.post-sort) {
   scroll-padding-top: 66px;
 }
 
-/* 宋版书目页眉栏：默认无边静置，吸顶时文武双线自中心向两侧展开、底缘泛暖纸微光并向上与左右柔化归入底色 */
+/* 宋版书目页眉栏：默认淡灰细线静置，吸顶时底缘泛暖纸微光、浮现纸影与 HDR 轻高光线 */
 .post-sort {
   position: sticky;
   top: 0;
@@ -56,12 +56,14 @@ html:has(.post-sort) {
   color: var(--text-color);
   font-family: var(--font-serif);
   --sort-sheen: #fdfcfa;
-  --sort-drop: rgba(26, 22, 17, 0.085);
+  --sort-drop: rgba(26, 22, 17, 0.055);
+  --sort-hdr-opacity: 1;
 }
 
 html[data-theme="dark"] .post-sort {
   --sort-sheen: #262421;
-  --sort-drop: rgba(0, 0, 0, 0.34);
+  --sort-drop: rgba(0, 0, 0, 0.28);
+  --sort-hdr-opacity: 0.32;
 }
 
 /* 吸顶时文武双线下方柔化纸影（左右羽化，无生硬边角） */
@@ -93,7 +95,7 @@ html[data-theme="dark"] .post-sort {
   background-color: var(--bg-page);
   background-image: linear-gradient(var(--border-hairline), var(--border-hairline));
   background-size: calc(100% - var(--sort-pad-x) * 2) 1px;
-  background-position: center calc(100% - 2.5px);
+  background-position: center bottom;
   background-repeat: no-repeat;
 }
 
@@ -116,39 +118,52 @@ html[data-theme="dark"] .post-sort {
   transition: opacity 0.34s ease;
 }
 
-/* 宋版书文武双线（默认收束隐去，吸顶后自中心向两侧平滑伸展淡入） */
-.post-sort-inner::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  height: 2px;
-  border-top: 1.5px solid var(--rule-heavy);
-  border-bottom: 1px solid var(--border-strong);
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: center;
-  pointer-events: none;
-  transition: transform 0.44s var(--ease-out-expo), opacity 0.28s ease;
+/* HDR 屏幕专属高光线（紧贴底缘淡灰细线下方，中间 HDR 高光向两侧平滑渐淡；SDR 设备零请求隐藏） */
+.post-sort-inner > .post-sort-hdr-glow {
+  display: none;
 }
 
-@media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
-  .post-sort-inner::after {
-    border-top-width: 1.5px;
-    border-bottom-width: 0.5px;
+@media (dynamic-range: high) {
+  .post-sort-inner > .post-sort-hdr-glow {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 3;
+    height: 1.5px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: center;
+    dynamic-range-limit: no-limit;
+    transition: transform 0.44s var(--ease-out-expo), opacity 0.28s ease;
+  }
+
+  .post-sort-inner > .post-sort-hdr-glow img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    dynamic-range-limit: no-limit;
+  }
+
+  @container blog-sort-bar scroll-state(stuck: top) {
+    .post-sort-inner > .post-sort-hdr-glow {
+      opacity: var(--sort-hdr-opacity, 1);
+      transform: scaleX(1);
+    }
+  }
+
+  .post-sort.is-stuck .post-sort-inner > .post-sort-hdr-glow {
+    opacity: var(--sort-hdr-opacity, 1);
+    transform: scaleX(1);
   }
 }
 
 @container blog-sort-bar scroll-state(stuck: top) {
   .post-sort-inner::before {
     opacity: 1;
-  }
-
-  .post-sort-inner::after {
-    opacity: 0.86;
-    transform: scaleX(1);
   }
 }
 
@@ -158,11 +173,6 @@ html[data-theme="dark"] .post-sort {
 
 .post-sort.is-stuck .post-sort-inner::before {
   opacity: 1;
-}
-
-.post-sort.is-stuck .post-sort-inner::after {
-  opacity: 0.86;
-  transform: scaleX(1);
 }
 
 /* 左区：宋版纯活字切换（零底槽，以朱砂色与底边朱笔短线标示当前态） */
@@ -893,7 +903,7 @@ html[data-theme="dark"] #all-posts .single-post.is-flying::after {
   }
 
   #all-posts > div > .post-group-title:first-child {
-    margin-top: 12px;
+    margin-top: 28px;
   }
 
   .single-post {
