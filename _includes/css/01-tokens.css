@@ -194,6 +194,21 @@ html[data-theme="dark"] {
     inset -1px -1px 0 rgba(0, 0, 0, 0.22);
 }
 
+/* Display-P3 广色域朱砂微调（高色域屏幕渐进呈现更接近实体印泥的温润朱砂，sRGB 设备自动回退） */
+@media (color-gamut: p3) {
+  @supports (color: oklch(0.5 0.1 20)) {
+    :root {
+      --color-red: oklch(0.575 0.205 29.8);
+      --ink-book: oklch(0.575 0.205 29.8);
+    }
+
+    html[data-theme="dark"] {
+      --color-red: oklch(0.662 0.19 29.8);
+      --ink-book: oklch(0.662 0.19 29.8);
+    }
+  }
+}
+
 @font-face {
   font-family: "Lato";
   src: url(/assets/font/Lato-Regular.woff2) format("woff2"),

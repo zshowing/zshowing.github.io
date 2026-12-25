@@ -73,23 +73,22 @@ comments: true
 
 <!-- Series links -->
 {% if page.is_series == true %}
-  <div class="post-series-container">
+  {% assign series_posts = site.posts | where: "is_series", true | where: "series_title", page.series_title | sort: 'date' %}
+  <aside class="post-series-container" aria-label="{{ page.series_title | escape }} 系列文章">
     <div class="post-series">
-      <div class="post-series-title"><span id="title">{{ page.series_title | upcase }}</span><span id="series">系列</span></div>
-      {% assign posts = site.posts | where: "is_series", true | where: "series_title", page.series_title | sort: 'date' %}
-      <div>
-        <ul class="post-series-single">
-        {% for post in posts %}
-          {% if post.title == page.title %}
-            <li class="post-series-current"><span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span>{{ post.title }}</li>
-          {% else %}
-            <li><span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span><a href="{{ post.url }}">{{ post.title }}</a></li>
-          {% endif %}
-        {% endfor %}
-        </ul>
-      </div>
+      <div class="post-series-title"><span class="post-series-name">{{ page.series_title | upcase }}</span><span class="post-series-suffix">系列</span></div>
+      <ol class="post-series-list">
+      {% for post in series_posts %}
+        {% assign clean_series_title = post.title | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | strip %}
+        {% if post.url == page.url %}
+          <li class="post-series-current" aria-current="page"><time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>{{ clean_series_title | escape }}</li>
+        {% else %}
+          <li><time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ site.baseurl }}{{ post.url }}">{{ clean_series_title | escape }}</a></li>
+        {% endif %}
+      {% endfor %}
+      </ol>
     </div>
-  </div>
+  </aside>
 {% endif %}
 
 {% include like-button.html %}
@@ -98,17 +97,19 @@ comments: true
 {% if page.previous or page.next %}
 <nav class="post-nav" aria-label="文章导航">
   {% if page.previous %}
+    {% assign prev_title = page.previous.title | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | strip %}
     <a class="post-nav-item post-nav-prev" href="{{ site.baseurl }}{{ page.previous.url }}" rel="prev">
       <span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇<span class="post-nav-date">{{ page.previous.date | date: "%Y-%m-%d" }}</span></span>
-      <span class="post-nav-title">{{ page.previous.title | escape }}</span>
+      <span class="post-nav-title">{{ prev_title | escape }}</span>
     </a>
   {% else %}
     <span class="post-nav-placeholder" aria-hidden="true"></span>
   {% endif %}
   {% if page.next %}
+    {% assign next_title = page.next.title | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | strip %}
     <a class="post-nav-item post-nav-next" href="{{ site.baseurl }}{{ page.next.url }}" rel="next">
       <span class="post-nav-label"><span class="post-nav-date">{{ page.next.date | date: "%Y-%m-%d" }}</span>下一篇 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
-      <span class="post-nav-title">{{ page.next.title | escape }}</span>
+      <span class="post-nav-title">{{ next_title | escape }}</span>
     </a>
   {% else %}
     <span class="post-nav-placeholder" aria-hidden="true"></span>

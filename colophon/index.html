@@ -39,20 +39,21 @@ description: jon.observer 的设计说明与技术档案：轻拟物与纸质隐
   </header>
 
   <section class="colophon-section" aria-labelledby="colophon-skeuo">
-    <h2 id="colophon-skeuo" class="colophon-sec-title"><span class="colophon-sec-num">01</span>拟物、纸质与手工细节</h2>
-    <p>站点视觉体系以克制的<strong>轻拟物与纸质印刷隐喻</strong>为主线，避免高饱和渐变或重度立体拟物，通过纸色、相纸边距、柔和投影与手写笔迹建立实体阅读物的触感。</p>
-    <p>首页、日志列表与日常想法列表顶部均置有<strong>明信片式轮播相框</strong>，采用白色卡纸边框、投影、照片角落手写问候语及拍摄地点与器材落款（移动端移至照片下方排版），灵感源于实体明信片。同类装裱处理亦延伸至项目页的相纸边框（附底部年份 <code>©</code> 落款）、摄影集照片投影，以及深夜模式下以 SVG 噪点叠加纤维杂质的<strong>暗棉纸底框</strong>。</p>
-    <p>纸面与手工细节贯穿多个局部：摄影页与项目页顶部采用<strong>手写中文题图</strong>（深夜模式反色为暖纸白墨），左上角沿用自 2016 年绘制的印章式 Logo；系列文章卡片与文末上下篇导航静止时无框贴纸、悬停时微浮现影；可点击的图片在光标移上去之后会有浮起效果；正文配备 <code>0.5px</code> 细线、虚线分隔符、可悬停或点击揭晓的<span class="shady" tabindex="0">黑幕涂黑</span>与<span class="emline">朱砂底线强调</span>；<a href="{{ site.baseurl }}/404/">404 页面</a>以漫画式的对话气泡呈现。</p>
+    <h2 id="colophon-skeuo" class="colophon-sec-title"><span class="colophon-sec-num">01</span>拟物、纸质与宋版书细节</h2>
+    <p>站点视觉体系以克制的<strong>轻拟物、实体明信片与宋版书装帧隐喻</strong>为主线，避免高饱和渐变或重度立体拟物，通过纸色、相纸边距、宋版文武双线、斜侧光投影与手写笔迹建立实体阅读物的触感。</p>
+    <p>首页与日志列表顶部置有<strong>明信片正面轮播相框</strong>，采用白色卡纸边框、斜侧光投影、照片角落手写问候语及拍摄地点与器材落款；日常想法列表顶部则翻转为<strong>明信片背面</strong>（邮票、邮戳与碎片摘录），灵感皆源于实体明信片。同类纸面装裱亦延伸至项目页的相纸边框（附底部年份 <code>©</code> 落款）、摄影页的画册/印样双视图与翻页折痕转场（Editorial Page Turn）、ACGBM 顶部的<strong>活页档案卡</strong>与内抽副卡，以及深夜模式下叠加 SVG 纸纤维噪点的<strong>暗棉纸底框</strong>。</p>
+    <p>宋版书籍与手工细节贯穿各阅读场景：上粗下细的<strong>宋版文武双线</strong>统一运用于日志吸顶书眉、ACGBM 活页档案卡与朱圈目录；日常想法详情页采用左上吸顶月份配宋体大字日期与空心朱砂圆圈；正文配图遵循「油墨落纸」平面秩序与 Monocle 朱砂侧线图注，辅以雕版引号引录段、菱花三点分隔符、乐谱式双竖条句末休止符、可揭晓的<span class="shady" tabindex="0">黑幕涂黑</span>与<span class="emline">朱砂底线强调</span>；<a href="{{ site.baseurl }}/404/">404 页面</a>则以手绘漫画对话气泡呈现。</p>
   </section>
 
   <section class="colophon-section" aria-labelledby="colophon-color">
     <h2 id="colophon-color" class="colophon-sec-title"><span class="colophon-sec-num">02</span>色彩语法：暖纸、暖炭与朱砂红</h2>
-    <p>全站采用单一强调色体系：以低饱和暖灰纸面作底，将视觉焦点统一收束至<strong>朱砂红</strong>（<code>#D24936</code>）。</p>
-    <p>以朱砂红为核心，全站建立了一套统一的<strong>标点与层级符号系统</strong>：正文 <code>H2</code> 至 <code>H5</code> 依次前缀由粗至细递减的四级竖块 <code>▌ ▍ ▎ ▏</code>；手写题图、项目类型与日常想法摘要两侧使用斜杠 <code>/ … /</code>；项目详情日期前缀竖块 <code>▍</code>，ACGBM 标记日期前缀三角 <code>▸</code>；日志、想法与重点项目在悬停时浮现微箭头 <code>→</code>；标签云按文章数量以同一红系连续映射字号与透明度；文本划选（<code>::selection</code>）、阅读进度条、搜索命中高亮与点赞反馈均归入此色系。</p>
+    <p>全站采用单一强调色体系：以低饱和暖灰纸面作底，将视觉焦点统一收束至<strong>朱砂红</strong>（sRGB 基准 <code>#D24936</code> / 深夜 <code>#E06452</code>；在支持 Display-P3 的广色域屏幕上通过 <code>oklch()</code> 渐进微调为更接近实体印泥的温润朱砂）。</p>
+    <p>以朱砂红为核心，全站建立了一套统一的<strong>标点与层级符号系统</strong>：正文 <code>H2</code> 至 <code>H5</code> 依次前缀由粗至细递减的四级竖块 <code>▌ ▍ ▎ ▏</code>；篇首提要、手写题图、项目类型与列表切换使用斜杠 <code>/ … /</code>；日常想法日期与书影游 TOP PICK 目录以空心/实心朱砂圆圈 <code>○ ●</code> 标记开合与节律；书影游标记日期前缀三角 <code>▸</code>，文末缀以双竖条休止符；列表悬停浮现微箭头 <code>→</code>；标签云按文章数量以同一红系连续映射字号与透明度；文本划选（<code>::selection</code>）、阅读进度条、搜索命中高亮与点赞反馈均归入此色系。</p>
 
     <div class="colophon-red-grammar" aria-label="站点红色视觉符号示例">
       <span class="colophon-rg-chip"><span class="colophon-rg-mark">▌▍▎▏</span> 四级标题竖块</span>
-      <span class="colophon-rg-chip"><span class="colophon-rg-mark">/</span> 题图与摘要斜杠 <span class="colophon-rg-mark">/</span></span>
+      <span class="colophon-rg-chip"><span class="colophon-rg-mark">/</span> 题图与提要斜杠 <span class="colophon-rg-mark">/</span></span>
+      <span class="colophon-rg-chip"><span class="colophon-rg-mark">○ ●</span> 日圈与朱圈目录</span>
       <span class="colophon-rg-chip"><span class="colophon-rg-mark">▸</span> 书影游标记三角</span>
       <span class="colophon-rg-chip"><span class="colophon-rg-mark">→</span> 悬停引导微箭头</span>
       <span class="colophon-rg-chip"><span class="emline">朱砂底线强调</span></span>
@@ -129,10 +130,10 @@ description: jon.observer 的设计说明与技术档案：轻拟物与纸质隐
       <div class="colophon-specimen">
         <div class="colophon-specimen-head">
           <span class="colophon-specimen-name">Lato / PingFang SC</span>
-          <span class="colophon-specimen-role">界面控件 · 目录 · 搜索弹窗</span>
+          <span class="colophon-specimen-role">界面控件 · 标题 · 目录与搜索</span>
         </div>
-        <div class="colophon-sample is-ui">全站搜索 ⌘K · 按时间 / 按分类 · 深夜模式跟随系统</div>
-        <div class="colophon-specimen-note">用于按钮、长文目录、搜索结果及筛选控件等界面文本，与正文衬线体系形成清晰区隔。</div>
+        <div class="colophon-sample is-ui">全站搜索 ⌘K · 编年 / 分类 · 深夜模式跟随系统</div>
+        <div class="colophon-specimen-note">用于列表与文章标题、宋版书眉、长文目录、搜索弹窗及筛选控件，与正文衬线体系形成清晰区隔。</div>
       </div>
     </div>
   </section>

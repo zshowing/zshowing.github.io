@@ -25,18 +25,58 @@
 	<link rel="icon" href="/favicon.ico" sizes="any">
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 	{% assign site_title = site.title | default: 'Jon Showing' %}
+	{% assign clean_page_title = page.title | default: '' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | strip_newlines | strip %}
+	{% assign meta_title = clean_page_title %}
+	{% if meta_title == '' %}
+	  {% assign meta_title = site_title %}
+	{% endif %}
 	{% assign raw_desc = page.description | default: page.excerpt | strip_html | strip_newlines | strip %}
 	{% if raw_desc == "" %}
 	  {% assign raw_desc = site.description %}
 	{% endif %}
 	{% assign meta_desc = raw_desc | truncate: 160, '...' | escape %}
-	{% assign raw_image = page.image | default: site.social_image %}
+	{% assign raw_image = '' %}
+	{% if page.image and page.image != '' %}
+	  {% assign raw_image = page.image %}
+	{% elsif page.layout == 'project' and page.cover and page.cover != '' %}
+	  {% assign raw_image = '/assets/projects/' | append: page.cover | append: '.jpeg' %}
+	{% elsif page.layout == 'photo_set' and page.photos and page.photos.set and page.photos.size > 0 %}
+	  {% assign raw_image = '/assets/photos/' | append: page.photos.set | append: '/' | append: page.photos.set | append: '-1.jpg' %}
+	{% elsif page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' %}
+	  {% if content contains '<img' %}
+	    {% assign _og_img_parts = content | split: '<img' %}
+	    {% for _og_part in _og_img_parts offset: 1 %}
+	      {% assign _og_tag = _og_part | split: '>' | first %}
+	      {% assign _og_src = '' %}
+	      {% if _og_tag contains 'src="' %}
+	        {% assign _og_src = _og_tag | split: 'src="' | last | split: '"' | first | strip %}
+	      {% elsif _og_tag contains "src='" %}
+	        {% assign _og_src = _og_tag | split: "src='" | last | split: "'" | first | strip %}
+	      {% endif %}
+	      {% if _og_src != '' %}
+	        {% unless _og_src contains 'data:image' or _og_src contains '.svg' %}
+	          {% assign raw_image = _og_src %}
+	          {% break %}
+	        {% endunless %}
+	      {% endif %}
+	    {% endfor %}
+	  {% endif %}
+	{% endif %}
+	{% if raw_image == '' %}
+	  {% assign raw_image = site.social_image %}
+	{% endif %}
+	{% assign meta_image = '' %}
 	{% if raw_image contains '://' %}
 	  {% assign meta_image = raw_image %}
-	{% elsif raw_image %}
-	  {% assign meta_image = raw_image | prepend: site.url %}
+	{% elsif raw_image and raw_image != '' %}
+	  {% assign _img_prefix2 = raw_image | slice: 0, 2 %}
+	  {% if _img_prefix2 == '//' %}
+	    {% assign meta_image = raw_image | prepend: 'https:' %}
+	  {% else %}
+	    {% assign meta_image = raw_image | prepend: site.url %}
+	  {% endif %}
 	{% endif %}
-	<title>{% if page.title %}{{ site_title }} - {{ page.title }}{% else %}{{ site_title }}{% endif %}</title>
+	<title>{% if clean_page_title != '' %}{{ site_title }} - {{ clean_page_title | escape }}{% else %}{{ site_title }}{% endif %}</title>
 	<meta name="description" content="{{ meta_desc }}">
 	{% if page.robots %}
 	<meta name="robots" content="{{ page.robots | escape }}">
@@ -45,24 +85,24 @@
 
 	<!-- Open Graph -->
 	<meta property="og:site_name" content="{{ site_title | escape }}">
-	<meta property="og:title" content="{{ page.title | default: site_title | escape }}">
+	<meta property="og:title" content="{{ meta_title | escape }}">
 	<meta property="og:description" content="{{ meta_desc }}">
 	<meta property="og:url" content="{{ site.url }}{{ page.url }}">
 	<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-	{% if meta_image %}
-	<meta property="og:image" content="{{ meta_image }}">
+	{% if meta_image != '' %}
+	<meta property="og:image" content="{{ meta_image | escape }}">
 	{% endif %}
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="{{ page.title | default: site_title | escape }}">
+	<meta name="twitter:title" content="{{ meta_title | escape }}">
 	<meta name="twitter:description" content="{{ meta_desc }}">
-	{% if meta_image %}
-	<meta name="twitter:image" content="{{ meta_image }}">
+	{% if meta_image != '' %}
+	<meta name="twitter:image" content="{{ meta_image | escape }}">
 	{% endif %}
 
 	<!-- Structured data (JSON-LD) -->
-	{% include structured-data.html %}
+	{% include structured-data.html meta_image=meta_image %}
 	{% unless page.category == 'photo' or page.layout == 'photo_set' %}
 	<link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
 	<link rel="stylesheet" href="https://fontsapi.zeoseven.com/79/main/result.css" media="print" onload="this.media='all'">

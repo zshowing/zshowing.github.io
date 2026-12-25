@@ -180,6 +180,26 @@
     return snippet;
   }
 
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS || typeof window.CSS.supports !== 'function' || !window.CSS.supports('transition-behavior', 'allow-discrete') || !document.body) {
+      return false;
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+
+  function supportsTopLayerExit() {
+    return Boolean(window.CSS && typeof window.CSS.supports === 'function' && window.CSS.supports('overlay', 'auto') && canTransitionDisplay());
+  }
+
   function initSiteSearch() {
     if (window.__siteSearchReady) return;
     const triggerBtn = document.getElementById('search-toggle');
@@ -940,7 +960,7 @@
       closeBtn.setAttribute('aria-label', '关闭搜索');
       closeBtn.title = '关闭 (Esc)';
       closeBtn.innerHTML = CLOSE_SVG;
-      closeBtn.addEventListener('click', () => dialogEl.close());
+      closeBtn.addEventListener('click', () => closeSearch());
 
       header.appendChild(iconWrap);
       header.appendChild(inputEl);
@@ -1025,11 +1045,20 @@
       // 点击遮罩层关闭（兼容未实现 closedby="any" 的浏览器）
       dialogEl.addEventListener('click', (e) => {
         if (e.target === dialogEl) {
-          dialogEl.close();
+          closeSearch();
+        }
+      });
+
+      // 拦截 Esc / 原生 light-dismiss 的 cancel 事件，为不支持 overlay 过渡的浏览器（Safari/Firefox）补齐退场过渡
+      dialogEl.addEventListener('cancel', (e) => {
+        if (!supportsTopLayerExit()) {
+          e.preventDefault();
+          closeSearch();
         }
       });
 
       dialogEl.addEventListener('close', () => {
+        dialogEl.removeAttribute('data-closing');
         if (lastFocusedEl && typeof lastFocusedEl.focus === 'function' && lastFocusedEl.isConnected) {
           lastFocusedEl.focus();
         }
@@ -1073,10 +1102,42 @@
       return dialogEl;
     }
 
+    function closeSearch(immediate) {
+      if (!dialogEl || !dialogEl.open) return;
+      if (immediate || supportsTopLayerExit()) {
+        dialogEl.removeAttribute('data-closing');
+        dialogEl.close();
+        return;
+      }
+      if (dialogEl.hasAttribute('data-closing')) return;
+      dialogEl.setAttribute('data-closing', '');
+      const animations = typeof dialogEl.getAnimations === 'function'
+        ? dialogEl.getAnimations({ subtree: false })
+        : [];
+      if (!animations.length) {
+        dialogEl.removeAttribute('data-closing');
+        dialogEl.close();
+        return;
+      }
+      Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => setTimeout(resolve, 400))
+      ]).then(() => {
+        if (!dialogEl || !dialogEl.hasAttribute('data-closing')) return;
+        dialogEl.removeAttribute('data-closing');
+        if (dialogEl.open) dialogEl.close();
+      });
+    }
+
     function openSearch() {
       const dlg = ensureDialog();
       if (dlg.open) {
-        dlg.close();
+        if (dlg.hasAttribute('data-closing')) {
+          dlg.removeAttribute('data-closing');
+          inputEl.focus();
+          return;
+        }
+        closeSearch();
         return;
       }
 

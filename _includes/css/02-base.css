@@ -13,9 +13,33 @@ body {
   background-color: var(--bg-page);
   color: var(--text-color);
   font-family: var(--font-ui);
+  text-autospace: normal;
   margin: 0;
   width: 100%;
   overflow-x: clip;
+}
+
+pre,
+code,
+kbd,
+samp {
+  text-autospace: no-autospace;
+}
+
+p,
+li,
+blockquote,
+figcaption,
+h1,
+h2,
+h3,
+h4,
+.post-desc,
+.movie-comment,
+.top-pick-comment,
+.single-post .title,
+.single-post .description {
+  text-spacing-trim: trim-start;
 }
 
 .content-wrapper {

@@ -1251,12 +1251,41 @@
   }
 
   .top-pick-body {
-    padding: 0 2px 16px 12px;
+    padding: 0 0 16px 0;
   }
 
   .top-pick-card.has-cover {
-    grid-template-columns: 70px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      "cover desc"
+      "comment comment"
+      "date date";
+    gap: 0 12px;
+    align-items: start;
+  }
+
+  .top-pick-card.has-cover .top-pick-cover {
+    grid-area: cover;
+  }
+
+  .top-pick-card.has-cover .top-pick-info {
+    display: contents;
+  }
+
+  .top-pick-card.has-cover .movie-description {
+    grid-area: desc;
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .top-pick-card.has-cover .top-pick-comment {
+    grid-area: comment;
+    margin: 12px 0 0;
+  }
+
+  .top-pick-card.has-cover .movie-date {
+    grid-area: date;
+    margin-top: 8px;
   }
 }
 
@@ -1846,6 +1875,44 @@ html[data-theme="dark"] .movie-view-btn[aria-pressed="true"] {
     padding: 4px 8px;
     gap: 4px;
     font-size: 12px;
+  }
+}
+
+@media only screen and (max-width: 560px) {
+  .all-movies[data-view="list"] .movie-single {
+    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-areas:
+      "cover head"
+      "comment comment"
+      "date date";
+    gap: 0 12px;
+    padding: 15px 0;
+  }
+
+  .all-movies[data-view="list"] .movie-cover-link {
+    grid-area: cover;
+  }
+
+  .all-movies[data-view="list"] .movie-card-body {
+    display: contents;
+  }
+
+  .all-movies[data-view="list"] .movie-card-head {
+    grid-area: head;
+    align-self: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .all-movies[data-view="list"] .movie-comment {
+    grid-area: comment;
+    margin: 12px 0 0;
+  }
+
+  .all-movies[data-view="list"] .movie-date {
+    grid-area: date;
+    margin-top: 8px;
   }
 }
 

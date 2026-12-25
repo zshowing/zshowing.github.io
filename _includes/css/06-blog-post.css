@@ -148,7 +148,11 @@ html.vt-detail-reveal .post-desc::after {
 }
 
 .post-tags {
-  margin: 60px auto 30px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 60px auto 30px;
   text-align: center;
 }
 
@@ -161,23 +165,27 @@ html.vt-detail-reveal .post-desc::after {
 }
 
 .post-tags a::before {
-  content: '#';
+  content: "#";
   margin-right: 2px;
 }
 
-.post-single-tag:not(:last-child) {
-  margin-right: 10px;
+.post-tags a:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* 系列文章卡片 */
 .post-series-container {
   display: flex;
+  justify-content: center;
 }
 
 .post-series {
-  margin: 40px auto 0 auto;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 40px auto 0;
   font-weight: 300;
-  display: inline-block;
   padding: 42px 62px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -190,52 +198,47 @@ html.vt-detail-reveal .post-desc::after {
   border-color: var(--border-default);
 }
 
-.post-series ul {
+.post-series-list {
   list-style: none;
+  margin: 1em 0 0;
+  padding-inline-start: 2.2em;
 }
 
 .post-series li {
   margin-bottom: 0;
 }
 
-.post-series li::before {
-  content: "";
-}
-
 .post-series .post-series-current {
   color: var(--color-red);
 }
 
-.post-series-title #title {
+.post-series-title .post-series-name {
   font-size: 1em;
   font-weight: 400;
 }
 
-.post-series-title #title::before {
+.post-series-title .post-series-name::before {
   content: "#";
   font-size: 1.5em;
   color: var(--color-red);
   padding-right: 5px;
 }
 
-.post-series-title #series {
+.post-series-title .post-series-suffix {
   padding-left: 5px;
   color: var(--ink-muted);
   font-weight: 300;
 }
 
-.post-series-title-section #series-posts {
-  font-size: 0.8em;
-  padding-left: 5px;
-}
-
 .post-series .post-date {
   font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-subtle);
 }
 
 .post-series .post-date::after {
   content: "·";
+  margin-inline: 2px;
 }
 
 /* 长文自动目录（TOC） */
@@ -626,13 +629,16 @@ html[data-theme="dark"] .post-toc-dialog {
   }
 }
 
-@media screen and (max-width: 400px) {
+@media only screen and (max-width: 400px) {
   .post-series-container {
     display: block;
   }
 
   .post-series {
-    display: block;
-    padding: 30px 12px;
+    padding: 30px 16px;
+  }
+
+  .post-series-list {
+    padding-inline-start: 1.25em;
   }
 }
