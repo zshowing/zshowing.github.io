@@ -35,107 +35,162 @@ category: acgbm
 
   <h2>TOP PICK</h2>
   <p>这里汇集了我最喜欢的一些书籍、电影、剧集和游戏等。<br>之前我颁发过一届的<a href="/blog/2021/12/31/the-first-jonscar/">Jonscar</a>，这里也许可以称为<strong>终身Jonscar</strong>。</p>
-  <div>
-    <h3>书</h3>
-    <span class="expand-all-button">展开全部详情</span>
-    {% assign top_books = books | where: "istop", "1.0" | sort: "date" | reverse %}
-    <ul class="movie-list">
+
+  {% assign top_books = books | where: "istop", "1.0" | sort: "date" | reverse %}
+  <section class="top-pick-group is-book" aria-labelledby="top-pick-books">
+    <div class="top-pick-head">
+      <h3 id="top-pick-books">书</h3>
+      <button type="button" class="expand-all-button" aria-expanded="false">展开全部详情</button>
+    </div>
+    <div class="top-pick-list">
     {% for movie in top_books %}
-      <li>
-        <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
-        <div class="movie-detail">
-          <div class="movie-description">{{ movie.description }}</div>
-          <div></div>
-          {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
-        </div>
-      </li>
-    {% endfor %}
-    </ul>
-    <span class="expand-all-button at-bottom">展开全部详情</span>
-  </div>
-
-  <h3>影</h3>
-    <h4>电影</h4>
-    <div>
-      <span class="expand-all-button">展开全部详情</span>
-      {% assign top_movies = movies | where: "istopmovie", "1.0" | sort: "date" | reverse %}
-      <ul class="movie-list">
-      {% for movie in top_movies %}
-        {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
-        <li>
-          <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
-          <div class="movie-detail">
-            <div class="movie-description">{{ movie.description }}</div>
-            <a href="{{ movie.link }}" style="border-bottom:none;"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
-            {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
-          </div>
-        </li>
-      {% endfor %}
-      </ul>
-      <span class="expand-all-button at-bottom">展开全部详情</span>
-    </div>
-
-    <div>
-      <h4>剧集</h4>
-      <div>
-        <span class="expand-all-button">展开全部详情</span>
-        {% assign top_series = movies | where: "istopseries", "1.0" | sort: "date" | reverse %}
-        <ul class="movie-list">
-        {% for movie in top_series %}
-          {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
-          <li>
-            <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
-            <div class="movie-detail">
-              <div class="movie-description">{{ movie.description }}</div>
-              <a href="{{ movie.link }}" style="border-bottom:none;"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
-              {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
+      <details class="top-pick-item">
+        <summary class="top-pick-summary">
+          <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+        </summary>
+        <div class="top-pick-body">
+          <div class="top-pick-card">
+            <div class="top-pick-info">
+              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
+              {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
+              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+              {% if movie.link and movie.link != "" %}<div class="top-pick-link-row"><a class="top-pick-douban" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer">查看豆瓣条目<svg class="top-pick-ext-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M3.25 8.75L8.75 3.25M4.25 3.25h4.5v4.5"/></svg></a></div>{% endif %}
             </div>
-          </li>
-        {% endfor %}
-        </ul>
-        <span class="expand-all-button at-bottom">展开全部详情</span>
-      </div>
-    </div>
-
-    <h4>动画</h4>
-    <div>
-      <span class="expand-all-button">展开全部详情</span>
-      {% assign top_anime = movies | where: "istopanime", "1.0" | sort: "date" | reverse %}
-      <ul class="movie-list">
-      {% for movie in top_anime %}
-        {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
-        <li>
-          <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
-          <div class="movie-detail">
-            <div class="movie-description">{{ movie.description }}</div>
-            <a href="{{ movie.link }}" style="border-bottom:none;"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
-            {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
           </div>
-        </li>
-      {% endfor %}
-      </ul>
-      <span class="expand-all-button at-bottom">展开全部详情</span>
+        </div>
+      </details>
+    {% endfor %}
     </div>
+    <button type="button" class="expand-all-button at-bottom" aria-expanded="false">收起全部详情</button>
+  </section>
 
-  <h3>游</h3>
-  <div>
-    <span class="expand-all-button">展开全部详情</span>
-    {% assign top_games = games | where: "istop", "1.0" | sort: "date" | reverse %}
-    <ul class="movie-list">
+  <h3 class="top-pick-category-heading">影</h3>
+
+  {% assign top_movies = movies | where: "istopmovie", "1.0" | sort: "date" | reverse %}
+  <section class="top-pick-group is-movie" aria-labelledby="top-pick-movies">
+    <div class="top-pick-head">
+      <h4 id="top-pick-movies">电影</h4>
+      <button type="button" class="expand-all-button" aria-expanded="false">展开全部详情</button>
+    </div>
+    <div class="top-pick-list">
+    {% for movie in top_movies %}
+      {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
+      <details class="top-pick-item">
+        <summary class="top-pick-summary">
+          <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+        </summary>
+        <div class="top-pick-body">
+          <div class="top-pick-card has-cover">
+            <a class="top-pick-cover" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
+            <div class="top-pick-info">
+              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
+              {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
+              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    {% endfor %}
+    </div>
+    <button type="button" class="expand-all-button at-bottom" aria-expanded="false">收起全部详情</button>
+  </section>
+
+  {% assign top_series = movies | where: "istopseries", "1.0" | sort: "date" | reverse %}
+  <section class="top-pick-group is-movie" aria-labelledby="top-pick-series">
+    <div class="top-pick-head">
+      <h4 id="top-pick-series">剧集</h4>
+      <button type="button" class="expand-all-button" aria-expanded="false">展开全部详情</button>
+    </div>
+    <div class="top-pick-list">
+    {% for movie in top_series %}
+      {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
+      <details class="top-pick-item">
+        <summary class="top-pick-summary">
+          <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+        </summary>
+        <div class="top-pick-body">
+          <div class="top-pick-card has-cover">
+            <a class="top-pick-cover" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
+            <div class="top-pick-info">
+              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
+              {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
+              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    {% endfor %}
+    </div>
+    <button type="button" class="expand-all-button at-bottom" aria-expanded="false">收起全部详情</button>
+  </section>
+
+  {% assign top_anime = movies | where: "istopanime", "1.0" | sort: "date" | reverse %}
+  <section class="top-pick-group is-movie" aria-labelledby="top-pick-anime">
+    <div class="top-pick-head">
+      <h4 id="top-pick-anime">动画</h4>
+      <button type="button" class="expand-all-button" aria-expanded="false">展开全部详情</button>
+    </div>
+    <div class="top-pick-list">
+    {% for movie in top_anime %}
+      {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
+      <details class="top-pick-item">
+        <summary class="top-pick-summary">
+          <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+        </summary>
+        <div class="top-pick-body">
+          <div class="top-pick-card has-cover">
+            <a class="top-pick-cover" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
+            <div class="top-pick-info">
+              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
+              {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
+              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    {% endfor %}
+    </div>
+    <button type="button" class="expand-all-button at-bottom" aria-expanded="false">收起全部详情</button>
+  </section>
+
+  {% assign top_games = games | where: "istop", "1.0" | sort: "date" | reverse %}
+  <section class="top-pick-group is-game" aria-labelledby="top-pick-games">
+    <div class="top-pick-head">
+      <h3 id="top-pick-games">游</h3>
+      <button type="button" class="expand-all-button" aria-expanded="false">展开全部详情</button>
+    </div>
+    <div class="top-pick-list">
     {% for movie in top_games %}
       {% assign safe_title = movie.title | replace: '\', '_' | replace: '/', '_' | replace: ':', '_' | replace: '*', '_' | replace: '?', '_' | replace: '"', '_' | replace: '<', '_' | replace: '>', '_' | replace: '|', '_' %}
-      <li>
-        <span class="movie-title">{{ movie.title }}</span><span class="expand-button"></span>
-        <div class="movie-detail">
-          <div class="movie-description">{{ movie.description }}</div>
-          <a href="{{ movie.link }}" style="border-bottom:none;"><img src="{{ site.baseurl }}/assets/acg-covers/games/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
-          {{ movie.comment }}<div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }}标记</div>
+      <details class="top-pick-item">
+        <summary class="top-pick-summary">
+          <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+        </summary>
+        <div class="top-pick-body">
+          <div class="top-pick-card has-cover">
+            <a class="top-pick-cover" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/acg-covers/games/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
+            <div class="top-pick-info">
+              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
+              {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
+              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+            </div>
+          </div>
         </div>
-      </li>
+      </details>
     {% endfor %}
-    </ul>
-    <span class="expand-all-button at-bottom">展开全部详情</span>
-  </div>
+    </div>
+    <button type="button" class="expand-all-button at-bottom" aria-expanded="false">收起全部详情</button>
+  </section>
 
   <div class="movies-list" data-baseurl="{{ site.baseurl }}">
     <h2>FULL LIST</h2>

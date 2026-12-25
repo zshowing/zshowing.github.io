@@ -209,15 +209,137 @@
   padding-top: 5px;
 }
 
-.project-detail-date {
-  margin-bottom: 50px;
-  margin-top: -10px;
+/* 项目详情页眉、正文媒体与底部导航 */
+.project-detail-header {
+  margin: 0 0 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
 }
 
-.project-detail-date::before {
-  content: "▍";
-  margin-right: 3px;
+.project-detail-title {
+  margin: 12px 0 12px;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2rem);
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  text-autospace: normal;
+  color: var(--ink-heading);
+}
+
+.project-detail-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-family: var(--font-typewriter), var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-detail-type::before,
+.project-detail-type::after {
+  content: "/";
   color: var(--color-red);
+  font-size: 1.12em;
+  opacity: 0.78;
+}
+
+.project-detail-type::before {
+  margin-right: 4px;
+}
+
+.project-detail-type::after {
+  margin-left: 4px;
+}
+
+.project-detail-sep {
+  color: var(--ink-faint);
+  user-select: none;
+}
+
+.project-detail-date {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.project-detail-desc {
+  max-width: 36em;
+  margin: 18px auto 0;
+  padding: 12px 18px;
+  border-left: 2px solid var(--color-red);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background-color: var(--bg-surface);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+  text-align: left;
+  text-autospace: normal;
+}
+
+.project-content iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 24px auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: #000;
+}
+
+.project-detail-back-row {
+  margin: 44px 0 0;
+  text-align: center;
+}
+
+.project-detail-back,
+.main-text .project-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: none;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink-subtle);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.main-text .project-detail-back::before,
+.main-text .project-detail-back::after {
+  content: none;
+}
+
+.project-detail-back-arrow {
+  display: inline-block;
+  transition: transform 0.2s var(--ease-out-expo), color 0.18s ease;
+}
+
+.project-detail-back:hover,
+.main-text .project-detail-back:hover {
+  border-bottom: none;
+  color: var(--ink-strong);
+}
+
+.project-detail-back:hover .project-detail-back-arrow {
+  color: var(--color-red);
+  transform: translateX(-3px);
+}
+
+.project-detail-back:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.project-post-nav {
+  margin-top: 22px;
 }
 
 /* 深夜暗暖棉纸底框 + 微纸质纤维杂质纹理 */

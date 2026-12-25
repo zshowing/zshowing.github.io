@@ -3,11 +3,66 @@ layout: default
 title: Project - {{ page.title }}
 category: project
 ---
-<h1><span class="vt-heading-text">{{ page.title }}</span></h1>
-<div class="project-detail-date"><span class="vt-date-text">{{ page.datedesc }}</span></div>
+<header class="project-detail-header">
+  <h1 class="project-detail-title"><span class="vt-heading-text">{{ page.title }}</span></h1>
+  <div class="project-detail-meta">
+    {% if page.type and page.type != "" %}<span class="project-detail-type">{{ page.type }}</span>{% endif %}
+    {% if page.type and page.type != "" and page.datedesc and page.datedesc != "" %}<span class="project-detail-sep" aria-hidden="true">·</span>{% endif %}
+    {% if page.datedesc and page.datedesc != "" %}<span class="project-detail-date"><span class="vt-date-text">{{ page.datedesc }}</span></span>{% endif %}
+  </div>
+  {% if page.description and page.description.size > 6 %}
+  <p class="project-detail-desc">{{ page.description }}</p>
+  {% endif %}
+</header>
+
 <div class="project-content">
-	{{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' | replace: '<table>', '<div class="table-container" tabindex="0" role="region" aria-label="数据表格"><table>' | replace: '<table ', '<div class="table-container" tabindex="0" role="region" aria-label="数据表格"><table ' | replace: '</table>', '</table></div>' }}
+  {%- assign _proj_html = content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' -%}
+  {% include editorial-media.html html=_proj_html %}
 </div>
+
 {% include like-button.html %}
+
+{% assign all_projects = site.pages | where: "layout", "project" %}
+{% assign important_projects = all_projects | where: "important", "true" %}
+{% assign normal_projects = all_projects | where: "important", "false" | sort: "date" | reverse %}
+{% assign ordered_projects = important_projects | concat: normal_projects %}
+{% assign prev_project = nil %}
+{% assign next_project = nil %}
+{% assign found_current = false %}
+{% for item in ordered_projects %}
+  {% if found_current and next_project == nil %}
+    {% assign next_project = item %}
+  {% elsif item.url == page.url %}
+    {% assign found_current = true %}
+  {% elsif found_current == false %}
+    {% assign prev_project = item %}
+  {% endif %}
+{% endfor %}
+
+<div class="project-detail-back-row">
+  <a class="project-detail-back" href="{{ site.baseurl }}/project/"><span class="project-detail-back-arrow" aria-hidden="true">←</span> 返回项目列表</a>
+</div>
+
+{% if prev_project or next_project %}
+<nav class="post-nav project-post-nav" aria-label="项目导航">
+  {% if prev_project %}
+    <a class="post-nav-item post-nav-prev" href="{{ site.baseurl }}{{ prev_project.url }}" rel="prev">
+      <span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一个项目</span>
+      <span class="post-nav-title">{{ prev_project.title | escape }}</span>
+    </a>
+  {% else %}
+    <span class="post-nav-placeholder" aria-hidden="true"></span>
+  {% endif %}
+  {% if next_project %}
+    <a class="post-nav-item post-nav-next" href="{{ site.baseurl }}{{ next_project.url }}" rel="next">
+      <span class="post-nav-label">下一个项目 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
+      <span class="post-nav-title">{{ next_project.title | escape }}</span>
+    </a>
+  {% else %}
+    <span class="post-nav-placeholder" aria-hidden="true"></span>
+  {% endif %}
+</nav>
+{% endif %}
+
 {% include comments-giscus.html %}
 {% include code-style.html %}

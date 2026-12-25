@@ -1,9 +1,7 @@
 (function() {
   'use strict';
 
-  const SLIDE_DURATION = 300;
   const BATCH_SIZE = 60;
-  const slideTimers = new WeakMap();
   const dataCache = {};
   let activeRequestId = 0;
   let activeObserver = null;
@@ -14,97 +12,20 @@
     game: { short: '游', label: '游戏', action: '玩', folder: 'games', json: 'games.json' }
   };
 
-  function clearSlideState(el) {
-    const timer = slideTimers.get(el);
-    if (timer) {
-      clearTimeout(timer);
-      slideTimers.delete(el);
-    }
-  }
-
-  function isElementOpen(el) {
-    if (el.dataset.slideOpen === 'true') return true;
-    if (el.dataset.slideOpen === 'false') return false;
-    return window.getComputedStyle(el).display !== 'none';
-  }
-
-  function slideDown(el, onDone) {
-    clearSlideState(el);
-    if (isElementOpen(el)) {
-      if (onDone) onDone();
-      return;
-    }
-
-    el.dataset.slideOpen = 'true';
-    el.style.display = 'block';
-
-    if (prefersReducedMotion()) {
-      el.style.height = '';
-      el.style.overflow = '';
-      el.style.transition = '';
-      if (onDone) onDone();
-      return;
-    }
-
-    const startHeight = el.style.height ? el.getBoundingClientRect().height : 0;
-    el.style.height = 'auto';
-    const targetHeight = el.scrollHeight;
-    el.style.overflow = 'hidden';
-    el.style.height = startHeight + 'px';
-    void el.offsetHeight;
-    el.style.transition = `height ${SLIDE_DURATION}ms ease`;
-    el.style.height = targetHeight + 'px';
-
-    const timer = setTimeout(() => {
-      el.style.height = '';
-      el.style.overflow = '';
-      el.style.transition = '';
-      slideTimers.delete(el);
-      if (onDone) onDone();
-    }, SLIDE_DURATION + 20);
-    slideTimers.set(el, timer);
-  }
-
-  function slideUp(el, onDone) {
-    clearSlideState(el);
-    if (!isElementOpen(el)) {
-      if (onDone) onDone();
-      return;
-    }
-
-    el.dataset.slideOpen = 'false';
-
-    if (prefersReducedMotion()) {
-      el.style.display = 'none';
-      el.style.height = '';
-      el.style.overflow = '';
-      el.style.transition = '';
-      if (onDone) onDone();
-      return;
-    }
-
-    el.style.overflow = 'hidden';
-    el.style.height = el.getBoundingClientRect().height + 'px';
-    void el.offsetHeight;
-    el.style.transition = `height ${SLIDE_DURATION}ms ease`;
-    el.style.height = '0px';
-
-    const timer = setTimeout(() => {
-      el.style.display = 'none';
-      el.style.height = '';
-      el.style.overflow = '';
-      el.style.transition = '';
-      slideTimers.delete(el);
-      if (onDone) onDone();
-    }, SLIDE_DURATION + 20);
-    slideTimers.set(el, timer);
-  }
-
-  function syncSectionButtons(section, anyOpen) {
+  function syncSectionButtons(section) {
     if (!section) return;
+    const items = Array.from(section.querySelectorAll('.top-pick-item'));
+    if (!items.length) return;
+    const allOpen = items.every((d) => d.open);
+    const anyOpen = items.some((d) => d.open);
+
     section.querySelectorAll('.expand-all-button').forEach((btn) => {
-      btn.classList.toggle('movie-on', anyOpen);
-      btn.textContent = anyOpen ? '收起全部详情' : '展开全部详情';
+      const isBottom = btn.classList.contains('at-bottom');
+      if (isBottom) {
+        btn.classList.toggle('movie-on', anyOpen);
+      }
+      btn.setAttribute('aria-expanded', String(allOpen));
+      btn.textContent = allOpen ? '收起全部详情' : '展开全部详情';
     });
   }
 
@@ -116,10 +37,10 @@
   }
 
   function bindTopPickFallbacks() {
-    document.querySelectorAll('.movie-detail img').forEach((img) => {
+    document.querySelectorAll('.top-pick-cover img').forEach((img) => {
       const replaceBroken = () => {
         if (!img.parentNode) return;
-        const fallback = createCoverFallback(img.alt, true);
+        const fallback = createCoverFallback(img.alt, false);
         img.parentNode.replaceChild(fallback, img);
       };
       if (img.complete && img.naturalWidth === 0) {
@@ -131,54 +52,28 @@
   }
 
   function expandMovie() {
-    document.querySelectorAll('.movie-list').forEach((list) => {
-      list.addEventListener('click', (e) => {
-        const trigger = e.target.closest('.movie-title, .expand-button');
-        if (!trigger || !list.contains(trigger)) return;
-
-        const li = trigger.closest('li');
-        if (!li) return;
-
-        const expandIcon = li.querySelector('.expand-button');
-        const detail = li.querySelector('.movie-detail');
-        if (!detail) return;
-
-        const opening = !isElementOpen(detail);
-        if (opening) {
-          slideDown(detail);
-          if (expandIcon) expandIcon.classList.add('open');
-        } else {
-          slideUp(detail);
-          if (expandIcon) expandIcon.classList.remove('open');
+    document.querySelectorAll('.top-pick-group').forEach((group) => {
+      group.addEventListener('toggle', (e) => {
+        if (e.target && e.target.classList && e.target.classList.contains('top-pick-item')) {
+          syncSectionButtons(group);
         }
-
-        const anyOpen = Array.from(list.querySelectorAll('.movie-detail')).some(isElementOpen);
-        syncSectionButtons(list.parentElement, anyOpen);
-      });
+      }, true);
     });
   }
 
   function expandAllMovies() {
     document.querySelectorAll('.expand-all-button').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const section = btn.parentElement;
-        if (!section) return;
-        const list = section.querySelector('.movie-list');
-        if (!list) return;
+        const group = btn.closest('.top-pick-group');
+        if (!group) return;
+        const items = Array.from(group.querySelectorAll('.top-pick-item'));
+        const allOpen = items.length > 0 && items.every((d) => d.open);
+        const nextOpen = !allOpen;
 
-        const details = list.querySelectorAll('.movie-detail');
-        const expandIcons = list.querySelectorAll('.expand-button');
-        const isExpanded = btn.classList.contains('movie-on');
-
-        if (isExpanded) {
-          expandIcons.forEach((icon) => icon.classList.remove('open'));
-          details.forEach((detail) => slideUp(detail));
-          syncSectionButtons(section, false);
-        } else {
-          expandIcons.forEach((icon) => icon.classList.add('open'));
-          details.forEach((detail) => slideDown(detail));
-          syncSectionButtons(section, true);
-        }
+        items.forEach((d) => {
+          d.open = nextOpen;
+        });
+        syncSectionButtons(group);
       });
     });
   }
@@ -468,7 +363,7 @@
   }
 
   function initMoviesPage() {
-    if (document.querySelector('.movie-list')) {
+    if (document.querySelector('.top-pick-group')) {
       expandMovie();
       expandAllMovies();
       bindTopPickFallbacks();

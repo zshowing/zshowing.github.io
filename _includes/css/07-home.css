@@ -342,6 +342,12 @@
   border-color: #563acc;
 }
 
+.sns li:hover > .sns-threads,
+.sns li:hover > .sns-threads + a {
+  color: var(--ink-strong);
+  border-color: var(--ink-strong);
+}
+
 .sns li:hover > .sns-telegram,
 .sns li:hover > .sns-telegram + a {
   color: #2AABEE;

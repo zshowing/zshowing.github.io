@@ -2,6 +2,7 @@
 ---
 {%- capture css_raw -%}
 {% include css/07-project.css %}
+{% include css/part-post-nav.css %}
 {% include css/part-likes.css %}
 {% include css/part-lightbox.css %}
 {% include css/part-image-slider.css %}

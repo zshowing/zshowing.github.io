@@ -1,15 +1,30 @@
 ---
 layout: default
 ---
+{% assign tag_posts = site.tags[page.tag] | sort: 'date' | reverse %}
 <div class="tag">
-  <h1 class="post-group-title">Tag: <span class="vt-tag-name">{{ page.tag }}</span></h1>
-  <div>
-    {% for post in site.tags[page.tag] %}
-      <div class="single-post">
-        <div class="title"><a href="{{ post.url }}">{{ post.title | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' }}</a></div><span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
-        <div class="description"><span class="vt-desc-text">{{ post.description | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' }}</span></div>
-      </div>
+  <header class="tag-page-head tag-archive-head">
+    <div class="tag-page-crumb">
+      <a class="tag-back-link" href="{{ site.baseurl }}/tag/"><span class="tag-back-arrow" aria-hidden="true">←</span> 全部标签</a>
+      <span class="tag-crumb-sep" aria-hidden="true">·</span>
+      <a class="tag-back-link" href="{{ site.baseurl }}/blog/">日志目录</a>
+    </div>
+    <h1 class="tag-archive-title"><span class="tag-archive-hash" aria-hidden="true">#</span><span class="vt-tag-name">{{ page.tag }}</span></h1>
+    <p class="tag-page-meta">共 <span class="tag-meta-num">{{ tag_posts | size }}</span> 篇日志</p>
+  </header>
+
+  <ul class="tag-post-list">
+    {% for post in tag_posts %}
+      <li class="single-post">
+        <div class="date">{{ post.date | date: "%Y-%m-%d" }}</div>
+        <div class="title"><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' }}</a></div>
+        {% if post.description %}<div class="description"><span class="vt-desc-text">{{ post.description | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' }}</span></div>{% endif %}
+      </li>
     {% endfor %}
-  </div>
-  </div>
-<hr>
+  </ul>
+
+  <footer class="tag-archive-foot">
+    <a class="tag-back-link" href="{{ site.baseurl }}/tag/"><span class="tag-back-arrow" aria-hidden="true">←</span> 返回全部标签</a>
+    <a class="tag-back-link" href="{{ site.baseurl }}/blog/">浏览全部日志 <span class="tag-back-arrow is-right" aria-hidden="true">→</span></a>
+  </footer>
+</div>
