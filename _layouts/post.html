@@ -99,7 +99,7 @@ comments: true
   {% if page.previous %}
     {% assign prev_title = page.previous.title | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | strip %}
     <a class="post-nav-item post-nav-prev" href="{{ site.baseurl }}{{ page.previous.url }}" rel="prev">
-      <span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇<span class="post-nav-date">{{ page.previous.date | date: "%Y-%m-%d" }}</span></span>
+      <span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇</span>
       <span class="post-nav-title">{{ prev_title | escape }}</span>
     </a>
   {% else %}
@@ -108,7 +108,7 @@ comments: true
   {% if page.next %}
     {% assign next_title = page.next.title | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | strip %}
     <a class="post-nav-item post-nav-next" href="{{ site.baseurl }}{{ page.next.url }}" rel="next">
-      <span class="post-nav-label"><span class="post-nav-date">{{ page.next.date | date: "%Y-%m-%d" }}</span>下一篇 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
+      <span class="post-nav-label">下一篇 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
       <span class="post-nav-title">{{ next_title | escape }}</span>
     </a>
   {% else %}

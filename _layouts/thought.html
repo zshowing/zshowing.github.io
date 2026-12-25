@@ -33,7 +33,7 @@ category: thought
 <nav class="post-nav" aria-label="日常想法导航">
 	{% if prev_thought %}
 		<a class="post-nav-item post-nav-prev" href="{{ site.baseurl }}{{ prev_thought.url }}" rel="prev">
-			<span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇<span class="post-nav-date">{{ prev_thought.date | date: "%Y-%m" }}</span></span>
+			<span class="post-nav-label"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇</span>
 			<span class="post-nav-title">{{ prev_thought.title | escape }}</span>
 		</a>
 	{% else %}
@@ -41,7 +41,7 @@ category: thought
 	{% endif %}
 	{% if next_thought %}
 		<a class="post-nav-item post-nav-next" href="{{ site.baseurl }}{{ next_thought.url }}" rel="next">
-			<span class="post-nav-label"><span class="post-nav-date">{{ next_thought.date | date: "%Y-%m" }}</span>下一篇 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
+			<span class="post-nav-label">下一篇 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
 			<span class="post-nav-title">{{ next_thought.title | escape }}</span>
 		</a>
 	{% else %}
