@@ -192,35 +192,58 @@ category: acgbm
     <button type="button" class="expand-all-button at-bottom" aria-expanded="false">收起全部详情</button>
   </section>
 
-  <div class="movies-list" data-baseurl="{{ site.baseurl }}">
+  <div class="movies-list" data-baseurl="{{ site.baseurl }}" data-default-year="{{ all_years.first }}">
     <h2>FULL LIST</h2>
     <p>上面是精选，这里则是我所有在豆瓣标记过的书影游作品的详细列表，您可以点击相应的年份和评分来查看。</p>
     <div class="movie-filters" aria-label="书影游筛选">
-      <div class="movie-type">
-        <a data-value="" href="#" class="selected">全部</a>
-        <a data-value="book" href="#">书</a>
-        <a data-value="movie" href="#">影</a>
-        <a data-value="game" href="#">游</a>
+      <div class="movie-filter-row">
+        <span class="movie-filter-label">媒介</span>
+        <div class="movie-type" role="group" aria-label="按媒介筛选">
+          <button type="button" data-value="" class="selected" aria-pressed="true">全部</button>
+          <button type="button" data-value="book" aria-pressed="false">书</button>
+          <button type="button" data-value="movie" aria-pressed="false">影</button>
+          <button type="button" data-value="game" aria-pressed="false">游</button>
+        </div>
       </div>
 
-      <div class="movie-year">
-        <a data-value="" href="#">全部</a>
-        {% for year in all_years %}
-          <a data-value="{{ year }}" href="#">{{ year }}</a>
-        {% endfor %}
+      <div class="movie-filter-row">
+        <span class="movie-filter-label">年份</span>
+        <div class="movie-year" role="group" aria-label="按年份筛选">
+          <button type="button" data-value="" aria-pressed="false">全部</button>
+          {% for year in all_years %}
+            <button type="button" data-value="{{ year }}"{% if forloop.first %} class="selected" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ year }}</button>
+          {% endfor %}
+        </div>
       </div>
 
-      <div class="movie-rate">
-        <a data-value="" href="#">全部</a>
-        <a data-value="5" href="#">五星</a>
-        <a data-value="4" href="#">四星</a>
-        <a data-value="3" href="#">三星</a>
-        <a data-value="2" href="#">二星</a>
-        <a data-value="1" href="#">一星</a>
+      <div class="movie-filter-row">
+        <span class="movie-filter-label">评分</span>
+        <div class="movie-rate" role="group" aria-label="按评分筛选">
+          <button type="button" data-value="" class="selected" aria-pressed="true">全部</button>
+          <button type="button" data-value="5" aria-pressed="false">五星</button>
+          <button type="button" data-value="4" aria-pressed="false">四星</button>
+          <button type="button" data-value="3" aria-pressed="false">三星</button>
+          <button type="button" data-value="2" aria-pressed="false">二星</button>
+          <button type="button" data-value="1" aria-pressed="false">一星</button>
+        </div>
       </div>
     </div>
-    <div class="movie-status" id="movie-status" aria-live="polite"></div>
-    <div class="all-movies" id="all-movies"></div>
+
+    <div class="movie-toolbar">
+      <div class="movie-status" id="movie-status" aria-live="polite"></div>
+      <div class="movie-view-switch" role="group" aria-label="展示视图">
+        <button type="button" class="movie-view-btn" data-view="grid" aria-pressed="true">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="5" height="5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.5" y="1.5" width="5" height="5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="1.5" y="9.5" width="5" height="5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span>海报墙</span>
+        </button>
+        <button type="button" class="movie-view-btn" data-view="list" aria-pressed="false">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" d="M2 4h12M2 8h12M2 12h12"/></svg>
+          <span>清单</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="all-movies" id="all-movies" data-view="grid"></div>
     {% include csv-update-date.html %}
   </div>
 </div>

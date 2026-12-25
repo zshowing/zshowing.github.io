@@ -1124,7 +1124,7 @@
 
 .top-pick-comment {
   font-family: var(--font-serif);
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.82;
   color: var(--text-color);
   margin: 0 0 8px;
@@ -1260,52 +1260,268 @@
   }
 }
 
+/* FULL LIST：海报墙 / 清单双视图 + 纸面封面层次 + 全站星级 Token */
+.all-movies,
+.all-movies *,
+.movie-filters,
+.movie-filters *,
+.movie-toolbar,
+.movie-toolbar * {
+  box-sizing: border-box;
+}
+
 .all-movies {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 24px;
+  gap: 30px 24px;
 }
 
 .movie-single {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-.movie-single a {
+.movie-cover-link,
+.main-text .movie-cover-link {
   display: block;
+  position: relative;
+  margin-bottom: 10px;
+  border-bottom: none;
+  border-radius: 2px;
+  overflow: hidden;
+  line-height: 0;
+  background-color: var(--bg-surface-muted);
+  box-shadow: var(--shadow-paper-subtle);
+  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo);
 }
 
-.movie-single img {
+.main-text .movie-cover-link::before,
+.main-text .movie-cover-link::after,
+.main-text .movie-title-link::before,
+.main-text .movie-title-link::after {
+  content: none;
+}
+
+.movie-cover-link:hover,
+.main-text .movie-cover-link:hover {
+  border-bottom: none;
+}
+
+.movie-single:hover .movie-cover-link {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-paper);
+}
+
+.movie-cover-link img {
   display: block;
   width: 100%;
   min-width: 0;
   height: auto;
   aspect-ratio: 200 / 270;
   object-fit: cover;
-  margin: 0 0 10px 0;
+  margin: 0;
+  outline: 1px solid rgba(26, 22, 17, 0.08);
+  outline-offset: -1px;
 }
 
-.movie-single .movie-title {
+html[data-theme="dark"] .movie-cover-link img {
+  outline-color: rgba(255, 248, 236, 0.11);
+}
+
+.movie-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.movie-title-link,
+.main-text .movie-title-link {
+  display: block;
+  border-bottom: none;
+  font-family: var(--font-ui);
   font-size: 14.5px;
+  font-weight: 500;
   line-height: 1.45;
-  margin-bottom: 3px;
+  color: var(--ink-heading);
+  text-decoration: none;
   word-break: break-word;
+  transition: color 0.18s ease;
+}
+
+.movie-single:hover .movie-title-link,
+.movie-title-link:hover,
+.main-text .movie-title-link:hover {
+  border-bottom: none;
+  color: var(--color-red);
+}
+
+.movie-cover-link:focus-visible,
+.movie-title-link:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.movie-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  line-height: 1;
 }
 
 .movie-rating .movie-star-icon {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  vertical-align: -0.1em;
-  margin-right: 1px;
-  color: #FFAC2D;
+  display: block;
+  width: 11.5px;
+  height: 11.5px;
+  color: var(--star-off);
+}
+
+.movie-rating .movie-star-icon.is-on {
+  color: var(--star-on);
+}
+
+.movie-comment {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.74;
+  color: var(--text-color);
+  margin: 8px 0 6px;
+  text-autospace: normal;
+  overflow-wrap: break-word;
+}
+
+.movie-single .movie-date {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+/* 清单视图（单列左封面 + 右完整宋版评语，与 Top Pick 宋版虚线节奏呼应） */
+.all-movies[data-view="list"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.all-movies[data-view="list"] .movie-single {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.all-movies[data-view="list"] .movie-single:last-child {
+  border-bottom: none;
+}
+
+.all-movies[data-view="list"] .movie-cover-link {
+  margin-bottom: 0;
+}
+
+.all-movies[data-view="list"] .movie-card-head {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.all-movies[data-view="list"] .movie-title-link,
+.main-text .all-movies[data-view="list"] .movie-title-link {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.all-movies[data-view="list"] .movie-comment {
+  font-size: 15.5px;
+  line-height: 1.82;
+  color: var(--text-color);
+  margin: 8px 0 8px;
+}
+
+.all-movies[data-view="list"] .movie-date {
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+/* 工具栏（计数 + 海报墙/清单切换） */
+.movie-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 14px 0 22px;
 }
 
 .movie-status {
   font-family: var(--font-typewriter), var(--font-ui);
-  font-size: 0.85em;
+  font-size: 13px;
   color: var(--ink-muted);
-  margin: 14px 0 18px 0;
+  margin: 0;
   font-variant-numeric: tabular-nums;
+}
+
+.movie-view-btn:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.movie-view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-hairline);
+}
+
+.movie-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.movie-view-btn:hover {
+  color: var(--ink-strong);
+}
+
+.movie-view-btn[aria-pressed="true"] {
+  background-color: var(--bg-surface-elevated);
+  color: var(--ink-strong);
+  box-shadow: 0 1px 2px rgba(26, 22, 17, 0.08);
+}
+
+html[data-theme="dark"] .movie-view-btn[aria-pressed="true"] {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.movie-view-btn[aria-pressed="true"] svg {
+  color: var(--color-red);
 }
 
 .movie-cover-fallback {
@@ -1314,37 +1530,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 12px;
   box-sizing: border-box;
   text-align: center;
   background-color: var(--bg-surface-muted);
   color: var(--ink-muted);
-  font-size: 0.95em;
+  font-family: var(--font-serif);
+  font-size: 13px;
   line-height: 1.5;
-  margin: 0 0 10px 0;
-  box-shadow: var(--shadow-paper-subtle);
-}
-
-.movie-cover-fallback.is-large {
-  width: min(300px, 100%);
-  height: auto;
-  aspect-ratio: 300 / 440;
-  margin: 25px auto;
+  margin: 0;
+  outline: 1px solid var(--border-hairline);
+  outline-offset: -1px;
 }
 
 .movie-load-sentinel {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 16px 0;
+  padding: 18px 0 8px;
 }
 
 .movie-load-more {
   padding: 6px 18px;
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--link-color);
+  font-family: var(--font-ui);
   cursor: pointer;
-  font-size: 0.9em;
+  font-size: 13px;
+  transition: border-color 0.18s ease, color 0.18s ease;
 }
 
 .movie-load-more:hover {
@@ -1352,28 +1566,55 @@
   color: var(--color-red);
 }
 
-.movie-comment {
-  font-size: 0.9em;
-  color: var(--ink-muted);
-  margin-top: 8px;
-  margin-bottom: 4px;
-}
-
 .movies-list {
   scroll-margin-top: 24px;
 }
 
-.movies-list a::before,
-.movie-list a::before,
-.movies-list a::after,
-.movie-list a::after {
-  content: "";
+/* FULL LIST 宋版文武双线筛选栏（呼应 TOP PICK 文武线 + 朱砂斜杠索引） */
+.movie-filters {
+  position: relative;
+  margin: 16px 0 4px;
+  padding-top: 3px;
+  border-top: 1.5px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--border-default);
 }
 
-/* FULL LIST 档案目录索引筛选条（与日志排序、想法摘要统一采用朱砂红斜杠语法） */
-.movie-filters {
-  margin: 16px 0 8px;
-  border-top: 1px solid var(--border-default);
+.movie-filters::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 1px;
+  background-color: var(--border-strong);
+  pointer-events: none;
+}
+
+@media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+  .movie-filters::before {
+    height: 0.5px;
+  }
+}
+
+.movie-filter-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.movie-filter-row:last-child {
+  border-bottom: none;
+}
+
+.movie-filter-label {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  user-select: none;
 }
 
 .movie-rate,
@@ -1382,71 +1623,80 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 5px 4px;
+  gap: 4px 4px;
   margin: 0;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-hairline);
+  padding: 0;
 }
 
-.movie-type a,
-.movie-year a,
-.movie-rate a {
-  border-bottom: none;
+.movie-type button,
+.movie-year button,
+.movie-rate button {
+  border: none;
+  background: transparent;
   font-family: var(--font-typewriter), var(--font-ui);
-  font-size: 15.5px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.65;
   padding: 1px 0;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
   transition: color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.movie-type a::before,
-.movie-year a::before,
-.movie-rate a::before,
-.movie-type a::after,
-.movie-year a::after,
-.movie-rate a::after {
+.movie-type button::before,
+.movie-year button::before,
+.movie-rate button::before,
+.movie-type button::after,
+.movie-year button::after,
+.movie-rate button::after {
   content: "/";
   color: currentColor;
   opacity: 0;
   transition: opacity 0.16s ease, color 0.16s ease;
 }
 
-.movie-type a::before,
-.movie-year a::before,
-.movie-rate a::before {
+.movie-type button::before,
+.movie-year button::before,
+.movie-rate button::before {
   margin-right: 2px;
 }
 
-.movie-type a::after,
-.movie-year a::after,
-.movie-rate a::after {
+.movie-type button::after,
+.movie-year button::after,
+.movie-rate button::after {
   margin-left: 2px;
 }
 
-.movie-type a:hover,
-.movie-year a:hover,
-.movie-rate a:hover,
-.movie-type a:focus-visible,
-.movie-year a:focus-visible,
-.movie-rate a:focus-visible {
-  border-bottom: none;
+.movie-type button:hover,
+.movie-year button:hover,
+.movie-rate button:hover,
+.movie-type button:focus-visible,
+.movie-year button:focus-visible,
+.movie-rate button:focus-visible {
   color: var(--ink-strong);
 }
 
-.movie-type a:hover::before,
-.movie-year a:hover::before,
-.movie-rate a:hover::before,
-.movie-type a:hover::after,
-.movie-year a:hover::after,
-.movie-rate a:hover::after,
-.movie-type a:focus-visible::before,
-.movie-year a:focus-visible::before,
-.movie-rate a:focus-visible::before,
-.movie-type a:focus-visible::after,
-.movie-year a:focus-visible::after,
-.movie-rate a:focus-visible::after {
+.movie-type button:focus-visible,
+.movie-year button:focus-visible,
+.movie-rate button:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.movie-type button:hover::before,
+.movie-year button:hover::before,
+.movie-rate button:hover::before,
+.movie-type button:hover::after,
+.movie-year button:hover::after,
+.movie-rate button:hover::after,
+.movie-type button:focus-visible::before,
+.movie-year button:focus-visible::before,
+.movie-rate button:focus-visible::before,
+.movie-type button:focus-visible::after,
+.movie-year button:focus-visible::after,
+.movie-rate button:focus-visible::after {
   opacity: 1;
 }
 
@@ -1459,12 +1709,12 @@
   color: var(--color-red);
 }
 
-.movie-type a.selected::before,
-.movie-year a.selected::before,
-.movie-rate a.selected::before,
-.movie-type a.selected::after,
-.movie-year a.selected::after,
-.movie-rate a.selected::after {
+.movie-type button.selected::before,
+.movie-year button.selected::before,
+.movie-rate button.selected::before,
+.movie-type button.selected::after,
+.movie-year button.selected::after,
+.movie-rate button.selected::after {
   opacity: 1;
   color: var(--color-red);
 }
@@ -1558,7 +1808,44 @@
 @media only screen and (max-width: 640px) {
   .all-movies {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 14px;
+    gap: 22px 14px;
+  }
+
+  .all-movies[data-view="list"] .movie-single {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px 0;
+  }
+
+  .all-movies[data-view="list"] .movie-title-link,
+  .main-text .all-movies[data-view="list"] .movie-title-link {
+    font-size: 15px;
+  }
+
+  .movie-filter-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .movie-type button,
+  .movie-year button,
+  .movie-rate button {
+    font-size: 14.5px;
+  }
+
+  .movie-toolbar {
+    gap: 8px 8px;
+    margin: 12px 0 18px;
+  }
+
+  .movie-status {
+    font-size: 12px;
+  }
+
+  .movie-view-btn {
+    padding: 4px 8px;
+    gap: 4px;
+    font-size: 12px;
   }
 }
 
