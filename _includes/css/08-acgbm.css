@@ -1609,30 +1609,17 @@ html[data-theme="dark"] .movie-view-btn[aria-pressed="true"] {
 /* FULL LIST 细线筛选栏（朱砂斜杠索引） */
 .movie-filters {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   margin: 16px 0 4px;
+  padding: 14px 0;
   border-top: 1px solid var(--border-default);
   border-bottom: 1px solid var(--border-default);
 }
 
 .movie-filter-row {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 10px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.movie-filter-row:last-child {
-  border-bottom: none;
-}
-
-.movie-filter-label {
-  font-family: var(--font-serif);
-  font-size: 12.5px;
-  letter-spacing: 0.08em;
-  color: var(--ink-subtle);
-  user-select: none;
+  padding: 0;
 }
 
 .movie-rate,
@@ -1641,9 +1628,13 @@ html[data-theme="dark"] .movie-view-btn[aria-pressed="true"] {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 4px;
+  gap: 2px 4px;
   margin: 0;
   padding: 0;
+}
+
+.movie-year {
+  row-gap: 0;
 }
 
 .movie-type button,
@@ -1653,13 +1644,17 @@ html[data-theme="dark"] .movie-view-btn[aria-pressed="true"] {
   background: transparent;
   font-family: var(--font-typewriter), var(--font-ui);
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.45;
   padding: 1px 0;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: color 0.16s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.movie-year button {
+  line-height: 1.4;
 }
 
 .movie-type button::before,
@@ -1838,11 +1833,6 @@ html[data-theme="dark"] .movie-view-btn[aria-pressed="true"] {
   .all-movies[data-view="list"] .movie-title-link,
   .main-text .all-movies[data-view="list"] .movie-title-link {
     font-size: 15px;
-  }
-
-  .movie-filter-row {
-    grid-template-columns: 38px minmax(0, 1fr);
-    column-gap: 8px;
   }
 
   .movie-type button,

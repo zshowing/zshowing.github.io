@@ -197,7 +197,6 @@ category: acgbm
     <p>上面是精选，这里则是我所有在豆瓣标记过的书影游作品的详细列表，您可以点击相应的年份和评分来查看。</p>
     <div class="movie-filters" aria-label="书影游筛选">
       <div class="movie-filter-row">
-        <span class="movie-filter-label">媒介</span>
         <div class="movie-type" role="group" aria-label="按媒介筛选">
           <button type="button" data-value="" class="selected" aria-pressed="true">全部</button>
           <button type="button" data-value="book" aria-pressed="false">书</button>
@@ -207,7 +206,6 @@ category: acgbm
       </div>
 
       <div class="movie-filter-row">
-        <span class="movie-filter-label">年份</span>
         <div class="movie-year" role="group" aria-label="按年份筛选">
           <button type="button" data-value="" aria-pressed="false">全部</button>
           {% for year in all_years %}
@@ -217,7 +215,6 @@ category: acgbm
       </div>
 
       <div class="movie-filter-row">
-        <span class="movie-filter-label">评分</span>
         <div class="movie-rate" role="group" aria-label="按评分筛选">
           <button type="button" data-value="" class="selected" aria-pressed="true">全部</button>
           <button type="button" data-value="5" aria-pressed="false">五星</button>

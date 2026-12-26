@@ -22,7 +22,7 @@ comments: true
   {% assign post_img_count = post_img_parts.size | minus: 1 %}
   {% if post_char_count > 0 or post_img_count > 0 %}
     {% assign text_seconds = post_char_count | times: 60 | divided_by: 400 %}
-    {% assign img_seconds = post_img_count | times: 30 %}
+    {% assign img_seconds = post_img_count | times: 10 %}
     {% assign read_minutes = text_seconds | plus: img_seconds | plus: 30 | divided_by: 60 %}
     {% if read_minutes < 1 %}{% assign read_minutes = 1 %}{% endif %}
     {% assign pchars_str = post_char_count | append: '' %}
