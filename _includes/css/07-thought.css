@@ -21,15 +21,20 @@
 .thought-title a {
   color: var(--ink-heading);
   text-decoration: none;
+}
+
+.thought-title .vt-thought-title-text {
   background-image: linear-gradient(var(--link-color), var(--link-color));
-  background-position: 20% bottom;
-  background-size: 0 5%;
+  background-position: left bottom;
+  background-size: 0 1px;
   background-repeat: no-repeat;
+  padding-bottom: 1px;
   transition: background-size 300ms ease-out;
 }
 
-.thought-title a:hover {
-  background-size: 100% 5%;
+.thought-title a:hover .vt-thought-title-text,
+.thought-title a:focus-visible .vt-thought-title-text {
+  background-size: 100% 1px;
 }
 
 .thought-title a::before {
@@ -37,13 +42,14 @@
   opacity: 0;
   font-family: sans-serif;
   font-size: 0.7em;
-  transition: all 0.4s ease-out;
+  transition: opacity 0.4s ease-out, color 0.4s ease-out;
   padding-right: 5px;
 }
 
-.thought-title a:hover::before {
+.thought-title a:hover::before,
+.thought-title a:focus-visible::before {
   opacity: 1;
-  transition: all 0.4s ease-in-out;
+  transition: opacity 0.4s ease-in-out, color 0.4s ease-in-out;
   color: var(--color-red);
 }
 
@@ -417,8 +423,12 @@ html[data-theme="dark"] .thought-date-stop {
     align-items: baseline;
     color: var(--ink-strong);
     font-weight: 500;
-    background-image: none;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  .thought-title .vt-thought-title-text {
+    background-image: none;
+    padding-bottom: 0;
   }
 
   .thought-title a::after {

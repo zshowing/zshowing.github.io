@@ -212,15 +212,12 @@ ul.tag-cloud a:focus-visible {
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr);
   column-gap: 14px;
-  row-gap: 4px;
+  row-gap: 0;
   align-items: baseline;
-  margin: 0;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.tag .tag-post-list .single-post:last-child {
-  border-bottom: none;
+  margin: 5px 0;
+  padding: 5px 0;
+  font-size: 1rem;
+  line-height: normal;
 }
 
 .tag .tag-post-list .single-post::before {
@@ -244,8 +241,8 @@ ul.tag-cloud a:focus-visible {
   grid-row: 1;
   display: block;
   margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.48;
+  font-size: 1.2em;
+  line-height: 1.5em;
 }
 
 .tag .tag-post-list .title a {
@@ -260,14 +257,14 @@ ul.tag-cloud a:focus-visible {
 .tag .tag-post-list .description {
   grid-column: 2;
   grid-row: 2;
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.72;
+  margin: 0 0 5px 0;
+  font-size: 0.9em;
+  line-height: 2;
 }
 
 .tag .tag-post-list .description::before {
-  left: -24px;
-  top: 2px;
+  left: -22px;
+  top: 3px;
 }
 
 .tag-archive-foot {
@@ -301,16 +298,20 @@ ul.tag-cloud a:focus-visible {
   .tag .tag-post-list .single-post {
     grid-template-columns: 76px minmax(0, 1fr);
     column-gap: 10px;
-    padding: 11px 0;
+    row-gap: 4px;
+    margin: 0 0 6px;
+    padding: 7px 0;
   }
 
   .tag .tag-post-list .title {
     font-size: 1.0625rem;
+    line-height: 1.45;
   }
 
   .tag .tag-post-list .description {
+    margin: 0;
     font-size: 0.875rem;
-    line-height: 1.62;
+    line-height: 1.6;
   }
 
   .tag .tag-post-list .description::before {
