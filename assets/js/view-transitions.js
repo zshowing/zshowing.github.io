@@ -992,14 +992,8 @@
       if (typeof window.destroyPhotoSetPage === 'function') window.destroyPhotoSetPage();
       if (typeof window.destroyPhotoHeroCarousel === 'function') window.destroyPhotoHeroCarousel();
 
-      const navList = document.getElementById('nav-list');
-      const menuBtn = document.getElementById('menu-button');
-      if (navList && navList.classList.contains('active')) {
-        navList.classList.remove('active');
-        if (menuBtn) {
-          menuBtn.classList.remove('is-open');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        }
+      if (typeof window.closeMenu === 'function') {
+        window.closeMenu({ restoreFocus: false });
       }
     }
 

@@ -1049,11 +1049,6 @@ function initSite() {
     }
   }
 
-  const menuBtn = document.getElementById('menu-button');
-  if (menuBtn && typeof window.toggleMenu === 'function') {
-    menuBtn.addEventListener('click', window.toggleMenu);
-  }
-
   if (typeof window.initMoviesPage === 'function') {
     window.initMoviesPage();
   }

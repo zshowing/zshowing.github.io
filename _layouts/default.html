@@ -372,8 +372,24 @@
 <div class="reading-progress-bar" aria-hidden="true"></div>
 {% endif %}
 <div class="content-wrapper">
-	<header class="nav-container">
+	{% assign current_nav_label = '' %}
+	{% if page.url == '/' %}
+		{% assign current_nav_label = '关于' %}
+	{% elsif page.category == 'photo' or page.layout == 'photo_set' %}
+		{% assign current_nav_label = '摄影' %}
+	{% elsif page.category == 'bloglist' or page.layout == 'post' or page.layout == 'tagpage' or page.category == 'tags' %}
+		{% assign current_nav_label = '日志' %}
+	{% elsif page.category == 'project' or page.category == 'projectlist' %}
+		{% assign current_nav_label = '项目' %}
+	{% elsif page.category == 'thought' or page.layout == 'thought' %}
+		{% assign current_nav_label = '日常想法' %}
+	{% elsif page.category == 'acgbm' or page.layout == 'acgbm' %}
+		{% assign current_nav_label = '书影游' %}
+	{% endif %}
+	<div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
+	<header class="nav-container" id="site-header">
 		<div class="logo"><a href="/"><picture><source srcset="/assets/logo.webp" type="image/webp"><img src="/assets/logo.png" width="162" height="163" alt="{{ site_title | escape }}"></picture></a></div>
+		<button type="button" class="nav-current-crumb" id="nav-current-crumb" aria-controls="nav-list" aria-expanded="false" aria-label="当前板块：{{ current_nav_label }}，点击切换导航菜单">{{ current_nav_label }}</button>
 		<nav class="site-nav" aria-label="主导航">
 			<ul class="nav-list" id="nav-list">
 				<li class="nav-item {% if page.url == '/' %}selected{% endif %}">
@@ -394,10 +410,18 @@
 				<li class="nav-item {% if page.category == 'acgbm' or page.layout == 'acgbm' %}selected{% endif %}">
 					<a class="nav-link" href="/ACGBM/"{% if page.category == 'acgbm' or page.layout == 'acgbm' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">ACGBM</span><span class="nav-face nav-face-back" aria-hidden="true">书影游</span></span></a>
 				</li>
+				<li class="nav-item nav-item-search">
+					<button type="button" class="nav-search-btn" data-open-search aria-haspopup="dialog" aria-label="全站搜索">
+						<span class="nav-search-label">
+							<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 15.8L20.2 20.2"/></svg>
+							<span>全站搜索</span>
+						</span>
+						<span class="nav-search-en" aria-hidden="true">Search</span>
+					</button>
+				</li>
 			</ul>
 		</nav>
 		<div class="nav-actions">
-			<div class="menu-button"><button type="button" id="menu-button" class="nav-icon-btn" aria-label="切换导航菜单" aria-controls="nav-list" aria-expanded="false"><svg class="icon-menu-bars" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-menu-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 			<button type="button" class="nav-icon-btn search-toggle" id="search-toggle" data-baseurl="{{ site.baseurl }}" data-search-src="/assets/js/site-search.js?v={{ asset_v }}" data-search-css="/assets/css/search.css?v={{ asset_v }}" aria-label="全站搜索 (⌘K)" aria-haspopup="dialog" title="全站搜索 (⌘K)">
 				<svg class="icon-search" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 15.8L20.2 20.2"/></svg>
 			</button>
@@ -405,6 +429,7 @@
 				<svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 				<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
 			</button>
+			<div class="menu-button"><button type="button" id="menu-button" class="nav-icon-btn" aria-label="切换导航菜单" aria-controls="nav-list" aria-expanded="false"><span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 		</div>
 	</header>
 	{% if show_postcard %}
