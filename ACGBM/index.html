@@ -44,11 +44,11 @@ category: acgbm
     </div>
     <div class="top-pick-list">
     {% for movie in top_books %}
-      <details class="top-pick-item">
+      <details class="top-pick-item"{% if forloop.first %} open{% endif %}>
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           <span class="movie-title">{{ movie.title }}</span>
-          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card">
@@ -81,7 +81,7 @@ category: acgbm
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           <span class="movie-title">{{ movie.title }}</span>
-          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card has-cover">
@@ -112,7 +112,7 @@ category: acgbm
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           <span class="movie-title">{{ movie.title }}</span>
-          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card has-cover">
@@ -143,7 +143,7 @@ category: acgbm
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           <span class="movie-title">{{ movie.title }}</span>
-          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card has-cover">
@@ -174,7 +174,7 @@ category: acgbm
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           <span class="movie-title">{{ movie.title }}</span>
-          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><span class="top-pick-circle" aria-hidden="true"></span></span>
+          <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card has-cover">

@@ -926,25 +926,45 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 轻细线收口目录框 */
+/* 无框纯排版朱圈目录 → 展开某项后浮起为活页纸并亮出左侧朱砂书脊，其余未展开项柔和淡退 */
 .top-pick-list {
   position: relative;
-  display: block;
-  border-top: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
-}
-
-.top-pick-item {
-  border-bottom: 1px dashed var(--border-subtle);
-}
-
-.top-pick-item:last-child {
-  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .top-pick-list,
 .top-pick-list * {
   box-sizing: border-box;
+}
+
+.top-pick-item {
+  margin: 0 -14px;
+  border-radius: var(--radius-sm);
+  border-left: 2.5px solid transparent;
+  transition:
+    background-color 0.24s ease,
+    box-shadow 0.28s var(--ease-out-expo),
+    border-color 0.24s ease,
+    opacity 0.24s ease,
+    margin 0.26s var(--ease-out-expo);
+}
+
+.top-pick-list:has(.top-pick-item[open]) .top-pick-item:not([open]) {
+  opacity: 0.52;
+}
+
+.top-pick-list:has(.top-pick-item[open]) .top-pick-item:not([open]):hover,
+.top-pick-list:has(.top-pick-item[open]) .top-pick-item:not([open]):focus-within {
+  opacity: 0.92;
+}
+
+.top-pick-item[open] {
+  background-color: var(--bg-surface-elevated);
+  border-left-color: var(--color-red);
+  box-shadow: var(--shadow-paper-subtle);
+  margin: 8px -14px;
 }
 
 .top-pick-summary {
@@ -953,9 +973,9 @@
   grid-template-columns: 32px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 8px;
-  padding: 12px 4px;
-  margin: 0 -4px;
-  border-radius: 3px;
+  padding: 11px 14px 11px 11.5px;
+  margin: 0;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   color: var(--ink-heading);
   transition: background-color 0.16s ease, color 0.18s ease;
@@ -966,7 +986,7 @@
   display: none;
 }
 
-.top-pick-summary:hover {
+.top-pick-item:not([open]) > .top-pick-summary:hover {
   background-color: var(--bg-surface-hover);
 }
 
@@ -1013,24 +1033,27 @@
   color: var(--ink-subtle);
 }
 
-/* 空心朱砂圈（呼应日常想法页）→ 展开点实为朱砂圆点 */
-.top-pick-circle {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1.4px solid var(--color-red);
-  opacity: 0.62;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+/* 与顶部 ARCHIVE 统计抽屉一致的展开箭头（收起 ∨ → 展开旋转为朱砂 ∧） */
+.top-pick-chevron {
+  display: block;
+  flex-shrink: 0;
+  color: var(--ink-subtle);
+  transition: color 0.16s ease;
 }
 
-.top-pick-summary:hover .top-pick-circle {
-  opacity: 0.92;
+@media (prefers-reduced-motion: no-preference) {
+  .top-pick-chevron {
+    transition: transform 0.24s var(--ease-out-expo), color 0.16s ease;
+  }
 }
 
-.top-pick-item[open] > .top-pick-summary .top-pick-circle {
-  background-color: var(--color-red);
-  opacity: 0.95;
+.top-pick-summary:hover .top-pick-chevron {
+  color: var(--color-red);
+}
+
+.top-pick-item[open] > .top-pick-summary .top-pick-chevron {
+  transform: rotate(180deg);
+  color: var(--color-red);
 }
 
 .top-pick-item::details-content {
@@ -1053,12 +1076,11 @@
 }
 
 .top-pick-body {
-  padding: 0 6px 18px 38px;
+  padding: 2px 16px 18px 51.5px;
 }
 
 .top-pick-card {
-  padding: 12px 0 0;
-  border-top: 1px solid var(--border-hairline);
+  padding: 6px 0 0;
 }
 
 .top-pick-card.has-cover {
@@ -1217,9 +1239,18 @@
 }
 
 @media only screen and (max-width: 560px) {
+  .top-pick-item {
+    margin: 0 -10px;
+  }
+
+  .top-pick-item[open] {
+    margin: 6px -10px;
+  }
+
   .top-pick-summary {
     grid-template-columns: 26px minmax(0, 1fr) auto;
     gap: 6px;
+    padding: 11px 10px 11px 7.5px;
   }
 
   .top-pick-summary .movie-title {
@@ -1227,7 +1258,7 @@
   }
 
   .top-pick-body {
-    padding: 0 0 16px 0;
+    padding: 2px 12px 16px 12px;
   }
 
   .top-pick-card.has-cover {
