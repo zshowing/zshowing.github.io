@@ -7,6 +7,10 @@
   padding: 0;
 }
 
+p + .home-pulse {
+  padding-top: 20px;
+}
+
 .main-text .home-pulse a {
   border-bottom: none;
   text-decoration: none;

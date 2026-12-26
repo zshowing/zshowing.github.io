@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>二十一年文字考古 · Jon (zshowing) 全语料风格与文化食谱档案</title>
+<title>六十二万字文体取证 · Jon (zshowing) 句法指纹与写作风格档案</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -31,11 +31,11 @@
   --rule-heavy: #2a2723;
 
   --accent-red: #c94432;
-  --accent-red-soft: rgba(201, 68, 50, 0.11);
+  --accent-red-soft: rgba(201, 68, 50, 0.12);
   --accent-blue: #365773;
   --accent-blue-soft: rgba(54, 87, 115, 0.12);
   --accent-amber: #b3781e;
-  --accent-amber-soft: rgba(179, 120, 30, 0.13);
+  --accent-amber-soft: rgba(179, 120, 30, 0.14);
   --accent-sage: #3d6b56;
   --accent-sage-soft: rgba(61, 107, 86, 0.12);
 
@@ -45,7 +45,6 @@
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
   --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
 
-  /* 3-step body type scale (H1 and brand wordmark exempt) */
   --text-h2: clamp(1.375rem, 2.2vw, 1.75rem);
   --text-body: 0.96875rem;
   --text-sm: 0.84375rem;
@@ -71,11 +70,11 @@
     --rule-heavy: #d4cfc6;
 
     --accent-red: #e56a58;
-    --accent-red-soft: rgba(229, 106, 88, 0.16);
+    --accent-red-soft: rgba(229, 106, 88, 0.18);
     --accent-blue: #75a6cf;
     --accent-blue-soft: rgba(117, 166, 207, 0.16);
     --accent-amber: #dca44b;
-    --accent-amber-soft: rgba(220, 164, 75, 0.16);
+    --accent-amber-soft: rgba(220, 164, 75, 0.18);
     --accent-sage: #6fb294;
     --accent-sage-soft: rgba(111, 178, 148, 0.16);
 
@@ -100,11 +99,11 @@
   --rule-heavy: #d4cfc6;
 
   --accent-red: #e56a58;
-  --accent-red-soft: rgba(229, 106, 88, 0.16);
+  --accent-red-soft: rgba(229, 106, 88, 0.18);
   --accent-blue: #75a6cf;
   --accent-blue-soft: rgba(117, 166, 207, 0.16);
   --accent-amber: #dca44b;
-  --accent-amber-soft: rgba(220, 164, 75, 0.16);
+  --accent-amber-soft: rgba(220, 164, 75, 0.18);
   --accent-sage: #6fb294;
   --accent-sage-soft: rgba(111, 178, 148, 0.16);
 
@@ -212,11 +211,8 @@ p {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  gap: 18px;
 }
-.nav-links::-webkit-scrollbar { display: none; }
 .nav-links a {
   font-size: var(--text-sm);
   color: var(--ink-muted);
@@ -241,29 +237,41 @@ p {
   border-color: var(--ink-muted);
 }
 
-/* Opening Architectural Masthead (Editorial Front-Page Format) */
+/* Opening Architectural Masthead */
 .masthead {
-  padding-top: clamp(32px, 5vw, 60px);
-  padding-bottom: clamp(28px, 4vw, 44px);
+  padding-top: clamp(32px, 5vw, 58px);
+  padding-bottom: clamp(26px, 4vw, 42px);
   border-bottom: 2px solid var(--rule-heavy);
 }
 .masthead h1 {
-  font-size: clamp(2.15rem, 5.2vw, 4.1rem);
+  font-size: clamp(2.1rem, 5.1vw, 4rem);
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.035em;
-  max-width: 18ch;
+  max-width: 19ch;
 }
 .masthead-sub {
   margin-top: 16px;
   font-size: var(--text-body);
   color: var(--ink-muted);
-  max-width: 58ch;
+  max-width: 60ch;
+}
+
+/* Volume Divider */
+.volume-band {
+  padding-top: clamp(32px, 4.5vw, 52px);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule-heavy);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
 /* Main Editorial Sections */
 .section {
-  padding-block: clamp(36px, 5vw, 64px);
+  padding-block: clamp(32px, 4.5vw, 56px);
   border-bottom: 1px solid var(--rule-hair);
 }
 .section-head {
@@ -272,15 +280,15 @@ p {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px 24px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 .section-lead {
   color: var(--ink-muted);
   margin: 0;
-  max-width: 62ch;
+  max-width: 64ch;
 }
 
-/* Segmented Controls (Interactive Switches Only) */
+/* Interactive Segmented Controls */
 .segmented {
   display: inline-flex;
   flex-wrap: wrap;
@@ -306,7 +314,7 @@ p {
   box-shadow: 0 1px 2px rgba(28, 26, 23, 0.1);
 }
 
-/* Data Plates (Clean Surface Tint, Zero Card-in-Card Nesting) */
+/* Data Plates */
 .plate {
   background-color: var(--bg-surface);
   border: 1px solid var(--rule-hair);
@@ -333,55 +341,31 @@ p {
   line-height: 1.5;
   padding: 10px 14px;
   border-radius: 6px;
-  max-width: 280px;
+  max-width: 290px;
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
-.tooltip.show {
-  opacity: 1;
-  transform: translateY(0);
-}
+.tooltip.show { opacity: 1; transform: translateY(0); }
 .tooltip strong { display: block; margin-bottom: 3px; }
 
-/* Section 1: Corpus Composition & Data-Archaeologist Arc */
-.corpus-bar {
-  display: flex;
-  height: 36px;
-  border-radius: 6px;
-  overflow: hidden;
-  background-color: var(--bg-surface-alt);
-  margin-bottom: 20px;
-}
-.corpus-seg {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  transition: opacity 160ms var(--ease-out);
-}
-.corpus-bar:hover .corpus-seg { opacity: 0.72; }
-.corpus-bar .corpus-seg:hover { opacity: 1; }
-
+/* Layouts */
 .grid-2-asym {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 36px);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 34px);
   align-items: start;
 }
 .grid-2-eq {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 36px);
+  gap: clamp(20px, 3vw, 34px);
   align-items: start;
 }
+.stack-gap { margin-top: 24px; }
 
+/* Tables */
 .ledger-table {
   width: 100%;
   border-collapse: collapse;
@@ -389,7 +373,7 @@ p {
 }
 .ledger-table th,
 .ledger-table td {
-  padding: 10px 8px;
+  padding: 9px 8px;
   text-align: left;
   border-bottom: 1px solid var(--rule-hair);
   vertical-align: middle;
@@ -400,68 +384,143 @@ p {
   border-bottom: 1px solid var(--rule-mid);
 }
 .ledger-table td.r, .ledger-table th.r { text-align: right; }
-.swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  margin-right: 8px;
-  vertical-align: -1px;
+
+/* Bars */
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 68px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+}
+.bar-row.compact { grid-template-columns: 78px minmax(0, 1fr) 54px; }
+.bar-track {
+  height: 13px;
+  background-color: var(--bg-surface-alt);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 240ms var(--ease-out);
 }
 
-/* 3-node Loop Timeline */
-.arc-list {
+/* Proportional Stacked Strip */
+.stack-bar {
+  display: flex;
+  height: 34px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg-surface-alt);
+  margin: 14px 0 18px;
+}
+.stack-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity 160ms var(--ease-out);
+}
+.stack-bar:hover .stack-seg { opacity: 0.72; }
+.stack-bar .stack-seg:hover,
+.stack-bar .stack-seg.active { opacity: 1; }
+
+/* Callout & Red-Pen Markup */
+.callout {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent-red);
+  background-color: var(--bg-surface-alt);
+}
+.callout.blue { border-left-color: var(--accent-blue); }
+.callout.sage { border-left-color: var(--accent-sage); }
+
+.specimen-block {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule-hair);
+}
+.specimen-block:first-child { padding-top: 4px; }
+.specimen-block:last-child { border-bottom: 0; padding-bottom: 0; }
+.specimen-quote {
+  margin: 10px 0;
+  padding: 14px 18px;
+  background-color: var(--bg-surface-alt);
+  border-left: 3px solid var(--rule-heavy);
+  font-family: var(--font-serif);
+  color: var(--ink-strong);
+  line-height: 1.85;
+}
+.specimen-quote.bloat { border-left-color: var(--accent-red); }
+.specimen-quote.crisp { border-left-color: var(--accent-sage); }
+.specimen-quote.cliff { border-left-color: var(--accent-amber); }
+
+.mk-de {
+  background-color: var(--accent-red-soft);
+  color: var(--accent-red);
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+.mk-comma {
+  background-color: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  font-weight: 700;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+.mk-hit {
+  background-color: var(--accent-sage-soft);
+  color: var(--accent-sage);
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+/* Shady & Strikethrough Museum */
+.shady-list {
   list-style: none;
-  margin: 0;
+  margin: 12px 0 0;
   padding: 0;
 }
-.arc-list li {
-  position: relative;
-  padding: 0 0 20px 22px;
-  border-left: 1px solid var(--rule-mid);
+.shady-list li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-hair);
 }
-.arc-list li:last-child {
-  padding-bottom: 0;
-  border-left-color: transparent;
+.shady-list li:last-child { border-bottom: 0; }
+.shady {
+  background-color: var(--shady-bg);
+  color: var(--shady-bg);
+  padding: 1px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
-.arc-list li::before {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: 7px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: var(--accent-red);
+.shady:hover,
+.shady.revealed {
+  background-color: var(--accent-red-soft);
+  color: var(--ink-strong);
+  border-bottom-color: var(--accent-red);
 }
-.arc-year {
-  font-weight: 700;
-  color: var(--accent-red);
-  margin-right: 8px;
+.strike {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+  margin-right: 4px;
 }
 
-/* Era 5-column Strip (Hairline Dividers, No Boxed Cards) */
-.era-strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px solid var(--rule-mid);
-  margin-top: 22px;
-}
-.era-col {
-  padding: 16px 14px 4px 0;
-  border-right: 1px solid var(--rule-hair);
-  padding-left: 14px;
-}
-.era-col:first-child { padding-left: 0; }
-.era-col:last-child { border-right: 0; padding-right: 0; }
-.era-col h3 { margin-bottom: 4px; }
-.era-col p { font-size: var(--text-sm); color: var(--ink-muted); margin: 4px 0 0; }
-
-/* Section 3: Theme Heatmap Matrix */
+/* Heatmap */
 .heatmap-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 36px);
+  gap: clamp(20px, 3vw, 34px);
   align-items: start;
 }
 .heatmap-table {
@@ -477,10 +536,7 @@ p {
   text-align: center;
 }
 .heatmap-table th:first-child { text-align: left; }
-.heatmap-row {
-  cursor: pointer;
-  transition: opacity 150ms var(--ease-out);
-}
+.heatmap-row { cursor: pointer; }
 .heatmap-row td:first-child {
   padding: 7px 8px 7px 6px;
   font-weight: 500;
@@ -499,95 +555,25 @@ p {
   padding: 7px 4px;
   border-radius: 4px;
   font-weight: 500;
-  transition: transform 140ms var(--ease-out);
-}
-.heatmap-row:hover .hm-cell { opacity: 0.92; }
-
-.inspector-quote {
-  margin: 16px 0 0;
-  padding: 12px 16px;
-  border-left: 3px solid var(--accent-red);
-  background-color: var(--bg-surface-alt);
-  font-family: var(--font-serif);
-  font-size: var(--text-body);
-  color: var(--ink-strong);
 }
 
-/* Section 4: Genre Radar + Curation Funnel */
-.legend-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.legend-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: var(--text-sm);
-  padding: 5px 11px;
-  border-radius: 6px;
-  border: 1px solid var(--rule-mid);
-  background-color: var(--bg-surface);
-  color: var(--ink-strong);
-  transition: opacity 160ms var(--ease-out), border-color 160ms var(--ease-out);
-}
-.legend-btn.off { opacity: 0.38; }
-
-.compare-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 16px;
-}
-.cmp-row-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--text-sm);
-  margin-bottom: 6px;
-}
-.cmp-track {
-  display: grid;
-  gap: 5px;
-}
-.cmp-bar-line {
-  display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) 54px;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--text-sm);
-}
-.cmp-fill-wrap {
-  height: 12px;
-  background-color: var(--bg-surface-alt);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.cmp-fill {
-  height: 100%;
-  border-radius: 3px;
-  transition: width 260ms var(--ease-out);
-}
-
-/* Section 5: Circadian Day vs Night Split */
+/* Circadian Split */
 .persona-split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--rule-mid);
-  margin-top: 24px;
+  margin-top: 22px;
 }
-.persona-col {
-  padding: 20px 24px 6px 0;
-}
+.persona-col { padding: 18px 22px 4px 0; }
 .persona-col:last-child {
-  padding: 20px 0 6px 24px;
+  padding: 18px 0 4px 22px;
   border-left: 1px solid var(--rule-hair);
 }
 .metric-pairs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 20px;
-  margin-top: 14px;
+  gap: 12px 18px;
+  margin-top: 12px;
 }
 .mp-val {
   font-family: var(--font-serif);
@@ -596,12 +582,9 @@ p {
   color: var(--ink-strong);
   line-height: 1.2;
 }
-.mp-lbl {
-  font-size: var(--text-sm);
-  color: var(--ink-muted);
-}
+.mp-lbl { font-size: var(--text-sm); color: var(--ink-muted); }
 
-/* Section 6: ACGBM Media & Diverging Critic Lexicon */
+/* ACGBM Star Rows */
 .star-bar-row {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 56px 76px;
@@ -610,154 +593,174 @@ p {
   margin-bottom: 9px;
   font-size: var(--text-sm);
 }
-.star-track {
-  height: 14px;
-  background-color: var(--bg-surface-alt);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.star-fill {
-  height: 100%;
-  border-radius: 3px;
-  transition: width 240ms var(--ease-out);
-}
 .roast-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--rule-hair);
-}
-.roast-item p {
-  font-size: var(--text-sm);
-  margin: 6px 0 0;
-  color: var(--ink-body);
-}
-
-.diverge-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 22px;
-}
-.word-bar-row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 48px;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-  font-size: var(--text-sm);
-}
-
-/* Section 7: Interactive Shady Museum, Catchphrases, Geo & Platforms */
-.shady-list {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-}
-.shady-list li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule-hair);
-  font-size: var(--text-body);
-}
-.shady-list li:last-child { border-bottom: 0; }
-.shady {
-  background-color: var(--shady-bg);
-  color: var(--shady-bg);
-  padding: 1px 6px;
-  border-radius: 3px;
-  cursor: pointer;
-  user-select: all;
-  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
-}
-.shady:hover,
-.shady.revealed {
-  background-color: var(--shady-reveal-bg);
-  color: var(--accent-red);
-}
-.strike {
-  text-decoration: line-through;
-  color: var(--ink-muted);
-  margin-right: 4px;
-}
-
-.geo-row {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) 54px;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 9px;
-  font-size: var(--text-sm);
-}
-.axiom-box {
-  margin-top: 18px;
-  padding: 16px 20px;
-  border-left: 3px solid var(--accent-blue);
-  background-color: var(--bg-surface-alt);
-  font-size: var(--text-body);
 }
 
 /* Epilogue */
-.epilogue {
-  padding-block: clamp(40px, 6vw, 72px);
-}
+.epilogue { padding-block: clamp(38px, 5.5vw, 68px); }
 .epilogue-quote {
   font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+  font-size: clamp(1.22rem, 2.2vw, 1.6rem);
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-strong);
-  max-width: 46ch;
-  margin: 0 0 20px;
+  max-width: 48ch;
+  margin: 14px 0 18px;
 }
 .colophon-note {
   font-size: var(--text-sm);
   color: var(--ink-muted);
   border-top: 1px solid var(--rule-hair);
-  padding-top: 18px;
-  margin-top: 28px;
+  padding-top: 16px;
+  margin-top: 24px;
 }
 
 /* Responsive */
-@media (max-width: 960px) {
-  .nav-links { gap: 13px; }
+@media (max-width: 980px) {
+  .nav-links { gap: 12px; }
 }
 @media (max-width: 900px) {
   .grid-2-asym,
   .grid-2-eq,
   .heatmap-layout,
   .persona-split,
-  .roast-pair,
-  .diverge-grid {
+  .roast-pair {
     grid-template-columns: 1fr;
   }
   .persona-col:last-child {
     border-left: 0;
     border-top: 1px solid var(--rule-hair);
-    padding: 20px 0 6px;
-  }
-  .era-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .era-col {
-    border-right: 0;
-    border-bottom: 1px solid var(--rule-hair);
-    padding: 14px 10px 14px 0;
+    padding: 18px 0 4px;
   }
 }
-@media (max-width: 820px) {
+@media (max-width: 880px) {
   .nav-links { display: none; }
 }
 @media (max-width: 560px) {
-  .era-strip { grid-template-columns: 1fr; }
   .star-bar-row { grid-template-columns: 38px minmax(0, 1fr) 46px 64px; gap: 6px; }
-  .corpus-seg { font-size: 0.75rem; }
+  .bar-row { grid-template-columns: 86px minmax(0, 1fr) 58px; gap: 8px; }
+  .stack-seg { font-size: 0.75rem; }
   .seg-sm-hide { display: none; }
   .heatmap-table { border-spacing: 2px; font-size: 0.75rem; }
   .heatmap-table th { padding: 4px 2px; }
   .heatmap-row td:first-child { white-space: normal; min-width: 88px; padding: 6px 4px; line-height: 1.3; }
   .hm-cell { padding: 6px 2px; }
+}
+
+/* Volume III: Fun Lab & Interactive Quiz */
+.delta-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 34px);
+  align-items: start;
+}
+.lex-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.echo-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.echo-list li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-hair);
+  font-size: var(--text-sm);
+  align-items: baseline;
+}
+.echo-list li:last-child { border-bottom: 0; }
+.echo-lag {
+  font-weight: 700;
+  color: var(--accent-red);
+  white-space: nowrap;
+}
+
+.quiz-shell {
+  max-width: 780px;
+}
+.quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+.quiz-quote {
+  padding: 20px 22px;
+  background-color: var(--bg-surface-alt);
+  border-left: 3px solid var(--accent-red);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  color: var(--ink-strong);
+  line-height: 1.8;
+  margin: 0 0 18px;
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.quiz-opt {
+  padding: 11px 10px;
+  border: 1px solid var(--rule-mid);
+  border-radius: 6px;
+  background-color: var(--bg-page);
+  color: var(--ink-strong);
+  font-weight: 700;
+  font-size: var(--text-body);
+  text-align: center;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.quiz-opt:hover:not(:disabled) {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--ink-strong);
+}
+.quiz-opt.correct {
+  background-color: var(--accent-sage-soft);
+  border-color: var(--accent-sage);
+  color: var(--accent-sage);
+}
+.quiz-opt.wrong {
+  background-color: var(--accent-red-soft);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+.quiz-opt:disabled { cursor: default; }
+.quiz-cta {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 9px 20px;
+  border-radius: 6px;
+  background-color: var(--ink-strong);
+  color: var(--bg-surface);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition: opacity 160ms var(--ease-out);
+}
+.quiz-cta:hover { opacity: 0.86; }
+
+@media (max-width: 900px) {
+  .delta-wrap,
+  .lex-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .quiz-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .echo-list li { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -770,15 +773,15 @@ p {
 
 <header class="site-nav">
   <div class="wrap">
-    <a href="#top" class="brand">Jon · 二十一年文字考古</a>
+    <a href="#top" class="brand">Jon · 六十二万字文体取证</a>
     <nav class="nav-links" aria-label="章节导航">
-      <a href="#corpus">语料全景</a>
-      <a href="#timeline">历时曲线</a>
+      <a href="#molting">文风褪皮</a>
+      <a href="#syntax">句法指纹</a>
+      <a href="#redpen">红笔诊断</a>
       <a href="#themes">母题矩阵</a>
-      <a href="#genres">四大舞台</a>
-      <a href="#circadian">思想生物钟</a>
+      <a href="#circadian">生物钟</a>
       <a href="#acgbm">书影音食谱</a>
-      <a href="#dna">语言指纹</a>
+      <a href="#lab">彩蛋实验室</a>
     </nav>
     <button type="button" class="theme-toggle" id="themeBtn" aria-label="切换明暗主题">深夜暖炭</button>
   </div>
@@ -787,167 +790,227 @@ p {
 <main id="top">
   <section class="masthead">
     <div class="wrap">
-      <h1>六十二万字之后：一位观察者的二十一年文字演变</h1>
-      <p class="masthead-sub">整合个人站点全部博客、精选想法、书影音游标记及豆瓣原始广播（2005 至 2026 年，去重清洗后 9,794 条语料），量化拆解语言指纹、时代母题漂移与文化摄入的隐秘关联。</p>
+      <h1>你到底怎么造句、控节奏与褪皮：二十一年文体取证</h1>
+      <p class="masthead-sub">基于二次提纯后的 9,244 条、624,225 字纯原创语料（已剔除 AI 代笔报告与 603 条豆瓣自动标记/转推噪音）。上卷直击句法骨架、语域幽默与可量化文风毛病，下卷关联内容母题与 3,275 条书影音游食谱。</p>
     </div>
   </section>
 
-  <!-- 1. Corpus Overview -->
-  <section class="section" id="corpus">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>语料全景与十六年量化闭环</h2>
-        <p class="section-lead">清洗流水线已剥离《一次 AI 帮助下的情感复盘运动》中的 AI 报告与 NPR 英文采访引文，并对站内想法与豆瓣流完成文本指纹去重。</p>
-      </div>
-
-      <div class="plate">
-        <div class="corpus-bar" id="corpusBar" role="img" aria-label="627,133 汉字在五大语料板块中的分布">
-          <div class="corpus-seg" style="width:58.97%;background:var(--accent-blue)" data-tip="豆瓣原始广播流：369,813 字（59.0%）· 7,278 条">豆瓣 59%</div>
-          <div class="corpus-seg" style="width:18.40%;background:var(--accent-amber)" data-tip="书影音游短评：115,363 字（18.4%）· 1,980 条（总标 3,275）"><span class="seg-sm-hide">短评 </span>18%</div>
-          <div class="corpus-seg" style="width:14.81%;background:var(--accent-red)" data-tip="站内长文博客：92,908 字（14.8%）· 74 篇"><span class="seg-sm-hide">博客 </span>15%</div>
-          <div class="corpus-seg" style="width:7.31%;background:var(--accent-sage)" data-tip="站内独占想法（微博/长毛象/补写）：45,825 字（7.3%）· 449 条"><span class="seg-sm-hide">独占 7%</span></div>
-          <div class="corpus-seg" style="width:0.51%;background:var(--ink-muted)" data-tip="独立项目与站务元文本：3,224 字（0.5%）· 13 篇"></div>
-        </div>
-
-        <div class="grid-2-asym">
-          <div>
-            <table class="ledger-table">
-              <thead>
-                <tr>
-                  <th>语料板块</th>
-                  <th class="r">去重条目</th>
-                  <th class="r">有效汉字</th>
-                  <th class="r">单条均值</th>
-                  <th class="r">时间跨度</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="swatch" style="background:var(--accent-blue)"></span>豆瓣原始广播流</td>
-                  <td class="r num">7,278</td>
-                  <td class="r num">369,813</td>
-                  <td class="r num">50.8 字</td>
-                  <td class="r num">2008–2026</td>
-                </tr>
-                <tr>
-                  <td><span class="swatch" style="background:var(--accent-amber)"></span>书影音游短评（共标 3,275）</td>
-                  <td class="r num">1,980</td>
-                  <td class="r num">115,363</td>
-                  <td class="r num">58.3 字</td>
-                  <td class="r num">2007–2026</td>
-                </tr>
-                <tr>
-                  <td><span class="swatch" style="background:var(--accent-red)"></span>站内长文博客（已剔除 AI 段落）</td>
-                  <td class="r num">74</td>
-                  <td class="r num">92,908</td>
-                  <td class="r num">1,255.5 字</td>
-                  <td class="r num">2005–2025</td>
-                </tr>
-                <tr>
-                  <td><span class="swatch" style="background:var(--accent-sage)"></span>站内独占想法（另有 804 条同步豆瓣）</td>
-                  <td class="r num">449</td>
-                  <td class="r num">45,825</td>
-                  <td class="r num">102.1 字</td>
-                  <td class="r num">2018–2025</td>
-                </tr>
-                <tr>
-                  <td><span class="swatch" style="background:var(--ink-muted)"></span>独立项目与站务元文本</td>
-                  <td class="r num">13</td>
-                  <td class="r num">3,224</td>
-                  <td class="r num">248.0 字</td>
-                  <td class="r num">2013–2026</td>
-                </tr>
-                <tr>
-                  <td><strong>全量去重总计</strong></td>
-                  <td class="r num"><strong>9,794</strong></td>
-                  <td class="r num"><strong>627,133</strong></td>
-                  <td class="r num"><strong>64.0 字</strong></td>
-                  <td class="r num"><strong>21 年</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div>
-            <h3>数据考古学家的十六年宿命闭环</h3>
-            <p class="sm muted">以量化对抗遗忘、以复盘实现自我校准，是贯穿整个成年期写作史的底层元冲动。</p>
-            <ul class="arc-list sm">
-              <li>
-                <span class="arc-year">2010</span><strong>《终极统计》手工统计大学 58 个月</strong>
-                <div class="muted">汇总 663 篇 MSN Space 日志与 51.8 万字符，写下「写作是我的救赎」「如果我连东西都懒得写了，那我的心就真的死了」。</div>
-              </li>
-              <li>
-                <span class="arc-year">2025</span><strong>导出七万条微信记录交由 AI 复盘</strong>
-                <div class="muted">主动提出用「哈哈」的消失作为自身压抑时长的量化探针，把亲密关系写成结构化案例研究。</div>
-              </li>
-              <li>
-                <span class="arc-year">2026</span><strong>二十一年公开文字全量风格审计</strong>
-                <div class="muted">公共语料里的「哈哈」曲线竟在 2020 年后同步断崖归零，印证文字潜意识的惊人诚实。</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+  <!-- ==================== PART I: PROSE STYLISTICS ==================== -->
+  <div class="wrap">
+    <div class="volume-band">
+      <h2>上卷 · 硬核文体学与句法解剖</h2>
+      <span class="sm muted">不谈泛泛标签，只看你怎么造句、如何用标点与括号，以及文风的锋芒与毛病</span>
     </div>
-  </section>
+  </div>
 
-  <!-- 2. 21-Year Diachronic Timeline -->
-  <section class="section" id="timeline">
+  <!-- 1. The Great Stylistic Molting (2005-2026) -->
+  <section class="section" id="molting">
     <div class="wrap">
       <div class="section-head">
-        <h2>二十一年语言风格演变曲线</h2>
-        <div class="segmented" role="tablist" aria-label="历时指标切换" id="timelineTabs">
-          <button type="button" role="tab" aria-selected="true" data-mode="length">豆瓣长文化</button>
-          <button type="button" role="tab" aria-selected="false" data-mode="cooling">标点与情绪冷却</button>
-          <button type="button" role="tab" aria-selected="false" data-mode="quotes">直角引号觉醒史</button>
-          <button type="button" role="tab" aria-selected="false" data-mode="emoji">表情符号考古</button>
-          <button type="button" role="tab" aria-selected="false" data-mode="volume">年度总字数</button>
+        <h2>从「京腔口语对话体」到「去地域化、重防杠书面体」的剧烈褪皮</h2>
+        <div class="segmented" role="tablist" aria-label="文风褪皮指标切换" id="moltTabs">
+          <button type="button" role="tab" aria-selected="true" data-mode="voice">口音与粗口蒸发</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="formal">防御与书面化崛起</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="cooling">标点冷却与哈哈归零</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="quotes">直角引号双峰史</button>
         </div>
       </div>
 
       <div class="plate">
-        <p id="timelineCaption" class="sm muted" style="margin-top:0;margin-bottom:14px;"></p>
+        <p id="moltCaption" class="sm muted" style="margin-top:0;margin-bottom:14px;"></p>
         <div class="chart-wrap">
-          <svg id="timelineSvg" viewBox="0 0 980 340" role="img" aria-label="2005 至 2026 年语言风格历时变化折线与柱状图"></svg>
+          <svg id="moltSvg" viewBox="0 0 980 330" role="img" aria-label="2005 至 2026 年六维文体肌理演变图"></svg>
         </div>
 
-        <div class="era-strip">
-          <div class="era-col">
-            <div class="sm c-red num"><strong>2005–2009</strong></div>
-            <h3>沪上青葱抒情期</h3>
-            <p>第一人称「我」与情感词双峰值，清河怀旧、交大求学与《上海印象》三部曲。</p>
+        <div style="overflow-x:auto;margin-top:18px;">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>时代</th>
+                <th class="r">纯原创汉字</th>
+                <th class="r">京味儿化 /万</th>
+                <th class="r">句末语气 /万</th>
+                <th class="r">粗口网语 /万</th>
+                <th class="r">克制否定 /万</th>
+                <th class="r">文言雅词 /万</th>
+                <th class="r">≥5 逗长句</th>
+                <th class="r">括号字占比</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2005–2009</strong></td>
+                <td class="r num">13,920</td>
+                <td class="r num">4.31</td>
+                <td class="r num">19.40</td>
+                <td class="r num">3.59</td>
+                <td class="r num">2.16</td>
+                <td class="r num">2.16</td>
+                <td class="r num">7.1%</td>
+                <td class="r num">4.07%</td>
+              </tr>
+              <tr>
+                <td><strong>2010–2013</strong></td>
+                <td class="r num">196,878</td>
+                <td class="r num c-red"><strong>13.66</strong></td>
+                <td class="r num c-red"><strong>34.54</strong></td>
+                <td class="r num c-red"><strong>10.01</strong></td>
+                <td class="r num">2.79</td>
+                <td class="r num">3.35</td>
+                <td class="r num">7.6%</td>
+                <td class="r num">2.38%</td>
+              </tr>
+              <tr>
+                <td><strong>2014–2017</strong></td>
+                <td class="r num">93,623</td>
+                <td class="r num">7.80</td>
+                <td class="r num">20.51</td>
+                <td class="r num">8.12</td>
+                <td class="r num">3.52</td>
+                <td class="r num">2.35</td>
+                <td class="r num">8.2%</td>
+                <td class="r num">4.65%</td>
+              </tr>
+              <tr>
+                <td><strong>2018–2021</strong></td>
+                <td class="r num">170,240</td>
+                <td class="r num">6.05</td>
+                <td class="r num">18.03</td>
+                <td class="r num">4.58</td>
+                <td class="r num">2.76</td>
+                <td class="r num">2.82</td>
+                <td class="r num">6.4%</td>
+                <td class="r num c-amber"><strong>6.75%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2022–2026</strong></td>
+                <td class="r num">149,564</td>
+                <td class="r num c-blue"><strong>0.87 (−94%)</strong></td>
+                <td class="r num c-blue"><strong>10.43 (−70%)</strong></td>
+                <td class="r num c-blue"><strong>1.34 (−87%)</strong></td>
+                <td class="r num c-red"><strong>5.88 (+172%)</strong></td>
+                <td class="r num c-red"><strong>5.01 (+132%)</strong></td>
+                <td class="r num c-red"><strong>9.7%</strong></td>
+                <td class="r num">4.46%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Four Unmistakable Syntactic Fingerprints -->
+  <section class="section" id="syntax">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>四大底层句法指纹：让步防御、对象封装、多线程括号与零软萌语气</h2>
+        <p class="section-lead">区别于通用高频词，以下四项是换一个同龄程序员未必成立的底层造句反射。</p>
+      </div>
+
+      <div class="grid-2-eq">
+        <!-- 2A: 15:1 Concessive Architecture -->
+        <div class="plate">
+          <h3>15:1 的极端「让步转折」防御骨架</h3>
+          <p class="sm muted">全语料「虽然…但 / 即使…也」高达 428 次，而线性因果「因为…所以」仅 29 次；写书影音短评时比例更悬殊至 28.6 : 1。</p>
+          <div class="bar-list" id="concessiveBars" style="margin-top:16px;"></div>
+          <div class="callout blue sm">
+            <strong>句法解读：</strong>你几乎不信任单边判断，习惯先替反方预判漏洞、划好边界条件，再反手转折收束。这让论证极难被抬杠，但也常使亮观点前的「前摇」拉长。
           </div>
-          <div class="era-col">
-            <div class="sm c-red num"><strong>2010–2013</strong></div>
-            <h3>豆瓣狂飙话痨期</h3>
-            <p>年均超千条 43 字短广播，感叹号 5.1/千字，颜文字 =v= 与 orz 的黄金时代。</p>
+        </div>
+
+        <!-- 2B: Parenthetical Multithreading -->
+        <div class="plate">
+          <h3>1,606 个括号里的「第二大脑」</h3>
+          <p class="sm muted">全语料 27,956 字（4.45%）活在括号里，博客高达 6.69%（每 15 字有 1 字在括号中）；外加 172 次 PS、259 次斜杠压缩与 26 次代码注释式 // 时间修订。点击下方色段切换标本：</p>
+          <div class="stack-bar" id="parenBar" role="tablist" aria-label="括号功能分类切换">
+            <div class="stack-seg active" style="width:58.0%;background:var(--accent-blue)" data-pcat="aside">旁白 58%</div>
+            <div class="stack-seg" style="width:20.4%;background:var(--accent-red)" data-pcat="limit"><span class="seg-sm-hide">限定 </span>20%</div>
+            <div class="stack-seg" style="width:13.6%;background:var(--accent-amber)" data-pcat="note"><span class="seg-sm-hide">注脚 </span>14%</div>
+            <div class="stack-seg" style="width:8.0%;background:var(--accent-sage)" data-pcat="snark"><span class="seg-sm-hide">8%</span></div>
           </div>
-          <div class="era-col">
-            <div class="sm c-red num"><strong>2014–2017</strong></div>
-            <h3>职场工程匠人期</h3>
-            <p>理性词密度飙至历史顶点 5.62/千字，地铁通 4.0 重写与十年聚会视觉设计。</p>
+          <div id="parenDetail"></div>
+        </div>
+      </div>
+
+      <div class="grid-2-eq stack-gap">
+        <!-- 2C: Nominalization Packaging -->
+        <div class="plate">
+          <h3>「X 这件事」面向对象封装癖</h3>
+          <p class="sm muted">习惯将整段动词体验封装成抽象「对象」再送入逻辑判断，单「这件事 / 这事」即出现 290 次（站内想法达 6.12/万字）。</p>
+          <div class="bar-list" id="nominalBars" style="margin-top:14px;"></div>
+          <p class="sm muted" style="margin-top:14px;margin-bottom:0;">真实封装标本：「在坚持走自己喜欢的路这件事」「无法安心接受自己不够喜欢对方这件事」「日本人对于和交通工具挥手再见这件事」。</p>
+        </div>
+
+        <!-- 2D: Zero-Cutesy Particles & Polarized Degree Adverbs -->
+        <div class="plate">
+          <h3>「零软萌」语气词洁癖与两极化程度副词</h3>
+          <p class="sm muted">句末语气词里「啊 54.9% + 吧 20.2% + 呢 17.2%」独占 92.3%，柔和亲昵的「呀 / 哦 / 啦 / 咯」近乎绝迹；程度副词在精确边界词与京味干脆词之间两极分化。</p>
+          <div class="grid-2-eq" style="gap:16px;margin-top:14px;">
+            <div>
+              <h3 class="sm c-blue" style="margin-bottom:8px;">句末语气词占比</h3>
+              <div class="bar-list" id="particleBars"></div>
+            </div>
+            <div>
+              <h3 class="sm c-red" style="margin-bottom:8px;">特色程度副词频次</h3>
+              <div class="bar-list" id="degreeBars"></div>
+            </div>
           </div>
-          <div class="era-col">
-            <div class="sm c-red num"><strong>2018–2021</strong></div>
-            <h3>自我剖析漫游期</h3>
-            <p>自我剖析母题历史峰值，环台、日本、新疆游记与北影节朝圣，「」首次试水。</p>
-          </div>
-          <div class="era-col">
-            <div class="sm c-red num"><strong>2022–2026</strong></div>
-            <h3>荒诞归档与 AI 期</h3>
-            <p>豆瓣均值暴涨至 78 至 102 字，句长 39 字，直角引号 100% 统一，建站并拥抱 AI。</p>
+          <p class="sm muted" style="margin-top:12px;margin-bottom:0;">特色口语搭配「巨 + 形容词」88 次：巨话唠、巨合理、巨爽、巨感人、巨不搭、巨惊讶、巨 SB。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Red-Pen Editorial Diagnostics & Humor Mechanics -->
+  <section class="section" id="redpen">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>红笔编辑部：高光锋芒、可量化文风毛病与语域断崖幽默</h2>
+        <div class="segmented" role="tablist" aria-label="文体标本切换" id="specimenTabs">
+          <button type="button" role="tab" aria-selected="true" data-spec="bloat">三大文风毛病</button>
+          <button type="button" role="tab" aria-selected="false" data-spec="crisp">巅峰高光段落</button>
+          <button type="button" role="tab" aria-selected="false" data-spec="cliff">雅俗急刹车幽默</button>
+          <button type="button" role="tab" aria-selected="false" data-spec="ending">74.3% 短句一刀收尾</button>
+        </div>
+      </div>
+
+      <div class="grid-2-asym">
+        <div class="plate" id="specimenStage"></div>
+
+        <div class="plate">
+          <h3>站内「第二声道」吐槽博物馆</h3>
+          <p class="sm muted" style="margin-top:4px;">悬停或点击黑色反白条（站内原版 shady 样式），揭开作者藏在正文里的真话与删除线诚实术。</p>
+          <ul class="shady-list" id="shadyMuseum">
+            <li>这样，才能有资本去支撑这些亚文化地区萌芽、发展，并<span class="shady" tabindex="0">在政府不瞎管的前提下</span>最终进化到惊人的程度。<span class="sm muted">（2019 濑户内海游记）</span></li>
+            <li>观景台时往朋友圈发的苍白句子：「濑！户！内！海！」<span class="shady" tabindex="0">←太二逼了，不要学</span><span class="sm muted">（2018 日常想法）</span></li>
+            <li>西方资产阶级思想先驱，国际法和海洋法的鼻祖——梅西<span class="shady" tabindex="0">其实是 胡果·格劳秀斯</span><span class="sm muted">（2019 日常想法）</span></li>
+            <li>老张混迹中文互联网多年终成<span class="shady" tabindex="0">谜语人</span>。<span class="sm muted">（2022 四月想法）</span></li>
+            <li>像所有伟大的设计一样，这个设计的最初构思是描绘在<span class="strike">餐巾纸</span>日历上的。<span class="sm muted">（2015 删除线诚实术）</span></li>
+            <li>由于程序员天生有着<span class="strike">爱偷懒</span>不喜欢重复造轮子的优良品性……<span class="sm muted">（2016 删除线诚实术）</span></li>
+          </ul>
+          <div class="callout sage sm">
+            <strong>篇章建筑学彩蛋：</strong>74 篇博客中，36.5%（27 篇）标题混入外语词；74.3%（55 篇）拒绝传统大总结，习惯在千字分析后用一句不超过 28 字的冷幽默、克制抒情或括号尾声一刀斩断。
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. 12-Theme Matrix -->
+  <!-- ==================== PART II: CONTEXT & CULTURAL DIET ==================== -->
+  <div class="wrap">
+    <div class="volume-band">
+      <h2>下卷 · 语境、时间节律与文化食谱源流</h2>
+      <span class="sm muted">十二大母题漂移、24 小时双重人格、站内 1/3 精选滤网与 3,275 条书影音游标记如何反哺文风</span>
+    </div>
+  </div>
+
+  <!-- 4. 12-Theme Matrix -->
   <section class="section" id="themes">
     <div class="wrap">
       <div class="section-head">
         <h2>十二大内容母题与时代漂移矩阵</h2>
-        <p class="section-lead">点击任意母题行查看该主题跨时代变化趋势与代表原文。颜色越深表示该时代每万字提及密度越高。</p>
+        <p class="section-lead">点击任意母题行查看五个时代的提及密度走势与代表原文。颜色越深表示每万字提及密度越高。</p>
       </div>
 
       <div class="plate">
@@ -975,7 +1038,7 @@ p {
               <svg id="tiSpark" viewBox="0 0 380 120" role="img" aria-label="所选主题跨五个时代的变化趋势"></svg>
             </div>
             <p id="tiInsight" style="margin-top:14px;"></p>
-            <blockquote class="inspector-quote" id="tiQuote"></blockquote>
+            <blockquote class="specimen-quote" id="tiQuote" style="margin-top:14px;"></blockquote>
             <p id="tiSource" class="sm muted" style="margin-top:6px;"></p>
           </div>
         </div>
@@ -983,45 +1046,12 @@ p {
     </div>
   </section>
 
-  <!-- 4. Four Arenas + Curation Filter -->
-  <section class="section" id="genres">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>四大舞台的人格切换与站内精选滤网</h2>
-        <p class="section-lead">同一位作者在不同写作场域展现出迥异的语域控制力；2018 至 2025 年间仅有三分之一的豆瓣广播被亲手收入个人网站。</p>
-      </div>
-
-      <div class="grid-2-eq">
-        <div class="plate">
-          <h3>四大场域六维风格雷达</h3>
-          <p class="sm muted">点击下方场域名称可单独显示或叠加对比（各项按跨场域最大值归一化）。</p>
-          <div class="legend-row" id="radarLegend"></div>
-          <div class="chart-wrap">
-            <svg id="radarSvg" viewBox="0 0 460 350" role="img" aria-label="博客、站内想法、豆瓣、短评四大场域六维风格对比雷达图"></svg>
-          </div>
-          <p class="sm muted" style="margin-bottom:0;">博客是唯一「理性词大于情感词（比值 1.17）」且几乎零「哈哈（0.02/千字）」的场域；短评的第一人称「我」骤降至 4.69/千字，词汇丰富度最高（MATTR 0.551）。</p>
-        </div>
-
-        <div class="plate">
-          <h3>个人网站精选算法逆向工程</h3>
-          <p class="sm muted">对比 2018 至 2025 年间 803 条被收入站内「日常想法」的豆瓣广播与 1,605 条未入选广播，揭示作者隐秘的归档门槛。</p>
-
-          <div class="compare-bars" id="curationBars"></div>
-
-          <div class="axiom-box sm" style="margin-top:22px;">
-            <strong>策展结论：</strong>个人网站主动过滤掉了字数短促、即时性的生活气泡，保留的是单条均值高出 <strong>+63%</strong>（85.9 字 vs 52.6 字）、获赞高出 <strong>+46%</strong> 且自我剖析密度更高的独立观点切片。
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 24-Hour Circadian Clock -->
+  <!-- 5. Circadian Clock & Curation Filter -->
   <section class="section" id="circadian">
     <div class="wrap">
       <div class="section-head">
-        <h2>二十四小时思想生物钟</h2>
-        <p class="section-lead">基于 7,278 条精确到秒的豆瓣时间戳：柱体为各小时发文量，朱砂红折线为该时段单条平均字数。</p>
+        <h2>二十四小时思想生物钟与站内三分之一精选滤网</h2>
+        <p class="section-lead">基于精确到秒的豆瓣时间戳：零点发文量居全天之首（631 条），凌晨一点单条字数冲至峰值（66.1 字），过半数条列长文产自午夜之后。</p>
       </div>
 
       <div class="plate">
@@ -1055,7 +1085,7 @@ p {
 
           <div class="persona-col">
             <h3 class="c-red">深夜冷静哲学家（00:00–03:59 · 1,157 条）</h3>
-            <p class="sm muted">零点发文量居全天之首（631 条），凌晨一点字数飙至全天峰值 66.1 字。收起感叹号，理性剖析与存在感性同时见顶。</p>
+            <p class="sm muted">收起感叹号，理性剖析与存在感性同时见顶；2018 至 2025 年间，恰有三分之一（803 / 2,408 条）豆瓣广播被收入本站，入选者均长高出 +63%（85.9 vs 52.6 字）、获赞高出 +46%。</p>
             <div class="metric-pairs">
               <div>
                 <div class="mp-val num">59.3 字</div>
@@ -1070,8 +1100,8 @@ p {
                 <div class="mp-lbl">感叹号密度（全天最克制）</div>
               </div>
               <div>
-                <div class="mp-val num">2.42 + 4.00</div>
-                <div class="mp-lbl">理性词与情感词双双全天最高</div>
+                <div class="mp-val num">+63% / +46%</div>
+                <div class="mp-lbl">站内入选想法字数与获赞溢价</div>
               </div>
             </div>
           </div>
@@ -1080,11 +1110,11 @@ p {
     </div>
   </section>
 
-  <!-- 6. ACGBM Cultural Diet & Critic Persona -->
+  <!-- 6. ACGBM Cultural Diet & Literary Intertextuality -->
   <section class="section" id="acgbm">
     <div class="wrap">
       <div class="section-head">
-        <h2>书影音游文化食谱与毒舌评分图谱</h2>
+        <h2>书影音游文化食谱（3,275 条标记）与博客基因互文</h2>
         <div class="segmented" role="tablist" aria-label="书影音游媒介切换" id="mediaTabs">
           <button type="button" role="tab" aria-selected="true" data-media="movie">电影 1,430</button>
           <button type="button" role="tab" aria-selected="false" data-media="book">图书 777</button>
@@ -1100,19 +1130,19 @@ p {
             <p id="mediaSummary" class="sm muted" style="margin-top:4px;margin-bottom:16px;"></p>
             <div id="starBars"></div>
             <div class="roast-pair">
-              <div class="roast-item">
+              <div>
                 <h3 class="c-red">最狠差评标本</h3>
-                <p id="mediaRoast"></p>
+                <p class="sm" id="mediaRoast" style="margin-top:6px;"></p>
               </div>
-              <div class="roast-item">
+              <div>
                 <h3 class="c-sage">最用力逆势力挺</h3>
-                <p id="mediaDefense"></p>
+                <p class="sm" id="mediaDefense" style="margin-top:6px;"></p>
               </div>
             </div>
           </div>
 
           <div>
-            <h3>文化口味演变与殿堂精选</h3>
+            <h3>文化口味演变与评分宽严阶梯</h3>
             <p class="sm muted" id="mediaDrift" style="margin-top:6px;"></p>
             <table class="ledger-table" style="margin-top:12px;">
               <thead>
@@ -1150,123 +1180,200 @@ p {
                 </tr>
               </tbody>
             </table>
-            <p class="sm muted" style="margin-top:14px;" id="mediaHof"></p>
+            <p class="sm muted" style="margin-top:12px;" id="mediaHof"></p>
           </div>
         </div>
 
-        <div class="diverge-grid" style="border-top:1px solid var(--rule-hair);padding-top:22px;">
+        <div class="grid-2-eq" style="border-top:1px solid var(--rule-hair);margin-top:20px;padding-top:20px;">
           <div>
-            <h3 class="c-sage">五星狂喜高频词（越爱写越长：4–5★ 均长 69 字）</h3>
-            <p class="sm muted" style="margin-top:4px;margin-bottom:12px;">能拿走满分的作品，几乎全部击中「精妙叙事机制」或「政治/经济/历史新视角」。</p>
-            <div id="praiseWords"></div>
+            <h3>文化摄入如何直接改写博客基因</h3>
+            <table class="ledger-table" style="margin-top:10px;">
+              <thead>
+                <tr>
+                  <th>ACGBM 殿堂标记</th>
+                  <th>文字输出端互文实证</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>《废柴联盟》Community</strong></td>
+                  <td>直接孕育 2016 博客课程编号标题：《Advanced Self-Examination》《Basic Loveology》</td>
+                </tr>
+                <tr>
+                  <td><strong>《老爸老妈的浪漫史》</strong></td>
+                  <td>直接成为站内跨越十年的情感复盘博客系列栏目名（HIMYM）</td>
+                </tr>
+                <tr>
+                  <td><strong>卡尔维诺《看不见的城市》</strong></td>
+                  <td>延展至《树上的男爵》疫情文学改编并登上美国 NPR 电台专访</td>
+                </tr>
+                <tr>
+                  <td><strong>《极乐迪斯科》《侧耳倾听》</strong></td>
+                  <td>奠定情感书写中「灵魂共鸣、温柔遗憾与破碎重建」的审美母本</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div>
-            <h3 class="c-red">一二星暴躁雷区词（差评省字：1–2★ 均长 41 字）</h3>
-            <p class="sm muted" style="margin-top:4px;margin-bottom:12px;">最难容忍尴尬笑点的喜剧，以及在回龙观图书馆速读踩雷的空洞水书。</p>
-            <div id="roastWords"></div>
-          </div>
-        </div>
 
-        <div style="border-top:1px solid var(--rule-hair);margin-top:20px;padding-top:18px;">
-          <h3>文化摄入如何直接改写博客基因</h3>
-          <table class="ledger-table" style="margin-top:10px;">
-            <thead>
-              <tr>
-                <th>文化摄入（ACGBM 殿堂标记）</th>
-                <th>文字输出端互文实证</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>《废柴联盟》Community</strong>（五星美剧）</td>
-                <td>2016 自我剖析博客直接效仿其课程编号命名法：《Advanced Self-Examination》《Basic Loveology》</td>
-              </tr>
-              <tr>
-                <td><strong>《老爸老妈的浪漫史》HIMYM</strong></td>
-                <td>直接成为站内跨越十年的情感复盘博客系列栏目名（series_title）</td>
-              </tr>
-              <tr>
-                <td><strong>卡尔维诺《看不见的城市》《树上的男爵》</strong></td>
-                <td>直接催生 2022「一万名志愿者搜山抓男爵做核酸」疫情文学改编并登上美国 NPR 专访</td>
-              </tr>
-              <tr>
-                <td><strong>《极乐迪斯科》《寻找天堂》《侧耳倾听》《花束般的恋爱》</strong></td>
-                <td>奠定情感写作中「灵魂共鸣、温柔遗憾与破碎重建」的审美原型</td>
-              </tr>
-            </tbody>
-          </table>
+          <div>
+            <h3>地理精神版图与五星/差评开关词</h3>
+            <p class="sm muted" style="margin-top:4px;margin-bottom:12px;">日本（含东京/京都/北海道合计 483+）几乎与故乡北京（485）平分秋色；五星短评均长 69 字（高频词：神作、竟然、政治、经济、角度），一二星均长 41 字（雷区：喜剧、笑点、速读、莫名其妙）。</p>
+            <div class="bar-list" id="geoBars"></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Linguistic DNA, Interactive Shady Museum, Geo & Platforms -->
-  <section class="section" id="dna">
+  <!-- ==================== VOLUME III: FUN LAB ==================== -->
+  <div class="wrap" id="lab">
+    <div class="volume-band">
+      <h2>第三卷 · 彩蛋实验室（计算人文与互动测验）</h2>
+      <span class="sm muted">受 The Pudding、Pennebaker 代词心理学与法证文体学启发的六项趣味实验</span>
+    </div>
+  </div>
+
+  <!-- 7. Burrows' Delta 17x17 Matrix & Pennebaker Pronoun ECG -->
+  <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>语言指纹、反白黑幕博物馆与地理版图</h2>
-        <p class="section-lead">工程师的公理语法、双声道排版暗器，以及二十一年跨越国界与互联网平台的精神足迹。</p>
+        <h2>Burrows' Delta 历时自我距离与代词心电图</h2>
+        <div class="segmented" role="tablist" aria-label="距离矩阵聚焦模式" id="deltaFocusTabs">
+          <button type="button" role="tab" aria-selected="true" data-df="all">全景 17×17</button>
+          <button type="button" role="tab" aria-selected="false" data-df="shock">最大文风断层</button>
+          <button type="button" role="tab" aria-selected="false" data-df="loop">跨五年文风轮回</button>
+        </div>
       </div>
 
-      <div class="grid-2-eq">
-        <div class="plate">
-          <h3>高频语用词与公理化语法</h3>
-          <p class="sm muted" style="margin-top:4px;margin-bottom:14px;">认知观测动词（觉得/发现/意识到）与预期违背副词（居然/竟然）构成文本引擎。</p>
-          <div id="catchphraseBars"></div>
+      <div class="plate">
+        <div class="delta-wrap">
+          <div>
+            <h3>过去的你还是同一个作者吗？（2009–2025）</h3>
+            <p class="sm muted" style="margin-top:4px;margin-bottom:10px;">基于 Top 120 无意识高频功能汉字的 Z-Score 曼哈顿距离。颜色越深表示这两年的文风越像两位不同作者（悬停或点击任意方格检视）。</p>
+            <div class="chart-wrap">
+              <svg id="deltaSvg" viewBox="0 0 540 500" role="img" aria-label="2009 至 2025 年 17x17 Burrows Delta 文体距离矩阵"></svg>
+            </div>
+          </div>
 
-          <div class="axiom-box sm">
-            <strong>代表句式标本（2021《有关理想生活的一些推理》）：</strong><br>
-            「引理：生活是耗能的。定理 1：理想状态是内耗最少的状态。……宇宙对以上的任何一步推理过程的实现都没做过任何保证。但它值得为之奋斗。Q.E.D.」
+          <div>
+            <h3 id="deltaReadTitle">最大文风断层：2016 → 2017（Delta = 1.375）</h3>
+            <p class="sm muted" id="deltaReadDesc" style="margin-top:6px;">从 2016 高产工程技术博客与职场总结，骤然切入 2017 沉寂低谷；第二、第三断层出现在 2024→2025（1.248）与 2023→2024（1.223）。在法证算法眼里，2009 年与 2024/2025 年的你（1.60 至 1.64）已疏离得近乎两位不同作者，但 2012 与 2018（0.913）意外出现跨六年文风轮回。</p>
+
+            <div style="border-top:1px solid var(--rule-hair);margin-top:18px;padding-top:16px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
+                <h3>Pennebaker 代词心电图</h3>
+                <div class="segmented" role="tablist" aria-label="代词心电图切换" id="pronounTabs">
+                  <button type="button" role="tab" aria-selected="true" data-pm="self">我 vs 他们</button>
+                  <button type="button" role="tab" aria-selected="false" data-pm="she">她与我们</button>
+                </div>
+              </div>
+              <p id="pronounCap" class="sm muted" style="margin:0 0 8px;"></p>
+              <div class="chart-wrap">
+                <svg id="pronounSvg" viewBox="0 0 460 220" role="img" aria-label="2009 至 2025 年人称代词心理语言学走势图"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Lexical Extinction & Birth Museum + Idiom Leaderboard + LZ77 Entropy -->
+  <section class="section" id="lexlab">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>词汇生死簿、四字成语反射与 LZ77 信息熵</h2>
+        <p class="section-lead">无监督比对 2010–2014 与 2020–2026 的自然词汇灭绝与新生，并用 The Pudding 同款压缩算法检验长句是否导致注水。</p>
+      </div>
+
+      <div class="grid-2-asym">
+        <div class="plate">
+          <h3>词汇生死簿（2010–14 对比 2020–26）</h3>
+          <p class="sm muted" style="margin-top:4px;margin-bottom:14px;">最戳心的一条：十年前你对着互联网说过 37 次「晚安」，2020 年之后一次也没有再说过。</p>
+          <div class="lex-split">
+            <div>
+              <h3 class="sm c-blue" style="margin-bottom:10px;">已灭绝物种（高频 → 清零）</h3>
+              <div class="bar-list" id="extinctBars"></div>
+            </div>
+            <div>
+              <h3 class="sm c-red" style="margin-bottom:10px;">新生物种（从零 → 涌现）</h3>
+              <div class="bar-list" id="newbornBars"></div>
+            </div>
           </div>
         </div>
 
         <div class="plate">
-          <h3>站内「第二声道」吐槽博物馆</h3>
-          <p class="sm muted" style="margin-top:4px;">悬停或点击下方黑色反白条（站内原版 shady 样式），揭开作者藏在正文里的真话与删除线诚实术。</p>
-          <ul class="shady-list" id="shadyMuseum">
-            <li>这样，才能有资本去支撑这些亚文化地区萌芽、发展，并<span class="shady" tabindex="0">在政府不瞎管的前提下</span>最终进化到惊人的程度。<span class="sm muted">（2019 濑户内海游记）</span></li>
-            <li>观景台时往朋友圈发的苍白句子：「濑！户！内！海！」<span class="shady" tabindex="0">←太二逼了，不要学</span><span class="sm muted">（2018 日常想法）</span></li>
-            <li>西方资产阶级思想先驱，国际法和海洋法的鼻祖——梅西<span class="shady" tabindex="0">其实是 胡果·格劳秀斯</span><span class="sm muted">（2019 日常想法）</span></li>
-            <li>老张混迹中文互联网多年终成<span class="shady" tabindex="0">谜语人</span>。<span class="sm muted">（2022 四月想法）</span></li>
-            <li>像所有伟大的设计一样，这个设计的最初构思是描绘在<span class="strike">餐巾纸</span>日历上的。<span class="sm muted">（2015 删除线诚实术）</span></li>
-            <li>由于程序员天生有着<span class="strike">爱偷懒</span>不喜欢重复造轮子的优良品性……<span class="sm muted">（2016 删除线诚实术）</span></li>
-          </ul>
+          <h3>四字成语偏好榜：第一情绪是「诧异」</h3>
+          <p class="sm muted" style="margin-top:4px;margin-bottom:12px;">「莫名其妙（49）」断层第一，与「不可思议」「匪夷所思」及 508 次「居然/竟然」共同构成你的逻辑违背探测器。</p>
+          <div class="bar-list" id="idiomBars"></div>
+
+          <div style="border-top:1px solid var(--rule-hair);margin-top:18px;padding-top:16px;">
+            <h3>LZ77（zlib）信息熵验证</h3>
+            <p class="sm muted" style="margin-top:4px;margin-bottom:10px;">每时代切分等长 12,000 字节块测压缩率（越高越不重复）：近年句子拉长但信息熵仍稳在 0.539，证明并无注水。</p>
+            <div class="bar-list" id="lzBars"></div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="grid-2-eq" style="margin-top:24px;">
+  <!-- 9. Echo Effect & Time-Travel Self-Contradictions & Metaphor Zoo -->
+  <section class="section" id="echo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>阅读回声实验、跨时空自我打脸与硬核隐喻动物园</h2>
+        <p class="section-lead">对齐 3,275 条书影音标记时间戳与后续文本，共捕捉到 138 条 0 至 120 天内的真实回声链，以及你跨越十年质疑旧日自己的现场。</p>
+      </div>
+
+      <div class="grid-2-eq">
         <div class="plate">
-          <h3>地理精神版图（全语料地名频次）</h3>
-          <p class="sm muted" style="margin-top:4px;margin-bottom:14px;">日本（含东京、京都、北海道等合计 483+ 次）几乎与故乡北京（485 次）并驾齐驱，远超求学地上海。</p>
-          <div id="geoBars"></div>
+          <h3>阅读回声实验（Echo Effect 真实时间链）</h3>
+          <p class="sm muted" style="margin-top:4px;">某部作品标记后数天乃至十余年，它的概念与意象如何精准回响在你的博客与广播中：</p>
+          <ul class="echo-list">
+            <li><span class="echo-lag num">+2 天</span><div><strong>《广告狂人 第七季》</strong>（2016-02-07）→ 博客《地铁通 4.0 发布》写「憋宣传文案，同一时间在补《广告狂人》代入感极强」。</div></li>
+            <li><span class="echo-lag num">+8 天</span><div><strong>卡尔维诺《看不见的城市》</strong>（2019-08-23）→ 博客《濑户内海游记》整节引用「特鲁德之城」。</div></li>
+            <li><span class="echo-lag num">+11 天</span><div><strong>林语堂《大城北京》</strong>（2009-01-23）→ 博客《上海印象（三）》引用其「气候决定城市性格」。</div></li>
+            <li><span class="echo-lag num">+29 天</span><div><strong>《可能性的艺术》</strong>（2022-08-12）→ 豆瓣与站内想法探讨比较政治学与自由共识。</div></li>
+            <li><span class="echo-lag num">+57 天</span><div><strong>卡尔维诺《树上的男爵》</strong>（2022-01-20）→ 3 月创作疫情改编投稿 → 5 月登上美国 NPR 电台专访。</div></li>
+            <li><span class="echo-lag num">5 年 9 次</span><div><strong>《极乐迪斯科》</strong>（2020-07-07 通关）→ 持续感染至 2025 生日看《内陆帝国》仍在借其特质类比。</div></li>
+            <li><span class="echo-lag num">12 年回响</span><div><strong>《白头神探》</strong>（2009-03-18 标记）→ 化为 2021 Clubhouse 落幕「未关麦掌声」神来之笔。</div></li>
+          </ul>
         </div>
 
         <div class="plate">
-          <h3>互联网原住民平台迁徙编年</h3>
-          <p class="sm muted" style="margin-top:4px;margin-bottom:14px;">各时代文本中对不同数字平台的提及次数，完整记录二十一年社区兴衰与个体出走。</p>
-          <table class="ledger-table">
-            <thead>
-              <tr>
-                <th>平台 / 媒介</th>
-                <th class="r">10–13</th>
-                <th class="r">14–17</th>
-                <th class="r">18–21</th>
-                <th class="r">22–26</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>微博 / 炸号</td><td class="r num"><strong>168</strong></td><td class="r num">57</td><td class="r num">59</td><td class="r num">60</td></tr>
-              <tr><td>豆瓣 / 友邻</td><td class="r num"><strong>129</strong></td><td class="r num">56</td><td class="r num">57</td><td class="r num">73</td></tr>
-              <tr><td>微信 / 朋友圈</td><td class="r num">10</td><td class="r num">25</td><td class="r num">85</td><td class="r num"><strong>87</strong></td></tr>
-              <tr><td>Twitter / 发推</td><td class="r num"><strong>30</strong></td><td class="r num">3</td><td class="r num">3</td><td class="r num">2</td></tr>
-              <tr><td>B 站（跃升 8 倍）</td><td class="r num">1</td><td class="r num">5</td><td class="r num">7</td><td class="r num c-red"><strong>58</strong></td></tr>
-              <tr><td>AI / GPT / Gemini</td><td class="r num">2</td><td class="r num">1</td><td class="r num">1</td><td class="r num c-red"><strong>35</strong></td></tr>
-              <tr><td>博客 / 个人网站</td><td class="r num">34</td><td class="r num">29</td><td class="r num">14</td><td class="r num"><strong>30</strong></td></tr>
-              <tr><td>YouTube / 长毛象</td><td class="r num">1</td><td class="r num">0</td><td class="r num">7</td><td class="r num c-blue"><strong>18</strong></td></tr>
-            </tbody>
-          </table>
-          <p class="sm muted" style="margin-top:14px;margin-bottom:0;">十年闭环彩蛋：2016 年苦恼 GRE 同词根背诵，2026 年 2 月用 Vibe Coding 亲手做出正则表达式查词网页。</p>
+          <h3>跨时空自我打脸档案馆</h3>
+          <ul class="echo-list">
+            <li><span class="echo-lag num">2023→2013</span><div>深夜 2:14 重看《言叶之庭》：「为 10 年前的自己只打了三颗星而震惊……夺好的片子啊，当年竟然会觉得无聊」</div></li>
+            <li><span class="echo-lag num">2021→2013</span><div>重映抢票前犹豫：「我发现八年前的自己竟然才给《阿基拉》打了两颗星，也不知能不能信得过他。」</div></li>
+            <li><span class="echo-lag num">2023→2009</span><div>十四年后重读《深渊上的火》：初读以为纯科幻，重读时已亲眼目睹 AlphaGo 与通用 AI 曙光。</div></li>
+            <li><span class="echo-lag num">2022→2022</span><div>重看自己几周前的文字：「再看我之前去查法条试图对抗的文字真是 naive……」</div></li>
+          </ul>
+
+          <div style="border-top:1px solid var(--rule-hair);margin-top:16px;padding-top:14px;">
+            <h3>硬核隐喻动物园（零风花雪月）</h3>
+            <p class="sm muted" style="margin-top:4px;margin-bottom:8px;">你的比喻清一色来自系统、电影、空间与历史：</p>
+            <div class="callout blue sm" style="margin-top:0;">
+              「这就像冲破了一层结界，只要走出国门一步，这一层就被你攻破」（2014）<br>
+              「风扇好像忘给装了一样，连续打开文明 6 和极乐迪斯科半点声音都没」（2020）<br>
+              「史书从未提及故事的书则完全手不释卷，仿佛看进了历史书的缝隙中」（2021）<br>
+              「这就像每次要玩游戏都从头装一遍系统 orz」（2023）
+            </div>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Interactive Quiz: Guess Which Year of Jon -->
+  <section class="section" id="quiz">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>互动测验：猜猜这段话是哪一年的你写的？</h2>
+        <p class="section-lead">模仿 The Pudding 读者交互测验：8 段不含年份字眼的真实原文，请根据句法、儿化音、标点与词汇生死簿猜出年份。</p>
+      </div>
+
+      <div class="plate">
+        <div class="quiz-shell" id="quizShell"></div>
       </div>
     </div>
   </section>
@@ -1274,11 +1381,11 @@ p {
   <!-- Epilogue -->
   <section class="epilogue">
     <div class="wrap">
-      <h2>写作者总画像</h2>
-      <p class="epilogue-quote" style="margin-top:16px;">你是一位把世界当成系统来拆解、却把生活当成明信片来珍藏的理性浪漫主义者：外表是严密的公理、编号、括号免责与冷峻的句号，内核却始终是对创造的成就感、不被耗能的真诚连接以及实事求是空气的长久守望。</p>
-      <p class="muted">从 2005 年第一篇两百余字的《贝多芬》，到 2010 年手工绘制的《终极统计》，再到 2026 年仍在迭代个人网站与正则小工具的数字工匠，二十一年间感叹号与省略号渐渐褪去，文字变得更长、更密、更克制，但那双在午夜一点冷静观察世界运行的眼睛从未合上。</p>
+      <h2>一句话重写你的文体肖像</h2>
+      <p class="epilogue-quote">你是一位用面向对象思维封装体验、用让步转折守护严谨、靠语域断崖制造幽默、在午夜收起京味口音并习惯一刀短句收尾的写作者：你的文字最迷人的瞬间，不是层层叠叠滴水不漏的防杠长句，而是当你偶尔松开刹车、让锋利的短句和荒诞的冷幽默直接撞出来的那一刻。</p>
+      <p class="muted">从 2009 年 22 岁写下的「有逻辑，却完全没有理性」，到 2010 年手工绘制的《终极统计》，再到 2025 年导出七万条微信复盘情感与 2026 年用 Vibe Coding 解决十年前背 GRE 单词的痛点，你的文字变稳了、变密了、防备变厚了，但内核依然是那个在午夜一点拆解世界运行规律的冷静观察者。</p>
       <div class="colophon-note">
-        数据来源：zshowing.github.io 全站原创文本（74 篇博客、1,253 条想法、13 篇独立项目与站务文本、3,275 条书影音游标记及 1,980 条短评）与 douban-thoughts.json（7,278 条豆瓣广播）。清洗去重后有效总计 9,794 条、627,133 汉字。统计截止 2026 年 12 月。
+        二次提纯语料口径：zshowing.github.io 全站原创文本（74 篇博客、449 条站内独占想法、13 篇独立项目与站务文本、1,980 条书影音游短评 / 共 3,275 条标记）与经二次去噪后的 6,675 条豆瓣原创广播（已剔除 AI 报告、NPR 英文引文、重复项目文与 603 条自动标记/纯签到/转推噪音），有效总计 9,244 条、624,225 汉字。统计截止 2026 年 12 月。
       </div>
     </div>
   </section>
@@ -1290,68 +1397,71 @@ p {
 (function() {
   'use strict';
 
-  /* ---------- Verified Data Arrays ---------- */
+  const ERA_CRAFT = [
+    { era:'2005–09', zh:13920,  de:4.94, clauses:2.29, c5:7.1, conc:8.62, dn:2.16, er:4.31,  pt:19.40, pc:4.07, lt:2.16, pr:3.59 },
+    { era:'2010–13', zh:196878, de:4.26, clauses:2.37, c5:7.6, conc:7.16, dn:2.79, er:13.66, pt:34.54, pc:2.38, lt:3.35, pr:10.01 },
+    { era:'2014–17', zh:93623,  de:4.54, clauses:2.42, c5:8.2, conc:9.08, dn:3.52, er:7.80,  pt:20.51, pc:4.65, lt:2.35, pr:8.12 },
+    { era:'2018–21', zh:170240, de:4.53, clauses:2.20, c5:6.4, conc:8.28, dn:2.76, er:6.05,  pt:18.03, pc:6.75, lt:2.82, pr:4.58 },
+    { era:'2022–26', zh:149564, de:4.73, clauses:2.61, c5:9.7, conc:7.22, dn:5.88, er:0.87,  pt:10.43, pc:4.46, lt:5.01, pr:1.34 }
+  ];
+
   const YEARLY = [
-    {y:2005,allZh:288,blogN:1,dbN:0,dbAvg:0,db100:0,sentL:11.5,corner:null,dbCorner:null,ellip:3.47,excl:0,haha:0,kao:0,emoj:0},
-    {y:2006,allZh:0,blogN:0,dbN:0,dbAvg:0,db100:0,sentL:0,corner:null,dbCorner:null,ellip:0,excl:0,haha:0,kao:0,emoj:0},
-    {y:2007,allZh:1937,blogN:2,dbN:0,dbAvg:0,db100:0,sentL:25.8,corner:0,dbCorner:null,ellip:0.52,excl:1.03,haha:0,kao:0,emoj:0},
-    {y:2008,allZh:2548,blogN:2,dbN:5,dbAvg:1.2,db100:0,sentL:33.1,corner:0,dbCorner:null,ellip:0.78,excl:0.78,haha:0,kao:0,emoj:0},
-    {y:2009,allZh:9153,blogN:8,dbN:81,dbAvg:10.6,db100:0,sentL:22.4,corner:0,dbCorner:0,ellip:2.4,excl:1.2,haha:0.44,kao:4,emoj:0},
-    {y:2010,allZh:74516,blogN:10,dbN:1442,dbAvg:43.0,db100:4.3,sentL:27.0,corner:0.7,dbCorner:0.9,ellip:10.12,excl:3.68,haha:0.21,kao:32,emoj:0},
-    {y:2011,allZh:63983,blogN:0,dbN:1365,dbAvg:43.3,db100:7.9,sentL:27.8,corner:0.3,dbCorner:0.3,ellip:9.46,excl:4.67,haha:0.14,kao:23,emoj:25},
-    {y:2012,allZh:44404,blogN:1,dbN:806,dbAvg:42.6,db100:4.3,sentL:28.8,corner:3.7,dbCorner:1.6,ellip:10.07,excl:5.13,haha:0.09,kao:63,emoj:1},
-    {y:2013,allZh:18452,blogN:2,dbN:194,dbAvg:47.9,db100:11.3,sentL:29.1,corner:2.0,dbCorner:0,ellip:8.94,excl:2.38,haha:0.05,kao:33,emoj:2},
-    {y:2014,allZh:24156,blogN:1,dbN:347,dbAvg:52.4,db100:14.4,sentL:32.0,corner:0,dbCorner:0,ellip:13.25,excl:2.53,haha:0.17,kao:8,emoj:1},
-    {y:2015,allZh:26344,blogN:5,dbN:237,dbAvg:49.2,db100:13.1,sentL:30.0,corner:0,dbCorner:0,ellip:9.87,excl:3.26,haha:0.08,kao:5,emoj:0},
-    {y:2016,allZh:34180,blogN:11,dbN:263,dbAvg:52.4,db100:16.0,sentL:29.7,corner:0,dbCorner:0,ellip:4.33,excl:1.23,haha:0.09,kao:19,emoj:11},
-    {y:2017,allZh:8951,blogN:1,dbN:107,dbAvg:48.9,db100:14.0,sentL:34.8,corner:0,dbCorner:0,ellip:4.8,excl:1.79,haha:0.11,kao:0,emoj:10},
-    {y:2018,allZh:35605,blogN:1,dbN:401,dbAvg:57.1,db100:14.5,sentL:28.1,corner:32.7,dbCorner:34.0,ellip:4.89,excl:2.86,haha:0.17,kao:2,emoj:44},
-    {y:2019,allZh:48779,blogN:7,dbN:609,dbAvg:51.4,db100:13.3,sentL:26.7,corner:78.5,dbCorner:72.6,ellip:8.67,excl:1.89,haha:0.29,kao:5,emoj:29},
-    {y:2020,allZh:22232,blogN:4,dbN:276,dbAvg:56.9,db100:18.8,sentL:28.4,corner:38.1,dbCorner:15.6,ellip:4.54,excl:1.39,haha:0.04,kao:1,emoj:21},
-    {y:2021,allZh:61095,blogN:8,dbN:517,dbAvg:63.8,db100:22.1,sentL:30.5,corner:4.8,dbCorner:5.0,ellip:4.32,excl:1.36,haha:0.03,kao:2,emoj:27},
-    {y:2022,allZh:68955,blogN:6,dbN:364,dbAvg:77.8,db100:26.6,sentL:33.5,corner:41.4,dbCorner:35.3,ellip:2.91,excl:1.62,haha:0.01,kao:14,emoj:54},
-    {y:2023,allZh:37055,blogN:3,dbN:161,dbAvg:101.9,db100:39.8,sentL:37.7,corner:82.9,dbCorner:89.4,ellip:1.67,excl:1.35,haha:0.05,kao:14,emoj:12},
-    {y:2024,allZh:21981,blogN:0,dbN:38,dbAvg:73.7,db100:31.6,sentL:39.0,corner:96.1,dbCorner:97.4,ellip:0.86,excl:1.05,haha:0,kao:4,emoj:4},
-    {y:2025,allZh:12617,blogN:1,dbN:42,dbAvg:71.0,db100:28.6,sentL:36.1,corner:93.9,dbCorner:100.0,ellip:1.03,excl:0.55,haha:0,kao:1,emoj:6},
-    {y:2026,allZh:6678,blogN:0,dbN:23,dbAvg:87.3,db100:47.8,sentL:31.4,corner:45.6,dbCorner:100.0,ellip:2.25,excl:1.65,haha:0,kao:0,emoj:3}
+    {y:2009,corner:0,dbCorner:0,ellip:2.4,excl:1.2,haha:0.44},
+    {y:2010,corner:0.7,dbCorner:0.9,ellip:10.12,excl:3.68,haha:0.21},
+    {y:2011,corner:0.3,dbCorner:0.3,ellip:9.46,excl:4.67,haha:0.14},
+    {y:2012,corner:3.7,dbCorner:1.6,ellip:10.07,excl:5.13,haha:0.09},
+    {y:2013,corner:2.0,dbCorner:0,ellip:8.94,excl:2.38,haha:0.05},
+    {y:2014,corner:0,dbCorner:0,ellip:13.25,excl:2.53,haha:0.17},
+    {y:2015,corner:0,dbCorner:0,ellip:9.87,excl:3.26,haha:0.08},
+    {y:2016,corner:0,dbCorner:0,ellip:4.33,excl:1.23,haha:0.09},
+    {y:2017,corner:0,dbCorner:0,ellip:4.8,excl:1.79,haha:0.11},
+    {y:2018,corner:32.7,dbCorner:34.0,ellip:4.89,excl:2.86,haha:0.17},
+    {y:2019,corner:78.5,dbCorner:72.6,ellip:8.67,excl:1.89,haha:0.29},
+    {y:2020,corner:38.1,dbCorner:15.6,ellip:4.54,excl:1.39,haha:0.04},
+    {y:2021,corner:4.8,dbCorner:5.0,ellip:4.32,excl:1.36,haha:0.03},
+    {y:2022,corner:41.4,dbCorner:35.3,ellip:2.91,excl:1.62,haha:0.01},
+    {y:2023,corner:82.9,dbCorner:89.4,ellip:1.67,excl:1.35,haha:0.05},
+    {y:2024,corner:96.1,dbCorner:97.4,ellip:0.86,excl:1.05,haha:0},
+    {y:2025,corner:93.9,dbCorner:100.0,ellip:1.03,excl:0.55,haha:0},
+    {y:2026,corner:45.6,dbCorner:100.0,ellip:2.25,excl:1.65,haha:0}
   ];
 
   const THEMES = [
     { name:'自我剖析与存在主义', hits:2484, pct:14.7, vals:[20.1,33.1,40.0,46.3,41.8],
-      insight:'全语料最恒久的精神主轴，2018 至 2021 年抵达峰值。从青春期情绪抒发，逐步演化为以「耗能」「建构」「正向循环」为核心的系统化自我诊断。',
+      insight:'全语料最恒久的精神主轴，2018 至 2021 年抵达峰值。从青春期情绪抒发，演化为以「耗能」「建构」「正向循环」为核心的系统化自我诊断。',
       quote:'「作为传统老中家庭的孩子，仅仅拒绝是不够的，你还必须有所建构，否则就会受到来自各方的强大压力和质疑。」', src:'2025-05-15 · 豆瓣广播' },
     { name:'书影音游文化评论', hits:2177, pct:15.0, vals:[17.9,43.0,37.7,29.8,28.5],
-      insight:'覆盖条目最广（15.0%）。2010 至 2013 年补标与短评高产，近年转为深度筛选后的非虚构历史阅读与 B 站/北影节精选观影。',
+      insight:'覆盖条目最广（15.0%）。2010 至 2013 年补标高产，近年转为深度筛选后的非虚构历史阅读与 B 站/北影节精选观影。',
       quote:'「这部动画制作之精良到了怎样的一种高度呢，它甚至会撼动你之前的整个评分体系，让你思考之前给的那些五星是不是过于水了。」', src:'评《日常》（5★）· 站内影视短评' },
     { name:'双城记与城市观察', hits:1343, pct:7.6, vals:[57.5,30.2,11.3,21.2,12.5],
-      insight:'2005 至 2009 年沪上求学时期密度高达 57.5，奠定「京沪比较学」观察视角；2021 年绕道武汉又敏锐捕捉到老城里的沪港气质。',
+      insight:'2005 至 2009 年沪上求学时期密度高达 57.5，奠定「京沪比较学」视角；2021 年绕道武汉又敏锐捕捉到老城里的沪港影子。',
       quote:'「武汉的老城区乍一看也太像上海老城区了，都是窄巷+法国梧桐+里弄结构+部分租界区建筑。」', src:'2021-06-30 · 豆瓣最长广播（1,191 字）' },
     { name:'校园怀旧与代际记忆', hits:1169, pct:8.0, vals:[33.8,24.1,20.9,15.0,12.4],
-      insight:'随着年龄增长密度缓步回落，但底色由早期清河、人大附中、交大青春怀旧，转向更具历史纵深的原生家庭与独生子女代际反思。',
+      insight:'底色由早期的清河、人大附中、交大青春怀旧，逐步转向更具纵深的原生家庭与独生子女代际反思。',
       quote:'「我爸说不行就把右安门的一居室卖了，我心想我虽然没什么本事但是这不是败家吗肯定不行啊，然后就经历了奥运会之后的8倍暴涨。」', src:'2018-11-07 · 豆瓣高互动回忆（12 评）' },
     { name:'亲密关系与伴侣观', hits:1121, pct:7.7, vals:[19.4,18.6,21.5,18.3,13.8],
-      insight:'始终维持稳定关注，反对把人拆解成「硬指标条件集合」，反复推演「互相欣赏、不耗能的 full-time friend」伴侣模型。',
+      insight:'反对把人拆解成「硬指标条件集合」，反复推演「互相欣赏、不耗能的 full-time friend」伴侣模型。',
       quote:'「有两种诉求完全相反的文体：1. 广告，目的是吸引尽可能多的人认可；2. 招聘启事，目的是筛掉一切不符合的对象。征友贴的悖论在于它试图揉和两种文体。」', src:'2018-10-03 · 豆瓣热门（16 评）' },
     { name:'视觉设计与摄影美学', hits:1064, pct:6.9, vals:[12.2,16.3,33.0,13.4,12.1],
-      insight:'2014 至 2017 年因人大附中十年聚会全套 VI 设计与频繁旅行摄影冲上巅峰，2022 年后化为本站「实体明信片与暖纸斜侧光」美学。',
+      insight:'2014 至 2017 年因人大附中十年聚会全套 VI 设计与频繁摄影冲上巅峰，2022 后化为本站「实体明信片与暖纸斜侧光」美学。',
       quote:'「在设计理念上，我有意在很多地方想向明信片的样式靠拢，我想在自己的线上空间复刻这个感觉。」', src:'个人网站主页 · 有关本站' },
     { name:'社会时事与疫情荒诞', hits:645, pct:4.1, vals:[1.4,5.4,2.4,6.8,26.5],
       insight:'21 年间涨幅最剧烈的外部变量：2022 年起暴涨近 4 倍（6.8 飙升至 26.5）。面对荒诞现实，写作策略依然是提取「共有规律」与历史类比。',
       quote:'「人们通知树上的男爵下来做核酸。柯希莫拒绝了……社区组织了一万名志愿者对那片森林进行了拉网式搜索。」', src:'2022-05-03 · NPR 疫情文学采访' },
     { name:'编程与产品工程', hits:581, pct:3.0, vals:[0.0,7.8,25.4,4.9,7.0],
-      insight:'2014 至 2017 年伴随地铁通 4.0 架构重写达到峰值 25.4；2026 年借 AI Vibe Coding 写正则查词器再次回暖，重拾「能看见界面的创造快乐」。',
+      insight:'2014 至 2017 年伴随地铁通 4.0 架构重写达到峰值 25.4；2026 年借 AI Vibe Coding 写正则查词器再次回暖。',
       quote:'「最理想的状况是，我能胜任从头到尾（立项、画原型、做视觉、写代码、调交互）自己打磨一件属于自己的产品。」', src:'2016-08-06 · 博客自我剖析' },
     { name:'旅行与历险记', hits:550, pct:3.2, vals:[17.2,6.0,5.3,15.3,6.3],
-      insight:'呈双峰分布（大学骑行西塘 / 2018 至 2021 环台、濑户内海、新疆自驾）。极擅长把突发丢证、晚出发等狼狈瞬间写成喜剧历险记。',
+      insight:'呈双峰分布（大学骑行西塘 / 2018 至 2021 环台、濑户内海、新疆自驾），极擅长把突发状况写成黑色幽默历险记。',
       quote:'「也不知为什么我经常把旅行这种事情弄成历险记……到了桃园机场准备入境时发现台湾通行证找不到了。」', src:'2018-12-23 · 环台旅行记' },
     { name:'荒诞幽默与整活吐槽', hits:491, pct:3.8, vals:[3.6,6.6,6.3,11.9,6.2],
-      insight:'2018 至 2021 年达到 11.9 峰值。幽默风格偏向冷面反差、历史人物当代化类比（如把金海陵王完颜亮比作当代简中男性网民）与地狱级吐槽。',
+      insight:'2018 至 2021 达 11.9 峰值，擅长冷面反差与跨时代历史人物类比（如把金海陵王完颜亮比作当代简中男性网民）。',
       quote:'「在柜台买东西时，店员最开始还一本正经地向我推荐套餐，当我说出“给我来九个巨无霸”的时候，她立刻就知道这是什么货色了……」', src:'2014-12-05 · 巨无霸峰会' },
     { name:'言论空间与信息核查', hits:487, pct:3.6, vals:[0.0,8.0,7.0,6.3,10.3],
-      insight:'从 2021《后信息时代的信息获取和验证指南》到 2022 扩展包与微博炸号记，展现出罕见的信源交叉验证意识与数字避难行动。',
+      insight:'从 2021《后信息时代的信息获取和验证指南》到 2022 扩展包与炸号记，展现出罕见的信源交叉验证意识与数字避难行动。',
       quote:'「我出于好奇，在《我爱北京天安门》这首儿歌下面留了两个字——测试，今天才过了5分钟我就被禁言了一个号。」', src:'2022-06-04 · 站内日常想法' },
     { name:'个人建站与 AI 时代', hits:283, pct:1.9, vals:[0.7,3.0,4.7,2.9,8.6],
-      insight:'2022 至 2026 年增长近 3 倍。一边亲手构建永久独立网站，一边在 2022 至 2026 年率先深度对话 ChatGPT 与 Gemini，把 AI 视为对等思想讨论伙伴。',
+      insight:'2022 至 2026 年增长近 3 倍。一边亲手构建永久独立网站，一边率先将 ChatGPT 与 Gemini 作为对等思想讨论伙伴。',
       quote:'「还需要感谢 Gemini Pro 2.5，它是这几年来我唯一能在对等理解的基础上聊这些的……「智能」。」', src:'2025-09-16 · 博客自述' }
   ];
 
@@ -1374,94 +1484,67 @@ p {
     movie: {
       title: '电影 / 剧集 / 动画（1,430 部标记 · 1,145 条短评）',
       summary: '全站最严苛的批评赛场：个人均分 3.74★（7.49），比豆瓣均分 8.26 严苛 −0.79 分；但 4 至 5 星短评均长 69 字，远长于 1 至 2 星的 43 字。',
-      stars: [
-        {s:'5★',n:372,len:67.6},{s:'4★',n:534,len:70.9},{s:'3★',n:350,len:57.2},{s:'2★',n:129,len:43.1},{s:'1★',n:43,len:43.2}
-      ],
+      stars: [{s:'5★',n:372,len:67.6},{s:'4★',n:534,len:70.9},{s:'3★',n:350,len:57.2},{s:'2★',n:129,len:43.1},{s:'1★',n:43,len:43.2}],
       roast: '《逃学威龙》（1★ vs 豆瓣 8.1）：「逃你妹学啊，文不对题啊」；《泰囧》（1★ vs 7.5）：「笑点奇怪真糟糕……1.5」',
       defense: '《我的姐姐》（5★ vs 豆瓣 6.9）：「这不仅是一个个体故事，这是在试图给这块儒家文化圈土地上所有的姐姐立传。」',
       drift: '观影场域折射生命轨迹：2008–2013 好莱坞与日漫经典 → 2014–2017 美剧与科幻纪录片 → 2018–2021 北影节（BJIFF 64 部）与资料馆（48 部）线下朝圣 → 2022–2026 B 站（93 部）成新主场。',
-      hof: '殿堂精选（部分）：侧耳倾听、花束般的恋爱、大空港 2013、金色梦乡、未麻的部屋、独自等待、暖暖内含光、情书、风骚律师、废柴联盟、海女、日常、命运石之门、星际牛仔。'
+      hof: '殿堂精选：侧耳倾听、花束般的恋爱、大空港 2013、金色梦乡、未麻的部屋、独自等待、暖暖内含光、情书、风骚律师、废柴联盟、海女、日常、命运石之门、星际牛仔。'
     },
     book: {
       title: '图书阅读（777 本标记 · 567 条短评）',
-      summary: '客观理性的审读坐标系：个人均分 4.18★（8.35），与豆瓣均分 8.30 基本持平（+0.08）。五星书评均长 73.3 字，几乎是二星差评（37.8 字）的两倍。',
-      stars: [
-        {s:'5★',n:337,len:73.3},{s:'4★',n:286,len:63.7},{s:'3★',n:111,len:50.8},{s:'2★',n:33,len:37.8},{s:'1★',n:8,len:44.7}
-      ],
+      summary: '客观理性的审读坐标系：个人均分 4.18★（8.35），与豆瓣均分 8.30 持平（+0.08）。五星书评均长 73.3 字，几乎是二星差评（37.8 字）的两倍。',
+      stars: [{s:'5★',n:337,len:73.3},{s:'4★',n:286,len:63.7},{s:'3★',n:111,len:50.8},{s:'2★',n:33,len:37.8},{s:'1★',n:8,len:44.7}],
       roast: '《悉达多》（2★ vs 豆瓣 9.2）：「回龙观图书馆，速读。实在没觉得有多高明，不管是叙事还是寓言的内核均是」；《知日·太喜欢漫画了》（1★）：「读完，只觉得确实很屎。」',
       defense: '《看海的人》（5★）：「又硬核又浪漫又带有难以名状的忧伤，想把所有因为看不懂而扣分的人枪毙。」；《体验引擎》（5★）：「豆瓣只有 200 人标记读过的遗珠。」',
-      drift: '阅读食谱四级跃迁：2008–2013 郑渊洁/金庸/阿西莫夫/刘慈欣小说与科幻 → 2014–2017 日本/设计/编程/写真 → 2018–2021 莱姆思辨科幻与历史 → 2022–2026 中国历史政治 + 微信读书（55）+ 回龙观图书馆（34）。',
+      drift: '阅读食谱四级跃迁：2008–2013 郑渊洁/金庸/阿西莫夫/刘慈欣小说科幻 → 2014–2017 日本/设计/编程 → 2018–2021 莱姆思辨科幻与历史 → 2022–2026 中国历史政治 + 微信读书（55）+ 回龙观图书馆（34）。',
       hof: '殿堂精选：深渊上的火、看不见的城市、献给阿尔吉侬的花束、看海的人、体验引擎、机器人大师、枪炮病菌与钢铁、中国历代政治得失、三体Ⅱ。'
     },
     music: {
       title: '音乐专辑（1,016 张标记 · 220 条短评）',
-      summary: '极具专一度的日系原声滤镜：个人均分 4.55★（9.11），高于豆瓣 +0.37 分。81% 标记集中于 2009 至 2013 专辑归档时代，日本（341）与 OST（272）占压倒性优势。',
-      stars: [
-        {s:'5★',n:625,len:16.2},{s:'4★',n:309,len:14.3},{s:'3★',n:55,len:15.1},{s:'2★',n:6,len:11.3},{s:'1★',n:2,len:24.5}
-      ],
-      roast: '音乐极少打低分（1 至 2 星合计仅 8 张，不足 0.8%），遇到不喜欢的专辑大多直接切歌，不留痕迹。',
+      summary: '极高专一度的日系原声滤镜：个人均分 4.55★（9.11），高于豆瓣 +0.37 分。81% 标记集中于 2009 至 2013 专辑归档时代，日本（341）与 OST（272）占压倒性优势。',
+      stars: [{s:'5★',n:625,len:16.2},{s:'4★',n:309,len:14.3},{s:'3★',n:55,len:15.1},{s:'2★',n:6,len:11.3},{s:'1★',n:2,len:24.5}],
+      roast: '音乐极少打低分（1 至 2 星合计仅 8 张，不足 0.8%），不喜欢的专辑大多直接切歌不留痕迹。',
       defense: '对 YUI（34 张断层第一）、周杰伦（17）、刘若英（17）、生物股长（15）、Bon Jovi（15）、Mr.Children（11）与奥华子（11）保持极高忠诚度。',
       drift: '2016 年后豆瓣音乐标记断崖减少至个位数，见证了音乐消费从「一张张收藏归档专辑」向「流媒体无痕循环」的时代切换。',
       hof: '核心听觉底色：日本女声流行（JPOP）+ 电影与动画原声带（OST）+ 华语青春流行与欧美摇滚。'
     },
     game: {
       title: '电子游戏（52 款标记 · 48 条短评）',
-      summary: '宁缺毋滥的精品玩家：个人均分 4.69★（9.38），高于豆瓣 +0.35 分，五星占比高达 75%。短评撰写率高达 92.3%，四五星均长近 70 字。',
-      stars: [
-        {s:'5★',n:39,len:71.4},{s:'4★',n:11,len:59.8},{s:'3★',n:1,len:37.0},{s:'2★',n:1,len:17.0},{s:'1★',n:0,len:0}
-      ],
-      roast: '极少踩雷，但对商业化预购极为清醒：「事实证明 4X 游戏不能买预购，非得到两个资料片后才能变得好玩。」（评《文明 6》）',
+      summary: '宁缺毋滥的精品玩家：个人均分 4.69★（9.38），高于豆瓣 +0.35 分，五星占比高达 75%。短评撰写率达 92.3%，四五星均长近 70 字。',
+      stars: [{s:'5★',n:39,len:71.4},{s:'4★',n:11,len:59.8},{s:'3★',n:1,len:37.0},{s:'2★',n:1,len:17.0},{s:'1★',n:0,len:0}],
+      roast: '对商业预购极为清醒：「事实证明 4X 游戏不能买预购，非得到两个资料片后才能变得好玩。」（评《文明 6》）',
       defense: '《极乐迪斯科》（5★）：「表面上这是一个探案游戏，实际上是一个破碎的男人献给自己失去的爱人的一首诗。」；《时空幻境》：「你理解了这个机制，你与这种机制成为了朋友。」',
       drift: '横跨 PS4 电影化大作（顽皮狗/CDPR）、极客创意独立解谜（Baba Is You / Braid）与高叙事密度作品（极乐迪斯科 / 寻找天堂 / 白色相簿 2）。',
       hof: '殿堂精选：塞尔达传说旷野之息、文明 6、Baba Is You、白色相簿 2 终章、极乐迪斯科、巫师 3、寻找天堂、时空幻境、最后生还者。'
     }
   };
 
-  /* ---------- Tooltip Helper ---------- */
+  /* ---------- Tooltip & Theme ---------- */
   const tipEl = document.getElementById('tooltip');
-  function showTip(evt, html) {
-    tipEl.innerHTML = html;
-    tipEl.classList.add('show');
-    moveTip(evt);
-  }
+  function showTip(evt, html) { tipEl.innerHTML = html; tipEl.classList.add('show'); moveTip(evt); }
   function moveTip(evt) {
-    const pad = 14;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const rect = tipEl.getBoundingClientRect();
-    let x = evt.clientX + pad;
-    let y = evt.clientY + pad;
-    if (x + rect.width > vw - 10) x = evt.clientX - rect.width - pad;
-    if (y + rect.height > vh - 10) y = evt.clientY - rect.height - pad;
+    const pad = 14, rect = tipEl.getBoundingClientRect();
+    let x = evt.clientX + pad, y = evt.clientY + pad;
+    if (x + rect.width > window.innerWidth - 10) x = evt.clientX - rect.width - pad;
+    if (y + rect.height > window.innerHeight - 10) y = evt.clientY - rect.height - pad;
     tipEl.style.left = Math.max(8, x) + 'px';
     tipEl.style.top = Math.max(8, y) + 'px';
   }
   function hideTip() { tipEl.classList.remove('show'); }
+  window.addEventListener('scroll', hideTip, { passive: true });
 
-  document.querySelectorAll('.corpus-seg').forEach(el => {
-    el.addEventListener('mouseenter', e => showTip(e, el.dataset.tip));
-    el.addEventListener('mousemove', moveTip);
-    el.addEventListener('mouseleave', hideTip);
-  });
-
-  /* ---------- Theme Toggle ---------- */
   const themeBtn = document.getElementById('themeBtn');
   function getEffectiveTheme() {
     const attr = document.documentElement.getAttribute('data-theme');
-    if (attr) return attr;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return attr || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   }
-  function syncThemeBtn() {
-    themeBtn.textContent = getEffectiveTheme() === 'dark' ? '日间暖纸' : '深夜暖炭';
-  }
+  function syncThemeBtn() { themeBtn.textContent = getEffectiveTheme() === 'dark' ? '日间暖纸' : '深夜暖炭'; }
   syncThemeBtn();
   themeBtn.addEventListener('click', () => {
-    const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.setAttribute('data-theme', getEffectiveTheme() === 'dark' ? 'light' : 'dark');
     syncThemeBtn();
   });
 
-  /* ---------- SVG Helper ---------- */
   const NS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs, text) {
     const node = document.createElementNS(NS, tag);
@@ -1470,154 +1553,148 @@ p {
     return node;
   }
 
-  /* ---------- Chart 1: 21-Year Interactive Timeline ---------- */
-  const tlSvg = document.getElementById('timelineSvg');
-  const tlCap = document.getElementById('timelineCaption');
-  const TL_MODES = {
-    length: {
-      caption: '豆瓣单条平均字数（朱砂红实线，左轴）由 2010 年的 43 字翻倍攀升至 2023 年的 101.9 字；百字以上长广播占比（钢青虚线，右轴）从 4.3% 跃升至 47.8%。',
-      render(svg) {
-        drawDualLine(svg, {
-          data: YEARLY.filter(d => d.y >= 2009),
-          s1: { key:'dbAvg', label:'豆瓣单条均字数', unit:'字', color:'var(--accent-red)', max:115 },
-          s2: { key:'db100', label:'百字长广播占比', unit:'%', color:'var(--accent-blue)', max:55, dashed:true },
-          annots: [{y:2010, txt:'43 字话痨期'}, {y:2023, txt:'101.9 字峰值'}, {y:2026, txt:'47.8% 超百字'}]
-        });
-      }
-    },
-    cooling: {
-      caption: '每千字省略号（朱砂红）从 2014 年 13.3 降至 2024 年 0.86（降幅 93%）；感叹号（钢青）从 5.13 降至 0.55；「哈哈」（琥珀，右轴）在 2019 短暂回暖后于 2024 至 2026 连续归零。',
-      render(svg) {
-        drawDualLine(svg, {
-          data: YEARLY.filter(d => d.y >= 2009),
-          s1: { key:'ellip', label:'省略号 /千字', unit:'/千字', color:'var(--accent-red)', max:15 },
-          s2: { key:'excl', label:'感叹号 /千字', unit:'/千字', color:'var(--accent-blue)', max:6, dashed:false },
-          s3: { key:'haha', label:'哈哈 /千字', unit:'/千字', color:'var(--accent-amber)', max:0.5 },
-          annots: [{y:2012, txt:'感叹号峰值 5.13'}, {y:2019, txt:'哈哈回暖 0.29'}, {y:2025, txt:'哈哈归零 · 叹号 0.55'}]
-        });
-      }
-    },
-    quotes: {
-      caption: '直角引号「」在全部引号中的占比呈现出奇特的双峰切换史：2018 至 2019 首度跃升至 78.5%，2021 意外跌回 4.8%，2022 建站后一路升至豆瓣端 100% 统一。',
-      render(svg) {
-        drawDualLine(svg, {
-          data: YEARLY.filter(d => d.y >= 2009),
-          s1: { key:'corner', label:'全语料「」占比', unit:'%', color:'var(--accent-red)', max:100 },
-          s2: { key:'dbCorner', label:'豆瓣「」占比', unit:'%', color:'var(--accent-sage)', max:100, dashed:true },
-          annots: [{y:2019, txt:'第一峰 78.5%', dy:-14}, {y:2021, txt:'回落 4.8%', dy:15}, {y:2025, txt:'豆瓣 100%', dy:20}]
-        });
-      }
-    },
-    emoji: {
-      caption: '互联网情绪符号的代际交接：2010 至 2013 年由颜文字（= = / =v= / orz）统治；2016 年起 Unicode Emoji（😂 / 🤦 / 😭）全面接管。',
-      render(svg) {
-        drawGroupedBars(svg, YEARLY.filter(d => d.y >= 2009), 'kao', '颜文字次数', 'var(--accent-amber)', 'emoj', 'Emoji 次数', 'var(--accent-blue)');
-      }
-    },
-    volume: {
-      caption: '2005 至 2026 年全语料去重年产汉字量：2010 年豆瓣狂飙期达 7.45 万字历史峰值，2021 至 2022 年因深度思考与疫情纪实再迎 6.90 万字第二高峰。',
-      render(svg) {
-        drawSingleBars(svg, YEARLY, 'allZh', '年产汉字', 'var(--accent-red)');
-      }
-    }
-  };
+  /* ---------- Chart 1: Prose Molting Multi-Mode SVG ---------- */
+  const moltSvg = document.getElementById('moltSvg');
+  const moltCap = document.getElementById('moltCaption');
 
-  function drawDualLine(svg, cfg) {
+  function drawEraMultiLine(svg, series, maxL, maxR, unitL, unitR) {
     svg.innerHTML = '';
-    const W = 980, H = 340, L = 54, R = 56, T = 30, B = 42;
+    const W = 980, H = 330, L = 58, R = 58, T = 36, B = 42;
     const pw = W - L - R, ph = H - T - B;
-    const data = cfg.data;
-    const xOf = i => L + (i / (data.length - 1)) * pw;
+    const xOf = i => L + (i / (ERA_CRAFT.length - 1)) * pw;
+    const yL = v => T + ph - (Math.min(v, maxL) / maxL) * ph;
+    const yR = v => T + ph - (Math.min(v, maxR) / maxR) * ph;
+
+    for (let k = 0; k <= 4; k++) {
+      const yy = T + (k / 4) * ph;
+      svg.appendChild(el('line', { x1:L, x2:W-R, y1:yy, y2:yy, stroke:'var(--rule-hair)', 'stroke-width':1 }));
+      svg.appendChild(el('text', { x:L-8, y:yy+4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':12 }, (maxL*(1-k/4)).toFixed(maxL < 15 ? 1 : 0)));
+      svg.appendChild(el('text', { x:W-R+8, y:yy+4, 'text-anchor':'start', fill:'var(--ink-muted)', 'font-size':12 }, (maxR*(1-k/4)).toFixed(maxR < 15 ? 1 : 0) + unitR));
+    }
+
+    const allPts = series.map((s, idx) => {
+      const gx = L + idx * 210;
+      svg.appendChild(el('line', { x1:gx, x2:gx+22, y1:14, y2:14, stroke:s.color, 'stroke-width':2.6, 'stroke-dasharray': s.dashed ? '6 4' : '' }));
+      svg.appendChild(el('text', { x:gx+28, y:18, fill:'var(--ink-body)', 'font-size':12.5 }, s.label));
+
+      const yFn = s.axis === 'R' ? yR : yL;
+      const pts = ERA_CRAFT.map((d, i) => [xOf(i), yFn(d[s.key])]);
+      const pathD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      svg.appendChild(el('path', { d:pathD, fill:'none', stroke:s.color, 'stroke-width':2.8, 'stroke-dasharray': s.dashed ? '6 4' : '', 'stroke-linejoin':'round' }));
+      pts.forEach(p => svg.appendChild(el('circle', { cx:p[0], cy:p[1], r:4.5, fill:s.color })));
+      return { s, pts };
+    });
+
+    // Per-column collision-avoided data labels with subtle surface halo
+    for (let i = 0; i < ERA_CRAFT.length; i++) {
+      const colLabels = allPts.map(({ s, pts }) => ({
+        x: pts[i][0],
+        y: pts[i][1] - 10,
+        color: s.color,
+        text: ERA_CRAFT[i][s.key] + (s.suffix || '')
+      })).sort((a, b) => a.y - b.y);
+
+      const minGap = 17;
+      for (let k = 1; k < colLabels.length; k++) {
+        if (colLabels[k].y - colLabels[k - 1].y < minGap) {
+          colLabels[k].y = colLabels[k - 1].y + minGap;
+        }
+      }
+      // Keep inside plot bounds
+      const overflow = colLabels[colLabels.length - 1].y - (T + ph - 4);
+      if (overflow > 0) colLabels.forEach(lb => { lb.y -= overflow; });
+      if (colLabels[0].y < T + 13) {
+        const shift = (T + 13) - colLabels[0].y;
+        colLabels.forEach(lb => { lb.y += shift; });
+      }
+
+      colLabels.forEach(lb => {
+        svg.appendChild(el('text', {
+          x: lb.x,
+          y: lb.y,
+          'text-anchor': i === 0 ? 'start' : (i === 4 ? 'end' : 'middle'),
+          fill: lb.color,
+          stroke: 'var(--bg-surface)',
+          'stroke-width': 4,
+          'paint-order': 'stroke',
+          'font-size': 12,
+          'font-weight': 700
+        }, lb.text));
+      });
+    }
+
+    ERA_CRAFT.forEach((d, i) => {
+      const cx = xOf(i);
+      svg.appendChild(el('text', { x:cx, y:H-14, 'text-anchor':'middle', fill:'var(--ink-strong)', 'font-size':13, 'font-weight':700 }, d.era));
+      const hitW = pw / 5;
+      const hit = el('rect', { x:cx - hitW/2, y:T, width:hitW, height:ph, fill:'transparent', style:'cursor:pointer' });
+      hit.addEventListener('mouseenter', e => {
+        let html = `<strong>${d.era}（${d.zh.toLocaleString()} 字）</strong>`;
+        series.forEach(s => { html += `${s.label}：${d[s.key]}${s.suffix || ''}<br>`; });
+        showTip(e, html);
+      });
+      hit.addEventListener('mousemove', moveTip);
+      hit.addEventListener('mouseleave', hideTip);
+      svg.appendChild(hit);
+    });
+  }
+
+  function drawYearlyLines(svg, cfg) {
+    svg.innerHTML = '';
+    const W = 980, H = 330, L = 54, R = 56, T = 34, B = 42;
+    const pw = W - L - R, ph = H - T - B;
+    const xOf = i => L + (i / (YEARLY.length - 1)) * pw;
     const y1 = v => T + ph - (Math.min(v, cfg.s1.max) / cfg.s1.max) * ph;
     const y2 = v => T + ph - (Math.min(v, cfg.s2.max) / cfg.s2.max) * ph;
     const y3 = cfg.s3 ? (v => T + ph - (Math.min(v, cfg.s3.max) / cfg.s3.max) * ph) : null;
 
-    // Gridlines
     for (let k = 0; k <= 4; k++) {
       const yy = T + (k / 4) * ph;
       svg.appendChild(el('line', { x1:L, x2:W-R, y1:yy, y2:yy, stroke:'var(--rule-hair)', 'stroke-width':1 }));
-      const vL = Math.round(cfg.s1.max * (1 - k / 4));
-      svg.appendChild(el('text', { x:L-8, y:yy+4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':12 }, vL));
-      const vR = Math.round(cfg.s2.max * (1 - k / 4));
-      svg.appendChild(el('text', { x:W-R+8, y:yy+4, 'text-anchor':'start', fill:'var(--ink-muted)', 'font-size':12 }, vR + (cfg.s2.unit === '%' ? '%' : '')));
+      svg.appendChild(el('text', { x:L-8, y:yy+4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':12 }, Math.round(cfg.s1.max*(1-k/4))));
+      svg.appendChild(el('text', { x:W-R+8, y:yy+4, 'text-anchor':'start', fill:'var(--ink-muted)', 'font-size':12 }, Math.round(cfg.s2.max*(1-k/4)) + (cfg.s2.unit === '%' ? '%' : '')));
     }
-
-    // Legend top
-    const legItems = [cfg.s1, cfg.s2].concat(cfg.s3 ? [cfg.s3] : []);
-    legItems.forEach((s, idx) => {
-      const gx = L + idx * 170;
-      svg.appendChild(el('line', {
-        x1:gx, x2:gx+20, y1:13, y2:13, stroke:s.color, 'stroke-width':2.5,
-        'stroke-dasharray': s.dashed ? '5 4' : ''
-      }));
+    const legs = [cfg.s1, cfg.s2].concat(cfg.s3 ? [cfg.s3] : []);
+    legs.forEach((s, idx) => {
+      const gx = L + idx * 175;
+      svg.appendChild(el('line', { x1:gx, x2:gx+20, y1:13, y2:13, stroke:s.color, 'stroke-width':2.5, 'stroke-dasharray': s.dashed ? '5 4' : '' }));
       svg.appendChild(el('text', { x:gx+26, y:17, fill:'var(--ink-body)', 'font-size':12.5 }, s.label));
     });
 
-    function buildPath(key, yFn) {
-      let d = '', started = false;
-      data.forEach((row, i) => {
-        const val = row[key];
-        if (val === null || val === undefined) { started = false; return; }
-        d += (started ? 'L' : 'M') + xOf(i).toFixed(1) + ',' + yFn(val).toFixed(1) + ' ';
-        started = true;
-      });
-      return d;
+    function buildPath(key, fn) {
+      return YEARLY.map((r, i) => (i === 0 ? 'M' : 'L') + xOf(i).toFixed(1) + ',' + fn(r[key]).toFixed(1)).join(' ');
     }
+    svg.appendChild(el('path', { d:buildPath(cfg.s1.key, y1), fill:'none', stroke:cfg.s1.color, 'stroke-width':2.7 }));
+    svg.appendChild(el('path', { d:buildPath(cfg.s2.key, y2), fill:'none', stroke:cfg.s2.color, 'stroke-width':2.2, 'stroke-dasharray': cfg.s2.dashed ? '6 4' : '' }));
+    if (cfg.s3) svg.appendChild(el('path', { d:buildPath(cfg.s3.key, y3), fill:'none', stroke:cfg.s3.color, 'stroke-width':2, 'stroke-dasharray':'3 3' }));
 
-    // Area under s1
-    const p1 = buildPath(cfg.s1.key, y1);
-    svg.appendChild(el('path', { d:p1, fill:'none', stroke:cfg.s1.color, 'stroke-width':2.8, 'stroke-linecap':'round', 'stroke-linejoin':'round' }));
-    svg.appendChild(el('path', {
-      d:buildPath(cfg.s2.key, y2), fill:'none', stroke:cfg.s2.color, 'stroke-width':2.2,
-      'stroke-dasharray': cfg.s2.dashed ? '6 4' : '', 'stroke-linecap':'round', 'stroke-linejoin':'round'
-    }));
-    if (cfg.s3) {
-      svg.appendChild(el('path', {
-        d:buildPath(cfg.s3.key, y3), fill:'none', stroke:cfg.s3.color, 'stroke-width':2,
-        'stroke-dasharray':'3 3', 'stroke-linecap':'round'
-      }));
-    }
-
-    // Annotations
     (cfg.annots || []).forEach(a => {
-      const idx = data.findIndex(d => d.y === a.y);
+      const idx = YEARLY.findIndex(r => r.y === a.y);
       if (idx < 0) return;
-      const cx = xOf(idx);
-      const val = data[idx][cfg.s1.key];
-      const cy = val !== null ? y1(val) : T + ph / 2;
-      const dy = a.dy !== undefined ? a.dy : -12;
+      const cx = xOf(idx), cy = y1(YEARLY[idx][cfg.s1.key]);
       svg.appendChild(el('text', {
-        x: Math.min(W - R - 10, Math.max(L + 10, cx)),
-        y: Math.min(T + ph - 8, Math.max(T + 14, cy + dy)),
-        'text-anchor': idx > data.length - 3 ? 'end' : (idx < 2 ? 'start' : 'middle'),
+        x: Math.min(W-R-8, Math.max(L+8, cx)),
+        y: Math.min(T+ph-6, Math.max(T+14, cy + a.dy)),
+        'text-anchor': idx > YEARLY.length - 3 ? 'end' : 'middle',
         fill:'var(--ink-strong)', 'font-size':12, 'font-weight':700
       }, a.txt));
     });
 
-    // X labels & hover targets
     const hoverLine = el('line', { y1:T, y2:T+ph, stroke:'var(--rule-mid)', 'stroke-width':1, 'stroke-dasharray':'3 3', opacity:0 });
     svg.appendChild(hoverLine);
-
-    data.forEach((row, i) => {
+    YEARLY.forEach((row, i) => {
       const cx = xOf(i);
-      if (i % 2 === 0 || i === data.length - 1) {
+      if (i % 2 === 0 || i === YEARLY.length - 1) {
         svg.appendChild(el('text', { x:cx, y:H-14, 'text-anchor':'middle', fill:'var(--ink-muted)', 'font-size':12 }, row.y));
       }
-      if (row[cfg.s1.key] !== null) {
-        svg.appendChild(el('circle', { cx, cy:y1(row[cfg.s1.key]), r:3.4, fill:cfg.s1.color }));
-      }
-      const hitW = pw / data.length;
-      const hit = el('rect', { x:cx - hitW/2, y:T, width:hitW, height:ph, fill:'transparent', style:'cursor:crosshair' });
+      svg.appendChild(el('circle', { cx, cy:y1(row[cfg.s1.key]), r:3.3, fill:cfg.s1.color }));
+      const hitW = pw / YEARLY.length;
+      const hit = el('rect', { x:cx-hitW/2, y:T, width:hitW, height:ph, fill:'transparent', style:'cursor:crosshair' });
       hit.addEventListener('mouseenter', e => {
-        hoverLine.setAttribute('x1', cx);
-        hoverLine.setAttribute('x2', cx);
-        hoverLine.setAttribute('opacity', 1);
-        let html = `<strong>${row.y} 年</strong>`;
-        html += `${cfg.s1.label}：${row[cfg.s1.key] ?? '无'} ${cfg.s1.unit}<br>`;
-        html += `${cfg.s2.label}：${row[cfg.s2.key] ?? '无'} ${cfg.s2.unit}`;
-        if (cfg.s3) html += `<br>${cfg.s3.label}：${row[cfg.s3.key]} ${cfg.s3.unit}`;
-        html += `<br>年总字数：${row.allZh.toLocaleString()} 字`;
-        showTip(e, html);
+        hoverLine.setAttribute('x1', cx); hoverLine.setAttribute('x2', cx); hoverLine.setAttribute('opacity', 1);
+        let h = `<strong>${row.y} 年</strong>${cfg.s1.label}：${row[cfg.s1.key]} ${cfg.s1.unit}<br>${cfg.s2.label}：${row[cfg.s2.key]} ${cfg.s2.unit}`;
+        if (cfg.s3) h += `<br>${cfg.s3.label}：${row[cfg.s3.key]} ${cfg.s3.unit}`;
+        showTip(e, h);
       });
       hit.addEventListener('mousemove', moveTip);
       hit.addEventListener('mouseleave', () => { hoverLine.setAttribute('opacity', 0); hideTip(); });
@@ -1625,90 +1702,227 @@ p {
     });
   }
 
-  function drawGroupedBars(svg, data, k1, l1, c1, k2, l2, c2) {
-    svg.innerHTML = '';
-    const W = 980, H = 340, L = 54, R = 24, T = 30, B = 42;
-    const pw = W - L - R, ph = H - T - B;
-    const maxV = 68;
-    const slot = pw / data.length;
-    const bw = Math.max(6, slot * 0.34);
-
-    for (let k = 0; k <= 4; k++) {
-      const yy = T + (k / 4) * ph;
-      svg.appendChild(el('line', { x1:L, x2:W-R, y1:yy, y2:yy, stroke:'var(--rule-hair)', 'stroke-width':1 }));
-      svg.appendChild(el('text', { x:L-8, y:yy+4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':12 }, Math.round(maxV * (1 - k / 4))));
-    }
-    [[l1, c1, 0], [l2, c2, 160]].forEach(([lbl, col, dx]) => {
-      svg.appendChild(el('rect', { x:L+dx, y:7, width:12, height:12, rx:2, fill:col }));
-      svg.appendChild(el('text', { x:L+dx+18, y:17, fill:'var(--ink-body)', 'font-size':12.5 }, lbl));
-    });
-
-    data.forEach((row, i) => {
-      const gx = L + i * slot + slot / 2;
-      const h1 = (row[k1] / maxV) * ph;
-      const h2 = (row[k2] / maxV) * ph;
-      svg.appendChild(el('rect', { x:gx - bw - 1, y:T + ph - h1, width:bw, height:h1, rx:2, fill:c1 }));
-      svg.appendChild(el('rect', { x:gx + 1, y:T + ph - h2, width:bw, height:h2, rx:2, fill:c2 }));
-      if (i % 2 === 0 || i === data.length - 1) {
-        svg.appendChild(el('text', { x:gx, y:H-14, 'text-anchor':'middle', fill:'var(--ink-muted)', 'font-size':12 }, row.y));
+  const MOLT_MODES = {
+    voice: {
+      caption: '口语与地域口音的剧烈退潮：2010 至 2013 年后，京味儿化音暴跌 94%（13.66 降至 0.87），粗口网语暴跌 87%（10.01 降至 1.34），句末语气词（右轴）暴跌 70%（34.5 降至 10.4）。',
+      render(svg) {
+        drawEraMultiLine(svg, [
+          { key:'er', label:'京味儿化音 /万字', color:'var(--accent-red)', axis:'L', labelOffset:[-10,-10,-10,-10,-10] },
+          { key:'pr', label:'粗口网语 /万字', color:'var(--accent-amber)', axis:'L', dashed:true, labelOffset:[16,18,16,16,16] },
+          { key:'pt', label:'句末语气词 /万字(右)', color:'var(--accent-blue)', axis:'R', labelOffset:[-10,-10,-10,-10,-10] }
+        ], 16, 40, '', '');
       }
-      const hit = el('rect', { x:L + i*slot, y:T, width:slot, height:ph, fill:'transparent', style:'cursor:pointer' });
-      hit.addEventListener('mouseenter', e => showTip(e, `<strong>${row.y} 年</strong>${l1}：${row[k1]} 次<br>${l2}：${row[k2]} 次`));
-      hit.addEventListener('mousemove', moveTip);
-      hit.addEventListener('mouseleave', hideTip);
-      svg.appendChild(hit);
-    });
-  }
-
-  function drawSingleBars(svg, data, key, label, color) {
-    svg.innerHTML = '';
-    const W = 980, H = 340, L = 62, R = 24, T = 30, B = 42;
-    const pw = W - L - R, ph = H - T - B;
-    const maxV = 80000;
-    const slot = pw / data.length;
-    const bw = Math.max(10, slot * 0.62);
-
-    for (let k = 0; k <= 4; k++) {
-      const yy = T + (k / 4) * ph;
-      svg.appendChild(el('line', { x1:L, x2:W-R, y1:yy, y2:yy, stroke:'var(--rule-hair)', 'stroke-width':1 }));
-      const v = Math.round(maxV * (1 - k / 4) / 10000);
-      svg.appendChild(el('text', { x:L-8, y:yy+4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':12 }, v + '万'));
-    }
-
-    data.forEach((row, i) => {
-      const gx = L + i * slot + slot / 2;
-      const h = (row[key] / maxV) * ph;
-      const bar = el('rect', { x:gx - bw/2, y:T + ph - h, width:bw, height:h, rx:3, fill:color, opacity: row.y >= 2021 && row.y <= 2022 || row.y === 2010 ? 0.95 : 0.68 });
-      svg.appendChild(bar);
-      if (i % 2 === 0 || i === data.length - 1) {
-        svg.appendChild(el('text', { x:gx, y:H-14, 'text-anchor':'middle', fill:'var(--ink-muted)', 'font-size':12 }, row.y));
+    },
+    formal: {
+      caption: '防御性与书面化的同步飙升：2022 至 2026 年，双重与克制否定（并不/并非/不得不）升至 5.88/万字（+172%），文言书面词升至 5.01/万字，≥5 逗号超长句（右轴）飙升至 9.7%。',
+      render(svg) {
+        drawEraMultiLine(svg, [
+          { key:'dn', label:'克制否定 /万字', color:'var(--accent-red)', axis:'L', labelOffset:[-10,-10,-10,-10,-10] },
+          { key:'lt', label:'文言书面词 /万字', color:'var(--accent-sage)', axis:'L', dashed:true, labelOffset:[16,16,18,16,18] },
+          { key:'c5', label:'≥5 逗号超长句 %(右)', color:'var(--accent-blue)', axis:'R', suffix:'%', labelOffset:[-10,-10,-10,18,-10] }
+        ], 7, 12, '', '%');
       }
-      const hit = el('rect', { x:L + i*slot, y:T, width:slot, height:ph, fill:'transparent', style:'cursor:pointer' });
-      hit.addEventListener('mouseenter', e => {
-        bar.setAttribute('opacity', 1);
-        showTip(e, `<strong>${row.y} 年</strong>${label}：${row[key].toLocaleString()} 字<br>豆瓣广播：${row.dbN} 条 · 博客：${row.blogN} 篇`);
-      });
-      hit.addEventListener('mousemove', moveTip);
-      hit.addEventListener('mouseleave', () => { bar.setAttribute('opacity', row.y >= 2021 && row.y <= 2022 || row.y === 2010 ? 0.95 : 0.68); hideTip(); });
-      svg.appendChild(hit);
-    });
-  }
+    },
+    cooling: {
+      caption: '标点情绪的十年冷却：省略号从 2014 年 13.25/千字跌至 0.86（−93%），感叹号从 5.13 跌至 0.55，「哈哈」于 2019 回暖后在 2024 至 2026 连续归零。',
+      render(svg) {
+        drawYearlyLines(svg, {
+          s1:{ key:'ellip', label:'省略号 /千字', unit:'/千字', color:'var(--accent-red)', max:15 },
+          s2:{ key:'excl', label:'感叹号 /千字', unit:'/千字', color:'var(--accent-blue)', max:6 },
+          s3:{ key:'haha', label:'哈哈 /千字', unit:'/千字', color:'var(--accent-amber)', max:0.5 },
+          annots:[{y:2014,txt:'省略号峰值 13.3',dy:-12},{y:2019,txt:'哈哈回暖 0.29',dy:-12},{y:2025,txt:'哈哈归零 · 叹号 0.55',dy:-14}]
+        });
+      }
+    },
+    quotes: {
+      caption: '直角引号「」的双峰觉醒史：2018 至 2019 首度升至 78.5%，2021 意外跌回 4.8%，2022 建站后一路攀升至豆瓣端 100% 统一。',
+      render(svg) {
+        drawYearlyLines(svg, {
+          s1:{ key:'corner', label:'全语料「」占比', unit:'%', color:'var(--accent-red)', max:100 },
+          s2:{ key:'dbCorner', label:'豆瓣「」占比', unit:'%', color:'var(--accent-sage)', max:100, dashed:true },
+          annots:[{y:2019,txt:'第一峰 78.5%',dy:-14},{y:2021,txt:'回落 4.8%',dy:15},{y:2025,txt:'豆瓣 100%',dy:20}]
+        });
+      }
+    }
+  };
 
-  function setTimelineMode(mode) {
-    tlCap.textContent = TL_MODES[mode].caption;
-    TL_MODES[mode].render(tlSvg);
-    document.querySelectorAll('#timelineTabs button').forEach(b => {
-      b.setAttribute('aria-selected', b.dataset.mode === mode ? 'true' : 'false');
-    });
+  function setMoltMode(mode) {
+    moltCap.textContent = MOLT_MODES[mode].caption;
+    MOLT_MODES[mode].render(moltSvg);
+    document.querySelectorAll('#moltTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === mode ? 'true' : 'false'));
   }
-  document.querySelectorAll('#timelineTabs button').forEach(b => {
-    b.addEventListener('click', () => setTimelineMode(b.dataset.mode));
+  document.querySelectorAll('#moltTabs button').forEach(b => b.addEventListener('click', () => setMoltMode(b.dataset.mode)));
+  setMoltMode('voice');
+
+  /* ---------- Section 2: Syntax Fingerprints ---------- */
+  const CONC = [
+    { lbl:'书影音短评', val:12.31, ratio:'28.6 : 1', max:13.5, col:'var(--accent-red)' },
+    { lbl:'长文博客',   val:7.43,  ratio:'13.8 : 1', max:13.5, col:'var(--accent-blue)' },
+    { lbl:'豆瓣广播',   val:6.76,  ratio:'17.8 : 1', max:13.5, col:'var(--accent-amber)' },
+    { lbl:'站内想法',   val:5.72,  ratio:'9.7 : 1',  max:13.5, col:'var(--accent-sage)' }
+  ];
+  const concBox = document.getElementById('concessiveBars');
+  CONC.forEach(r => {
+    const d = document.createElement('div');
+    d.className = 'bar-row';
+    d.innerHTML = `<span><strong>${r.lbl}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${(r.val/r.max*100).toFixed(1)}%;background:${r.col}"></div></div><span class="num c-red" style="text-align:right"><strong>${r.ratio}</strong></span>`;
+    concBox.appendChild(d);
   });
-  setTimelineMode('length');
 
-  /* ---------- Chart 2: 12-Theme Heatmap & Inspector ---------- */
+  const PAREN_CATS = {
+    aside: {
+      title: '旁白与副线程弹幕（931 个 · 58.0%）',
+      desc: '主句写到一半，脑内弹幕自动弹出补一句自我评价或即兴观察，拒绝另起一段。',
+      samples: ['「（我的阅读面还真狭窄）」', '「（幸好我比较耐热，不必如此麻烦）」', '「（这是我第一次坐货真价实的轮渡！）」']
+    },
+    limit: {
+      title: '严谨限定与例外处理（328 个 · 20.4%）',
+      desc: '像写代码加 if/else 边界条件一样，在括号里堵住逻辑漏洞或承认反例。',
+      samples: ['「（当然，这个因果倒置一下也讲得通- -）」', '「（好吧..其实甚至没有动笔）」', '「（顺便，这大概是我在被数学分析证明题折磨恶心时领悟到的）」']
+    },
+    note: {
+      title: '时空背景与版本注脚（219 个 · 13.6%）',
+      desc: '交代精确时间、地点、出处或戏谑的电讯体落款，像给文本打时间戳与注释。',
+      samples: ['「（新华社记者柯西、傅立叶、拉格朗日上海报道）」', '「（有相册里的照片为证）」', '「// 2019.4.15 BJIFF 天幕新彩云重刷……（26 次代码注释式修订）」']
+    },
+    snark: {
+      title: '自嘲、防杠免责与冷吐槽（128 个 · 8.0%）',
+      desc: '提前拦截潜在误读，或在严肃叙述旁轻轻戳破自己。',
+      samples: ['「（注意，不是童养媳和光源氏计划。）」', '「（吃瓜不全，如有错误请勿指出）」', '「（然后我花了大概半小时平复紧张的心情（ —— 60 处单边半括号）」']
+    }
+  };
+  function setParenCat(key) {
+    const p = PAREN_CATS[key];
+    document.querySelectorAll('#parenBar .stack-seg').forEach(s => s.classList.toggle('active', s.dataset.pcat === key));
+    document.getElementById('parenDetail').innerHTML = `
+      <h3>${p.title}</h3>
+      <p class="sm muted" style="margin-top:4px;">${p.desc}</p>
+      <div class="callout sm" style="margin-top:10px;">${p.samples.join('<br>')}</div>`;
+  }
+  document.querySelectorAll('#parenBar .stack-seg').forEach(s => s.addEventListener('click', () => setParenCat(s.dataset.pcat)));
+  setParenCat('aside');
+
+  const NOMINALS = [
+    ['这件事 / 这事', 290, 'var(--accent-red)'],
+    ['……的东西', 217, 'var(--accent-blue)'],
+    ['……的感觉', 207, 'var(--accent-blue)'],
+    ['……的问题', 165, 'var(--accent-amber)'],
+    ['……的原因', 109, 'var(--accent-sage)'],
+    ['……的现象/情况', 86, 'var(--ink-muted)'],
+    ['……的本质', 65, 'var(--ink-muted)'],
+    ['……的状态', 60, 'var(--ink-muted)']
+  ];
+  const nomBox = document.getElementById('nominalBars');
+  NOMINALS.forEach(([w, c, col]) => {
+    const d = document.createElement('div');
+    d.className = 'bar-row';
+    d.innerHTML = `<span><strong>${w}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${(c/290*100).toFixed(1)}%;background:${col}"></div></div><span class="num muted" style="text-align:right">${c} 次</span>`;
+    nomBox.appendChild(d);
+  });
+
+  const PARTICLES = [['啊',54.9,'var(--accent-blue)'],['吧',20.2,'var(--accent-blue)'],['呢',17.2,'var(--accent-blue)'],['哈 / 嘛',5.3,'var(--ink-muted)'],['啦 / 哦 / 呀',2.2,'var(--ink-faint)']];
+  const pBox = document.getElementById('particleBars');
+  PARTICLES.forEach(([w, v, col]) => {
+    const d = document.createElement('div');
+    d.className = 'bar-row compact';
+    d.innerHTML = `<span><strong>${w}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${(v/55*100).toFixed(1)}%;background:${col}"></div></div><span class="num muted" style="text-align:right">${v}%</span>`;
+    pBox.appendChild(d);
+  });
+
+  const DEGREES = [['完全',564,'var(--accent-red)'],['真是',457,'var(--accent-amber)'],['实在',367,'var(--accent-amber)'],['几乎',301,'var(--accent-red)'],['挺…的',256,'var(--accent-amber)'],['简直',216,'var(--accent-red)'],['巨 + 词',88,'var(--accent-sage)']];
+  const dBox = document.getElementById('degreeBars');
+  DEGREES.forEach(([w, v, col]) => {
+    const d = document.createElement('div');
+    d.className = 'bar-row compact';
+    d.innerHTML = `<span><strong>${w}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${(v/564*100).toFixed(1)}%;background:${col}"></div></div><span class="num muted" style="text-align:right">${v}</span>`;
+    dBox.appendChild(d);
+  });
+
+  /* ---------- Section 3: Red-Pen Literary Specimens ---------- */
+  const SPECIMENS = {
+    bloat: `
+      <div class="specimen-block">
+        <h3 class="c-red">毛病一：一逗到底超长气口（158 字、11 个「的」、7 个逗号）</h3>
+        <div class="specimen-quote bloat">
+          我很确信这部文本量巨大<span class="mk-de">的</span>游戏里几乎有80%<span class="mk-de">的</span>文字是没有任何用处<span class="mk-de">的</span><span class="mk-comma">，</span>但是这种劈头盖脸<span class="mk-de">的</span>文本轰炸造成了一种神奇<span class="mk-de">的</span>效果<span class="mk-comma">，</span>就是你在游戏开始<span class="mk-de">的</span>前三分钟就明白<span class="mk-comma">，</span>这种大段<span class="mk-de">的</span>文字一出现<span class="mk-comma">，</span>你就可以开始速读/跳读模式了<span class="mk-comma">，</span>最终这些明明白白写出来<span class="mk-de">的</span>文字反倒像是潜台词<span class="mk-comma">，</span>你没记住也不可能记住那些海量<span class="mk-de">的</span>细节设定<span class="mk-comma">，</span>但他们却在这混沌<span class="mk-de">的</span>过程中荡涤了你额叶<span class="mk-de">的</span>每一处
+        </div>
+        <p class="sm muted"><strong>红笔诊断（2020 评《极乐迪斯科》）：</strong>洞察极其敏锐，但 7 个转折全靠逗号粘连。若在「效果。」「模式了。」处果断切两刀句号，结尾「荡涤额叶」的冲击力会翻倍。2022 至 2026 年此类 ≥5 逗号超长句占比已升至 9.7%。</p>
+      </div>
+      <div class="specimen-block">
+        <h3 class="c-red">毛病二：「的」字与「这件事」左分支套娃（全语料 222 处三连「的」链）</h3>
+        <div class="specimen-quote bloat">
+          主持人做了一件弥补我这么多年来一直感兴趣但一直缺失<span class="mk-de">的</span>那件事<span class="mk-de">的</span>另外一面<span class="mk-de">的</span>事情
+        </div>
+        <p class="sm muted"><strong>红笔诊断（2021 博客）：</strong>一件事 + 那件事 + 事情，三层「事」叠三层「的」。本质是把应拆成动词流水句的意思强行压进单个宾语槽位。改为「这事我关注多年却一直缺了另一面，主持人刚好补上了」，清爽度立刻跃升。</p>
+      </div>`,
+    crisp: `
+      <div class="specimen-block">
+        <h3 class="c-sage">高光一：自反否定 + 九字解剖（2009《道可道非常道》· 均句长 21 字）</h3>
+        <div class="specimen-quote crisp">
+          <span class="mk-hit">不，也许我并没有走上任何道路。</span>我只是还在起点，我一直在起点，而其他人早已出发，是这点造成了奇异效果。……所以，一直以来，我都是在情绪化地活着，在感性地活着。<span class="mk-hit">有逻辑，却完全没有理性。</span>
+        </div>
+        <p class="sm muted"><strong>为什么惊艳：</strong>零括号、零赘饰。用短促重复制造眩晕感，九个字便把自己的性格悖论剖得比任何长篇心理报告更精准。</p>
+      </div>
+      <div class="specimen-block">
+        <h3 class="c-sage">高光二：脱口秀三拍递增节奏（2015《那些女孩教我的事》· 均句长 13 字）</h3>
+        <div class="specimen-quote crisp">
+          <span class="mk-hit">吴彦祖能怎么帮到你了？</span><br>圆通快递的取件小哥倒是能天天帮你。<br>哦，热心的水管工东尼大木老师也可以。
+        </div>
+        <p class="sm muted"><strong>为什么惊艳：</strong>当你松开「防杠刹车」、改用 15 字左右的短句剪辑推进，文字天然拥有顶级专栏的犀利喜剧节拍。</p>
+      </div>
+      <div class="specimen-block">
+        <h3 class="c-sage">高光三：纯动作白描定格时代（2021《俱乐部房间倒掉前的 60 小时》）</h3>
+        <div class="specimen-quote crisp">
+          一瞬间声音消失了，然后屏幕上方蹦出了一行服务错误的红字。当时我立马知道：<span class="mk-hit">它来了。它还是来了。</span>但是我们又能说什么呢？
+        </div>
+        <p class="sm muted"><strong>为什么惊艳：</strong>全靠视觉与听觉细节白描，两个极短句完成历史落幕，克制到极点反而最具穿透力。</p>
+      </div>`,
+    cliff: `
+      <div class="specimen-block">
+        <h3 class="c-amber">机制一：高位文学/学术腔 → 突然失重掀桌</h3>
+        <div class="specimen-quote cliff">
+          又硬核又浪漫又带有<span class="mk-hit">难以名状的忧伤</span>，想把所有因为看不懂而扣分的人<span class="mk-de">枪毙。妈的。</span>
+        </div>
+        <div class="specimen-quote cliff">
+          <span class="mk-hit">诚然</span>，做出让你感动的事情说明她有一颗金子般的心。<span class="mk-de">然并卵好吗！！</span>
+        </div>
+        <p class="sm muted"><strong>力学剖析：</strong>你的幽默极少靠廉价谐音，最拿手的是把语域推到庄严优雅的高崖，再突然松手砸进一句粗口或市井词，制造强烈失重感。</p>
+      </div>
+      <div class="specimen-block">
+        <h3 class="c-amber">机制二：伪学术与公理化一本正经胡说八道</h3>
+        <div class="specimen-quote cliff">
+          「<span class="mk-hit">麻省跳大神学院的占卜研究表明，只有智商低于 27.5 的物种</span>，才会把偶然发生的事件，当成必然发生。」<br>
+          「<span class="mk-hit">引理：生活是耗能的。定理 1：理想状态是内耗最少的状态。</span>……但它值得为之奋斗。Q.E.D.」
+        </div>
+        <p class="sm muted"><strong>力学剖析：</strong>用几何证明写婚姻、用统计学写暗恋、把买九个汉堡写成「第二次巨无霸峰会隆重举行」，这是最具个人辨识度的理智荒诞感。</p>
+      </div>`,
+    ending: `
+      <div class="specimen-block">
+        <h3>74 篇博客中 55 篇（74.3%）的「短句一刀收尾」</h3>
+        <p class="sm muted">你极少写「综上所述」式的传统大总结，而是习惯在千字分析末尾单独拎出一行冷幽默、自我打断或克制抒情斩断全文：</p>
+        <table class="ledger-table" style="margin-top:10px;">
+          <thead><tr><th>年份与篇名</th><th>最后一刀收尾原文</th></tr></thead>
+          <tbody>
+            <tr><td>2010《吵架》</td><td>不能再写了，再写该成乌托邦小说了。</td></tr>
+            <tr><td>2010《救赎》</td><td>因为你知道，文字是永远不会背弃你的。</td></tr>
+            <tr><td>2016《自我剖析》</td><td>反正我还能继续，骄傲（傲娇）地，写代码。</td></tr>
+            <tr><td>2019《Remember the Pain》</td><td>真的，要记住这个痛感呀。</td></tr>
+            <tr><td>2021《理想生活推理》</td><td>但它值得为之奋斗。Q.E.D.</td></tr>
+            <tr><td>2022《一代人有一代人的运动》</td><td>实事求是。</td></tr>
+            <tr><td>2022《想过更好的生活》</td><td>（当然，当扁鹊觉得真的没救了的时候……“扁鹊望桓侯而旋走”。）</td></tr>
+          </tbody>
+        </table>
+      </div>`
+  };
+  function setSpecimen(key) {
+    document.querySelectorAll('#specimenTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.spec === key ? 'true' : 'false'));
+    document.getElementById('specimenStage').innerHTML = SPECIMENS[key];
+  }
+  document.querySelectorAll('#specimenTabs button').forEach(b => b.addEventListener('click', () => setSpecimen(b.dataset.spec)));
+  setSpecimen('bloat');
+
+  /* ---------- Section 4: 12-Theme Heatmap ---------- */
   const hmBody = document.getElementById('heatmapBody');
-  const maxHm = 57.5;
   function selectTheme(idx) {
     const t = THEMES[idx];
     document.querySelectorAll('.heatmap-row').forEach((r, i) => r.classList.toggle('active', i === idx));
@@ -1718,7 +1932,6 @@ p {
     document.getElementById('tiQuote').textContent = t.quote;
     document.getElementById('tiSource').textContent = t.src;
 
-    // Sparkline
     const sp = document.getElementById('tiSpark');
     sp.innerHTML = '';
     const W = 380, H = 120, L = 24, R = 24, T = 22, B = 26;
@@ -1727,8 +1940,7 @@ p {
     const eras = ['05–09','10–13','14–17','18–21','22–26'];
     const pts = t.vals.map((v, i) => [L + (i / 4) * pw, T + ph - (v / mx) * ph]);
     const pathD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-    const areaD = pathD + ` L${pts[4][0]},${T+ph} L${pts[0][0]},${T+ph} Z`;
-    sp.appendChild(el('path', { d:areaD, fill:'var(--accent-red-soft)' }));
+    sp.appendChild(el('path', { d:pathD + ` L${pts[4][0]},${T+ph} L${pts[0][0]},${T+ph} Z`, fill:'var(--accent-red-soft)' }));
     sp.appendChild(el('path', { d:pathD, fill:'none', stroke:'var(--accent-red)', 'stroke-width':2.5, 'stroke-linejoin':'round' }));
     pts.forEach((p, i) => {
       sp.appendChild(el('circle', { cx:p[0], cy:p[1], r:4, fill:'var(--accent-red)' }));
@@ -1736,173 +1948,71 @@ p {
       sp.appendChild(el('text', { x:p[0], y:H-6, 'text-anchor':'middle', fill:'var(--ink-muted)', 'font-size':11.5 }, eras[i]));
     });
   }
-
   THEMES.forEach((t, idx) => {
     const tr = document.createElement('tr');
     tr.className = 'heatmap-row';
-    const tdName = document.createElement('td');
-    tdName.textContent = t.name;
-    tr.appendChild(tdName);
+    const td0 = document.createElement('td');
+    td0.textContent = t.name;
+    tr.appendChild(td0);
     t.vals.forEach(v => {
       const td = document.createElement('td');
       td.className = 'hm-cell num';
       td.textContent = v.toFixed(1);
-      const ratio = Math.pow(Math.min(v / maxHm, 1), 0.72);
-      const alpha = (0.06 + ratio * 0.78).toFixed(2);
-      td.style.backgroundColor = `rgba(201, 68, 50, ${alpha})`;
+      const ratio = Math.pow(Math.min(v / 57.5, 1), 0.72);
+      td.style.backgroundColor = `rgba(201, 68, 50, ${(0.06 + ratio * 0.78).toFixed(2)})`;
       td.style.color = ratio > 0.52 ? '#fff' : 'var(--ink-strong)';
       tr.appendChild(td);
     });
     tr.addEventListener('click', () => selectTheme(idx));
     hmBody.appendChild(tr);
   });
-  selectTheme(6); // Start on the most dramatic shift: 社会时事与疫情荒诞
+  selectTheme(6);
 
-  /* ---------- Chart 3: Genre Radar & Curation Comparison ---------- */
-  const RADAR_AXES = ['理性/感性比', '第一人称「我」', '平均句长', '感叹号克制度', '词汇丰富度', '括号与破折号'];
-  const GENRES = [
-    { id:'blog', name:'博客 (74 篇)', color:'var(--accent-red)', raw:[1.17, 16.37, 25.5, 90.4, 0.492, 7.03], norm:[1.0, 1.0, 0.76, 1.0, 0.89, 1.0], on:true },
-    { id:'site', name:'站内想法 (1,253)', color:'var(--accent-sage)', raw:[0.80, 13.54, 33.6, 84.3, 0.537, 4.40], norm:[0.68, 0.83, 1.0, 0.84, 0.97, 0.63], on:true },
-    { id:'douban', name:'豆瓣原始流 (7,278)', color:'var(--accent-blue)', raw:[0.60, 13.17, 30.5, 69.0, 0.539, 4.10], norm:[0.51, 0.80, 0.91, 0.48, 0.98, 0.58], on:true },
-    { id:'reviews', name:'书影音短评 (1,980)', color:'var(--accent-amber)', raw:[0.58, 4.69, 31.2, 76.5, 0.551, 2.60], norm:[0.50, 0.29, 0.93, 0.66, 1.0, 0.37], on:true }
-  ];
-
-  const radarLegend = document.getElementById('radarLegend');
-  const radarSvg = document.getElementById('radarSvg');
-  function drawRadar() {
-    radarSvg.innerHTML = '';
-    const cx = 230, cy = 175, R = 116;
-    const N = RADAR_AXES.length;
-    for (let ring = 1; ring <= 4; ring++) {
-      const r = (R * ring) / 4;
-      const pts = [];
-      for (let i = 0; i < N; i++) {
-        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / N;
-        pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
-      }
-      radarSvg.appendChild(el('polygon', { points:pts.join(' '), fill:'none', stroke:'var(--rule-hair)', 'stroke-width':1 }));
-    }
-    RADAR_AXES.forEach((lbl, i) => {
-      const ang = -Math.PI / 2 + (i * 2 * Math.PI) / N;
-      const x2 = cx + R * Math.cos(ang), y2 = cy + R * Math.sin(ang);
-      radarSvg.appendChild(el('line', { x1:cx, y1:cy, x2, y2, stroke:'var(--rule-hair)', 'stroke-width':1 }));
-      const lx = cx + (R + 22) * Math.cos(ang), ly = cy + (R + 22) * Math.sin(ang);
-      const anchor = Math.abs(Math.cos(ang)) < 0.2 ? 'middle' : (Math.cos(ang) > 0 ? 'start' : 'end');
-      radarSvg.appendChild(el('text', { x:lx, y:ly+4, 'text-anchor':anchor, fill:'var(--ink-body)', 'font-size':12.5, 'font-weight':500 }, lbl));
-    });
-
-    GENRES.filter(g => g.on).forEach(g => {
-      const pts = g.norm.map((v, i) => {
-        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / N;
-        return `${(cx + R * v * Math.cos(ang)).toFixed(1)},${(cy + R * v * Math.sin(ang)).toFixed(1)}`;
-      });
-      radarSvg.appendChild(el('polygon', { points:pts.join(' '), fill:g.color, 'fill-opacity':0.14, stroke:g.color, 'stroke-width':2.2 }));
-    });
-  }
-  GENRES.forEach(g => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'legend-btn';
-    btn.innerHTML = `<span class="swatch" style="background:${g.color};margin:0"></span>${g.name}`;
-    btn.addEventListener('click', () => {
-      g.on = !g.on;
-      if (GENRES.every(x => !x.on)) g.on = true;
-      btn.classList.toggle('off', !g.on);
-      drawRadar();
-    });
-    radarLegend.appendChild(btn);
-  });
-  drawRadar();
-
-  // Curation comparison bars
-  const CURATION = [
-    { label:'单条平均字数', cur:85.9, unc:52.6, unit:'字', max:95, delta:'+63%' },
-    { label:'平均获赞数', cur:1.79, unc:1.23, unit:'赞', max:2.0, delta:'+46%' },
-    { label:'第一人称「我」密度', cur:14.28, unc:12.72, unit:'/千字', max:16, delta:'+12%' },
-    { label:'情感与反思词密度', cur:3.61, unc:3.22, unit:'/千字', max:4.2, delta:'+12%' }
-  ];
-  const curBox = document.getElementById('curationBars');
-  CURATION.forEach(c => {
-    const div = document.createElement('div');
-    div.innerHTML = `
-      <div class="cmp-row-head">
-        <strong>${c.label}</strong>
-        <span class="c-red num"><strong>${c.delta}</strong></span>
-      </div>
-      <div class="cmp-track">
-        <div class="cmp-bar-line">
-          <span class="muted">入选本站</span>
-          <div class="cmp-fill-wrap"><div class="cmp-fill" style="width:${(c.cur/c.max*100).toFixed(1)}%;background:var(--accent-red)"></div></div>
-          <span class="num" style="text-align:right"><strong>${c.cur}</strong></span>
-        </div>
-        <div class="cmp-bar-line">
-          <span class="muted">留存豆瓣</span>
-          <div class="cmp-fill-wrap"><div class="cmp-fill" style="width:${(c.unc/c.max*100).toFixed(1)}%;background:var(--ink-faint)"></div></div>
-          <span class="num muted" style="text-align:right">${c.unc}</span>
-        </div>
-      </div>`;
-    curBox.appendChild(div);
-  });
-
-  /* ---------- Chart 4: 24-Hour Circadian Clock ---------- */
+  /* ---------- Section 5: 24-Hour Circadian Chart ---------- */
   const circSvg = document.getElementById('circadianSvg');
   (function drawCircadian() {
     const W = 980, H = 310, L = 52, R = 52, T = 36, B = 40;
     const pw = W - L - R, ph = H - T - B;
-    const slot = pw / 24;
-    const maxN = 680, maxAvg = 85;
+    const slot = pw / 24, maxN = 680, maxAvg = 85;
 
-    // Shaded zones: Midnight 00-03 & Afternoon 12-17
     circSvg.appendChild(el('rect', { x:L, y:T, width:slot*4, height:ph, fill:'var(--accent-red-soft)' }));
-    circSvg.appendChild(el('text', { x:L + slot*2, y:T+15, 'text-anchor':'middle', fill:'var(--accent-red)', 'font-size':12, 'font-weight':700 }, '深夜哲学家时段'));
-    circSvg.appendChild(el('rect', { x:L + slot*12, y:T, width:slot*6, height:ph, fill:'var(--accent-blue-soft)' }));
-    circSvg.appendChild(el('text', { x:L + slot*15, y:T+15, 'text-anchor':'middle', fill:'var(--accent-blue)', 'font-size':12, 'font-weight':700 }, '午后打工人时段'));
+    circSvg.appendChild(el('text', { x:L+slot*2, y:T+15, 'text-anchor':'middle', fill:'var(--accent-red)', 'font-size':12, 'font-weight':700 }, '深夜哲学家时段'));
+    circSvg.appendChild(el('rect', { x:L+slot*12, y:T, width:slot*6, height:ph, fill:'var(--accent-blue-soft)' }));
+    circSvg.appendChild(el('text', { x:L+slot*15, y:T+15, 'text-anchor':'middle', fill:'var(--accent-blue)', 'font-size':12, 'font-weight':700 }, '午后打工人时段'));
 
     for (let k = 0; k <= 4; k++) {
       const yy = T + (k / 4) * ph;
       circSvg.appendChild(el('line', { x1:L, x2:W-R, y1:yy, y2:yy, stroke:'var(--rule-hair)', 'stroke-width':1 }));
-      circSvg.appendChild(el('text', { x:L-8, y:yy+4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':12 }, Math.round(maxN * (1 - k/4))));
-      circSvg.appendChild(el('text', { x:W-R+8, y:yy+4, 'text-anchor':'start', fill:'var(--ink-muted)', 'font-size':12 }, Math.round(maxAvg * (1 - k/4)) + '字'));
+      circSvg.appendChild(el('text', { x:L-8, y:yy+4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':12 }, Math.round(maxN*(1-k/4))));
+      circSvg.appendChild(el('text', { x:W-R+8, y:yy+4, 'text-anchor':'start', fill:'var(--ink-muted)', 'font-size':12 }, Math.round(maxAvg*(1-k/4)) + '字'));
     }
-
-    // Legend
-    circSvg.appendChild(el('rect', { x:L, y:7, width:12, height:12, rx:2, fill:'var(--accent-blue)', opacity:0.7 }));
+    circSvg.appendChild(el('rect', { x:L, y:7, width:12, height:12, rx:2, fill:'var(--accent-blue)', opacity:0.75 }));
     circSvg.appendChild(el('text', { x:L+18, y:17, fill:'var(--ink-body)', 'font-size':12.5 }, '各小时发文量（条）'));
     circSvg.appendChild(el('line', { x1:L+170, x2:L+190, y1:13, y2:13, stroke:'var(--accent-red)', 'stroke-width':2.5 }));
     circSvg.appendChild(el('text', { x:L+196, y:17, fill:'var(--ink-body)', 'font-size':12.5 }, '该时段单条平均字数'));
 
-    // Bars
     const pts = [];
     CIRCADIAN.forEach((d, i) => {
-      const gx = L + i * slot + slot / 2;
-      const bw = slot * 0.58;
-      const bh = (d.n / maxN) * ph;
+      const gx = L + i * slot + slot / 2, bw = slot * 0.58, bh = (d.n / maxN) * ph;
       const isNight = d.h <= 3 || d.h >= 22;
-      circSvg.appendChild(el('rect', {
-        x:gx - bw/2, y:T + ph - bh, width:bw, height:bh, rx:2,
-        fill: isNight ? 'var(--accent-blue)' : 'var(--ink-faint)', opacity: isNight ? 0.85 : 0.42
-      }));
+      circSvg.appendChild(el('rect', { x:gx-bw/2, y:T+ph-bh, width:bw, height:bh, rx:2, fill:isNight ? 'var(--accent-blue)' : 'var(--ink-faint)', opacity:isNight ? 0.85 : 0.42 }));
       pts.push([gx, T + ph - (d.avg / maxAvg) * ph]);
-      if (d.h % 2 === 0) {
-        circSvg.appendChild(el('text', { x:gx, y:H-14, 'text-anchor':'middle', fill:'var(--ink-muted)', 'font-size':12 }, String(d.h).padStart(2,'0') + 'h'));
-      }
+      if (d.h % 2 === 0) circSvg.appendChild(el('text', { x:gx, y:H-14, 'text-anchor':'middle', fill:'var(--ink-muted)', 'font-size':12 }, String(d.h).padStart(2,'0') + 'h'));
     });
-
-    // Avg length polyline
     const lineD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
     circSvg.appendChild(el('path', { d:lineD, fill:'none', stroke:'var(--accent-red)', 'stroke-width':2.4, 'stroke-linejoin':'round' }));
     pts.forEach((p, i) => {
       const d = CIRCADIAN[i];
-      circSvg.appendChild(el('circle', { cx:p[0], cy:p[1], r: d.h === 1 ? 5 : 3, fill:'var(--accent-red)' }));
-      const hit = el('rect', { x:L + i*slot, y:T, width:slot, height:ph, fill:'transparent', style:'cursor:pointer' });
-      hit.addEventListener('mouseenter', e => showTip(e, `<strong>${String(d.h).padStart(2,'0')}:00–${String(d.h).padStart(2,'0')}:59</strong>发文量：${d.n} 条<br>单条均长：${d.avg} 字<br>理性词 ${d.rat} / 情感词 ${d.emo}（每千字）`));
+      circSvg.appendChild(el('circle', { cx:p[0], cy:p[1], r:d.h === 1 ? 5 : 3, fill:'var(--accent-red)' }));
+      const hit = el('rect', { x:L+i*slot, y:T, width:slot, height:ph, fill:'transparent', style:'cursor:pointer' });
+      hit.addEventListener('mouseenter', e => showTip(e, `<strong>${String(d.h).padStart(2,'0')}:00–${String(d.h).padStart(2,'0')}:59</strong>发文量：${d.n} 条<br>单条均长：${d.avg} 字<br>理性词 ${d.rat} / 情感词 ${d.emo}`));
       hit.addEventListener('mousemove', moveTip);
       hit.addEventListener('mouseleave', hideTip);
       circSvg.appendChild(hit);
     });
   })();
 
-  /* ---------- Chart 5: ACGBM Interactive Media Panel ---------- */
+  /* ---------- Section 6: ACGBM Media Panel & Geo ---------- */
   function setMedia(kind) {
     const m = MEDIA_DATA[kind];
     document.querySelectorAll('#mediaTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.media === kind ? 'true' : 'false'));
@@ -1917,75 +2027,314 @@ p {
     const box = document.getElementById('starBars');
     box.innerHTML = '';
     m.stars.forEach(row => {
-      const pct = (row.n / maxStar) * 100;
       const col = row.s === '5★' || row.s === '4★' ? 'var(--accent-amber)' : (row.s === '3★' ? 'var(--ink-faint)' : 'var(--accent-red)');
       const div = document.createElement('div');
       div.className = 'star-bar-row';
-      div.innerHTML = `
-        <span class="num"><strong>${row.s}</strong></span>
-        <div class="star-track"><div class="star-fill" style="width:${pct.toFixed(1)}%;background:${col}"></div></div>
-        <span class="num" style="text-align:right">${row.n} 部</span>
-        <span class="num muted" style="text-align:right">${row.len ? '均 ' + row.len + '字' : '无'}</span>`;
+      div.innerHTML = `<span class="num"><strong>${row.s}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${(row.n/maxStar*100).toFixed(1)}%;background:${col}"></div></div><span class="num" style="text-align:right">${row.n}</span><span class="num muted" style="text-align:right">${row.len ? '均 ' + row.len + '字' : '无'}</span>`;
       box.appendChild(div);
     });
   }
   document.querySelectorAll('#mediaTabs button').forEach(b => b.addEventListener('click', () => setMedia(b.dataset.media)));
   setMedia('movie');
 
-  // Diverging critic words
-  const PRAISE = [['神作',30],['竟然',24],['补标',21],['精彩',17],['牛逼',17],['政治',16],['完美',15],['文化',13],['经济',12],['角度',12]];
-  const ROAST  = [['一般',11],['速读',10],['喜剧',8],['笑点',7],['图书馆',7],['莫名其妙',6],['吐槽',7],['毫无',6],['一星',5]];
-  function renderWordBars(id, list, color) {
-    const box = document.getElementById(id);
-    const mx = list[0][1];
-    list.forEach(([w, c]) => {
-      const row = document.createElement('div');
-      row.className = 'word-bar-row';
-      row.innerHTML = `
-        <span><strong>${w}</strong></span>
-        <div class="cmp-fill-wrap"><div class="cmp-fill" style="width:${(c/mx*100).toFixed(1)}%;background:${color}"></div></div>
-        <span class="num muted" style="text-align:right">${c} 次</span>`;
-      box.appendChild(row);
-    });
-  }
-  renderWordBars('praiseWords', PRAISE, 'var(--accent-sage)');
-  renderWordBars('roastWords', ROAST, 'var(--accent-red)');
-
-  /* ---------- Chart 6: Catchphrases & Geo Bars ---------- */
-  const CATCH = [
-    ['还是',1020],['觉得',924],['发现',813],['感觉',595],['居然+竟然',508],
-    ['其实',439],['确实',393],['终于',350],['大概',348],['于是',255],
-    ['意识到',184],['自由',138],['逻辑',119],['本质',84],['讲道理',21]
-  ];
-  const cpBox = document.getElementById('catchphraseBars');
-  CATCH.forEach(([w, c]) => {
-    const row = document.createElement('div');
-    row.className = 'geo-row';
-    row.innerHTML = `
-      <span><strong>${w}</strong></span>
-      <div class="cmp-fill-wrap"><div class="cmp-fill" style="width:${(c/1020*100).toFixed(1)}%;background:var(--accent-blue)"></div></div>
-      <span class="num muted" style="text-align:right">${c}</span>`;
-    cpBox.appendChild(row);
-  });
-
-  const GEO = [
-    ['北京',485,'var(--accent-red)'],['日本(总)',483,'var(--accent-red)'],['上海',275,'var(--accent-blue)'],
-    ['美国',199,'var(--accent-blue)'],['台湾',125,'var(--accent-sage)'],['新疆',55,'var(--accent-amber)'],
-    ['英国',53,'var(--accent-amber)'],['南京',50,'var(--ink-muted)'],['香港',46,'var(--ink-muted)'],
-    ['苏州',38,'var(--ink-muted)'],['武汉',35,'var(--ink-muted)']
-  ];
+  const GEO = [['北京',485,'var(--accent-red)'],['日本(合计)',483,'var(--accent-red)'],['上海',275,'var(--accent-blue)'],['美国',199,'var(--accent-blue)'],['台湾',125,'var(--accent-sage)'],['新疆',55,'var(--accent-amber)'],['英国',53,'var(--accent-amber)'],['武汉 / 苏州',73,'var(--ink-muted)']];
   const geoBox = document.getElementById('geoBars');
   GEO.forEach(([g, c, col]) => {
-    const row = document.createElement('div');
-    row.className = 'geo-row';
-    row.innerHTML = `
-      <span><strong>${g}</strong></span>
-      <div class="cmp-fill-wrap"><div class="cmp-fill" style="width:${(c/485*100).toFixed(1)}%;background:${col}"></div></div>
-      <span class="num muted" style="text-align:right">${c}</span>`;
-    geoBox.appendChild(row);
+    const d = document.createElement('div');
+    d.className = 'bar-row compact';
+    d.innerHTML = `<span><strong>${g}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${(c/485*100).toFixed(1)}%;background:${col}"></div></div><span class="num muted" style="text-align:right">${c}</span>`;
+    geoBox.appendChild(d);
   });
 
-  // Shady click/tap reveal support for touch & keyboard
+  /* ---------- Volume III: 17x17 Burrows' Delta Matrix ---------- */
+  const DELTA_YEARS = [2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+  const DELTA_M = [
+    [0.0,1.088,1.246,1.191,1.393,1.313,1.372,1.514,1.653,1.277,1.237,1.369,1.249,1.369,1.379,1.641,1.6],
+    [1.088,0.0,0.683,0.759,0.992,0.913,1.045,1.29,1.341,1.009,0.948,1.008,0.973,0.972,1.106,1.466,1.358],
+    [1.246,0.683,0.0,0.669,1.063,0.888,0.941,1.242,1.226,0.965,0.969,1.078,1.057,1.03,1.135,1.608,1.559],
+    [1.191,0.759,0.669,0.0,1.009,0.902,1.067,1.257,1.274,0.913,0.959,1.069,0.947,1.05,1.089,1.452,1.516],
+    [1.393,0.992,1.063,1.009,0.0,0.825,0.97,1.364,1.287,1.039,1.084,1.206,1.083,1.314,1.284,1.34,1.375],
+    [1.313,0.913,0.888,0.902,0.825,0.0,0.845,1.31,1.14,0.991,1.045,1.099,1.02,1.272,1.306,1.476,1.466],
+    [1.372,1.045,0.941,1.067,0.97,0.845,0.0,1.194,1.206,0.958,0.903,1.121,1.033,1.152,1.222,1.476,1.375],
+    [1.514,1.29,1.242,1.257,1.364,1.31,1.194,0.0,1.375,1.101,1.095,1.315,1.063,1.232,1.106,1.556,1.44],
+    [1.653,1.341,1.226,1.274,1.287,1.14,1.206,1.375,0.0,1.103,1.109,1.281,1.088,1.33,1.316,1.588,1.636],
+    [1.277,1.009,0.965,0.913,1.039,0.991,0.958,1.101,1.103,0.0,0.685,0.889,0.817,1.029,0.935,1.357,1.323],
+    [1.237,0.948,0.969,0.959,1.084,1.045,0.903,1.095,1.109,0.685,0.0,0.794,0.752,1.006,0.957,1.388,1.243],
+    [1.369,1.008,1.078,1.069,1.206,1.099,1.121,1.315,1.281,0.889,0.794,0.0,0.85,1.063,1.075,1.348,1.363],
+    [1.249,0.973,1.057,0.947,1.083,1.02,1.033,1.063,1.088,0.817,0.752,0.85,0.0,0.758,0.89,1.195,1.156],
+    [1.369,0.972,1.03,1.05,1.314,1.272,1.152,1.232,1.33,1.029,1.006,1.063,0.758,0.0,0.921,1.266,1.276],
+    [1.379,1.106,1.135,1.089,1.284,1.306,1.222,1.106,1.316,0.935,0.957,1.075,0.89,0.921,0.0,1.223,1.188],
+    [1.641,1.466,1.608,1.452,1.34,1.476,1.476,1.556,1.588,1.357,1.388,1.348,1.195,1.266,1.223,0.0,1.248],
+    [1.6,1.358,1.559,1.516,1.375,1.466,1.375,1.44,1.636,1.323,1.243,1.363,1.156,1.276,1.188,1.248,0.0]
+  ];
+
+  const deltaSvg = document.getElementById('deltaSvg');
+  let deltaMode = 'all';
+  function renderDeltaMatrix() {
+    deltaSvg.innerHTML = '';
+    const L = 46, T = 36, cell = 26, N = 17;
+    for (let i = 0; i < N; i++) {
+      const yLbl = String(DELTA_YEARS[i]).slice(2);
+      deltaSvg.appendChild(el('text', { x:L + i*cell + cell/2, y:T-10, 'text-anchor':'middle', fill:'var(--ink-muted)', 'font-size':11 }, yLbl));
+      deltaSvg.appendChild(el('text', { x:L-8, y:T + i*cell + cell/2 + 4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':11 }, DELTA_YEARS[i]));
+    }
+    const shockPairs = new Set(['7-8','8-7','14-15','15-14','15-16','16-15']);
+    const loopPairs  = new Set(['3-9','9-3','9-14','14-9','3-12','12-3','1-10','10-1']);
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const val = DELTA_M[r][c];
+        const key = `${r}-${c}`;
+        const norm = r === c ? 0 : Math.min(1, Math.max(0, (val - 0.62) / 1.05));
+        let opacity = 1;
+        if (deltaMode === 'shock' && !shockPairs.has(key) && r !== c) opacity = 0.25;
+        if (deltaMode === 'loop' && !loopPairs.has(key) && r !== c) opacity = 0.25;
+        const fill = r === c ? 'var(--bg-surface-alt)' : `rgba(201, 68, 50, ${(0.08 + norm * 0.84).toFixed(2)})`;
+        const stroke = (deltaMode === 'shock' && shockPairs.has(key)) || (deltaMode === 'loop' && loopPairs.has(key)) ? 'var(--ink-strong)' : 'var(--bg-surface)';
+        const sw = stroke === 'var(--ink-strong)' ? 2 : 1;
+        const rect = el('rect', {
+          x:L + c*cell, y:T + r*cell, width:cell-1, height:cell-1, rx:3,
+          fill, opacity, stroke, 'stroke-width':sw, style:'cursor:pointer'
+        });
+        const y1 = DELTA_YEARS[r], y2 = DELTA_YEARS[c];
+        rect.addEventListener('mouseenter', e => {
+          const verdict = r === c ? '同一年份（基准 0）' : (val < 0.85 ? '高度同源（同一文风惯性期）' : (val < 1.25 ? '中度演进（可辨认同一作者）' : '剧烈疏离（算法眼中近乎两位不同作者）'));
+          showTip(e, `<strong>${y1} vs ${y2}</strong>Burrows' Delta：${val.toFixed(3)}<br>${verdict}`);
+        });
+        rect.addEventListener('mousemove', moveTip);
+        rect.addEventListener('mouseleave', hideTip);
+        rect.addEventListener('click', () => {
+          document.getElementById('deltaReadTitle').textContent = `${y1} 年 vs ${y2} 年（Delta = ${val.toFixed(3)}）`;
+          document.getElementById('deltaReadDesc').textContent = r === c
+            ? `${y1} 年与自身距离为 0。可点击非对角线方格比对任意跨年文风疏离度。`
+            : `相隔 ${Math.abs(y2 - y1)} 年。Burrows' Delta 为 ${val.toFixed(3)}（全矩阵范围 0.669 至 1.653）：${val < 0.85 ? '这两年处于同一个高度稳定的文风惯性期。' : (val < 1.25 ? '出现明显语域或题材漂移，但仍保留相近底层功能字骨架。' : '底层功能字分布高度疏离，在法证算法眼里已近乎两位不同作者。')}`;
+        });
+        deltaSvg.appendChild(rect);
+      }
+    }
+  }
+  document.querySelectorAll('#deltaFocusTabs button').forEach(b => {
+    b.addEventListener('click', () => {
+      deltaMode = b.dataset.df;
+      document.querySelectorAll('#deltaFocusTabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+      renderDeltaMatrix();
+    });
+  });
+  renderDeltaMatrix();
+
+  /* ---------- Pennebaker Pronoun ECG ---------- */
+  const PRONOUNS = [
+    {y:2009,wo:13.12,wm:3.3,taF:0.98,taM:0.22},{y:2010,wo:14.41,wm:8.6,taF:1.08,taM:0.39},
+    {y:2011,wo:13.44,wm:5.4,taF:0.47,taM:0.50},{y:2012,wo:9.95,wm:7.0,taF:0.38,taM:0.36},
+    {y:2013,wo:7.81,wm:4.9,taF:0.27,taM:0.49},{y:2014,wo:10.43,wm:7.1,taF:0.46,taM:0.37},
+    {y:2015,wo:10.90,wm:2.1,taF:1.52,taM:0.08},{y:2016,wo:10.65,wm:10.7,taF:0.47,taM:0.20},
+    {y:2017,wo:9.16,wm:8.5,taF:0.67,taM:0.34},{y:2018,wo:13.76,wm:3.4,taF:0.25,taM:0.41},
+    {y:2019,wo:13.43,wm:4.8,taF:0.66,taM:0.56},{y:2020,wo:12.03,wm:6.6,taF:0.22,taM:0.49},
+    {y:2021,wo:9.29,wm:9.8,taF:0.96,taM:0.60},{y:2022,wo:9.99,wm:11.7,taF:0.59,taM:1.50},
+    {y:2023,wo:10.54,wm:6.9,taF:0.75,taM:0.70},{y:2024,wo:4.50,wm:16.2,taF:0.73,taM:0.55},
+    {y:2025,wo:9.65,wm:8.2,taF:1.50,taM:0.16}
+  ];
+  const proSvg = document.getElementById('pronounSvg');
+  const proCap = document.getElementById('pronounCap');
+  function renderPronouns(mode) {
+    proSvg.innerHTML = '';
+    const W = 460, H = 220, L = 36, R = 36, T = 26, B = 30;
+    const pw = W - L - R, ph = H - T - B;
+    const xOf = i => L + (i / (PRONOUNS.length - 1)) * pw;
+    const cfg = mode === 'self'
+      ? {
+          cap: '「我」（钢青，左轴）在 2010 与 2018–19 见顶、2024 跌至 4.50；「他们」（朱砂红，右轴）平时 0.3 至 0.5，唯独 2022 暴涨三倍至 1.50。',
+          k1:'wo', l1:'我 /千字', c1:'var(--accent-blue)', m1:16,
+          k2:'taM', l2:'他们 /千字', c2:'var(--accent-red)', m2:1.6,
+          ann:{ idx:13, txt:'2022 他们 1.50', k:'taM', col:'var(--accent-red)' }
+        }
+      : {
+          cap: '「她」（朱砂红，左轴）呈精准十年周期律：2010(1.08) → 2015(1.52) → 2025(1.50)；「我们÷我%」（琥珀，右轴）在 2016/2022/2024 跃升。',
+          k1:'taF', l1:'她 /千字', c1:'var(--accent-red)', m1:1.8,
+          k2:'wm', l2:'我们÷我 %', c2:'var(--accent-amber)', m2:18,
+          ann:{ idx:6, txt:'2015(1.52) · 2025(1.50)', k:'taF', col:'var(--accent-red)' }
+        };
+    proCap.textContent = cfg.cap;
+    const y1 = v => T + ph - (v / cfg.m1) * ph;
+    const y2 = v => T + ph - (v / cfg.m2) * ph;
+
+    for (let k = 0; k <= 3; k++) {
+      const yy = T + (k / 3) * ph;
+      proSvg.appendChild(el('line', { x1:L, x2:W-R, y1:yy, y2:yy, stroke:'var(--rule-hair)', 'stroke-width':1 }));
+      proSvg.appendChild(el('text', { x:L-5, y:yy+4, 'text-anchor':'end', fill:'var(--ink-muted)', 'font-size':10.5 }, (cfg.m1*(1-k/3)).toFixed(cfg.m1 < 5 ? 1 : 0)));
+      proSvg.appendChild(el('text', { x:W-R+5, y:yy+4, 'text-anchor':'start', fill:'var(--ink-muted)', 'font-size':10.5 }, (cfg.m2*(1-k/3)).toFixed(cfg.m2 < 5 ? 1 : 0)));
+    }
+    proSvg.appendChild(el('line', { x1:L, x2:L+16, y1:11, y2:11, stroke:cfg.c1, 'stroke-width':2.4 }));
+    proSvg.appendChild(el('text', { x:L+20, y:15, fill:'var(--ink-body)', 'font-size':11 }, cfg.l1));
+    proSvg.appendChild(el('line', { x1:L+115, x2:L+131, y1:11, y2:11, stroke:cfg.c2, 'stroke-width':2.2, 'stroke-dasharray':'5 3' }));
+    proSvg.appendChild(el('text', { x:L+135, y:15, fill:'var(--ink-body)', 'font-size':11 }, cfg.l2));
+
+    const p1 = PRONOUNS.map((r, i) => (i===0?'M':'L') + xOf(i).toFixed(1) + ',' + y1(r[cfg.k1]).toFixed(1)).join(' ');
+    const p2 = PRONOUNS.map((r, i) => (i===0?'M':'L') + xOf(i).toFixed(1) + ',' + y2(r[cfg.k2]).toFixed(1)).join(' ');
+    proSvg.appendChild(el('path', { d:p1, fill:'none', stroke:cfg.c1, 'stroke-width':2.4 }));
+    proSvg.appendChild(el('path', { d:p2, fill:'none', stroke:cfg.c2, 'stroke-width':2.1, 'stroke-dasharray':'5 3' }));
+
+    const ax = xOf(cfg.ann.idx), ay = (cfg.ann.k === cfg.k1 ? y1 : y2)(PRONOUNS[cfg.ann.idx][cfg.ann.k]);
+    proSvg.appendChild(el('text', { x:Math.min(W-R-4, Math.max(L+4, ax)), y:Math.max(T+12, ay-8), 'text-anchor':'middle', fill:cfg.ann.col, 'font-size':11, 'font-weight':700, stroke:'var(--bg-surface)', 'stroke-width':3, 'paint-order':'stroke' }, cfg.ann.txt));
+
+    PRONOUNS.forEach((r, i) => {
+      const cx = xOf(i);
+      if (i % 3 === 0 || i === PRONOUNS.length - 1) {
+        proSvg.appendChild(el('text', { x:cx, y:H-8, 'text-anchor':'middle', fill:'var(--ink-muted)', 'font-size':10.5 }, String(r.y).slice(2)));
+      }
+      const hit = el('rect', { x:cx - pw/34, y:T, width:pw/17, height:ph, fill:'transparent', style:'cursor:crosshair' });
+      hit.addEventListener('mouseenter', e => showTip(e, `<strong>${r.y} 年代词心电图</strong>我：${r.wo} /千字 · 我们÷我：${r.wm}%<br>她：${r.taF} /千字 · 他们：${r.taM} /千字`));
+      hit.addEventListener('mousemove', moveTip);
+      hit.addEventListener('mouseleave', hideTip);
+      proSvg.appendChild(hit);
+    });
+  }
+  document.querySelectorAll('#pronounTabs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#pronounTabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+      renderPronouns(b.dataset.pm);
+    });
+  });
+  renderPronouns('self');
+
+  /* ---------- Lexical Birth/Extinction, Idioms, LZ77 ---------- */
+  const EXTINCT = [['校内','68→0',68],['地铁站','52→2',52],['晚安','37→0',37],['龙腾苑','36→0',36],['饮水思源','34→1',34],['美女','33→1',33],['豆瓣电台','30→1',30],['世博','25→0',25],['今儿','24→0',24],['韩寒','20→0',20],['昨儿','16→0',16]];
+  const NEWBORN = [['资料馆','1→61',61],['播客','0→52',52],['微信读书','0→40',40],['机核','0→36',36],['速读','0→35',35],['武汉','1→34',34],['疫情','0→31',31],['新冠','0→27',27],['补标','0→26',26],['赛博','0→23',23],['多抓鱼','0→20',20]];
+  function fillLex(id, list, col, mx) {
+    const box = document.getElementById(id);
+    list.forEach(([w, tag, v]) => {
+      const d = document.createElement('div');
+      d.className = 'bar-row compact';
+      d.innerHTML = `<span><strong>${w}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${(v/mx*100).toFixed(1)}%;background:${col}"></div></div><span class="num muted" style="text-align:right">${tag}</span>`;
+      box.appendChild(d);
+    });
+  }
+  fillLex('extinctBars', EXTINCT, 'var(--accent-blue)', 68);
+  fillLex('newbornBars', NEWBORN, 'var(--accent-red)', 68);
+
+  const IDIOMS = [['莫名其妙',49,'var(--accent-red)'],['一模一样',21,'var(--accent-blue)'],['不可思议',17,'var(--accent-red)'],['一如既往',14,'var(--accent-blue)'],['不知不觉',11,'var(--ink-muted)'],['匪夷所思',10,'var(--accent-red)'],['淋漓尽致',9,'var(--ink-muted)'],['知行合一',8,'var(--accent-sage)']];
+  const idBox = document.getElementById('idiomBars');
+  IDIOMS.forEach(([w, c, col]) => {
+    const d = document.createElement('div');
+    d.className = 'bar-row compact';
+    d.innerHTML = `<span><strong>${w}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${(c/49*100).toFixed(1)}%;background:${col}"></div></div><span class="num muted" style="text-align:right">${c} 次</span>`;
+    idBox.appendChild(d);
+  });
+
+  const LZ = [['2005–09',0.5163],['2010–13',0.5462],['2014–17',0.5312],['2018–21',0.5393],['2022–26',0.5389]];
+  const lzBox = document.getElementById('lzBars');
+  LZ.forEach(([e, v]) => {
+    const d = document.createElement('div');
+    d.className = 'bar-row compact';
+    d.innerHTML = `<span><strong>${e}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${((v-0.48)/0.08*100).toFixed(1)}%;background:var(--accent-sage)"></div></div><span class="num muted" style="text-align:right">${v.toFixed(3)}</span>`;
+    lzBox.appendChild(d);
+  });
+
+  /* ---------- Interactive Quiz: Guess Which Year of Jon (8 Rounds) ---------- */
+  const QUIZ = [
+    {
+      quote: '「在这里，你可以尝试一晚上打死四十只蚊子的爽快，可以冲击一整天冲凉8次的纪录，可以体验一夏天不间断桑拿的煎熬；可以看到台风过境时十几级大风拔起的老树，可以见证电脑一开机CPU温度直上90度的恐怖……」',
+      ans: 2009, opts: [2009, 2013, 2017, 2021],
+      src: '2009-02-03 · 博客《上海印象（三）》',
+      clue: '连续五个「可以…」的长排比句 + 尾部省略号，属于青年抒情排比最多、LZ 信息熵最低（0.516）的沪上求学年代。'
+    },
+    {
+      quote: '「“赠人玫瑰，手有余香”，在BT里看到自己喜欢的电视剧正在上传给不知在何处的PTer，心里竟有种很欣慰的感觉……= =」',
+      ans: 2010, opts: [2010, 2015, 2019, 2023],
+      src: '2010-12-31 · 豆瓣广播',
+      clue: '弯引号“” + 句尾省略号 + 古早颜文字 = = + BT/PT 时代词汇，2010 豆瓣高频话痨期铁证。'
+    },
+    {
+      quote: '「诺兰在《致命魔术》里说，魔术需要三个步骤……光把东西变没还不够，你还得把它变回来。突然想起，恶作剧也类似，你光干了恶作剧还不够，还得亲眼看着有人受害才算完整……」',
+      ans: 2012, opts: [2009, 2012, 2018, 2024],
+      src: '2012-12-26 · 豆瓣广播',
+      clue: '双省略号断句 + 极高频的观影类比日常心理，对应 2012 影迷补标高峰期与高密度省略号年代。'
+    },
+    {
+      quote: '「感觉Windows“您可能是盗版软件的受害者”弹窗完全说反了，我十分肯定我是盗版软件的受益者……」',
+      ans: 2014, opts: [2010, 2014, 2019, 2025],
+      src: '2014-12-17 · 豆瓣广播',
+      clue: '全弯引号 + 句尾省略号（2014 年省略号密度冲上 13.25/千字历史最高峰）+ 干脆利落的冷吐槽。'
+    },
+    {
+      quote: '「这几天在研究网页设计，觉得这玩意本质上是平面设计——除去个别炫技的站点外，网页设计要关心的无非是如何漂亮高效地展示信息，这与一期传统杂志并无本质不同」',
+      ans: 2016, opts: [2011, 2016, 2020, 2024],
+      src: '2016-05-04 · 豆瓣广播',
+      clue: '「玩意」京味口语尚存 + 「本质上」高频爆发 + 破折号插入定义 + 平面与信息架构视角，正是 2016 工程与设计理性峰值年。'
+    },
+    {
+      quote: '「突然意识到，之所以我迟迟不愿把征友贴发出来，可能是我把这种东西当成了类似机器猫某个道具的输入参数。」',
+      ans: 2018, opts: [2012, 2015, 2018, 2023],
+      src: '2018-10-07 · 豆瓣广播',
+      clue: '「突然意识到 + 之所以…可能是…」剖析骨架 + 「机器猫道具输入参数」程序员隐喻，对应 2018 自我剖析与伴侣观密集推演期。'
+    },
+    {
+      quote: '「那个“完了，芭比Q了完了完了完了”的BGM本来巨SB，但是把它配在更加SB的各地封控视频上却莫名特别搭……用听觉的恶心来通感事件本身的恶心。」',
+      ans: 2022, opts: [2016, 2019, 2022, 2025],
+      src: '2022-06-02 · 站内日常想法',
+      clue: '标志性「雅俗急刹车」（巨 SB 撞上文学词「通感」）+ 新生物种词汇「封控」，2022 荒诞纪实年代铁证。'
+    },
+    {
+      quote: '「人类在不断练习后神经元会高度特化，进而让相关的反应变成下意识的本能，即由「僵尸系统」处理；将来的机器人可能也会自带一套微型光刻机，经过反复练习的任务就现烧一块芯片把它固化下来，将来再遇到时就直接交给它，不用占用主CPU……」',
+      ans: 2025, opts: [2014, 2018, 2021, 2025],
+      src: '2025-11-19 · 豆瓣广播',
+      clue: '100% 统一使用直角引号「」、零京味儿化音、零语气词、高密书面长复句叠加芯片/AI 思考，典型的 2025 文风形态。'
+    }
+  ];
+
+  let qIdx = 0, qScore = 0, qErr = 0, qAnswered = false;
+  const qShell = document.getElementById('quizShell');
+  function renderQuiz() {
+    if (qIdx >= QUIZ.length) {
+      const avgErr = (qErr / QUIZ.length).toFixed(1);
+      const rank = qScore >= 7 ? '首席文体法医' : (qScore >= 5 ? '资深语料考古员' : (qScore >= 3 ? '时空漫游观察者' : '建议重读一遍自己的博客'));
+      qShell.innerHTML = `
+        <h3 style="font-size:var(--text-h2);">测验完成：${qScore} / ${QUIZ.length} 题命中（${rank}）</h3>
+        <p class="muted">平均年份偏差 <strong>±${avgErr} 年</strong>。标点（弯引号 vs 直角引号）、颜文字、京味儿化音和句式密度，其实比题材本身更诚实地暴露着写作年份。</p>
+        <button type="button" class="quiz-cta" id="quizRestart">重新挑战</button>`;
+      document.getElementById('quizRestart').addEventListener('click', () => { qIdx = 0; qScore = 0; qErr = 0; qAnswered = false; renderQuiz(); });
+      return;
+    }
+    const item = QUIZ[qIdx];
+    qAnswered = false;
+    qShell.innerHTML = `
+      <div class="quiz-progress">
+        <span>第 <strong>${qIdx + 1} / ${QUIZ.length}</strong> 题</span>
+        <span>当前命中：<strong>${qScore}</strong> 题</span>
+      </div>
+      <blockquote class="quiz-quote">${item.quote}</blockquote>
+      <div class="quiz-options" id="quizOpts"></div>
+      <div id="quizFeedback"></div>`;
+    const optBox = document.getElementById('quizOpts');
+    item.opts.forEach(yr => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-opt num';
+      btn.textContent = yr + ' 年';
+      btn.addEventListener('click', () => {
+        if (qAnswered) return;
+        qAnswered = true;
+        const ok = yr === item.ans;
+        if (ok) qScore++;
+        qErr += Math.abs(yr - item.ans);
+        optBox.querySelectorAll('button').forEach((b, bi) => {
+          b.disabled = true;
+          if (item.opts[bi] === item.ans) b.classList.add('correct');
+          else if (item.opts[bi] === yr && !ok) b.classList.add('wrong');
+        });
+        document.getElementById('quizFeedback').innerHTML = `
+          <div class="callout ${ok ? 'sage' : ''} sm">
+            <strong>${ok ? '命中！' : '猜偏了（差 ' + Math.abs(yr - item.ans) + ' 年）。'}正解：${item.ans} 年</strong>（${item.src}）<br>
+            文体破案线索：${item.clue}
+          </div>
+          <button type="button" class="quiz-cta" id="quizNext">${qIdx === QUIZ.length - 1 ? '查看最终评级' : '下一题'}</button>`;
+        document.getElementById('quizNext').addEventListener('click', () => { qIdx++; renderQuiz(); });
+      });
+      optBox.appendChild(btn);
+    });
+  }
+  renderQuiz();
+
+  /* ---------- Interactive Shady Reveal ---------- */
   document.querySelectorAll('.shady').forEach(sp => {
     sp.addEventListener('click', () => sp.classList.toggle('revealed'));
     sp.addEventListener('keydown', e => {
