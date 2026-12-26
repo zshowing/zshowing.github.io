@@ -54,19 +54,6 @@
     return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   }
 
-  function syncGiscusTheme(theme) {
-    const iframe = document.querySelector('iframe.giscus-frame');
-    if (!iframe || !iframe.contentWindow) return;
-    try {
-      iframe.contentWindow.postMessage(
-        { giscus: { setConfig: { theme: theme === 'dark' ? 'noborder_dark' : 'light' } } },
-        'https://giscus.app'
-      );
-    } catch (e) {
-      // ignore cross-origin issues
-    }
-  }
-
   function syncButton(btn, theme) {
     if (!btn) return;
     const isDark = theme === 'dark';
@@ -103,7 +90,6 @@
     void root.offsetHeight;
 
     syncButton(document.getElementById('theme-toggle'), theme);
-    syncGiscusTheme(theme);
   }
 
   function resolveThemeFromState() {

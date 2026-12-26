@@ -261,6 +261,7 @@
 	{% endif %}
 	{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'photo_set' %}
 	<script src="/assets/js/post-likes.js?v={{ asset_v }}" defer></script>
+	<script src="/assets/js/comments-twikoo.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	<script src="/assets/js/site.js?v={{ asset_v }}" defer></script>
 	<!-- Google tag (gtag.js) - 首屏渲染后再静默挂载：不阻塞解析/首屏，同时兼顾快速跳转不漏统计；支持 ?notrack=1/0 排除站长自有设备 -->

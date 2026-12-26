@@ -20,7 +20,7 @@
   html.vt-detail-enter .post-series-container,
   html.vt-detail-enter .like-widget,
   html.vt-detail-enter .post-nav,
-  html.vt-detail-enter .giscus-wrapper,
+  html.vt-detail-enter .comments-wrapper,
   html.vt-detail-enter .footer,
   html.vt-detail-reveal .post > *,
   html.vt-detail-reveal .thought-content > :not(h1):not(.thought-month-group),
@@ -33,7 +33,7 @@
   html.vt-detail-reveal .post-series-container,
   html.vt-detail-reveal .like-widget,
   html.vt-detail-reveal .post-nav,
-  html.vt-detail-reveal .giscus-wrapper,
+  html.vt-detail-reveal .comments-wrapper,
   html.vt-detail-enter .post-meta-fade,
   html.vt-detail-reveal .post-meta-fade,
   html.vt-detail-reveal .footer {

@@ -4,7 +4,9 @@ _site/
 vendor/
 .env
 .vscode/
+.wrangler/
 workers/**/node_modules/
 workers/**/.wrangler/
+workers/**/.build/
 
 

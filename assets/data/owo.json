@@ -1,0 +1,553 @@
+{
+  "Blobcat": {
+    "type": "image",
+    "container": [
+      {
+        "text": "blobcat_aattentionreverse",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatattentionreverse.png\" alt=\"aattentionreverse\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_acry",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatcry.png\" alt=\"acry\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_adead",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatdead.png\" alt=\"adead\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_aheart",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatheart.png\" alt=\"aheart\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_aheartbroken",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatheartbroken.png\" alt=\"aheartbroken\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_apet",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatpet.png\" alt=\"apet\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_arainbow",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatrainbow.png\" alt=\"arainbow\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_areachrev",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatreachrev.png\" alt=\"areachrev\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_awave",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/ablobcatwave.png\" alt=\"awave\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_0_0",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcat0_0.png\" alt=\"0_0\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_alt",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatalt.png\" alt=\"alt\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_angry",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatangry.png\" alt=\"angry\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_blush",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatblush.png\" alt=\"blush\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_box",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatbox.png\" alt=\"box\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_caged",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatcaged.png\" alt=\"caged\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_coffee",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatcoffee.png\" alt=\"coffee\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_comftears",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatcomftears.png\" alt=\"comftears\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_comfy",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatcomfy.png\" alt=\"comfy\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_comfysweat",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatcomfysweat.png\" alt=\"comfysweat\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_cry",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatcry.png\" alt=\"cry\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_dead",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatdead.png\" alt=\"dead\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_died",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatdied.png\" alt=\"died\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_disturbed",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatdisturbed.png\" alt=\"disturbed\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_dizzy",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatdizzy.png\" alt=\"dizzy\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_drool",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatdrool.png\" alt=\"drool\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_facepalm",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatfacepalm.png\" alt=\"facepalm\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_fearful",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatfearful.png\" alt=\"fearful\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_fingerguns",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatfingerguns.png\" alt=\"fingerguns\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_fireeyes",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatfireeyes.png\" alt=\"fireeyes\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_flip",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatflip.png\" alt=\"flip\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_flower",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatflower.png\" alt=\"flower\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_gay",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatgay.png\" alt=\"gay\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_googlycry",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatgooglycry.png\" alt=\"googlycry\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_googlytrash",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatgooglytrash.png\" alt=\"googlytrash\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_headphones",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatheadphones.png\" alt=\"headphones\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_heart",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatheart.png\" alt=\"heart\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_heartpride",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatheartpride.png\" alt=\"heartpride\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_highfive",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcathighfive.png\" alt=\"highfive\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_kissheart",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatkissheart.png\" alt=\"kissheart\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_love",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatlove.png\" alt=\"love\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_melt",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatmelt.png\" alt=\"melt\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_meltthumb",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatmeltthumb.png\" alt=\"meltthumb\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_neutral",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatneutral.png\" alt=\"neutral\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_nomblobcat",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatnomblobcat.png\" alt=\"nomblobcat\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_notlikethis",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatnotlikethis.png\" alt=\"notlikethis\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_openmouth",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatopenmouth.png\" alt=\"openmouth\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_outage",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatoutage.png\" alt=\"outage\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_peek2",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatpeek2.png\" alt=\"peek2\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_peekaboo",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatpeekaboo.png\" alt=\"peekaboo\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_photo",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatphoto.png\" alt=\"photo\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_police",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatpolice.png\" alt=\"police\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_presentred",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatpresentred.png\" alt=\"presentred\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_read",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatread.png\" alt=\"read\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_sadreach",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatsadreach.png\" alt=\"sadreach\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_saitama",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatsaitama.png\" alt=\"saitama\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_scared",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatscared.png\" alt=\"scared\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_shocked",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatshocked.png\" alt=\"shocked\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_sipsweat",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatsipsweat.png\" alt=\"sipsweat\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_snapped",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatsnapped.png\" alt=\"snapped\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_snuggle",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatsnuggle.png\" alt=\"snuggle\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_think",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatthink.png\" alt=\"think\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_thinkingeyes",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatthinkingeyes.png\" alt=\"thinkingeyes\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_toot",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcattoot.png\" alt=\"toot\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_triumph",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcattriumph.png\" alt=\"triumph\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_umm",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatumm.png\" alt=\"umm\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_verified",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatverified.png\" alt=\"verified\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_yandere",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/blobcatyandere.png\" alt=\"yandere\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_comfynight",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/comfynight.png\" alt=\"comfynight\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_comfyslep",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/comfyslep.png\" alt=\"comfyslep\" loading=\"lazy\">"
+      },
+      {
+        "text": "blobcat_comfyuee",
+        "icon": "<img src=\"https://cdn.jsdelivr.net/gh/weekdaycare/twikoo-blobcat@d49b6a349813126686042c197de97466d3d514fc/blobs/comfyuee.png\" alt=\"comfyuee\" loading=\"lazy\">"
+      }
+    ]
+  },
+  "Emoji": {
+    "type": "emoji",
+    "container": [
+      {
+        "icon": "😂",
+        "text": ""
+      },
+      {
+        "icon": "😀",
+        "text": ""
+      },
+      {
+        "icon": "😅",
+        "text": ""
+      },
+      {
+        "icon": "😊",
+        "text": ""
+      },
+      {
+        "icon": "🙂",
+        "text": ""
+      },
+      {
+        "icon": "🙃",
+        "text": ""
+      },
+      {
+        "icon": "😌",
+        "text": ""
+      },
+      {
+        "icon": "😍",
+        "text": ""
+      },
+      {
+        "icon": "😘 ",
+        "text": ""
+      },
+      {
+        "icon": "😜",
+        "text": ""
+      },
+      {
+        "icon": "😝",
+        "text": ""
+      },
+      {
+        "icon": "😏",
+        "text": ""
+      },
+      {
+        "icon": "😒",
+        "text": ""
+      },
+      {
+        "icon": "🙄",
+        "text": ""
+      },
+      {
+        "icon": "😳 ",
+        "text": ""
+      },
+      {
+        "icon": "😡",
+        "text": ""
+      },
+      {
+        "icon": "😔",
+        "text": ""
+      },
+      {
+        "icon": "😫",
+        "text": ""
+      },
+      {
+        "icon": "😱",
+        "text": ""
+      },
+      {
+        "icon": "😭",
+        "text": ""
+      },
+      {
+        "icon": "💩",
+        "text": ""
+      },
+      {
+        "icon": "👻",
+        "text": ""
+      },
+      {
+        "icon": "🙌",
+        "text": ""
+      },
+      {
+        "icon": "🖕",
+        "text": ""
+      },
+      {
+        "icon": "👍",
+        "text": ""
+      },
+      {
+        "icon": "👫",
+        "text": ""
+      },
+      {
+        "icon": "👬",
+        "text": ""
+      },
+      {
+        "icon": "👭",
+        "text": ""
+      },
+      {
+        "icon": "🌚",
+        "text": ""
+      },
+      {
+        "icon": "🌝",
+        "text": ""
+      },
+      {
+        "icon": "🙈",
+        "text": ""
+      },
+      {
+        "icon": "💊",
+        "text": ""
+      },
+      {
+        "icon": "😶",
+        "text": ""
+      },
+      {
+        "icon": "🙏",
+        "text": ""
+      },
+      {
+        "icon": "🍦",
+        "text": ""
+      },
+      {
+        "icon": "🍉",
+        "text": ""
+      },
+      {
+        "icon": "😣",
+        "text": ""
+      }
+    ]
+  },
+  "颜文字": {
+    "type": "emoticon",
+    "container": [
+      {
+        "icon": "OωO",
+        "text": "Author: DIYgod"
+      },
+      {
+        "icon": "|´・ω・)ノ",
+        "text": "Hi"
+      },
+      {
+        "icon": "ヾ(≧∇≦*)ゝ",
+        "text": "开心"
+      },
+      {
+        "icon": "(☆ω☆)",
+        "text": "星星眼"
+      },
+      {
+        "icon": "（╯‵□′）╯︵┴─┴",
+        "text": "掀桌"
+      },
+      {
+        "icon": "￣﹃￣",
+        "text": "流口水"
+      },
+      {
+        "icon": "(/ω＼)",
+        "text": "捂脸"
+      },
+      {
+        "icon": "∠( ᐛ 」∠)＿",
+        "text": "给跪"
+      },
+      {
+        "icon": "(๑•̀ㅁ•́ฅ)",
+        "text": "Hi"
+      },
+      {
+        "icon": "→_→",
+        "text": "斜眼"
+      },
+      {
+        "icon": "୧(๑•̀⌄•́๑)૭",
+        "text": "加油"
+      },
+      {
+        "icon": "٩(ˊᗜˋ*)و",
+        "text": "有木有WiFi"
+      },
+      {
+        "icon": "(ノ°ο°)ノ",
+        "text": "前方高能预警"
+      },
+      {
+        "icon": "(´இ皿இ｀)",
+        "text": "我从未见过如此厚颜无耻之人"
+      },
+      {
+        "icon": "⌇●﹏●⌇",
+        "text": "吓死宝宝惹"
+      },
+      {
+        "icon": "(ฅ´ω`ฅ)",
+        "text": "已阅留爪"
+      },
+      {
+        "icon": "(╯°A°)╯︵○○○",
+        "text": "去吧大师球"
+      },
+      {
+        "icon": "φ(￣∇￣o)",
+        "text": "太萌惹"
+      },
+      {
+        "icon": "ヾ(´･ ･｀｡)ノ\"",
+        "text": "咦咦咦"
+      },
+      {
+        "icon": "( ง ᵒ̌皿ᵒ̌)ง⁼³₌₃",
+        "text": "气呼呼"
+      },
+      {
+        "icon": "(ó﹏ò｡)",
+        "text": "我受到了惊吓"
+      },
+      {
+        "icon": "Σ(っ °Д °;)っ",
+        "text": "什么鬼"
+      },
+      {
+        "icon": "( ,,´･ω･)ﾉ\"(´っω･｀｡)",
+        "text": "摸摸头"
+      },
+      {
+        "icon": "╮(╯▽╰)╭ ",
+        "text": "无奈"
+      },
+      {
+        "icon": "o(*////▽////*)q ",
+        "text": "脸红"
+      },
+      {
+        "icon": "＞﹏＜",
+        "text": ""
+      },
+      {
+        "icon": "( ๑´•ω•) \"(ㆆᴗㆆ)",
+        "text": ""
+      }
+    ]
+  }
+}

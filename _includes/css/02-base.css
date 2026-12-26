@@ -598,7 +598,7 @@ html.vt-detail-enter .post-tags,
 html.vt-detail-enter .post-series-container,
 html.vt-detail-enter .like-widget,
 html.vt-detail-enter .post-nav,
-html.vt-detail-enter .giscus-wrapper,
+html.vt-detail-enter .comments-wrapper,
 html.vt-detail-enter .footer {
   opacity: 0;
 }
@@ -613,7 +613,7 @@ html.vt-detail-reveal .post-tags,
 html.vt-detail-reveal .post-series-container,
 html.vt-detail-reveal .like-widget,
 html.vt-detail-reveal .post-nav,
-html.vt-detail-reveal .giscus-wrapper,
+html.vt-detail-reveal .comments-wrapper,
 html.vt-detail-reveal .footer {
   animation: vt-block-rise 0.48s cubic-bezier(0.165, 0.84, 0.44, 1) both;
 }
@@ -643,7 +643,7 @@ html.vt-detail-reveal .post-tags,
 html.vt-detail-reveal .post-series-container,
 html.vt-detail-reveal .like-widget,
 html.vt-detail-reveal .post-nav,
-html.vt-detail-reveal .giscus-wrapper,
+html.vt-detail-reveal .comments-wrapper,
 html.vt-detail-reveal .footer {
   animation-delay: 280ms;
 }

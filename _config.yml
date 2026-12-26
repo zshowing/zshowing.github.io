@@ -32,7 +32,12 @@ kramdown:
 title: Jon Showing
 description: "Jon Showing 的个人网站，记录摄影、日志、项目、日常想法与书影游。"
 social_image: /assets/projects/jonshowing-website.jpeg
-asset_version: "20261226ab"
+asset_version: "20261227h"
+twikoo:
+  env_id: "https://comment.jon.observer"
+  version: "2.0.22"
+  cdn: "https://cdn.jsdelivr.net/npm/twikoo@2.0.22/dist/twikoo.min.js"
+  fallback_cdn: "https://registry.npmmirror.com/twikoo/2.0.22/files/dist/twikoo.min.js"
 author:
   name: Jon Showing
   email: zshowing@gmail.com

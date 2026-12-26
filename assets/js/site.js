@@ -961,6 +961,9 @@ function reinitSpaPage(route) {
     if (typeof window.initPostLikes === 'function') {
       window.initPostLikes();
     }
+    if (typeof window.initTwikooComments === 'function') {
+      window.initTwikooComments();
+    }
   }
 
   if (route === 'thought-detail') {
@@ -970,6 +973,9 @@ function reinitSpaPage(route) {
     }
     if (typeof window.initPostLikes === 'function') {
       window.initPostLikes();
+    }
+    if (typeof window.initTwikooComments === 'function') {
+      window.initTwikooComments();
     }
   }
 
@@ -987,6 +993,9 @@ function reinitSpaPage(route) {
     if (typeof window.initPostLikes === 'function') {
       window.initPostLikes();
     }
+    if (typeof window.initTwikooComments === 'function') {
+      window.initTwikooComments();
+    }
   }
 
   if (route === 'project-list') {
@@ -1000,6 +1009,9 @@ function reinitSpaPage(route) {
     }
     if (typeof window.initPostLikes === 'function') {
       window.initPostLikes();
+    }
+    if (typeof window.initTwikooComments === 'function') {
+      window.initTwikooComments();
     }
   }
 

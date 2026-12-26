@@ -237,8 +237,8 @@
     const viewportH = Math.max(window.innerHeight || document.documentElement.clientHeight || 900, snapHeight || 0);
     const cutoffY = viewportH + 120;
     const selector = toRoute === 'photo-detail'
-      ? '.photo-set-header > *, .photo-set-toolbar, .photo-list .photo-frame, .like-widget, .photo-set-nav, .photo-set-return, .giscus-wrapper, .footer'
-      : '#main-content > h1, .project-detail-date, .project-content > *, .like-widget, .giscus-wrapper, .footer';
+      ? '.photo-set-header > *, .photo-set-toolbar, .photo-list .photo-frame, .like-widget, .photo-set-nav, .photo-set-return, .comments-wrapper, .footer'
+      : '#main-content > h1, .project-detail-date, .project-content > *, .like-widget, .comments-wrapper, .footer';
     const blocks = document.querySelectorAll(selector);
     const tagged = [];
     const MAX_SLOTS = 10;
@@ -650,7 +650,6 @@
     let currentPageKey = window.location.pathname + window.location.search;
     let activeTransition = null;
     let activeRevealTimer = 0;
-    let activeGiscusTimer = 0;
     let activePageCreaseEl = null;
     let activeTurnBlocksCleanup = null;
     let lastTurnSign = 0;
@@ -894,7 +893,8 @@
           ensureScript('/assets/js/image-slider.js' + q),
           ensureScript('/assets/js/content-media.js' + q),
           ensureScript('/assets/js/post-toc.js' + q),
-          ensureScript('/assets/js/post-likes.js' + q)
+          ensureScript('/assets/js/post-likes.js' + q),
+          ensureScript('/assets/js/comments-twikoo.js' + q)
         ]);
       }
       if (route === 'blog-list') {
@@ -911,7 +911,8 @@
         return Promise.all([
           ensureScript('/assets/js/image-slider.js' + q),
           ensureScript('/assets/js/content-media.js' + q),
-          ensureScript('/assets/js/post-likes.js' + q)
+          ensureScript('/assets/js/post-likes.js' + q),
+          ensureScript('/assets/js/comments-twikoo.js' + q)
         ]);
       }
       if (route === 'thought-list') {
@@ -923,14 +924,16 @@
       if (route === 'photo-detail') {
         return Promise.all([
           ensureScript('/assets/js/photo-lightbox.js' + q),
-          ensureScript('/assets/js/post-likes.js' + q)
+          ensureScript('/assets/js/post-likes.js' + q),
+          ensureScript('/assets/js/comments-twikoo.js' + q)
         ]);
       }
       if (route === 'project-detail') {
         return Promise.all([
           ensureScript('/assets/js/image-slider.js' + q),
           ensureScript('/assets/js/content-media.js' + q),
-          ensureScript('/assets/js/post-likes.js' + q)
+          ensureScript('/assets/js/post-likes.js' + q),
+          ensureScript('/assets/js/comments-twikoo.js' + q)
         ]);
       }
       return Promise.resolve();
@@ -989,36 +992,13 @@
       if (typeof window.destroyContentMedia === 'function') window.destroyContentMedia();
       if (typeof window.destroyAllSliders === 'function') window.destroyAllSliders();
       if (typeof window.destroyPostLikes === 'function') window.destroyPostLikes();
+      if (typeof window.destroyTwikooComments === 'function') window.destroyTwikooComments();
       if (typeof window.destroyPhotoSetPage === 'function') window.destroyPhotoSetPage();
       if (typeof window.destroyPhotoHeroCarousel === 'function') window.destroyPhotoHeroCarousel();
 
       if (typeof window.closeMenu === 'function') {
         window.closeMenu({ restoreFocus: false });
       }
-    }
-
-    function mountGiscusInPage() {
-      const wrapper = document.getElementById('giscus-wrapper');
-      if (!wrapper || wrapper.dataset.loaded === '1') return;
-      wrapper.dataset.loaded = '1';
-      const isDark = document.documentElement.dataset.theme === 'dark';
-      const script = document.createElement('script');
-      script.src = 'https://giscus.app/client.js';
-      script.setAttribute('data-repo', 'zshowing/zshowing.github.io');
-      script.setAttribute('data-repo-id', 'MDEwOlJlcG9zaXRvcnk2ODMxMDU3Mw==');
-      script.setAttribute('data-category', 'Announcements');
-      script.setAttribute('data-category-id', 'DIC_kwDOBBJWLc4CUkLK');
-      script.setAttribute('data-mapping', 'pathname');
-      script.setAttribute('data-strict', '0');
-      script.setAttribute('data-reactions-enabled', '0');
-      script.setAttribute('data-emit-metadata', '0');
-      script.setAttribute('data-input-position', 'top');
-      script.setAttribute('data-theme', isDark ? 'noborder_dark' : 'light');
-      script.setAttribute('data-lang', 'zh-CN');
-      script.setAttribute('data-loading', 'lazy');
-      script.crossOrigin = 'anonymous';
-      script.async = true;
-      wrapper.appendChild(script);
     }
 
     function syncHeadMetadata(newDoc) {
@@ -1212,11 +1192,9 @@
       const toRoute = targetInfo.route;
       const toPath = targetInfo.path;
       const targetUrl = targetInfo.url;
-      const hasGiscus = toRoute === 'post' || toRoute === 'thought-detail' || toRoute === 'photo-detail' || toRoute === 'project-detail';
 
       const rootEl = document.documentElement;
       clearTimeout(activeRevealTimer);
-      clearTimeout(activeGiscusTimer);
 
       if (!opts.isPopstate) {
         saveCurrentScrollState();
@@ -1254,7 +1232,7 @@
         return;
       }
 
-      // 剥离 newMain 内由路由器接管的样式标签（如 code.css）与内联 Giscus 脚本
+      // 剥离 newMain 内由路由器接管的样式标签（如 code.css）与内联脚本
       newMain.querySelectorAll('link[rel="stylesheet"], script').forEach((node) => node.remove());
 
       if (activeTransition) {
@@ -1406,7 +1384,6 @@
       if (skipTransition) {
         performSwap();
         inTracker.cleanup();
-        if (hasGiscus) mountGiscusInPage();
         trackVirtualPageView();
         return;
       }
@@ -1442,9 +1419,6 @@
           clearDetailRevealMarks();
         }
 
-        if (hasGiscus) {
-          activeGiscusTimer = setTimeout(mountGiscusInPage, isDetailEnter ? 380 : 80);
-        }
         trackVirtualPageView();
       };
 
@@ -1572,7 +1546,6 @@
 
     window.addEventListener('pagehide', () => {
       clearTimeout(activeRevealTimer);
-      clearTimeout(activeGiscusTimer);
       document.documentElement.classList.remove('vt-detail-enter', 'vt-detail-reveal');
       clearPhotoVtClasses(document.documentElement);
       clearDetailRevealMarks();

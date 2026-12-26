@@ -1,0 +1,27 @@
+{% assign tk = site.twikoo %}
+{% assign tk_env_id = tk.env_id | default: "https://comment.jon.observer" %}
+{% assign tk_cdn = tk.cdn | default: "https://cdn.jsdelivr.net/npm/twikoo@2.0.22/dist/twikoo.min.js" %}
+{% assign tk_fallback_cdn = tk.fallback_cdn | default: "https://registry.npmmirror.com/twikoo/2.0.22/files/dist/twikoo.min.js" %}
+{% if tk_env_id != "" %}
+<section
+  class="comments-wrapper twikoo-wrapper"
+  id="comments-wrapper"
+  aria-label="评论区"
+  data-twikoo-env-id="{{ tk_env_id | escape }}"
+  data-twikoo-path="{{ page.url | escape }}"
+  data-twikoo-lang="{{ page.lang | default: site.lang | default: 'zh-CN' | escape }}"
+  data-twikoo-cdn="{{ tk_cdn | escape }}"
+  data-twikoo-fallback-cdn="{{ tk_fallback_cdn | escape }}"
+>
+  <header class="comments-head">
+    <h2 class="comments-heading">留笺</h2>
+    <span class="comments-subhead" aria-hidden="true">NOTES &amp; REPLIES</span>
+  </header>
+  <div id="tcomment" class="twikoo-mount">
+    <p class="twikoo-placeholder" role="status">滚动至此加载评论…</p>
+  </div>
+  <noscript>
+    <p class="twikoo-placeholder">启用 JavaScript 后即可查看与发表评论。</p>
+  </noscript>
+</section>
+{% endif %}
