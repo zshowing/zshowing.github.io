@@ -136,7 +136,7 @@
         {%- assign is_month_first = false -%}
         {%- if m_label != active_month -%}
           {%- if active_month != "" -%}</div></section>{%- endif -%}
-<section class="thought-month-group" data-month="{{ m_label }}"><div class="thought-month-rail"><div class="thought-month-sticky" aria-hidden="true">{{ m_label }}</div></div><div class="thought-month-entries">
+<section class="thought-month-group" data-month="{{ m_label }}"><div class="thought-month-rail"><div class="thought-month-sticky" aria-hidden="true"><span class="thought-month-label">{{ m_label }}</span></div></div><div class="thought-month-entries">
           {%- assign active_month = m_label -%}
           {%- assign is_month_first = true -%}
         {%- endif -%}

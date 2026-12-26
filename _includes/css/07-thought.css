@@ -66,10 +66,14 @@
   --thought-date-size: 50px;
   --thought-date-ink: #aea89f;
   --thought-date-stop-stroke: 2.4px;
+  --thought-month-stuck-shift: -26px;
+  --thought-month-stuck-scale: 0.64;
+  --thought-month-stuck-opacity: 0.46;
 }
 
 html[data-theme="dark"] .thought-content {
   --thought-date-ink: #625d56;
+  --thought-month-stuck-opacity: 0.54;
 }
 
 .thought-content h1 {
@@ -133,6 +137,26 @@ html[data-theme="dark"] .thought-content {
   text-align: right;
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
+}
+
+/* 静止停在每月首日旁保持 50px 紧贴连读；一旦吸顶进入正文阅读态，自动左退、微缩、减淡，让出换行回扫区 */
+.thought-month-label {
+  display: inline-block;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: right top;
+  opacity: 1;
+  transition: transform 0.36s var(--ease-out-expo), opacity 0.28s ease;
+}
+
+.thought-month-sticky.is-stuck .thought-month-label {
+  transform: translate3d(var(--thought-month-stuck-shift), 4px, 0) scale(var(--thought-month-stuck-scale));
+  opacity: var(--thought-month-stuck-opacity);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thought-month-label {
+    transition: opacity 0.14s ease;
+  }
 }
 
 .thought-month-entries {
@@ -290,6 +314,8 @@ html[data-theme="dark"] .thought-date-stop {
   .thought-content {
     --thought-date-size: clamp(36px, 4.4vw, 46px);
     --thought-date-stop-stroke: 2.2px;
+    --thought-month-stuck-shift: -16px;
+    --thought-month-stuck-scale: 0.68;
   }
 
   .thought-month-group {

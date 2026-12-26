@@ -192,26 +192,15 @@
   color: var(--ink-subtle);
 }
 
-/* 宋版上粗下细双栏线 + 打字机数字 KPI 指标带 */
+/* 轻细线栏框 + 打字机数字 KPI 指标带 */
 .acgbm-kpi-strip {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 2px solid var(--rule-heavy);
+  border-top: 1px solid var(--border-default);
   border-bottom: 1px solid var(--border-default);
-  padding: 18px 0 14px;
+  padding: 16px 0 14px;
   gap: 12px 0;
-}
-
-.acgbm-kpi-strip::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background-color: var(--border-strong);
-  pointer-events: none;
 }
 
 .acgbm-kpi-item {
@@ -883,17 +872,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Top Pick（宋版文武线 · 朱圈目录：原生 details/summary + ::details-content 平滑展开） */
+/* Top Pick（朱圈目录：原生 details/summary + ::details-content 平滑展开） */
 .top-pick-category-heading {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin: 36px 0 8px;
+  margin: 56px 0 12px;
 }
 
 .top-pick-group {
-  margin: 22px 0 36px;
+  margin: 24px 0 44px;
   --top-pick-accent: var(--color-red);
+}
+
+.top-pick-category-heading + .top-pick-group {
+  margin-top: 16px;
 }
 
 .top-pick-group.is-book {
@@ -905,6 +898,7 @@
 }
 
 .top-pick-group.is-game {
+  margin-top: 56px;
   --top-pick-accent: var(--ink-game);
 }
 
@@ -932,30 +926,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 宋版上粗下细文武双线栏头 + 底部细收口 */
+/* 轻细线收口目录框 */
 .top-pick-list {
   position: relative;
   display: block;
-  padding-top: 3px;
-  border-top: 1.5px solid var(--rule-heavy);
+  border-top: 1px solid var(--border-default);
   border-bottom: 1px solid var(--border-default);
-}
-
-.top-pick-list::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 2px;
-  height: 1px;
-  background-color: var(--border-strong);
-  pointer-events: none;
-}
-
-@media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
-  .top-pick-list::before {
-    height: 0.5px;
-  }
 }
 
 .top-pick-item {
@@ -1599,30 +1575,12 @@ html[data-theme="dark"] .movie-view-btn[aria-pressed="true"] {
   scroll-margin-top: 24px;
 }
 
-/* FULL LIST 宋版文武双线筛选栏（呼应 TOP PICK 文武线 + 朱砂斜杠索引） */
+/* FULL LIST 细线筛选栏（朱砂斜杠索引） */
 .movie-filters {
   position: relative;
   margin: 16px 0 4px;
-  padding-top: 3px;
-  border-top: 1.5px solid var(--rule-heavy);
+  border-top: 1px solid var(--border-default);
   border-bottom: 1px solid var(--border-default);
-}
-
-.movie-filters::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 2px;
-  height: 1px;
-  background-color: var(--border-strong);
-  pointer-events: none;
-}
-
-@media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
-  .movie-filters::before {
-    height: 0.5px;
-  }
 }
 
 .movie-filter-row {

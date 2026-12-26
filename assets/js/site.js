@@ -931,6 +931,8 @@ function initHandwritingTitles() {
 }
 
 function reinitSpaPage(route) {
+  destroyThoughtMonthSticky();
+
   if (typeof window.hideLinkPreview === 'function') {
     window.hideLinkPreview();
   }
@@ -962,6 +964,7 @@ function reinitSpaPage(route) {
   }
 
   if (route === 'thought-detail') {
+    initThoughtMonthSticky();
     if (typeof window.fullScreenImages === 'function' && document.querySelector('.thought-content')) {
       window.fullScreenImages('.thought-content');
     }
@@ -1056,7 +1059,71 @@ function initSite() {
   }
 
   initShadyToggles();
+  initThoughtMonthSticky();
   initPhotoHeroCarousel();
+}
+
+let activeThoughtMonthDestroy = null;
+
+function destroyThoughtMonthSticky() {
+  if (typeof activeThoughtMonthDestroy === 'function') {
+    activeThoughtMonthDestroy();
+    activeThoughtMonthDestroy = null;
+  }
+}
+
+window.destroyThoughtMonthSticky = destroyThoughtMonthSticky;
+
+function initThoughtMonthSticky() {
+  destroyThoughtMonthSticky();
+  const groups = Array.from(document.querySelectorAll('.thought-month-group'));
+  if (!groups.length) return;
+
+  const items = [];
+  for (let i = 0; i < groups.length; i += 1) {
+    const sticky = groups[i].querySelector('.thought-month-sticky');
+    if (sticky) items.push({ group: groups[i], sticky, stuck: false });
+  }
+  if (!items.length) return;
+
+  let rafId = 0;
+  const mq = window.matchMedia('(min-width: 761px)');
+
+  const sync = () => {
+    rafId = 0;
+    const active = mq.matches;
+    for (let i = 0; i < items.length; i += 1) {
+      const it = items[i];
+      let next = false;
+      if (active) {
+        const top = it.group.getBoundingClientRect().top;
+        next = it.stuck ? (top <= 28) : (top < 22);
+      }
+      if (next !== it.stuck) {
+        it.stuck = next;
+        it.sticky.classList.toggle('is-stuck', next);
+      }
+    }
+  };
+
+  const schedule = () => {
+    if (!rafId) rafId = requestAnimationFrame(sync);
+  };
+
+  sync();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('pageshow', schedule);
+
+  activeThoughtMonthDestroy = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', schedule);
+    window.removeEventListener('pageshow', schedule);
+  };
 }
 
 let activePhotoHeroDestroy = null;
