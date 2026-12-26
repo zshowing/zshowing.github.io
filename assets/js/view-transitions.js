@@ -703,8 +703,8 @@
       const dxHalf = (vh / 2) * Math.tan(rad);
       const absDx = Math.abs(dxHalf);
 
-      const xMidStart = vw + absDx;
-      const xMidEnd = -absDx;
+      const xMidStart = vw + absDx + 80;
+      const xMidEnd = -absDx - 48;
       const xTop0 = (xMidStart - dxHalf).toFixed(1);
       const xBot0 = (xMidStart + dxHalf).toFixed(1);
       const xTop1 = (xMidEnd - dxHalf).toFixed(1);
@@ -1419,6 +1419,16 @@
 
       const vt = document.startViewTransition(performSwap);
       activeTransition = vt;
+
+      if (photoTurnMode) {
+        vt.ready.then(() => {
+          if (activePageCreaseEl && activeTransition === vt) {
+            activePageCreaseEl.classList.add(
+              photoTurnMode === 'turn-back' ? 'is-live-retiring-back' : 'is-live-retiring-forward'
+            );
+          }
+        }).catch(() => {});
+      }
 
       let revealed = false;
       const finishReveal = () => {

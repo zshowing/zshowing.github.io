@@ -326,6 +326,26 @@ html[data-theme="dark"] .vt-page-crease {
   );
 }
 
+/* 防止 Safari 在 View Transition 卸载伪元素与 vt.finished 微任务之间将真实 .vt-page-crease 渲染一帧到结束侧 */
+@keyframes vt-crease-live-retire {
+  0%, 86% {
+    opacity: 1;
+    visibility: visible;
+  }
+  96%, 100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.vt-page-crease.is-live-retiring-forward {
+  animation: vt-crease-live-retire 0.45s linear forwards;
+}
+
+.vt-page-crease.is-live-retiring-back {
+  animation: vt-crease-live-retire 0.41s linear forwards;
+}
+
 @keyframes vt-page-under-dim {
   from {
     transform: scale(1);
