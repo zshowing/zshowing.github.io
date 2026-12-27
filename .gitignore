@@ -5,6 +5,7 @@ vendor/
 .env
 .vscode/
 .wrangler/
+AGENTS.md
 workers/**/node_modules/
 workers/**/.wrangler/
 workers/**/.build/

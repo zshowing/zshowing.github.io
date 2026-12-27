@@ -17,7 +17,7 @@
     path = path.split('#')[0].split('?')[0];
     if (!path.startsWith('/')) path = '/' + path;
     path = path.replace(/\/index\.html$/i, '/');
-    if (path.length > 1 && !path.endsWith('/')) path += '/';
+    if (path.length > 1 && !path.endsWith('/') && !/\.html$/i.test(path)) path += '/';
     return path;
   }
 

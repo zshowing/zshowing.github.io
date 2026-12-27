@@ -351,7 +351,8 @@ html[data-theme="dark"] .site-search-dialog {
   background-color: var(--color-red-soft);
 }
 
-.site-search-badge.is-movie {
+.site-search-badge.is-movie,
+.site-search-badge.is-report {
   color: var(--badge-movie-ink);
   background-color: var(--badge-movie-bg);
 }

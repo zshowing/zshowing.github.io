@@ -19,6 +19,7 @@
     thought: '想法',
     project: '项目',
     photo: '摄影',
+    report: '报告',
     tag: '标签',
     book: '书',
     movie: '影',

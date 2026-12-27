@@ -33,4 +33,9 @@ layout: null
   </url>
     {% endunless %}
   {% endfor %}
+
+  <url>
+    <loc>{{ site.url }}/assets/html/writing-style-infographic.html</loc>
+    <lastmod>2026-12-26T20:08:00+08:00</lastmod>
+  </url>
 </urlset>

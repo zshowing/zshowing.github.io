@@ -6,9 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>七万条微信里的两年 · Shuo × meowty 聊天记录复盘</title>
+<script>(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light'){document.documentElement.dataset.theme=s;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/report-comments.css?v=20261228a">
 <style>
 :root{
   --bg:#eceff1; --panel:#f8f9f9; --panel2:#e2e8ea; --ink:#17212b; --muted:#5b6a74;
@@ -20,10 +22,16 @@
   :root{--target-size:44px}
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0e141b;--panel:#16202a;--panel2:#1d2a36;--ink:#e8edf0;--muted:#9fb0ba;--line:#2c3d4a;
+  :root:not([data-theme="light"]){--bg:#0e141b;--panel:#16202a;--panel2:#1d2a36;--ink:#e8edf0;--muted:#9fb0ba;--line:#2c3d4a;
   --her:#e97b8c;--her-soft:#3d2530;--him:#55b3c4;--him-soft:#17333d;--amber:#e0aa4e;--amber-soft:#382d18;
   --shadow:0 18px 45px rgba(0,0,0,.35)}
 }
+:root[data-theme="dark"]{--bg:#0e141b;--panel:#16202a;--panel2:#1d2a36;--ink:#e8edf0;--muted:#9fb0ba;--line:#2c3d4a;
+  --her:#e97b8c;--her-soft:#3d2530;--him:#55b3c4;--him-soft:#17333d;--amber:#e0aa4e;--amber-soft:#382d18;
+  --shadow:0 18px 45px rgba(0,0,0,.35)}
+.report-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.report-theme-btn{min-block-size:30px;min-inline-size:auto;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font-size:12px;line-height:1.2;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.report-theme-btn:hover{background:var(--panel2);color:var(--ink)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.78;
@@ -223,6 +231,10 @@ details p b{color:var(--ink)}
 </head>
 <body>
 <header class="hero"><div class="wrap">
+  <div class="report-topbar">
+    <a href="/" class="report-home-back" aria-label="返回 jon.observer 首页">← jon.observer</a>
+    <button type="button" class="report-theme-btn" id="themeToggle" aria-label="切换浅色或深色界面">切换深色</button>
+  </div>
   <div class="eyebrow">Shuo × meowty · 2019.01.20 — 2021.02.21 · 微信聊天记录与博客随笔复盘</div>
   <h1>七万条微信里的两年：<br>两个<span class="rose">很聊得来</span>的人，<br>是怎么<span class="amber">慢慢走散</span>的</h1>
   <p class="lede">2019 年 1 月到 2021 年 2 月，Shuo 和前任 meowty 断断续续谈了两年：年初相识热聊、春天闹僵冷却、夏天他辞职去日本独旅后两人复合，直到 2020 年底彻底走散。这页把两人留下的 <b>70,943 条微信聊天记录</b>，和 Shuo 同期公开发表的博客、碎碎念（thought）拼在一起看：两个原本很对胃口的人，一开始就带着不同的相处期待；2020 年下半年两人又<b>同时撞上工作崩盘</b>，而他的心理退缩其实<b>早在 9 月大吵之前就开始了</b>，只是因为下不了决心，一路硬撑到了次年 1 月。</p>
@@ -561,6 +573,30 @@ details p b{color:var(--ink)}
   <p>记录停在约咖啡厅见面的那个下午——至少在最后几次长谈里，两个人都足够坦诚，也给了彼此一面很清醒的镜子。</p>
 </div>
 
+<section class="report-comments-band" aria-label="评论区">
+  <section
+    class="comments-wrapper twikoo-wrapper"
+    id="comments-wrapper"
+    aria-label="评论区"
+    data-twikoo-env-id="https://comment.jon.observer"
+    data-twikoo-path="/assets/html/meowty-analyze.html"
+    data-twikoo-lang="zh-CN"
+    data-twikoo-cdn="https://cdn.jsdelivr.net/npm/twikoo@2.0.22/dist/twikoo.min.js"
+    data-twikoo-fallback-cdn="https://registry.npmmirror.com/twikoo/2.0.22/files/dist/twikoo.min.js"
+  >
+    <header class="comments-head">
+      <h2 class="comments-heading">留笺</h2>
+      <span class="comments-subhead" aria-hidden="true">NOTES &amp; REPLIES</span>
+    </header>
+    <div id="tcomment" class="twikoo-mount">
+      <p class="twikoo-placeholder" role="status">滚动至此加载评论…</p>
+    </div>
+    <noscript>
+      <p class="twikoo-placeholder">启用 JavaScript 后即可查看与发表评论。</p>
+    </noscript>
+  </section>
+</section>
+
 </main>
 <script>
 "use strict";
@@ -871,6 +907,38 @@ showOutlook(0);
     links.forEach(function(a){var sec=document.getElementById(a.getAttribute("href").slice(1));if(sec)io.observe(sec)});
   }
 })();
+(function(){
+  var btn=document.getElementById("themeToggle");
+  if(!btn)return;
+  var root=document.documentElement;
+  function systemTheme(){
+    return window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+  }
+  function currentTheme(){
+    var attr=root.getAttribute("data-theme");
+    return attr==="dark"||attr==="light"?attr:systemTheme();
+  }
+  function syncLabel(){
+    btn.textContent=currentTheme()==="dark"?"切回浅色":"切换深色";
+  }
+  btn.addEventListener("click",function(){
+    var next=currentTheme()==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{
+      if(next===systemTheme())localStorage.removeItem("theme");
+      else localStorage.setItem("theme",next);
+    }catch(e){}
+    syncLabel();
+  });
+  window.addEventListener("storage",function(e){
+    if(e.key!=="theme")return;
+    if(e.newValue==="dark"||e.newValue==="light")root.setAttribute("data-theme",e.newValue);
+    else root.removeAttribute("data-theme");
+    syncLabel();
+  });
+  syncLabel();
+})();
 </script>
+<script src="/assets/js/comments-twikoo.js?v=20261228a" defer></script>
 </body>
 </html>

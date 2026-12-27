@@ -6,9 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>六十二万字文体取证 · Jon (zshowing) 句法指纹与写作风格档案</title>
+<script>(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light'){document.documentElement.dataset.theme=s;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/report-comments.css?v=20261228a">
 <style>
 /* ==========================================================================
    Design Tokens: 日间暖纸 / 深夜暖炭（承袭站点明信片印书体系）
@@ -773,7 +775,11 @@ p {
 
 <header class="site-nav">
   <div class="wrap">
-    <a href="#top" class="brand">Jon · 六十二万字文体取证</a>
+    <div style="display:flex;align-items:baseline;gap:10px;min-width:0;">
+      <a href="/" class="report-home-back" aria-label="返回 jon.observer 首页">← jon.observer</a>
+      <span aria-hidden="true" style="opacity:.35;font-size:12px;">/</span>
+      <a href="#top" class="brand">六十二万字文体取证</a>
+    </div>
     <nav class="nav-links" aria-label="章节导航">
       <a href="#molting">文风褪皮</a>
       <a href="#syntax">句法指纹</a>
@@ -1389,6 +1395,32 @@ p {
       </div>
     </div>
   </section>
+
+  <section class="report-comments-band" aria-label="评论区">
+    <div class="wrap">
+      <section
+        class="comments-wrapper twikoo-wrapper"
+        id="comments-wrapper"
+        aria-label="评论区"
+        data-twikoo-env-id="https://comment.jon.observer"
+        data-twikoo-path="/assets/html/writing-style-infographic.html"
+        data-twikoo-lang="zh-CN"
+        data-twikoo-cdn="https://cdn.jsdelivr.net/npm/twikoo@2.0.22/dist/twikoo.min.js"
+        data-twikoo-fallback-cdn="https://registry.npmmirror.com/twikoo/2.0.22/files/dist/twikoo.min.js"
+      >
+        <header class="comments-head">
+          <h2 class="comments-heading">留笺</h2>
+          <span class="comments-subhead" aria-hidden="true">NOTES &amp; REPLIES</span>
+        </header>
+        <div id="tcomment" class="twikoo-mount">
+          <p class="twikoo-placeholder" role="status">滚动至此加载评论…</p>
+        </div>
+        <noscript>
+          <p class="twikoo-placeholder">启用 JavaScript 后即可查看与发表评论。</p>
+        </noscript>
+      </section>
+    </div>
+  </section>
 </main>
 
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
@@ -1534,14 +1566,31 @@ p {
   window.addEventListener('scroll', hideTip, { passive: true });
 
   const themeBtn = document.getElementById('themeBtn');
+  function getSystemTheme() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
   function getEffectiveTheme() {
     const attr = document.documentElement.getAttribute('data-theme');
-    return attr || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    return attr === 'dark' || attr === 'light' ? attr : getSystemTheme();
   }
   function syncThemeBtn() { themeBtn.textContent = getEffectiveTheme() === 'dark' ? '日间暖纸' : '深夜暖炭'; }
   syncThemeBtn();
   themeBtn.addEventListener('click', () => {
-    document.documentElement.setAttribute('data-theme', getEffectiveTheme() === 'dark' ? 'light' : 'dark');
+    const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      if (next === getSystemTheme()) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch (e) {}
+    syncThemeBtn();
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key !== 'theme') return;
+    if (e.newValue === 'dark' || e.newValue === 'light') {
+      document.documentElement.setAttribute('data-theme', e.newValue);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
     syncThemeBtn();
   });
 
@@ -2343,5 +2392,6 @@ p {
   });
 })();
 </script>
+<script src="/assets/js/comments-twikoo.js?v=20261228a" defer></script>
 </body>
 </html>

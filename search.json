@@ -28,6 +28,9 @@ layout: null
 {% endif %}
 {% if has_item %},{% endif %}{% assign has_item = true %}{"t":"photo","title":{{ photo_page.title | default: '' | strip_html | normalize_whitespace | jsonify }},"url":{{ photo_page.url | prepend: site.baseurl | jsonify }},"date":{{ photo_page.datedesc | default: '' | strip_html | normalize_whitespace | jsonify }},"meta":{{ photo_meta | jsonify }},"desc":{{ photo_page.description | default: '' | strip_html | normalize_whitespace | jsonify }},"body":{{ photo_page.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
 {% endfor %}
+{% if has_item %},{% endif %}{% assign has_item = true %}{"t":"report","title":"六十二万字文体取证 · 句法指纹与写作风格档案","url":"{{ site.baseurl }}/assets/html/writing-style-infographic.html","date":"2026-12","meta":"62.4 万字 · 语言学分析","desc":"基于 2005–2026 年 9,244 条、624,225 字纯原创语料的量化文体学与写作风格档案。","tags":["语言学","文体分析","信息图","AI"],"body":"四字成语偏好榜 第一情绪 诧异 莫名其妙 不可思议 匪夷所思 文风褪皮 京腔 书面体 句法指纹 面向对象 语域断崖 阅读回声实验 跨时空自我打脸 24小时生物钟 深夜哲学家 书影音游文化食谱 LZ77 信息熵 Google Antigravity"}
+,{"t":"report","title":"七万条微信之后 · 一段两年恋爱的聊天记录复盘","url":"{{ site.baseurl }}/assets/html/meowty-infographic.html","date":"2026-12","meta":"70,943 条 · 信息图","desc":"将 2019–2021 年 70,943 条微信记录与同期博客随笔拼在同一条时间线上的交互式关系信息图。","tags":["情感复盘","信息图","数据分析","AI"],"body":"Shuo meowty 七万条微信 恋爱 聊天记录 复盘 笑声比例 哈哈 表情包 沉默6小时谁先开口 提问密度 工作崩盘 东极岛 9·27 灵魂伴侣 亲密关系 记忆与原文对照"}
+,{"t":"report","title":"七万条微信里的两年 · Shuo × meowty 聊天记录复盘","url":"{{ site.baseurl }}/assets/html/meowty-analyze.html","date":"2026-12","meta":"70,943 条 · 深度报告","desc":"按每千条消息换算的完整关系数据剖析：两年时间线、两种相处方式、工作崩盘与七点反思。","tags":["情感复盘","数据分析","AI"],"body":"Shuo meowty 七万条微信 错位是底子 双人倦怠 抽离与沉默 原生家庭 599天 16秒 睡前聊天 记忆与原文对照 七点反思"}
 ],"tags":[
 {% assign has_tag = false %}
 {% for tag in site.tags %}

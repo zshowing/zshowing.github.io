@@ -1,0 +1,187 @@
+---
+---
+{%- capture css_raw -%}
+/* ==========================================================================
+   Standalone Report Chrome & Scoped Twikoo 2.0 Comments
+   ========================================================================== */
+
+.report-home-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'American Typewriter', 'Solway', 'Lato', "PingFang SC", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.78;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.16s ease, color 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.report-home-back:hover {
+  opacity: 1;
+  color: #d24936;
+  transform: translateX(-1.5px);
+}
+
+html[data-theme="dark"] .report-home-back:hover {
+  color: #e06452;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .report-home-back:hover {
+    color: #e06452;
+  }
+}
+
+.report-comments-band {
+  padding: 20px 0 64px;
+}
+
+/* 仅向 #comments-wrapper 注入主站语义 Token，绝不污染独立报告页的 :root 变量 */
+#comments-wrapper {
+  --bg-page: #f3f3f3;
+  --bg-surface: #faf9f7;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-subtle: #f5f3ef;
+  --bg-surface-muted: #f0ece4;
+  --bg-surface-hover: rgba(26, 22, 17, 0.04);
+  --bg-frosted: rgba(252, 251, 248, 0.96);
+  --text-color: #333;
+  --ink-strong: #1f1d1a;
+  --ink-heading: #2b2926;
+  --ink-secondary: #555;
+  --ink-muted: #77726a;
+  --ink-subtle: #8f8980;
+  --ink-faint: #a6a098;
+  --blockquote-color: #666;
+  --link-color: #555;
+  --link-hover-color: #222;
+  --border-hairline: rgba(26, 22, 17, 0.08);
+  --border-subtle: #e6e2da;
+  --border-default: #dcd8d0;
+  --border-strong: #c8c3ba;
+  --code-bg: rgba(0, 0, 0, 0.05);
+  --code-ink: inherit;
+  --color-red: rgb(210, 73, 54);
+  --color-red-soft: rgba(210, 73, 54, 0.1);
+  --color-red-border: rgba(210, 73, 54, 0.32);
+  --font-serif: "Clear Han Serif", 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', serif;
+  --font-ui: 'Lato', "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-typewriter: 'American Typewriter', 'Solway', 'Lato', serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-paper-subtle:
+    0 0 0 1px rgba(26, 22, 17, 0.045),
+    1px 1.5px 2px rgba(26, 22, 17, 0.08),
+    3px 5px 12px -2px rgba(26, 22, 17, 0.08);
+  --shadow-paper:
+    0 0 0 1px rgba(26, 22, 17, 0.05),
+    1px 1.5px 2px rgba(26, 22, 17, 0.16),
+    3px 5px 9px -1px rgba(26, 22, 17, 0.15),
+    7px 11px 24px -6px rgba(26, 22, 17, 0.13);
+  --shadow-float:
+    0 0 0 1px rgba(26, 22, 17, 0.06),
+    1px 3px 6px rgba(26, 22, 17, 0.10),
+    3px 8px 18px -4px rgba(26, 22, 17, 0.11);
+}
+
+html[data-theme="dark"] #comments-wrapper {
+  --bg-page: #191817;
+  --bg-surface: #22201e;
+  --bg-surface-elevated: #282623;
+  --bg-surface-subtle: #252320;
+  --bg-surface-muted: #2c2926;
+  --bg-surface-hover: rgba(255, 255, 255, 0.05);
+  --bg-frosted: rgba(34, 32, 30, 0.95);
+  --text-color: #d8d4cc;
+  --ink-strong: #f0ece4;
+  --ink-heading: #ece8e0;
+  --ink-secondary: #b9b4ac;
+  --ink-muted: #9a958d;
+  --ink-subtle: #827d75;
+  --ink-faint: #6c6760;
+  --blockquote-color: #9e9990;
+  --link-color: #bbb5ab;
+  --link-hover-color: #f0ece4;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: #2e2c29;
+  --border-default: #3a3733;
+  --border-strong: #4b4742;
+  --code-bg: #262422;
+  --code-ink: #e2c5a8;
+  --color-red: #e06452;
+  --color-red-soft: rgba(224, 100, 82, 0.16);
+  --color-red-border: rgba(224, 100, 82, 0.42);
+  --shadow-paper-subtle:
+    1px 1.5px 2px rgba(0, 0, 0, 0.42),
+    3px 6px 14px -2px rgba(0, 0, 0, 0.40);
+  --shadow-paper:
+    1px 2px 3px rgba(0, 0, 0, 0.56),
+    4px 7px 14px -2px rgba(0, 0, 0, 0.50),
+    9px 15px 32px -6px rgba(0, 0, 0, 0.54);
+  --shadow-float:
+    1px 3px 6px rgba(0, 0, 0, 0.44),
+    4px 9px 20px -4px rgba(0, 0, 0, 0.52);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #comments-wrapper {
+    --bg-page: #191817;
+    --bg-surface: #22201e;
+    --bg-surface-elevated: #282623;
+    --bg-surface-subtle: #252320;
+    --bg-surface-muted: #2c2926;
+    --bg-surface-hover: rgba(255, 255, 255, 0.05);
+    --bg-frosted: rgba(34, 32, 30, 0.95);
+    --text-color: #d8d4cc;
+    --ink-strong: #f0ece4;
+    --ink-heading: #ece8e0;
+    --ink-secondary: #b9b4ac;
+    --ink-muted: #9a958d;
+    --ink-subtle: #827d75;
+    --ink-faint: #6c6760;
+    --blockquote-color: #9e9990;
+    --link-color: #bbb5ab;
+    --link-hover-color: #f0ece4;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-subtle: #2e2c29;
+    --border-default: #3a3733;
+    --border-strong: #4b4742;
+    --code-bg: #262422;
+    --code-ink: #e2c5a8;
+    --color-red: #e06452;
+    --color-red-soft: rgba(224, 100, 82, 0.16);
+    --color-red-border: rgba(224, 100, 82, 0.42);
+    --shadow-paper-subtle:
+      1px 1.5px 2px rgba(0, 0, 0, 0.42),
+      3px 6px 14px -2px rgba(0, 0, 0, 0.40);
+    --shadow-paper:
+      1px 2px 3px rgba(0, 0, 0, 0.56),
+      4px 7px 14px -2px rgba(0, 0, 0, 0.50),
+      9px 15px 32px -6px rgba(0, 0, 0, 0.54);
+    --shadow-float:
+      1px 3px 6px rgba(0, 0, 0, 0.44),
+      4px 9px 20px -4px rgba(0, 0, 0, 0.52);
+  }
+}
+
+/* 防止部分独立报告页的全局 button/p 规则影响评论内部控件 */
+#comments-wrapper button {
+  min-block-size: auto;
+  min-inline-size: auto;
+}
+
+#comments-wrapper p {
+  text-wrap: normal;
+}
+
+{% include css/part-likes.css %}
+{%- endcapture -%}
+{%- include minify-css.liquid css=css_raw -%}

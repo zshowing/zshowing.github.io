@@ -6,9 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>七万条微信之后 · 一段两年恋爱的聊天记录复盘</title>
+<script>(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light'){document.documentElement.dataset.theme=s;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/report-comments.css?v=20261228a">
 <style>
 :root{
   --paper:#f5f1e8;
@@ -423,7 +425,11 @@ details.colophon a{color:var(--him);font-weight:500}
 
 <div class="dateline">
   <div class="wrap">
-    <span>聊天记录与随笔复盘 · Shuo × meowty · 2019.01.20 — 2021.02.21 · 共 70,943 条消息</span>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <a href="/" class="report-home-back" aria-label="返回 jon.observer 首页">← jon.observer</a>
+      <span aria-hidden="true" style="opacity:.4">|</span>
+      <span>聊天记录与随笔复盘 · Shuo × meowty · 2019.01.20 — 2021.02.21 · 共 70,943 条消息</span>
+    </div>
     <button class="theme-btn" id="themeToggle" type="button" aria-label="切换浅色或深色界面">切换深色</button>
   </div>
 </div>
@@ -829,25 +835,63 @@ details.colophon a{color:var(--him);font-weight:500}
       </ul>
     </div>
   </details>
+
+  <section class="report-comments-band" aria-label="评论区">
+    <section
+      class="comments-wrapper twikoo-wrapper"
+      id="comments-wrapper"
+      aria-label="评论区"
+      data-twikoo-env-id="https://comment.jon.observer"
+      data-twikoo-path="/assets/html/meowty-infographic.html"
+      data-twikoo-lang="zh-CN"
+      data-twikoo-cdn="https://cdn.jsdelivr.net/npm/twikoo@2.0.22/dist/twikoo.min.js"
+      data-twikoo-fallback-cdn="https://registry.npmmirror.com/twikoo/2.0.22/files/dist/twikoo.min.js"
+    >
+      <header class="comments-head">
+        <h2 class="comments-heading">留笺</h2>
+        <span class="comments-subhead" aria-hidden="true">NOTES &amp; REPLIES</span>
+      </header>
+      <div id="tcomment" class="twikoo-mount">
+        <p class="twikoo-placeholder" role="status">滚动至此加载评论…</p>
+      </div>
+      <noscript>
+        <p class="twikoo-placeholder">启用 JavaScript 后即可查看与发表评论。</p>
+      </noscript>
+    </section>
+  </section>
 </main>
 
 <script>
 "use strict";
 
-/* ---- 主题切换（遵循系统偏好并允许手动覆盖） ---- */
+/* ---- 主题切换（与主站 localStorage 'theme' 联动，并允许跟随系统） ---- */
 (function(){
   var btn = document.getElementById("themeToggle");
   var root = document.documentElement;
+  function systemTheme(){
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
   function currentTheme(){
     var attr = root.getAttribute("data-theme");
-    if(attr) return attr;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if(attr === "dark" || attr === "light") return attr;
+    return systemTheme();
   }
   function syncLabel(){
     btn.textContent = currentTheme() === "dark" ? "切回浅色" : "切换深色";
   }
   btn.addEventListener("click", function(){
-    root.setAttribute("data-theme", currentTheme() === "dark" ? "light" : "dark");
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try {
+      if(next === systemTheme()) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
+    } catch(e){}
+    syncLabel();
+  });
+  window.addEventListener("storage", function(e){
+    if(e.key !== "theme") return;
+    if(e.newValue === "dark" || e.newValue === "light") root.setAttribute("data-theme", e.newValue);
+    else root.removeAttribute("data-theme");
     syncLabel();
   });
   syncLabel();
@@ -1527,5 +1571,6 @@ function fmt(n){ return n.toLocaleString("zh-CN"); }
   }
 })();
 </script>
+<script src="/assets/js/comments-twikoo.js?v=20261228a" defer></script>
 </body>
 </html>
