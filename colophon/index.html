@@ -40,20 +40,20 @@ description: jon.observer 的设计说明与技术档案：轻拟物与纸质隐
 
   <section class="colophon-section" aria-labelledby="colophon-skeuo">
     <h2 id="colophon-skeuo" class="colophon-sec-title"><span class="colophon-sec-num">01</span>拟物、纸质与宋版书细节</h2>
-    <p>站点视觉体系以克制的<strong>轻拟物、实体明信片与宋版书装帧隐喻</strong>为主线，避免高饱和渐变或重度立体拟物，通过纸色、相纸边距、宋版文武双线、斜侧光投影与手写笔迹建立实体阅读物的触感。</p>
-    <p>首页与日志列表顶部置有<strong>明信片正面轮播相框</strong>，采用白色卡纸边框、斜侧光投影、照片角落手写问候语及拍摄地点与器材落款；日常想法列表顶部则翻转为<strong>明信片背面</strong>（邮票、邮戳与碎片摘录），灵感皆源于实体明信片。同类纸面装裱亦延伸至项目页的相纸边框（附底部年份 <code>©</code> 落款）、摄影页的画册/印样双视图与翻页折痕转场（Editorial Page Turn）、ACGBM 顶部的<strong>活页档案卡</strong>与内抽副卡，以及深夜模式下叠加 SVG 纸纤维噪点的<strong>暗棉纸底框</strong>。</p>
-    <p>宋版书籍与手工细节贯穿各阅读场景：上粗下细的<strong>宋版文武双线</strong>统一运用于日志吸顶书眉、ACGBM 活页档案卡与朱圈目录；日常想法详情页采用左上吸顶月份配宋体大字日期与空心朱砂圆圈；正文配图遵循「油墨落纸」平面秩序与 Monocle 朱砂侧线图注，辅以雕版引号引录段、菱花三点分隔符、乐谱式双竖条句末休止符、可揭晓的<span class="shady" tabindex="0">黑幕涂黑</span>与<span class="emline">朱砂底线强调</span>；<a href="{{ site.baseurl }}/404/">404 页面</a>则以手绘漫画对话气泡呈现。</p>
+    <p>站点视觉体系以克制的<strong>轻拟物、实体明信片与宋版书装帧隐喻</strong>为主线，避免高饱和渐变或重度立体拟物，通过纸色、相纸边距、活页纸脊、斜侧光投影与手写笔迹建立实体阅读物的触感。</p>
+    <p>首页与日志列表顶部置有<strong>明信片正面轮播相框</strong>，采用白色卡纸边框、斜侧光投影、照片角落手写问候语及拍摄地点与器材落款；日常想法列表顶部则翻转为<strong>明信片背面</strong>（邮票、邮戳与碎片摘录），灵感皆源于实体明信片。同类纸面装裱亦延伸至首页的双联<strong>专题报告图版标本卡</strong>、移动端窄屏的<strong>浮出纸片索引导航卡</strong>、项目页的相纸边框（附底部年份 <code>©</code> 落款）、摄影页的画册/印样双视图与翻页折痕转场（Editorial Page Turn）、ACGBM 顶部的<strong>活页档案卡</strong>与点击浮起聚焦的 <strong>TOP PICK 活页展开卡</strong>、评论区的信笺输入框与无头像活页卡片（博主留言缀以左侧朱砂书脊），以及深夜模式下叠加 SVG 纸纤维噪点的<strong>暗棉纸底框</strong>。</p>
+    <p>宋版书籍与手工细节贯穿各阅读场景：日志列表吸顶书眉采用左右渐淡细线（在支持 HDR 的屏幕上辅以克制的微高光线）并配宋版文武眉线目录速跳浮层；日常想法详情页采用滚动自动收缩退让的左上吸顶月份配宋体大字日期与空心朱砂圆圈；正文配图遵循「油墨落纸」平面秩序与 Monocle 朱砂侧线图注，辅以雕版引号引录段、菱花三点分隔符、乐谱式双竖条句末休止符、可揭晓的<span class="shady" tabindex="0">黑幕涂黑</span>与<span class="emline">朱砂底线强调</span>；页脚收敛全站实时统计与悬停显色的社交图标栏；<a href="{{ site.baseurl }}/404/">404 页面</a>则以手绘漫画对话气泡呈现。</p>
   </section>
 
   <section class="colophon-section" aria-labelledby="colophon-color">
     <h2 id="colophon-color" class="colophon-sec-title"><span class="colophon-sec-num">02</span>色彩语法：暖纸、暖炭与朱砂红</h2>
     <p>全站采用单一强调色体系：以低饱和暖灰纸面作底，将视觉焦点统一收束至<strong>朱砂红</strong>（sRGB 基准 <code>#D24936</code> / 深夜 <code>#E06452</code>；在支持 Display-P3 的广色域屏幕上通过 <code>oklch()</code> 渐进微调为更接近实体印泥的温润朱砂）。</p>
-    <p>以朱砂红为核心，全站建立了一套统一的<strong>标点与层级符号系统</strong>：正文 <code>H2</code> 至 <code>H5</code> 依次前缀由粗至细递减的四级竖块 <code>▌ ▍ ▎ ▏</code>；篇首提要、手写题图、项目类型与列表切换使用斜杠 <code>/ … /</code>；日常想法日期与书影游 TOP PICK 目录以空心/实心朱砂圆圈 <code>○ ●</code> 标记开合与节律；书影游标记日期前缀三角 <code>▸</code>，文末缀以双竖条休止符；列表悬停浮现微箭头 <code>→</code>；标签云按文章数量以同一红系连续映射字号与透明度；文本划选（<code>::selection</code>）、阅读进度条、搜索命中高亮与点赞反馈均归入此色系。</p>
+    <p>以朱砂红为核心，全站建立了一套统一的<strong>标点与层级符号系统</strong>：正文 <code>H2</code> 至 <code>H5</code> 依次前缀由粗至细递减的四级竖块 <code>▌ ▍ ▎ ▏</code>；篇首提要、手写题图、项目类型与列表切换使用斜杠 <code>/ … /</code>；日常想法日期与日志速跳目录以空心/实心朱砂圆圈 <code>○ ●</code> 标记节律，书影游 TOP PICK 与博主评论则以左侧朱砂书脊标示展开与身份；书影游标记日期前缀三角 <code>▸</code>，文末缀以双竖条休止符；列表悬停浮现微箭头 <code>→</code>；标签云按文章数量以同一红系连续映射字号与透明度；文本划选（<code>::selection</code>）、阅读进度条、搜索命中高亮与点赞反馈均归入此色系。</p>
 
     <div class="colophon-red-grammar" aria-label="站点红色视觉符号示例">
       <span class="colophon-rg-chip"><span class="colophon-rg-mark">▌▍▎▏</span> 四级标题竖块</span>
       <span class="colophon-rg-chip"><span class="colophon-rg-mark">/</span> 题图与提要斜杠 <span class="colophon-rg-mark">/</span></span>
-      <span class="colophon-rg-chip"><span class="colophon-rg-mark">○ ●</span> 日圈与朱圈目录</span>
+      <span class="colophon-rg-chip"><span class="colophon-rg-mark">○ ●</span> 日圈与目录朱点</span>
       <span class="colophon-rg-chip"><span class="colophon-rg-mark">▸</span> 书影游标记三角</span>
       <span class="colophon-rg-chip"><span class="colophon-rg-mark">→</span> 悬停引导微箭头</span>
       <span class="colophon-rg-chip"><span class="emline">朱砂底线强调</span></span>
@@ -140,7 +140,7 @@ description: jon.observer 的设计说明与技术档案：轻拟物与纸质隐
 
   <section class="colophon-section" aria-labelledby="colophon-archive">
     <h2 id="colophon-archive" class="colophon-sec-title"><span class="colophon-sec-num">04</span>栏目结构与站内统计</h2>
-    <p>全站依据内容体裁与更新频次划分为六个栏目，底层以纯静态 Markdown / CSV / JSON 构建并托管于 GitHub Pages，域名与媒体存储基于自己所拥有的 Cloudflare DNS / R2，点赞计数及threads读取由 Cloudflare Workers + KV 驱动，评论由 Giscus 承载，兼顾长期可维护性与无框架低依赖。</p>
+    <p>全站依据内容体裁与更新频次划分为六个栏目，底层以纯静态 Markdown / CSV / JSON 构建并托管于 GitHub Pages，域名与媒体存储基于自己所拥有的 Cloudflare DNS / R2；点赞计数与 Threads 动态读取由 Cloudflare Workers + KV 驱动，评论系统采用自托管 Twikoo 2.0（Cloudflare Workers + D1 + Turnstile 防护，接入 Resend 邮件通知与自托管 Blobcat 表情包，前端按需懒加载），兼顾长期可维护性、首屏性能与无框架低依赖。</p>
 
     <div class="colophon-metrics">
       <a class="colophon-metric" href="{{ site.baseurl }}/blog/">
