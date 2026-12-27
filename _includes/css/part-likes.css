@@ -161,8 +161,6 @@
   max-width: 700px;
   margin: 40px auto 0;
   padding-top: 8px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 380px;
 }
 
 #comments-wrapper,
@@ -526,14 +524,20 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-float);
-  overflow: hidden;
-  z-index: 1000;
+  overflow: visible;
+  z-index: 2100;
 }
 
 #comments-wrapper .twikoo .OwO .OwO-body .OwO-items {
-  max-height: 228px;
-  padding: 10px 8px 10px 10px;
+  max-height: 220px !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 8px 12px 10px;
   margin: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 #comments-wrapper .twikoo .OwO .OwO-body .OwO-items .OwO-item {

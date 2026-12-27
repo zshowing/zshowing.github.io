@@ -1,5 +1,343 @@
 /* ==========================================================================
-   07a · Home Pulse（首页最近更新双栏 + Threads 想法）
+   07a · Home Reports（首页专题报告双联图版标本卡）
+   ========================================================================== */
+
+.home-reports {
+  margin: 18px 0 56px;
+  padding: 0;
+}
+
+.home-reports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.main-text .home-report-card {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 17px 13px;
+  border: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  box-shadow: var(--paper-bevel), var(--shadow-paper-subtle);
+  color: var(--text-color);
+  text-decoration: none;
+  transition:
+    transform 0.24s var(--ease-out-expo),
+    border-color 0.2s ease,
+    box-shadow 0.24s var(--ease-out-expo),
+    background-color 0.2s ease;
+}
+
+.main-text .home-report-card::before,
+.main-text .home-report-card::after {
+  content: none;
+}
+
+.main-text .home-report-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-red-border);
+  border-bottom-color: var(--color-red-border);
+  background: var(--bg-surface-elevated);
+  box-shadow: var(--paper-bevel), var(--shadow-paper);
+  color: var(--text-color);
+}
+
+.main-text .home-report-card:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.home-report-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-subtle);
+}
+
+.home-report-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.home-report-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.home-report-dot.is-red {
+  background-color: var(--color-red);
+}
+
+.home-report-dot.is-blue {
+  background-color: var(--ink-movie);
+}
+
+.home-report-span {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.home-report-title {
+  margin-bottom: 12px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-strong);
+  transition: color 0.18s ease;
+}
+
+.main-text .home-report-card:hover .home-report-title {
+  color: var(--color-red);
+}
+
+.home-report-viz {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 左卡：四字成语微缩横条图 */
+.home-report-bars {
+  gap: 5px;
+}
+
+.hr-bar-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.hr-bar-label {
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.hr-bar-label.is-lead {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.hr-bar-track {
+  display: block;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--bg-surface-muted);
+  overflow: hidden;
+}
+
+.hr-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.hr-bar-fill.is-red {
+  background: var(--color-red);
+}
+
+.hr-bar-fill.is-blue {
+  background: var(--ink-movie);
+  opacity: 0.78;
+}
+
+.hr-bar-fill.is-muted {
+  background: var(--ink-subtle);
+  opacity: 0.58;
+}
+
+.hr-bar-val {
+  text-align: right;
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.hr-bar-val.is-lead {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+/* 右卡：笑声与表情包衰减微缩折线图 */
+.home-report-chart {
+  gap: 6px;
+}
+
+.hr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--ink-subtle);
+}
+
+.hr-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hr-leg-line {
+  display: inline-block;
+  width: 11px;
+  height: 0;
+  border-top: 2px solid currentColor;
+}
+
+.hr-leg-line.is-red {
+  border-top-color: var(--color-red);
+}
+
+.hr-leg-line.is-blue {
+  border-top-color: var(--ink-movie);
+}
+
+.hr-leg-line.is-game {
+  border-top-color: var(--ink-game);
+}
+
+.hr-leg-line.is-dash {
+  border-top-style: dashed;
+}
+
+.hr-spark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hr-spark-zone {
+  fill: var(--color-red);
+  fill-opacity: 0.065;
+}
+
+.hr-spark-grid {
+  stroke: var(--border-hairline);
+  stroke-width: 1;
+}
+
+.hr-spark-axis {
+  stroke: var(--border-default);
+  stroke-width: 1;
+}
+
+.hr-spark-mark {
+  stroke: var(--color-red);
+  stroke-opacity: 0.48;
+  stroke-width: 1;
+  stroke-dasharray: 2.5 2.5;
+}
+
+.hr-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hr-line.is-red {
+  stroke: var(--color-red);
+  stroke-width: 1.85;
+}
+
+.hr-line.is-blue {
+  stroke: var(--ink-movie);
+  stroke-width: 1.85;
+}
+
+.hr-line.is-game {
+  stroke: var(--ink-game);
+  stroke-width: 1.45;
+  stroke-dasharray: 3.5 2.5;
+}
+
+.hr-dot.is-blue {
+  fill: var(--ink-movie);
+}
+
+.hr-spark-tick {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 8.5px;
+  fill: var(--ink-faint);
+}
+
+.hr-spark-tick.is-accent {
+  fill: var(--color-red);
+  opacity: 0.85;
+}
+
+/* 底部摘要栏 */
+.home-report-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-hairline);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-subtle);
+}
+
+.home-report-meta {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-report-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: color 0.16s ease;
+}
+
+.home-report-arrow {
+  display: inline-block;
+  font-family: 'Lato', sans-serif;
+  transition: transform 0.18s var(--ease-out-expo), color 0.16s ease;
+}
+
+.main-text .home-report-card:hover .home-report-cta {
+  color: var(--color-red);
+}
+
+.main-text .home-report-card:hover .home-report-arrow {
+  transform: translateX(2.5px);
+}
+
+/* ==========================================================================
+   07b · Home Pulse（首页最近更新双栏 + Threads 想法）
    ========================================================================== */
 
 .home-pulse {
@@ -266,6 +604,15 @@ p + .home-pulse {
 }
 
 @media only screen and (max-width: 680px) {
+  .home-reports {
+    margin: 16px 0 44px;
+  }
+
+  .home-reports-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
   .home-pulse-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
