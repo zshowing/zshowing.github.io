@@ -253,9 +253,10 @@ async function syncThreads(env) {
     existingCache = null;
   }
 
-  let username = (typeof env.THREADS_USERNAME === 'string' && env.THREADS_USERNAME.trim())
+  const configuredUsername = typeof env.THREADS_USERNAME === 'string'
     ? env.THREADS_USERNAME.trim().replace(/^@/, '')
-    : (existingCache && existingCache.profile && existingCache.profile.username ? existingCache.profile.username : '');
+    : '';
+  let username = configuredUsername;
 
   if (!username) {
     const meUrl = new URL(`${THREADS_GRAPH_BASE}/v1.0/me`);
@@ -265,6 +266,10 @@ async function syncThreads(env) {
     if (meRes.ok && meRes.body && typeof meRes.body.username === 'string') {
       username = meRes.body.username.trim().replace(/^@/, '');
     }
+  }
+
+  if (!username && existingCache && existingCache.profile && existingCache.profile.username) {
+    username = existingCache.profile.username;
   }
 
   const threadsUrl = new URL(`${THREADS_GRAPH_BASE}/v1.0/me/threads`);

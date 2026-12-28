@@ -19,7 +19,7 @@ layout: null
   "/tag": {"t":"栏目","title":"标签云","meta":{{ site.tags.size | append: " 个标签" | jsonify }},"desc":"按文章数量按比例排布的全站日志主题标签。"},
   "/colophon": {"t":"版记","title":"版记 / Colophon","meta":"2016–2026","desc":"客观记录本站视觉设计语言、色彩语法、活字排版与十年演进轨迹。"},
   "/assets/html/writing-style-infographic.html": {"t":"专题报告","title":"六十二万字文体取证 · 句法指纹与写作风格档案","date":"2005–2026","meta":"62.4 万字","desc":"基于 9,244 条纯原创语料的量化语言学分析：六维文体演变、四字成语偏好榜与阅读回声实验。"},
-  "/assets/html/meowty-infographic.html": {"t":"专题报告","title":"七万条微信之后 · 一段两年恋爱的聊天记录复盘","date":"2019–2021","meta":"70,943 条","desc":"将 70,943 条微信记录与同期博客随笔拼在同一条时间线上，还原三个反直觉的数据反转。"},
+  "/assets/html/meowty-infographic.html": {"t":"专题报告","title":"七万条微信之后 · 一段两年恋爱的聊天记录复盘","date":"2019–2021","meta":"70,943 条","desc":"将 70,943 条微信记录、同期博客随笔与脱敏手写日记拼在同一条时间线上，还原数据反转与关键现场。"},
   "/assets/html/meowty-analyze.html": {"t":"专题报告","title":"七万条微信里的两年 · 聊天记录与随笔深度复盘","date":"2019–2021","meta":"70,943 条","desc":"按每千条消息换算的完整关系数据剖析：两年时间线、亲密表达、工作崩盘与记忆原文对照。"}
 {% for post in site.posts %}
   {% assign p_chars = post.content | strip_html | normalize_whitespace | remove: ' ' | size %}
