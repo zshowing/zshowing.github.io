@@ -47,16 +47,20 @@ category: acgbm
       <details class="top-pick-item"{% if forloop.first %} open{% endif %}>
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-head-main">
+            <span class="movie-title">{{ movie.title }}</span>
+            {% if movie.description and movie.description != "" %}<span class="top-pick-meta-reveal"><span class="movie-description">{{ movie.description }}</span></span>{% endif %}
+          </span>
           <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card">
             <div class="top-pick-info">
-              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
               {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
-              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
-              {% if movie.link and movie.link != "" %}<div class="top-pick-link-row"><a class="top-pick-douban" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer">查看豆瓣条目<svg class="top-pick-ext-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M3.25 8.75L8.75 3.25M4.25 3.25h4.5v4.5"/></svg></a></div>{% endif %}
+              <div class="top-pick-letter-foot{% if movie.link and movie.link != '' %} has-link{% endif %}">
+                {% if movie.link and movie.link != "" %}<a class="top-pick-douban" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer">查看豆瓣条目<svg class="top-pick-ext-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M3.25 8.75L8.75 3.25M4.25 3.25h4.5v4.5"/></svg></a>{% endif %}
+                <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+              </div>
             </div>
           </div>
         </div>
@@ -80,16 +84,18 @@ category: acgbm
       <details class="top-pick-item">
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-head-main">
+            <span class="movie-title">{{ movie.title }}</span>
+            {% if movie.description and movie.description != "" %}<span class="top-pick-meta-reveal"><span class="movie-description">{{ movie.description }}</span></span>{% endif %}
+          </span>
           <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card has-cover">
             <a class="top-pick-cover" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
             <div class="top-pick-info">
-              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
               {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
-              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+              <div class="top-pick-letter-foot"><div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div></div>
             </div>
           </div>
         </div>
@@ -111,16 +117,18 @@ category: acgbm
       <details class="top-pick-item">
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-head-main">
+            <span class="movie-title">{{ movie.title }}</span>
+            {% if movie.description and movie.description != "" %}<span class="top-pick-meta-reveal"><span class="movie-description">{{ movie.description }}</span></span>{% endif %}
+          </span>
           <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card has-cover">
             <a class="top-pick-cover" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
             <div class="top-pick-info">
-              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
               {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
-              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+              <div class="top-pick-letter-foot"><div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div></div>
             </div>
           </div>
         </div>
@@ -142,16 +150,18 @@ category: acgbm
       <details class="top-pick-item">
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-head-main">
+            <span class="movie-title">{{ movie.title }}</span>
+            {% if movie.description and movie.description != "" %}<span class="top-pick-meta-reveal"><span class="movie-description">{{ movie.description }}</span></span>{% endif %}
+          </span>
           <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card has-cover">
             <a class="top-pick-cover" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/acg-covers/movies/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
             <div class="top-pick-info">
-              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
               {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
-              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+              <div class="top-pick-letter-foot"><div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div></div>
             </div>
           </div>
         </div>
@@ -173,16 +183,18 @@ category: acgbm
       <details class="top-pick-item">
         <summary class="top-pick-summary">
           <span class="top-pick-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-          <span class="movie-title">{{ movie.title }}</span>
+          <span class="top-pick-head-main">
+            <span class="movie-title">{{ movie.title }}</span>
+            {% if movie.description and movie.description != "" %}<span class="top-pick-meta-reveal"><span class="movie-description">{{ movie.description }}</span></span>{% endif %}
+          </span>
           <span class="top-pick-mark"><time class="top-pick-year" datetime="{{ movie.date | date: '%Y-%m-%d' }}">{{ movie.date | date: "%Y" }}</time><svg class="top-pick-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.25L6 7.75l3.5-3.5"/></svg></span>
         </summary>
         <div class="top-pick-body">
           <div class="top-pick-card has-cover">
             <a class="top-pick-cover" href="{{ movie.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.baseurl }}/assets/acg-covers/games/{{ safe_title | uri_escape }}.jpg" alt="{{ movie.title | escape }}" loading="lazy" decoding="async" width="300" height="440"></a>
             <div class="top-pick-info">
-              {% if movie.description and movie.description != "" %}<div class="movie-description">{{ movie.description }}</div>{% endif %}
               {% if movie.comment and movie.comment != "" %}<div class="top-pick-comment">{{ movie.comment }}</div>{% endif %}
-              <div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div>
+              <div class="top-pick-letter-foot"><div class="movie-date">{{ movie.date | date: "%Y-%m-%d" }} 标记</div></div>
             </div>
           </div>
         </div>
