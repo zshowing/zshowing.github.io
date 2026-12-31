@@ -32,7 +32,7 @@ title: 主页
 ## 最近更新
 
 最近（2026年12月）在Google Antigravity的帮助下彻底重构了本站。
-不仅如此，还借助它进行了以下两项工作：一个是[对我在网上发布过的所有文本的语言学分析](/assets/html/writing-style-infographic.html)，另一个是[对上次恋爱进行了完整分析后生成的信息图](/assets/html/meowty-infographic.html)。
+不仅如此，还借助它进行了以下两项工作：一个是[对我在网上发布过的所有文本的语言学分析](/assets/html/writing-style-infographic.html)，另一个是[对上次恋爱进行了完整分析后生成的信息图](/assets/html/meowty-infographic.html)。（但说实话，AI味儿很重，尤其是前一个，没什么太亮眼的结论）
 
 {% include home-reports.html %}
 
