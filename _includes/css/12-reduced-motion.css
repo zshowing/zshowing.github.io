@@ -63,6 +63,7 @@
   .thought-content a[href^="http"]::after,
   .project-content a[href^="http"]::after,
   .main-text > p a[href^="http"]::after,
+  .home-fold-body a[href^="http"]::after,
   .colophon-page a[href^="http"]::after,
   .photolist-wrapper a[href^="http"]::after {
     transition: none !important;
@@ -156,6 +157,13 @@
   .home-report-card,
   .home-report-arrow,
   .hr-atlas-mat img,
+  .home-fold,
+  .home-fold-summary,
+  .home-fold-title,
+  .home-fold-teaser,
+  .home-fold-action,
+  .home-fold-chevron,
+  .home-fold::details-content,
   .home-pulse-row,
   .home-pulse-arrow,
   .home-pulse-threads,

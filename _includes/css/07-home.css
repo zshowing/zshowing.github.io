@@ -1,4 +1,171 @@
 /* ==========================================================================
+   07 · Home Fold Sections（回访自动收起的「关于我 / 有关本站」折叠纸条）
+   ========================================================================== */
+
+.home-fold {
+  margin: 0 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: var(--paper-bevel), var(--shadow-paper-subtle);
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.24s var(--ease-out-expo),
+    margin-bottom 0.22s ease;
+}
+
+.home-fold:not([open]):hover {
+  border-color: var(--color-red-border);
+  background-color: var(--bg-surface-elevated);
+  box-shadow: var(--paper-bevel), var(--shadow-paper);
+}
+
+.home-fold[open] {
+  margin: 0 0 28px;
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.home-fold-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: padding 0.22s var(--ease-out-expo);
+}
+
+.home-fold-summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-fold[open] > .home-fold-summary {
+  padding: 4px 0 14px;
+}
+
+.home-fold-summary:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.main-text .home-fold-title {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-heading);
+  transition: font-size 0.22s var(--ease-out-expo), color 0.16s ease;
+}
+
+.home-fold[open] > .home-fold-summary .home-fold-title {
+  font-size: 1.5em;
+}
+
+.home-fold:not([open]) > .home-fold-summary:hover .home-fold-title {
+  color: var(--color-red);
+}
+
+.home-fold-teaser {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-subtle);
+  transition: opacity 0.18s ease;
+}
+
+.home-fold[open] > .home-fold-summary .home-fold-teaser {
+  display: none;
+}
+
+.home-fold-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  margin-left: auto;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-subtle);
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.home-fold[open] > .home-fold-summary .home-fold-action {
+  opacity: 0.62;
+}
+
+.home-fold-summary:hover .home-fold-action {
+  color: var(--color-red);
+  opacity: 1;
+}
+
+.home-fold-label-open {
+  display: none;
+}
+
+.home-fold[open] > .home-fold-summary .home-fold-label-open {
+  display: inline;
+}
+
+.home-fold[open] > .home-fold-summary .home-fold-label-closed {
+  display: none;
+}
+
+.home-fold-chevron {
+  display: block;
+  transition: transform 0.26s var(--ease-out-expo);
+}
+
+.home-fold[open] > .home-fold-summary .home-fold-chevron {
+  transform: rotate(180deg);
+}
+
+.home-fold-body {
+  padding-top: 2px;
+}
+
+.home-fold-body > p:last-child {
+  margin-bottom: 0;
+}
+
+.home-fold::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.home-fold:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-fold::details-content {
+    transition-property: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: var(--ease-out-expo);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* 回访收起态下紧跟「最近更新」的呼吸间距 */
+.home-fold:not([open]) + h2,
+.home-fold:not([open]) + script + h2 {
+  margin-top: 1.65em;
+}
+
+/* ==========================================================================
    07a · Home Reports（首页专题报告双联图版标本卡）
    ========================================================================== */
 
@@ -674,6 +841,15 @@ p + .home-pulse {
 }
 
 @media only screen and (max-width: 680px) {
+  .home-fold-summary {
+    padding: 11px 13px;
+    gap: 8px 10px;
+  }
+
+  .home-fold-teaser {
+    font-size: 12.5px;
+  }
+
   .home-reports {
     margin: 16px 0 44px;
   }

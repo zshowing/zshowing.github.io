@@ -450,6 +450,7 @@ html[data-theme="dark"] .main-text .thought-content figure.fig-mat .mat-stage im
 .thought-content a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor)::after,
 .project-content a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor)::after,
 .main-text > p a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after,
+.home-fold-body a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after,
 .colophon-page a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after,
 .photolist-wrapper a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg))::after {
   content: "";
@@ -470,6 +471,7 @@ html[data-theme="dark"] .main-text .thought-content figure.fig-mat .mat-stage im
 .thought-content a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor):hover::after,
 .project-content a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):not(.heading-anchor):hover::after,
 .main-text > p a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after,
+.home-fold-body a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after,
 .colophon-page a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after,
 .photolist-wrapper a[href^="http"]:not([href^="https://jon.observer"]):not([href^="http://jon.observer"]):not(:has(img, svg)):hover::after {
   opacity: 0.95;
