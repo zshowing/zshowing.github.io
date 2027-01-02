@@ -50,12 +50,13 @@ description: 一个科幻小说提纲。
 ------
 
 一些可能用得到的参考资料：
-《研究人员称气候变化可能加剧火山活动》http://news.sohu.com/20090919/n266842096.shtml
-《气候变暖火山喷发加剧》 http://web.peopledaily.com.cn/huanan/9712/03/newfiles/b1080.html
-《全球气候变暖同样引起地震、海啸、火山多发》 http://tieba.baidu.com/f?kz=238501015
-《可燃冰：人类的福音还是禁果？》 http://finance.jrj.com.cn/opinion/2009/11/2317076510765.shtml
-《可燃冰开采双刃剑：或可加剧温室气体甲烷释放》 http://tech.enorth.com.cn/system/2009/12/20/004350054.shtml 及 http://discover.news.163.com/09/1219/14/5QTF28G6000125LI.html
-《日本要开采海底可燃冰》 http://zqb.cyol.com/content/2006-04/18/content_1361101.htm
-《日本欲大规模开采可燃冰》 http://finance1.jrj.com.cn/news/2007-12-27/000003107622.html
-《联合国宪章》 http://www.gov.cn/ziliao/flfg/2005-12/26/content_137072.htm
-《Why Do We Fall in Love?》 http://health.discovery.com/centers/loverelationships/articles/fallinlove.html
+
+- [《研究人员称气候变化可能加剧火山活动》](http://news.sohu.com/20090919/n266842096.shtml)
+- [《气候变暖火山喷发加剧》](http://web.peopledaily.com.cn/huanan/9712/03/newfiles/b1080.html)
+- [《全球气候变暖同样引起地震、海啸、火山多发》](http://tieba.baidu.com/f?kz=238501015)
+- [《可燃冰：人类的福音还是禁果？》](http://finance.jrj.com.cn/opinion/2009/11/2317076510765.shtml)
+- [《可燃冰开采双刃剑：或可加剧温室气体甲烷释放》](http://tech.enorth.com.cn/system/2009/12/20/004350054.shtml) 及 [网易报道](http://discover.news.163.com/09/1219/14/5QTF28G6000125LI.html)
+- [《日本要开采海底可燃冰》](http://zqb.cyol.com/content/2006-04/18/content_1361101.htm)
+- [《日本欲大规模开采可燃冰》](http://finance1.jrj.com.cn/news/2007-12-27/000003107622.html)
+- [《联合国宪章》](http://www.gov.cn/ziliao/flfg/2005-12/26/content_137072.htm)
+- [《Why Do We Fall in Love?》](http://health.discovery.com/centers/loverelationships/articles/fallinlove.html)
