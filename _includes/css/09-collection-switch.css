@@ -1,0 +1,105 @@
+/* ==========================================================================
+   09a · Collection Switch（/atlas/ 与 /map/ 共享特展展厅文字标签切换）
+   ========================================================================== */
+
+.collection-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin: 0 0 26px;
+  padding: 2px 0 4px;
+  font-family: var(--font-ui);
+}
+
+.map-top-band .collection-switch {
+  margin-bottom: 20px;
+}
+
+.collection-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 4px 0 8px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease-out-expo);
+}
+
+.collection-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s var(--ease-out-expo);
+}
+
+.collection-tab:hover {
+  color: var(--ink-strong);
+}
+
+.collection-tab:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.collection-tab.is-active {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.collection-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.collection-tab-num {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-subtle);
+  transition: color 0.2s var(--ease-out-expo);
+}
+
+.collection-tab.is-active .collection-tab-num {
+  color: var(--color-red);
+}
+
+.collection-tab-sep {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 13px;
+  color: var(--ink-faint);
+  opacity: 0.55;
+  user-select: none;
+}
+
+@media (max-width: 600px) {
+  .collection-switch {
+    gap: 6px 14px;
+    margin-bottom: 20px;
+  }
+
+  .map-top-band .collection-switch {
+    margin-bottom: 16px;
+  }
+
+  .collection-tab {
+    font-size: 13.5px;
+    gap: 6px;
+    padding: 3px 0 7px;
+  }
+
+  .collection-tab-num {
+    font-size: 11.5px;
+  }
+}

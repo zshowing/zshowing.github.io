@@ -8,6 +8,7 @@ full_base: https://img.jon.observer/atlas/full/
 ---
 {% assign atlas = site.data.atlas %}
 <div class="atlas" id="atlas-app" data-thumb-base="{{ page.thumb_base | default: '/assets/atlas/thumbs/' }}" data-full-base="{{ page.full_base | default: '/assets/atlas/thumbs/' }}">
+  {% include collection-switch.html active='atlas' %}
   <header class="atlas-header">
     <div class="atlas-kicker">NOTEBOOK ATLAS · 2013–2023</div>
     <h1 class="atlas-title">纸上图鉴</h1>

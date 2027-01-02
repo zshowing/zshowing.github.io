@@ -1,6 +1,7 @@
 ---
 ---
 {%- capture css_raw -%}
+{% include css/09-collection-switch.css %}
 {% include css/09-atlas.css %}
 {%- endcapture -%}
 {%- include minify-css.liquid css=css_raw -%}

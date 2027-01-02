@@ -159,6 +159,11 @@
 	{% elsif page.category == 'atlas' %}
 	<link rel="preconnect" href="https://img.jon.observer" crossorigin>
 	<link rel="stylesheet" href="/assets/css/atlas.css?v={{ asset_v }}">
+	{% elsif page.category == 'map' %}
+	<link rel="preconnect" href="https://img.jon.observer" crossorigin>
+	<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.1.0/dist/maplibre-gl.css">
+	<link rel="stylesheet" href="/assets/css/map.css?v={{ asset_v }}">
 	{% elsif page.url contains '/colophon' %}
 	<link rel="stylesheet" href="/assets/css/colophon.css?v={{ asset_v }}">
 	{% elsif page.url == '/404.html' %}
@@ -264,6 +269,9 @@
 	{% endif %}
 	{% if page.category == 'atlas' %}
 	<script src="/assets/js/atlas.js?v={{ asset_v }}" defer></script>
+	{% endif %}
+	{% if page.category == 'map' %}
+	<script src="/assets/js/map.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'photo_set' %}
 	<script src="/assets/js/post-likes.js?v={{ asset_v }}" defer></script>
@@ -378,7 +386,7 @@
 {% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'photo_set' %}
 <div class="reading-progress-bar" aria-hidden="true"></div>
 {% endif %}
-<div class="content-wrapper">
+<div class="content-wrapper{% if page.category == 'map' %} content-wrapper--map{% endif %}">
 	{% assign current_nav_label = '' %}
 	{% if page.url == '/' %}
 		{% assign current_nav_label = '关于' %}
@@ -392,7 +400,7 @@
 		{% assign current_nav_label = '日常想法' %}
 	{% elsif page.category == 'acgbm' or page.layout == 'acgbm' %}
 		{% assign current_nav_label = '书影游' %}
-	{% elsif page.category == 'atlas' %}
+	{% elsif page.category == 'atlas' or page.category == 'map' %}
 		{% assign current_nav_label = '特展' %}
 	{% endif %}
 	<div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
@@ -419,7 +427,7 @@
 				<li class="nav-item {% if page.category == 'acgbm' or page.layout == 'acgbm' %}selected{% endif %}">
 					<a class="nav-link" href="/ACGBM/"{% if page.category == 'acgbm' or page.layout == 'acgbm' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">ACGBM</span><span class="nav-face nav-face-back" aria-hidden="true">书影游</span></span></a>
 				</li>
-				<li class="nav-item {% if page.category == 'atlas' %}selected{% endif %}">
+				<li class="nav-item {% if page.category == 'atlas' or page.category == 'map' %}selected{% endif %}">
 					<a class="nav-link" href="/atlas/"{% if page.category == 'atlas' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">Collection</span><span class="nav-face nav-face-back" aria-hidden="true">特展</span></span></a>
 				</li>
 				<li class="nav-item nav-item-search">
@@ -475,6 +483,7 @@
 	{% include thought-postcard.html %}
 	{% endif %}
 	<main id="main-content" class="{% if page.layout == 'photo_set' %}photolist-wrapper
+		{% elsif page.category == 'map' %}map-wrapper
 		{% elsif page.category == 'photo' or page.category == 'projectlist' or page.category == 'atlas' %}photoset-wrapper
 		{% elsif page.category == 'blog' or page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'default' or page.layout == 'tagpage' %}main-text{% else %}wrapper{% endif %}">
 		{{ content }}

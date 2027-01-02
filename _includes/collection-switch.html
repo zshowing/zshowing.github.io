@@ -1,0 +1,12 @@
+{%- assign switch_active = include.active | default: 'atlas' -%}
+<nav class="collection-switch" aria-label="特展展厅切换">
+  <a href="/atlas/" class="collection-tab{% if switch_active == 'atlas' %} is-active{% endif %}"{% if switch_active == 'atlas' %} aria-current="page"{% endif %}>
+    <span class="collection-tab-num">01</span>
+    <span class="collection-tab-label">纸上图鉴</span>
+  </a>
+  <span class="collection-tab-sep" aria-hidden="true">/</span>
+  <a href="/map/" class="collection-tab{% if switch_active == 'map' %} is-active{% endif %}"{% if switch_active == 'map' %} aria-current="page"{% endif %}>
+    <span class="collection-tab-num">02</span>
+    <span class="collection-tab-label">足迹地图</span>
+  </a>
+</nav>

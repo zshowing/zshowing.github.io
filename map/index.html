@@ -1,0 +1,74 @@
+---
+layout: default
+title: 足迹地图
+description: 串联站内 39 座城市的摄影画册、233 枚纸上图鉴印章、游记日志与日常想法的交互式 3D 足迹地球仪。
+category: map
+thumb_base: https://img.jon.observer/atlas/thumbs/
+---
+{% assign mapdata = site.data.map %}
+<div class="map-page" id="map-app" data-thumb-base="{{ page.thumb_base | default: 'https://img.jon.observer/atlas/thumbs/' }}">
+  <div class="map-top-band">
+    {% include collection-switch.html active='map' %}
+    <header class="map-header">
+      <div class="map-header-main">
+        <div class="map-kicker">FOOTPRINT MAP · 2005–2026</div>
+        <h1 class="map-title">足迹地图</h1>
+        <p class="map-epigraph">把过去二十年散落在站内的摄影画册、手写日记印章、长文游记与日常想法钉回经纬度——旋转地球仪或切换区域镜头，点击任意朱砂印记即可直达当时的现场。</p>
+      </div>
+      <div class="map-summary" aria-label="足迹统计">
+        <span>共 <strong>{{ mapdata.stats.places }}</strong> 座地点</span>
+        <span class="map-summary-sep" aria-hidden="true">·</span>
+        <span>摄影画册 {{ mapdata.stats.photos }}</span>
+        <span class="map-summary-sep" aria-hidden="true">·</span>
+        <span>纸上图鉴 {{ mapdata.stats.stamps }}</span>
+        <span class="map-summary-sep" aria-hidden="true">·</span>
+        <span>日志与项目 {{ mapdata.stats.blogs }}</span>
+        <span class="map-summary-sep" aria-hidden="true">·</span>
+        <span>跨城航线 {{ mapdata.stats.routes }}</span>
+      </div>
+    </header>
+
+    <section class="map-toolbar" aria-label="地图镜头与内容筛选">
+      <div class="map-chip-group" role="group" aria-label="区域镜头">
+        <span class="map-chip-label">镜头：</span>
+        <button type="button" class="map-chip is-active" data-map-lens="all" aria-pressed="true">欧亚总览</button>
+        <button type="button" class="map-chip" data-map-lens="jp" aria-pressed="false">日本列岛</button>
+        <button type="button" class="map-chip" data-map-lens="tw" aria-pressed="false">台湾环岛</button>
+        <button type="button" class="map-chip" data-map-lens="cn" aria-pressed="false">中国大陆</button>
+        <button type="button" class="map-chip" data-map-lens="uk" aria-pressed="false">英国</button>
+        <button type="button" class="map-play-btn" id="map-play-btn" aria-pressed="false">▶ 播放足迹航线</button>
+      </div>
+
+      <div class="map-chip-group" role="group" aria-label="按内容类型筛选">
+        <span class="map-chip-label">筛选：</span>
+        <button type="button" class="map-chip is-active" data-map-type="all" aria-pressed="true">全部</button>
+        <button type="button" class="map-chip" data-map-type="photo" aria-pressed="false"><span class="map-dot is-photo" aria-hidden="true"></span>照片</button>
+        <button type="button" class="map-chip" data-map-type="stamp" aria-pressed="false"><span class="map-dot is-stamp" aria-hidden="true"></span>图章</button>
+        <button type="button" class="map-chip" data-map-type="blog" aria-pressed="false"><span class="map-dot is-blog" aria-hidden="true"></span>日志</button>
+        <button type="button" class="map-chip" data-map-type="thought" aria-pressed="false"><span class="map-dot is-thought" aria-hidden="true"></span>想法</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="map-board">
+    <div class="map-stage" aria-label="交互式 3D 足迹地图">
+      <div id="map-canvas" class="map-canvas"></div>
+      <div id="map-tooltip" class="map-tooltip" aria-hidden="true"></div>
+      <div id="map-status-overlay" class="map-status-overlay" role="status" aria-live="polite">
+        <noscript>
+          <p class="map-noscript">请启用 JavaScript 以浏览交互式 3D 足迹地图。</p>
+        </noscript>
+      </div>
+      <div class="map-stage-hud">
+        <div id="map-playback-banner" class="map-playback-banner" role="status" aria-live="polite" hidden>
+          <span id="map-playback-text"></span>
+        </div>
+        <button type="button" class="map-float-btn" id="map-proj-btn" aria-pressed="false">切换平面投影</button>
+      </div>
+    </div>
+
+    <aside class="map-dossier" id="map-dossier" aria-label="地点足迹档案"></aside>
+  </div>
+</div>
+
+<script id="map-data" type="application/json">{{ site.data.map | jsonify }}</script>

@@ -17,6 +17,7 @@ layout: null
   "/project": {"t":"栏目","title":"项目","meta":{{ project_pages.size | append: " 个项目" | jsonify }},"desc":"涵盖软件开发、平面与视觉设计、影音作品及独立折腾记录。"},
   "/ACGBM": {"t":"栏目","title":"书影游（ACGBM）","meta":{{ total_acgbm | append: " 条记录" | jsonify }},"desc":"同步自豆瓣的历年电影、书籍与游戏标记，含趋势统计与评分分布。"},
   "/atlas": {"t":"特展","title":"纸上图鉴 · 日记本里的印章、草图与票据","date":"2013–2023","meta":{{ site.data.atlas.total | default: 253 | append: " 枚藏品" | jsonify }},"desc":"从 2013 至 2023 年实体手写日记本中采集的印章邮戳、手绘草图与贴纸票据。"},
+  "/map": {"t":"特展","title":"足迹地图 · 3D 地球仪与全站地理档案","date":"2005–2026","meta":{{ site.data.map.stats.places | default: 39 | append: " 座地点" | jsonify }},"desc":"把站内的摄影画册、纸上图鉴印章、游记日志与日常想法串联在一颗可旋转的 3D 地球仪上。"},
   "/tag": {"t":"栏目","title":"标签云","meta":{{ site.tags.size | append: " 个标签" | jsonify }},"desc":"按文章数量按比例排布的全站日志主题标签。"},
   "/colophon": {"t":"版记","title":"版记 / Colophon","meta":"2016–2026","desc":"客观记录本站视觉设计语言、色彩语法、活字排版与十年演进轨迹。"},
   "/assets/html/writing-style-infographic.html": {"t":"专题报告","title":"六十二万字文体取证 · 句法指纹与写作风格档案","date":"2005–2026","meta":"62.4 万字","desc":"基于 9,244 条纯原创语料的量化语言学分析：六维文体演变、四字成语偏好榜与阅读回声实验。"},

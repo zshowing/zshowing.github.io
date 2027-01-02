@@ -1,0 +1,839 @@
+/* ==========================================================================
+   09c · Footprint Map Page（/map/ 足迹地图 — 全幅通栏 3D 地球仪 + 活页档案）
+   ========================================================================== */
+
+/* 通栏壳层：放开 .content-wrapper 宽度限制，页眉/页脚/题头仍精确对齐全站 1200px 网格 */
+.content-wrapper--map {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.content-wrapper--map > .nav-container,
+.content-wrapper--map > .footer {
+  box-sizing: content-box;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 50px;
+  padding-right: 50px;
+}
+
+.map-wrapper {
+  width: 100%;
+  margin: 24px 0 36px;
+  clear: both;
+}
+
+.map-page {
+  --map-ocean: #e8e3d8;
+  --map-stamp-mat: #ffffff;
+  --map-ink-photo: var(--ink-movie);
+  --map-ink-stamp: var(--ink-book);
+  --map-ink-blog: var(--ink-game);
+  --map-ink-thought: #497663;
+  --map-scroll-thumb: rgba(26, 22, 17, 0.28);
+  --map-scroll-track: transparent;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: var(--text-color);
+  font-family: var(--font-ui);
+}
+
+html[data-theme="dark"] .map-page {
+  --map-ocean: #171615;
+  --map-stamp-mat: #e7e2d8;
+  --map-ink-thought: #6ea88f;
+  --map-scroll-thumb: rgba(240, 236, 228, 0.28);
+}
+
+.map-page * {
+  box-sizing: border-box;
+}
+
+/* ---------- 卷首题头与控制带（对齐 1200px 主网格） ---------- */
+.map-top-band {
+  box-sizing: content-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 50px 18px;
+}
+
+.map-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  max-width: none;
+  margin-bottom: 18px;
+}
+
+.map-header-main {
+  max-width: 660px;
+}
+
+.map-kicker {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--color-red);
+  margin-bottom: 8px;
+}
+
+.map-title {
+  margin: 0 0 10px;
+  font-family: var(--font-ui);
+  font-size: clamp(24px, 6.2vw, 32px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink-heading);
+}
+
+.map-epigraph {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.map-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-subtle);
+  padding-bottom: 3px;
+}
+
+.map-summary strong {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.map-summary-sep {
+  opacity: 0.45;
+}
+
+/* ---------- 控制条（镜头 + 内容筛选 + 航线播放） ---------- */
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 0;
+}
+
+.map-chip-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-chip-label {
+  font-size: 12px;
+  color: var(--ink-subtle);
+  margin-right: 2px;
+}
+
+.map-chip,
+.map-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.map-chip:hover,
+.map-play-btn:hover {
+  color: var(--ink-strong);
+  border-color: var(--border-strong);
+  background: var(--bg-surface-elevated);
+}
+
+.map-chip.is-active {
+  color: var(--color-red);
+  border-color: var(--color-red-border);
+  background: var(--color-red-soft);
+  font-weight: 600;
+}
+
+.map-play-btn {
+  color: var(--ink-strong);
+  border-color: var(--border-default);
+  background: var(--bg-surface-elevated);
+}
+
+.map-play-btn.is-playing {
+  background: var(--color-red);
+  border-color: var(--color-red);
+  color: #fff;
+}
+
+.map-chip:focus-visible,
+.map-play-btn:focus-visible,
+.map-float-btn:focus-visible,
+.map-dossier-back:focus-visible,
+.map-place-pill:focus-visible,
+.map-photo-card:focus-visible,
+.map-stamp-cell:focus-visible,
+.map-entry-link:focus-visible,
+.map-fallback-btn:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.map-dot {
+  display: inline-block;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 1.5px;
+  flex-shrink: 0;
+}
+
+.map-dot.is-photo { background: var(--map-ink-photo); }
+.map-dot.is-stamp { background: var(--map-ink-stamp); }
+.map-dot.is-blog { background: var(--map-ink-blog); }
+.map-dot.is-thought { background: var(--map-ink-thought); }
+
+/* ---------- 主工作台（左右通栏 3D 地球仪 + 右活页足迹档案） ---------- */
+.map-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  width: 100%;
+  height: clamp(580px, 76dvh, 860px);
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+@media (min-width: 1600px) {
+  .map-board {
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+}
+
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--map-ocean);
+  overflow: hidden;
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* 覆写 MapLibre 默认控件质感，使其融入本站暖纸/暖炭体系 */
+.map-stage .maplibregl-ctrl-group {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-paper-subtle);
+}
+
+.map-stage .maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.map-stage .maplibregl-ctrl-group button:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+html[data-theme="dark"] .map-stage .maplibregl-ctrl-icon {
+  filter: invert(0.88) sepia(0.12);
+}
+
+.map-stage .maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  color: var(--ink-subtle);
+  font-size: 10.5px;
+}
+
+.map-stage .maplibregl-ctrl-attrib a {
+  color: var(--ink-muted);
+}
+
+/* 悬浮工具条（3D 地球 / 平面投影切换 + 航线播报） */
+.map-stage-hud {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.map-float-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bg-surface-elevated) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-strong);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-paper-subtle);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.map-float-btn:hover {
+  color: var(--color-red);
+  border-color: var(--color-red-border);
+}
+
+.map-playback-banner {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-strong);
+  color: var(--bg-surface);
+  font-size: 12.5px;
+  box-shadow: var(--shadow-paper);
+}
+
+.map-playback-banner[hidden] {
+  display: none;
+}
+
+/* 标点悬停小卡 */
+.map-tooltip {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-float);
+  max-width: 220px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.map-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.map-tooltip-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 2px;
+}
+
+.map-tooltip-meta {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+/* 加载中 / 弱网降级提示 */
+.map-status-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: var(--map-ocean);
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  transition: opacity 0.25s ease;
+}
+
+.map-status-overlay[hidden] {
+  display: none;
+}
+
+.map-fallback-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--color-red-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  color: var(--color-red);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+/* ---------- 右侧活页足迹档案（带现代滚动条与滚动暗示阴影） ---------- */
+.map-dossier {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  container-type: scroll-state;
+  scrollbar-width: thin;
+  scrollbar-color: var(--map-scroll-thumb) var(--map-scroll-track);
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  padding: 20px 22px 26px;
+}
+
+@supports not (scrollbar-color: auto) {
+  .map-dossier {
+    scrollbar-width: auto;
+  }
+
+  .map-dossier::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  .map-dossier::-webkit-scrollbar-thumb {
+    background: var(--map-scroll-thumb);
+    border-radius: 4px;
+  }
+
+  .map-dossier::-webkit-scrollbar-track {
+    background: var(--map-scroll-track);
+  }
+}
+
+.map-dossier::before,
+.map-dossier::after {
+  content: "";
+  display: block;
+  position: sticky;
+  left: 0;
+  right: 0;
+  block-size: 12px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.map-dossier::before {
+  inset-block-start: -20px;
+  margin-block-end: -12px;
+  background: radial-gradient(farthest-side at 50% 0, rgba(26, 22, 17, 0.14), transparent);
+}
+
+.map-dossier::after {
+  inset-block-end: -26px;
+  margin-block-start: -12px;
+  background: radial-gradient(farthest-side at 50% 100%, rgba(26, 22, 17, 0.14), transparent);
+}
+
+@container scroll-state(scrollable: block-start) {
+  .map-dossier::before {
+    opacity: 1;
+  }
+}
+
+@container scroll-state(scrollable: block-end) {
+  .map-dossier::after {
+    opacity: 1;
+  }
+}
+
+.map-dossier-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 14px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.map-dossier-back:hover {
+  color: var(--color-red);
+}
+
+.map-dossier-kicker {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-red);
+  margin-bottom: 5px;
+}
+
+.map-dossier-title {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--ink-heading);
+}
+
+.map-dossier-coords {
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  margin-bottom: 12px;
+}
+
+.map-dossier-summary {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+}
+
+.map-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 14px 0 18px;
+}
+
+.map-stat-box {
+  padding: 9px 4px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.map-stat-num {
+  display: block;
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+}
+
+.map-stat-lbl {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.map-region-heading {
+  margin: 16px 0 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-subtle);
+}
+
+.map-place-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.map-place-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  color: var(--ink-strong);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.map-place-pill:hover {
+  border-color: var(--color-red-border);
+  color: var(--color-red);
+}
+
+.map-mini-dots {
+  display: inline-flex;
+  gap: 2.5px;
+}
+
+.map-mini-dots i {
+  display: block;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 1px;
+}
+
+.map-mini-dots i.is-photo { background: var(--map-ink-photo); }
+.map-mini-dots i.is-stamp { background: var(--map-ink-stamp); }
+.map-mini-dots i.is-blog { background: var(--map-ink-blog); }
+.map-mini-dots i.is-thought { background: var(--map-ink-thought); }
+
+/* 城市详情分段 */
+.map-sec {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-hairline);
+}
+
+.map-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-heading);
+}
+
+.map-sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-sec-more {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--color-red);
+  text-decoration: none;
+}
+
+.map-sec-more:hover {
+  text-decoration: underline;
+}
+
+.map-photo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-photo-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.16s ease, transform 0.2s var(--ease-out-expo);
+}
+
+.map-photo-card:hover {
+  border-color: var(--color-red-border);
+  transform: translateY(-1px);
+}
+
+.map-photo-card img {
+  width: 88px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--bg-surface-muted);
+  display: block;
+}
+
+.map-photo-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 3px;
+}
+
+.map-photo-meta {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.map-stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.map-stamp-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-hairline);
+  background: var(--map-stamp-mat);
+  overflow: hidden;
+  transition: transform 0.2s var(--ease-out-expo), border-color 0.16s ease;
+}
+
+.map-stamp-cell:hover {
+  transform: scale(1.06);
+  border-color: var(--color-red-border);
+}
+
+.map-stamp-cell img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+html[data-theme="dark"] .map-stamp-cell img {
+  mix-blend-mode: multiply;
+  filter: contrast(1.03);
+}
+
+.map-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.map-entry-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+  text-decoration: none;
+  color: var(--ink-strong);
+  font-size: 13px;
+  line-height: 1.45;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.map-entry-link:hover {
+  background: var(--color-red-soft);
+  color: var(--color-red);
+}
+
+.map-entry-date {
+  flex-shrink: 0;
+  font-family: var(--font-typewriter), 'Lato', serif;
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.map-noscript {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+/* ---------- 移动端与窄屏适配 ---------- */
+@media (max-width: 960px) {
+  .map-wrapper {
+    margin: 16px 0 28px;
+  }
+
+  .map-page {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .map-board {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(400px, 56vh) auto;
+    height: auto;
+  }
+
+  .map-dossier {
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    padding: 20px 28px 26px;
+  }
+
+  .map-dossier::before,
+  .map-dossier::after {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .content-wrapper--map > .nav-container,
+  .content-wrapper--map > .footer,
+  .map-top-band {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .map-header {
+    gap: 10px 20px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .map-toolbar {
+    gap: 8px 10px;
+  }
+
+  .map-chip,
+  .map-play-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .map-stage-hud {
+    left: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .content-wrapper--map > .nav-container,
+  .content-wrapper--map > .footer,
+  .map-top-band {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .map-dossier {
+    padding: 18px 20px 24px;
+  }
+}
