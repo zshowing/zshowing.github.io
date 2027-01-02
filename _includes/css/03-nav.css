@@ -271,11 +271,11 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   transform: translateY(-5.2px) rotate(-45deg);
 }
 
-/* 窄桌面平滑缩放，防止 701–940px 区间挤碰 */
-@media only screen and (max-width: 940px) and (min-width: 701px) {
+/* 窄桌面平滑缩放，防止 701–1060px 区间 7 栏导航挤碰 */
+@media only screen and (max-width: 1060px) and (min-width: 701px) {
   .nav-item {
-    padding: 10px 9px;
-    font-size: clamp(1.16rem, 2.25vw, 1.42rem);
+    padding: 10px clamp(6px, 1.1vw, 12px);
+    font-size: clamp(1.06rem, 2.05vw, 1.38rem);
   }
 }
 
@@ -483,6 +483,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   .nav-list.active .nav-item:nth-child(5) { transition-delay: 0.125s; }
   .nav-list.active .nav-item:nth-child(6) { transition-delay: 0.15s; }
   .nav-list.active .nav-item:nth-child(7) { transition-delay: 0.175s; }
+  .nav-list.active .nav-item:nth-child(8) { transition-delay: 0.2s; }
 
   .nav-link {
     box-sizing: border-box;

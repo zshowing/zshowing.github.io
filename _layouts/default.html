@@ -156,6 +156,9 @@
 	<link rel="stylesheet" href="/assets/css/project-list.css?v={{ asset_v }}">
 	{% elsif page.category == 'acgbm' %}
 	<link rel="stylesheet" href="/assets/css/acgbm.css?v={{ asset_v }}">
+	{% elsif page.category == 'atlas' %}
+	<link rel="preconnect" href="https://img.jon.observer" crossorigin>
+	<link rel="stylesheet" href="/assets/css/atlas.css?v={{ asset_v }}">
 	{% elsif page.url contains '/colophon' %}
 	<link rel="stylesheet" href="/assets/css/colophon.css?v={{ asset_v }}">
 	{% elsif page.url == '/404.html' %}
@@ -258,6 +261,9 @@
 	{% if page.category == 'acgbm' %}
 	<script src="/assets/js/movies.js?v={{ asset_v }}" defer></script>
 	<script src="/assets/js/acgbm-stats.js?v={{ asset_v }}" defer></script>
+	{% endif %}
+	{% if page.category == 'atlas' %}
+	<script src="/assets/js/atlas.js?v={{ asset_v }}" defer></script>
 	{% endif %}
 	{% if page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'photo_set' %}
 	<script src="/assets/js/post-likes.js?v={{ asset_v }}" defer></script>
@@ -386,6 +392,8 @@
 		{% assign current_nav_label = '日常想法' %}
 	{% elsif page.category == 'acgbm' or page.layout == 'acgbm' %}
 		{% assign current_nav_label = '书影游' %}
+	{% elsif page.category == 'atlas' %}
+		{% assign current_nav_label = '特展' %}
 	{% endif %}
 	<div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
 	<header class="nav-container" id="site-header">
@@ -410,6 +418,9 @@
 				</li>
 				<li class="nav-item {% if page.category == 'acgbm' or page.layout == 'acgbm' %}selected{% endif %}">
 					<a class="nav-link" href="/ACGBM/"{% if page.category == 'acgbm' or page.layout == 'acgbm' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">ACGBM</span><span class="nav-face nav-face-back" aria-hidden="true">书影游</span></span></a>
+				</li>
+				<li class="nav-item {% if page.category == 'atlas' %}selected{% endif %}">
+					<a class="nav-link" href="/atlas/"{% if page.category == 'atlas' %} aria-current="page"{% endif %}><span class="nav-flip"><span class="nav-face nav-face-front">Collection</span><span class="nav-face nav-face-back" aria-hidden="true">特展</span></span></a>
 				</li>
 				<li class="nav-item nav-item-search">
 					<button type="button" class="nav-search-btn" data-open-search aria-haspopup="dialog" aria-label="全站搜索">
@@ -464,7 +475,7 @@
 	{% include thought-postcard.html %}
 	{% endif %}
 	<main id="main-content" class="{% if page.layout == 'photo_set' %}photolist-wrapper
-		{% elsif page.category == 'photo' or page.category == 'projectlist' %}photoset-wrapper
+		{% elsif page.category == 'photo' or page.category == 'projectlist' or page.category == 'atlas' %}photoset-wrapper
 		{% elsif page.category == 'blog' or page.layout == 'post' or page.layout == 'thought' or page.layout == 'project' or page.layout == 'default' or page.layout == 'tagpage' %}main-text{% else %}wrapper{% endif %}">
 		{{ content }}
 	</main>
