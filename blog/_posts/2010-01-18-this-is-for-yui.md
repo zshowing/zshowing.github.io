@@ -1,6 +1,6 @@
 ---
 title: "This is for YUI."
-date: 2010-01-18 08:45:09
+date: 2010-01-18 08:45:09 +0800
 categories: Life
 tags:
 - Music

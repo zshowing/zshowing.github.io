@@ -1,6 +1,6 @@
 ---
 title: "Google Reader上的“转世”"
-date: 2010-03-18 17:36:29
+date: 2010-03-18 17:36:29 +0800
 categories: Life
 tags:
 - 网络

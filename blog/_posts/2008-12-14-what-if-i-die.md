@@ -1,6 +1,6 @@
 ---
 title: "What if I die?"
-date: 2008-12-14 19:21:18
+date: 2008-12-14 19:21:18 +0800
 categories: 想法
 tags:
 - 自我剖析
