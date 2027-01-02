@@ -86,6 +86,10 @@
   background-color: var(--ink-movie);
 }
 
+.home-report-dot.is-game {
+  background-color: var(--ink-game);
+}
+
 .home-report-span {
   font-family: var(--font-typewriter), 'Lato', serif;
   font-variant-numeric: tabular-nums;
@@ -289,6 +293,72 @@
 .hr-spark-tick.is-accent {
   fill: var(--color-red);
   opacity: 0.85;
+}
+
+/* 通栏特展图鉴卡：五联印章标本展带 */
+.home-report-card-wide {
+  grid-column: 1 / -1;
+}
+
+.hr-atlas-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hr-atlas-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.hr-atlas-mat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border-hairline);
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .hr-atlas-mat {
+  background-color: #e7e2d8;
+  border-color: rgba(255, 248, 236, 0.08);
+}
+
+.hr-atlas-mat img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+html[data-theme="dark"] .hr-atlas-mat img {
+  mix-blend-mode: multiply;
+  filter: contrast(1.03);
+}
+
+.main-text .home-report-card-wide:hover .hr-atlas-mat img {
+  transform: scale(1.04);
+}
+
+.hr-atlas-cap {
+  text-align: center;
+  font-family: var(--font-typewriter), var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 底部摘要栏 */
@@ -611,6 +681,15 @@ p + .home-pulse {
   .home-reports-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .hr-atlas-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hr-atlas-plate.is-mobile-hide {
+    display: none;
   }
 
   .home-pulse-grid {
